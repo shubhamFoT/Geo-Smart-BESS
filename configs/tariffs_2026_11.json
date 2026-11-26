@@ -1,0 +1,79 @@
+{
+  "version": "2026-11",
+  "notes": "Dated illustrative DISCOM tariff parameters aligned with v3 brief; verify against live SERC orders before commercial quotes.",
+  "seasons": {
+    "summer": [3, 4, 5, 6],
+    "monsoon": [7, 8, 9, 10],
+    "winter": [11, 12, 1, 2]
+  },
+  "residential": {
+    "jaipur": {
+      "base_import_inr_kwh": 7.50,
+      "export_net_billing_inr_kwh": 2.80,
+      "tod_solar_discount": 0.20,
+      "tod_peak_surcharge": 0.15,
+      "peak_hours": [18, 19, 20, 21],
+      "solar_hours": [9, 10, 11, 12, 13, 14, 15],
+      "dispatch_payment_inr_kwh": 1.60,
+      "homeowner_dispatch_share": 0.60,
+      "subscription_inr_yr": 600
+    },
+    "kochi": {
+      "base_import_inr_kwh": 7.20,
+      "export_net_billing_inr_kwh": 2.60,
+      "tod_solar_discount": 0.20,
+      "tod_peak_surcharge": 0.15,
+      "peak_hours": [18, 19, 20, 21],
+      "solar_hours": [9, 10, 11, 12, 13, 14, 15],
+      "dispatch_payment_inr_kwh": 1.40,
+      "homeowner_dispatch_share": 0.60,
+      "subscription_inr_yr": 600
+    },
+    "pune": {
+      "base_import_inr_kwh": 8.20,
+      "export_net_billing_inr_kwh": 3.00,
+      "tod_solar_discount": 0.20,
+      "tod_peak_surcharge": 0.15,
+      "peak_hours": [18, 19, 20, 21],
+      "solar_hours": [9, 10, 11, 12, 13, 14, 15],
+      "dispatch_payment_inr_kwh": 1.50,
+      "homeowner_dispatch_share": 0.60,
+      "subscription_inr_yr": 600
+    }
+  },
+  "industry": {
+    "jaipur": {
+      "base_import_inr_kwh": 8.60,
+      "tod_solar_inr_kwh": 7.10,
+      "tod_peak_inr_kwh": 10.40,
+      "export_inr_kwh": 2.70,
+      "demand_charge_inr_kva_mo": 450.0,
+      "power_factor": 0.92,
+      "dg_cost_inr_kwh": 26.0,
+      "peak_hours": [18, 19, 20, 21],
+      "solar_hours": [9, 10, 11, 12, 13, 14, 15]
+    },
+    "kochi": {
+      "base_import_inr_kwh": 8.10,
+      "tod_solar_inr_kwh": 6.80,
+      "tod_peak_inr_kwh": 9.90,
+      "export_inr_kwh": 2.50,
+      "demand_charge_inr_kva_mo": 420.0,
+      "power_factor": 0.92,
+      "dg_cost_inr_kwh": 27.0,
+      "peak_hours": [18, 19, 20, 21],
+      "solar_hours": [9, 10, 11, 12, 13, 14, 15]
+    },
+    "pune": {
+      "base_import_inr_kwh": 9.40,
+      "tod_solar_inr_kwh": 7.60,
+      "tod_peak_inr_kwh": 11.30,
+      "export_inr_kwh": 3.00,
+      "demand_charge_inr_kva_mo": 520.0,
+      "power_factor": 0.93,
+      "dg_cost_inr_kwh": 26.5,
+      "peak_hours": [18, 19, 20, 21],
+      "solar_hours": [9, 10, 11, 12, 13, 14, 15]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "panels": {
+    "mono_perc": {
+      "label": "Mono PERC (P-Type)",
+      "gamma_pdc_per_c": -0.0038,
+      "bifacial_gain": 0.0,
+      "area_m2_per_kwp": 5.5,
+      "capex_res_inr_per_kwp": 46000,
+      "capex_ci_inr_per_kwp": 39000,
+      "annual_degradation": 0.0055,
+      "sapm_mount": "close_mount_glass_glass"
+    },
+    "topcon_bifacial": {
+      "label": "N-Type Bifacial TOPCon",
+      "gamma_pdc_per_c": -0.0029,
+      "bifacial_gain": 0.08,
+      "area_m2_per_kwp": 4.8,
+      "capex_res_inr_per_kwp": 51000,
+      "capex_ci_inr_per_kwp": 43000,
+      "annual_degradation": 0.004,
+      "sapm_mount": "open_rack_glass_glass"
+    }
+  },
+  "batteries": {
+    "nmc_generic": {
+      "label": "Generic NMC (Passive Box)",
+      "dod": 0.8,
+      "rte": 0.9,
+      "max_c_rate": 0.5,
+      "rated_cycles": 1200,
+      "t_derate_start_c": 34.0,
+      "t_cutoff_c": 61.5,
+      "t_low_charge_c": 0.0,
+      "pcm_offset_c": 0.0,
+      "thermal_rise_per_c_rate_c": 16.5,
+      "arrhenius_ea_over_r": 2600.0,
+      "pack_capex_inr_per_kwh": 11330,
+      "bos_install_inr_fixed_res": 9500,
+      "bos_install_inr_per_kwh_ci": 2200
+    },
+    "lfp_tropic_max": {
+      "label": "Tropic-Max LFP (Forced-Air + Filter)",
+      "dod": 0.9,
+      "rte": 0.93,
+      "max_c_rate": 0.5,
+      "rated_cycles": 4000,
+      "t_derate_start_c": 47.0,
+      "t_cutoff_c": 58.0,
+      "t_low_charge_c": 0.0,
+      "pcm_offset_c": 0.0,
+      "thermal_rise_per_c_rate_c": 5.6,
+      "arrhenius_ea_over_r": 1450.0,
+      "pack_capex_inr_per_kwh": 10254,
+      "bos_install_inr_fixed_res": 9500,
+      "bos_install_inr_per_kwh_ci": 2000
+    },
+    "climate_flex_ip65": {
+      "label": "Climate-Flex LFP (IP65 Monsoon)",
+      "dod": 0.88,
+      "rte": 0.92,
+      "max_c_rate": 0.5,
+      "rated_cycles": 3800,
+      "t_derate_start_c": 46.0,
+      "t_cutoff_c": 56.0,
+      "t_low_charge_c": 0.0,
+      "pcm_offset_c": 1.5,
+      "thermal_rise_per_c_rate_c": 6.5,
+      "arrhenius_ea_over_r": 1500.0,
+      "pack_capex_inr_per_kwh": 10742,
+      "bos_install_inr_fixed_res": 9500,
+      "bos_install_inr_per_kwh_ci": 2100
+    },
+    "climate_flex_naion": {
+      "label": "Climate-Flex Na-Ion (PCM + Cold-Ready)",
+      "dod": 0.85,
+      "rte": 0.9,
+      "max_c_rate": 0.6,
+      "rated_cycles": 3800,
+      "t_derate_start_c": 48.0,
+      "t_cutoff_c": 60.0,
+      "t_low_charge_c": -15.0,
+      "pcm_offset_c": 3.5,
+      "thermal_rise_per_c_rate_c": 6.0,
+      "arrhenius_ea_over_r": 1400.0,
+      "pack_capex_inr_per_kwh": 11800,
+      "bos_install_inr_fixed_res": 9500,
+      "bos_install_inr_per_kwh_ci": 2000
+    }
+  }
+}

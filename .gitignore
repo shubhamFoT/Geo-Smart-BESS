@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.pyc
+artifacts/synthetic_grid.parquet
+.DS_Store

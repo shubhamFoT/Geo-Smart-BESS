@@ -1,0 +1,104 @@
+{
+  "version": "sector-cqr-v2",
+  "weather_years": [
+    2023,
+    2024,
+    2025
+  ],
+  "cities": [
+    "jaipur",
+    "kochi",
+    "pune"
+  ],
+  "sectors": {
+    "residential": {
+      "n_train": 1417,
+      "n_cal": 304,
+      "n_test": 304,
+      "score_24_designs_ms": 2.48,
+      "metrics": {
+        "annual_saving_inr": {
+          "r2_p50": 0.9899,
+          "mae_p50_inr": 2406.6,
+          "raw_p10_p90_coverage": 0.602,
+          "cqr_p10_p90_coverage": 0.7961,
+          "cqr_q_hat_inr": 968.2,
+          "target_coverage": 0.8
+        },
+        "net_profit_11yr_inr": {
+          "r2": 0.9597,
+          "mae": 33700.68
+        },
+        "summer_saving_inr": {
+          "r2": 0.989,
+          "mae": 977.21
+        },
+        "monsoon_saving_inr": {
+          "r2": 0.9877,
+          "mae": 910.57
+        },
+        "winter_saving_inr": {
+          "r2": 0.9911,
+          "mae": 833.89
+        },
+        "est_batt_life_yr": {
+          "r2": 0.9835,
+          "mae": 0.36
+        },
+        "derate_hours": {
+          "r2": 0.999,
+          "mae": 33.97
+        },
+        "peak_pack_temp_c": {
+          "r2": 0.9272,
+          "mae": 1.0
+        }
+      }
+    },
+    "industry": {
+      "n_train": 1102,
+      "n_cal": 236,
+      "n_test": 237,
+      "score_24_designs_ms": 2.19,
+      "metrics": {
+        "annual_saving_inr": {
+          "r2_p50": 0.986,
+          "mae_p50_inr": 38924.5,
+          "raw_p10_p90_coverage": 0.5443,
+          "cqr_p10_p90_coverage": 0.827,
+          "cqr_q_hat_inr": 18061.9,
+          "target_coverage": 0.8
+        },
+        "net_profit_11yr_inr": {
+          "r2": 0.966,
+          "mae": 484384.53
+        },
+        "summer_saving_inr": {
+          "r2": 0.9864,
+          "mae": 14590.97
+        },
+        "monsoon_saving_inr": {
+          "r2": 0.9857,
+          "mae": 14347.79
+        },
+        "winter_saving_inr": {
+          "r2": 0.9898,
+          "mae": 12319.74
+        },
+        "est_batt_life_yr": {
+          "r2": 0.8665,
+          "mae": 0.66
+        },
+        "derate_hours": {
+          "r2": 0.9982,
+          "mae": 50.02
+        },
+        "peak_pack_temp_c": {
+          "r2": 0.9166,
+          "mae": 0.97
+        }
+      }
+    }
+  },
+  "disclaimer": "Physics-informed digital twin with sector-specific LightGBM + Split CQR quantile surrogates trained on ERA5 weather and synthetic loads; L1 bench validation pending."
+}
