@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Geo-Smart BESS — ML Solar & Storage Recommender</title>
+<style>
+  :root {
+    --bg: #0b1220; --panel: #111a2e; --card: #16223a; --border: #243454;
+    --text: #e6edf7; --muted: #93a4c3; --accent: #38bdf8; --green: #22c55e;
+    --amber: #f59e0b; --red: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  header { padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: #0d1628; }
+  header h1 { margin: 0; font-size: 1.2rem; }
+  header .sub { color: var(--muted); font-size: 0.85rem; }
+  .pill { font-size: 0.78rem; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--accent); }
+  .layout { display: grid; grid-template-columns: 330px 1fr; gap: 18px; padding: 18px 24px; max-width: 1480px; margin: 0 auto; }
+  @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .panel h2 { margin: 0 0 12px; font-size: 0.98rem; color: var(--accent); letter-spacing: 0.2px; }
+  .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+  .preset-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 8px; font-size: 0.78rem; cursor: pointer; text-align: left; }
+  .preset-btn:hover { border-color: var(--accent); }
+  label { display: block; font-size: 0.78rem; color: var(--muted); margin: 10px 0 4px; }
+  select, input[type="number"] { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: #0c1425; color: var(--text); font-size: 0.88rem; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .checks { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; font-size: 0.82rem; color: var(--muted); }
+  .checks label { display: flex; align-items: center; gap: 8px; margin: 0; cursor: pointer; color: var(--text); }
+  .run-btn { width: 100%; margin-top: 16px; padding: 11px; border: none; border-radius: 8px; background: linear-gradient(90deg, #0284c7, #22c55e); color: #fff; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+  .run-btn:disabled { opacity: 0.6; cursor: wait; }
+  .main { display: flex; flex-direction: column; gap: 16px; }
+  .hero { background: linear-gradient(135deg, #13223d, #102a2a); border: 1px solid #264866; border-radius: 12px; padding: 18px; }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+  .hero-title { font-size: 1.25rem; font-weight: 700; margin: 4px 0; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+  @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .kpi { background: rgba(11,18,32,0.65); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .kpi .lbl { font-size: 0.74rem; color: var(--muted); }
+  .kpi .val { font-size: 1.15rem; font-weight: 700; margin-top: 3px; }
+  .kpi .sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+  .seasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 720px) { .seasons { grid-template-columns: 1fr; } }
+  .scard { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .scard h3 { margin: 0 0 6px; font-size: 0.9rem; text-transform: capitalize; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.76rem; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; }
+  .b-green { background: rgba(34,197,94,0.16); color: #4ade80; }
+  .b-amber { background: rgba(245,158,11,0.16); color: #fbbf24; }
+  .b-red { background: rgba(239,68,68,0.16); color: #f87171; }
+  .chart-wrap { width: 100%; overflow-x: auto; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+  .tab-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-size: 0.78rem; cursor: pointer; }
+  .tab-btn.active { color: var(--text); border-color: var(--accent); background: #182b4d; }
+  .foot { font-size: 0.76rem; color: var(--muted); line-height: 1.45; }
+  .err { background: rgba(239,68,68,0.15); border: 1px solid var(--red); color: #fecaca; padding: 12px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Geo-Smart BESS · ML Solar &amp; Storage Recommender</h1>
+    <div class="sub">Team Strategos · Physics-Informed Digital Twin + LightGBM CQR Quantile Surrogate (Home &amp; Industry)</div>
+  </div>
+  <div id="modelBadge" class="pill">Connecting to FastAPI...</div>
+</header>
+
+<div class="layout">
+  <aside class="panel">
+    <h2>1. Quick Presets</h2>
+    <div class="presets">
+      <button class="preset-btn" onclick="applyPreset('jaipur_home')">Jaipur Home A<br><span style="color:var(--muted)">Hot-Arid · 510 kWh/mo</span></button>
+      <button class="preset-btn" onclick="applyPreset('kochi_home')">Kochi Home A<br><span style="color:var(--muted)">Monsoon · 450 kWh/mo</span></button>
+      <button class="preset-btn" onclick="applyPreset('jaipur_villa')">Jaipur Villa (B)<br><span style="color:var(--muted)">HIG + EV · 1,400 kWh</span></button>
+      <button class="preset-btn" onclick="applyPreset('pune_cold')">Pune Cold Storage<br><span style="color:var(--muted)">Industry · 18,000 kWh</span></button>
+    </div>
+
+    <h2>2. Site &amp; Load Inputs</h2>
+    <div class="row2">
+      <div>
+        <label>City &amp; Climate</label>
+        <select id="city">
+          <option value="jaipur">Jaipur (JVVNL · Hot-Arid)</option>
+          <option value="kochi">Kochi (KSEB · Monsoon)</option>
+          <option value="pune">Pune (MSEDCL · Moderate)</option>
+        </select>
+      </div>
+      <div>
+        <label>Sector</label>
+        <select id="sector" onchange="syncSector()">
+          <option value="residential">Residential</option>
+          <option value="industry">Industry / C&amp;I</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Load Archetype</label>
+    <select id="archetype"></select>
+
+    <div class="row2">
+      <div><label>Monthly Bill (kWh)</label><input id="monthly_kwh" type="number" value="510" step="10" /></div>
+      <div><label>Contract Demand (kVA)</label><input id="contract_kva" type="number" value="5" step="1" /></div>
+    </div>
+
+    <div class="row2">
+      <div><label>Usable Roof Area (m²)</label><input id="roof_area_m2" type="number" value="60" step="5" /></div>
+      <div><label>Max Budget (₹)</label><input id="budget_inr" type="number" value="250000" step="10000" /></div>
+    </div>
+
+    <div class="row2">
+      <div><label>Min Backup (Hours)</label><input id="min_backup_hrs" type="number" value="3.0" step="0.5" /></div>
+      <div>
+        <label>Tariff / Policy Regime</label>
+        <select id="policy_regime">
+          <option value="net_billing">Net Billing (₹4.7/kWh)</option>
+          <option value="tod_only">ToD Spread Only</option>
+          <option value="net_metering">1:1 Net Metering</option>
+          <option value="ci_tod_kva">C&amp;I ToD + kVA + DG</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="resExtras">
+      <div class="row2">
+        <div>
+          <label>BESS Subsidy (%)</label>
+          <select id="subsidy_pct">
+            <option value="0">0% (No BESS Subsidy)</option>
+            <option value="0.20">20%</option>
+            <option value="0.33">33% (Min Policy Ask)</option>
+            <option value="0.50">50% (Ember Proposal)</option>
+          </select>
+        </div>
+        <div>
+          <label>Dispatch Start</label>
+          <select id="dispatch_start_hr">
+            <option value="18">18:00 (Peak Focus)</option>
+            <option value="17">17:00 (Ramp Focus)</option>
+          </select>
+        </div>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="include_dispatch_pay" checked /> Include Verified Dispatch Payment</label>
+        <label><input type="checkbox" id="include_backup_credit" checked /> Include ₹16k Lead-Acid Backup Credit</label>
+        <label><input type="checkbox" id="has_ev" /> Has EV Home Charger (+10 kWh/day)</label>
+      </div>
+    </div>
+
+    <button id="runBtn" class="run-btn" onclick="runRecommend()">Run ML Recommendation</button>
+  </aside>
+
+  <main class="main">
+    <div id="outputArea"><div class="panel">Running initial recommendation...</div></div>
+    <div id="metricsPanel" class="panel foot"></div>
+  </main>
+</div>
+
+<script>
+const ARCH = {
+  residential: [
+    ["home_a", "Archetype A — MIG Home (2–5 kWp)"],
+    ["home_b", "Archetype B — HIG Villa (6–15 kWp)"]
+  ],
+  industry: [
+    ["ci_cold_storage", "Cold Storage (24×7 Thermal Load)"],
+    ["ci_1shift", "1-Shift Factory (08:00–18:00)"],
+    ["ci_2shift", "2-Shift Factory (06:00–22:00)"],
+    ["ci_continuous", "Continuous 3-Shift Process"]
+  ]
+};
+
+const API_BASE = window.location.hostname.endsWith("github.io") ? "https://geo-smart-bess.onrender.com" : "";
+async function apiFetch(path, opts = {}, retries = 8) {
+  for (let i = 0; i < retries; i++) {
+    try {
+      const r = await fetch(API_BASE + path, opts);
+      if (r.ok) return r;
+      if ((r.status === 502 || r.status === 503 || r.status === 504) && i < retries - 1) {
+        document.getElementById("modelBadge").textContent = `Waking live LightGBM API (${i + 1}/${retries})...`;
+        await new Promise(res => setTimeout(res, 7000));
+        continue;
+      }
+      throw new Error("HTTP " + r.status);
+    } catch (e) {
+      if (i === retries - 1) throw e;
+      document.getElementById("modelBadge").textContent = `Connecting to live LightGBM API (${i + 1}/${retries})...`;
+      await new Promise(res => setTimeout(res, 7000));
+    }
+  }
+}
+
+let LAST_DATA = null;
+let CHART_MODE = "savings";
+
+const fmtINR = v => "₹" + Math.round(v).toLocaleString("en-IN");
+
+function syncSector() {
+  const sec = document.getElementById("sector").value;
+  const sel = document.getElementById("archetype");
+  sel.innerHTML = ARCH[sec].map(([k, l]) => `<option value="${k}">${l}</option>`).join("");
+  document.getElementById("resExtras").style.display = sec === "residential" ? "block" : "none";
+  document.getElementById("policy_regime").value = sec === "industry" ? "ci_tod_kva" : "net_billing";
+}
+
+function applyPreset(p) {
+  const map = {
+    jaipur_home:  { city:"jaipur", sector:"residential", arch:"home_a", kwh:510, kva:5, roof:60, bud:250000, bkp:3, pol:"net_billing", ev:false },
+    kochi_home:   { city:"kochi",  sector:"residential", arch:"home_a", kwh:450, kva:5, roof:55, bud:250000, bkp:3, pol:"net_billing", ev:false },
+    jaipur_villa: { city:"jaipur", sector:"residential", arch:"home_b", kwh:1400, kva:15, roof:140, bud:900000, bkp:3, pol:"net_billing", ev:true },
+    pune_cold:    { city:"pune",   sector:"industry",    arch:"ci_cold_storage", kwh:18000, kva:60, roof:450, bud:4500000, bkp:2.5, pol:"ci_tod_kva", ev:false }
+  }[p];
+  document.getElementById("city").value = map.city;
+  document.getElementById("sector").value = map.sector;
+  syncSector();
+  document.getElementById("archetype").value = map.arch;
+  document.getElementById("monthly_kwh").value = map.kwh;
+  document.getElementById("contract_kva").value = map.kva;
+  document.getElementById("roof_area_m2").value = map.roof;
+  document.getElementById("budget_inr").value = map.bud;
+  document.getElementById("min_backup_hrs").value = map.bkp;
+  document.getElementById("policy_regime").value = map.pol;
+  document.getElementById("has_ev").checked = map.ev;
+  runRecommend();
+}
+
+function renderSVGChart(monthly) {
+  const W = 760, H = 240, padL = 62, padR = 20, padT = 20, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const stepX = plotW / monthly.length;
+
+  if (CHART_MODE === "savings") {
+    const maxV = Math.max(1000, ...monthly.map(m => m.saving_p90_inr)) * 1.12;
+    const minV = Math.min(0, ...monthly.map(m => m.saving_p10_inr));
+    const yOf = v => padT + plotH * (1 - (v - minV) / (maxV - minV || 1));
+
+    const p90Pts = monthly.map((m, i) => `${(padL + (i + 0.5) * stepX).toFixed(1)},${yOf(m.saving_p90_inr).toFixed(1)}`);
+    const p10Pts = monthly.map((m, i) => `${(padL + (i + 0.5) * stepX).toFixed(1)},${yOf(m.saving_p10_inr).toFixed(1)}`).reverse();
+    const p50Pts = monthly.map((m, i) => `${(padL + (i + 0.5) * stepX).toFixed(1)},${yOf(m.saving_p50_inr).toFixed(1)}`).join(" ");
+    const seasonCol = { summer: "#f59e0b", monsoon: "#38bdf8", winter: "#22c55e" };
+
+    let bars = monthly.map((m, i) => {
+      const cx = padL + (i + 0.5) * stepX;
+      const y0 = yOf(0), y50 = yOf(m.saving_p50_inr);
+      return `<rect x="${(cx - 12).toFixed(1)}" y="${Math.min(y0, y50).toFixed(1)}" width="24" height="${Math.abs(y0 - y50).toFixed(1)}" rx="3" fill="${seasonCol[m.season]}" opacity="0.35" />
+              <circle cx="${cx.toFixed(1)}" cy="${y50.toFixed(1)}" r="3.5" fill="${seasonCol[m.season]}" />
+              <text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#93a4c3" font-size="11">${m.month_name}</text>`;
+    }).join("");
+
+    let grid = [0, 0.25, 0.5, 0.75, 1].map(f => {
+      const val = minV + f * (maxV - minV);
+      const y = yOf(val);
+      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#243454" stroke-dasharray="3 3" />
+              <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#93a4c3" font-size="10">${fmtINR(val)}</text>`;
+    }).join("");
+
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:260px">
+      ${grid}
+      <polygon points="${p90Pts.join(" ")} ${p10Pts.join(" ")}" fill="#38bdf8" opacity="0.18" />
+      <polyline points="${p50Pts}" fill="none" stroke="#e6edf7" stroke-width="2" />
+      ${bars}
+    </svg>
+    <div class="foot">Shaded band: <b>P10–P90 weather/outage range</b> (2023–2025 ERA5) · Bar color: <span style="color:#f59e0b">Summer</span> / <span style="color:#38bdf8">Monsoon</span> / <span style="color:#22c55e">Winter</span></div>`;
+  } else {
+    const maxK = Math.max(10, ...monthly.map(m => Math.max(m.pv_kwh_p50, m.load_kwh_p50))) * 1.12;
+    const yOf = v => padT + plotH * (1 - v / maxK);
+    let bars = monthly.map((m, i) => {
+      const cx = padL + (i + 0.5) * stepX;
+      const yPv = yOf(m.pv_kwh_p50), ySh = yOf(m.evening_shifted_kwh_p50);
+      return `<rect x="${(cx - 14).toFixed(1)}" y="${yPv.toFixed(1)}" width="13" height="${(padT + plotH - yPv).toFixed(1)}" rx="2" fill="#f59e0b" opacity="0.85" />
+              <rect x="${(cx + 1).toFixed(1)}" y="${ySh.toFixed(1)}" width="13" height="${(padT + plotH - ySh).toFixed(1)}" rx="2" fill="#22c55e" opacity="0.85" />
+              <text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#93a4c3" font-size="11">${m.month_name}</text>`;
+    }).join("");
+    let grid = [0, 0.25, 0.5, 0.75, 1].map(f => {
+      const val = f * maxK;
+      const y = yOf(val);
+      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#243454" stroke-dasharray="3 3" />
+              <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#93a4c3" font-size="10">${Math.round(val)} kWh</text>`;
+    }).join("");
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:260px">${grid}${bars}</svg>
+    <div class="foot"><span style="color:#f59e0b">■ Monthly Solar Generation (kWh)</span> &nbsp;·&nbsp; <span style="color:#22c55e">■ Verified Evening Shifted Energy (kWh)</span></div>`;
+  }
+}
+
+function setChartMode(m) {
+  CHART_MODE = m;
+  if (LAST_DATA) renderResult(LAST_DATA);
+}
+
+function renderResult(d) {
+  LAST_DATA = d;
+  const out = document.getElementById("outputArea");
+  if (d.error) {
+    out.innerHTML = `<div class="err">${d.error}</div>`;
+    return;
+  }
+  const b = d.best_recommendation;
+  const lifeBadge = b.est_batt_life_yr >= 10 ? "b-green" : (b.est_batt_life_yr >= 7 ? "b-amber" : "b-red");
+
+  const altRows = d.top_3_alternatives.map((a, idx) => `
+    <tr>
+      <td><b>#${idx + 1}</b> ${a.panel_label} (${a.pv_kwp} kWp)</td>
+      <td>${a.battery_label} (${a.batt_kwh} kWh)</td>
+      <td>${fmtINR(a.est_capex_inr)}</td>
+      <td>${fmtINR(a.annual_saving_p50_inr)}<br><span style="color:var(--muted);font-size:0.72rem">${fmtINR(a.annual_saving_p10_inr)}–${fmtINR(a.annual_saving_p90_inr)}</span></td>
+      <td><b>${fmtINR(a.net_profit_11yr_inr)}</b></td>
+      <td>${a.payback_p50_yr} yr</td>
+      <td>${a.est_batt_life_yr} yr · ${a.peak_pack_temp_c}°C (${a.derate_hours}h)</td>
+    </tr>`).join("");
+
+  const seasonCards = d.seasonal_returns.map(s => `
+    <div class="scard">
+      <h3>${s.season}</h3>
+      <div style="font-size:1.1rem;font-weight:700;color:var(--green)">${fmtINR(s.saving_p50_inr)}</div>
+      <div class="foot">P10–P90: ${fmtINR(s.saving_p10_inr)} – ${fmtINR(s.saving_p90_inr)}</div>
+      <div class="foot" style="margin-top:4px">PV: <b>${s.pv_kwh.toLocaleString()} kWh</b> · Eve Shift: <b>${s.evening_shifted_kwh.toLocaleString()} kWh</b></div>
+    </div>`).join("");
+
+  const mRows = d.monthly_returns.map(m => `
+    <tr>
+      <td><b>${m.month_name}</b></td>
+      <td style="text-transform:capitalize">${m.season}</td>
+      <td>${m.pv_kwh_p50}</td>
+      <td>${m.load_kwh_p50}</td>
+      <td>${m.evening_shifted_kwh_p50}</td>
+      <td>${m.batt_cycles_p50}</td>
+      <td>${fmtINR(m.saving_p10_inr)}</td>
+      <td><b>${fmtINR(m.saving_p50_inr)}</b></td>
+      <td>${fmtINR(m.saving_p90_inr)}</td>
+    </tr>`).join("");
+
+  out.innerHTML = `
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="badge b-green">#1 Recommended Design · ${d.site.city} (${d.site.discom}) · ${d.site.policy}</span>
+          <div class="hero-title">${b.pv_kwp} kWp ${b.panel_label} + ${b.batt_kwh} kWh ${b.battery_label}</div>
+          <div class="foot">Evaluated <b>${d.candidates_evaluated}</b> feasible designs in <b>${d.surrogate_scoring_ms} ms</b> via LightGBM CQR surrogate + 3-yr ERA5 physics verification</div>
+        </div>
+        <span class="badge ${lifeBadge}">Pack Life: ${b.est_batt_life_yr} yr · Peak ${b.peak_pack_temp_c}°C · ${b.derate_hours} derate hrs/yr</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">Est. Installed CAPEX</div><div class="val">${fmtINR(b.est_capex_inr)}</div><div class="sub">After eligible subsidies/credits</div></div>
+        <div class="kpi"><div class="lbl">Annual Return (P50)</div><div class="val" style="color:var(--green)">${fmtINR(b.annual_saving_p50_inr)}</div><div class="sub">P10–P90: ${fmtINR(b.annual_saving_p10_inr)}–${fmtINR(b.annual_saving_p90_inr)}</div></div>
+        <div class="kpi"><div class="lbl">11-Year Net Profit</div><div class="val" style="color:var(--accent)">${fmtINR(b.net_profit_11yr_inr)}</div><div class="sub">Includes thermal replacement cost</div></div>
+        <div class="kpi"><div class="lbl">Simple Payback (P50)</div><div class="val">${b.payback_p50_yr} yr</div><div class="sub">vs ${b.est_batt_life_yr} yr thermal pack life</div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Seasonal Return Breakdown (3-Year ERA5 Verified)</h2>
+      <div class="seasons">${seasonCards}</div>
+    </section>
+
+    <section class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+        <h2 style="margin:0">12-Month Performance &amp; Uncertainty Band</h2>
+        <div class="tabs" style="margin:0">
+          <button class="tab-btn ${CHART_MODE === 'savings' ? 'active' : ''}" onclick="setChartMode('savings')">Monthly ₹ Savings (P10–P90)</button>
+          <button class="tab-btn ${CHART_MODE === 'energy' ? 'active' : ''}" onclick="setChartMode('energy')">PV vs Evening Shift (kWh)</button>
+        </div>
+      </div>
+      <div class="chart-wrap">${renderSVGChart(d.monthly_returns)}</div>
+    </section>
+
+    <section class="panel">
+      <h2>Top 3 Hardware Trade-Offs (Ranked by 11-Year Net Profit)</h2>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Solar Panel</th><th>Battery Chemistry</th><th>CAPEX</th><th>Annual Save (P10–P90)</th><th>11-Yr Net Profit</th><th>Payback</th><th>Thermal &amp; Life</th></tr></thead>
+          <tbody>${altRows}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <details>
+        <summary style="cursor:pointer;font-weight:600;color:var(--accent)">View Full 12-Month Breakdown Table (Jan–Dec)</summary>
+        <div style="overflow-x:auto;margin-top:10px">
+          <table>
+            <thead><tr><th>Month</th><th>Season</th><th>PV (kWh)</th><th>Load (kWh)</th><th>Eve Shift</th><th>Cycles</th><th>P10 Save</th><th>P50 Save</th><th>P90 Save</th></tr></thead>
+            <tbody>${mRows}</tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  `;
+}
+
+async function runRecommend() {
+  const btn = document.getElementById("runBtn");
+  btn.disabled = true; btn.textContent = "Scoring & Verifying...";
+  const hasEv = document.getElementById("has_ev").checked;
+  const payload = {
+    city: document.getElementById("city").value,
+    sector: document.getElementById("sector").value,
+    archetype: document.getElementById("archetype").value,
+    monthly_kwh: Number(document.getElementById("monthly_kwh").value),
+    contract_kva: Number(document.getElementById("contract_kva").value),
+    roof_area_m2: Number(document.getElementById("roof_area_m2").value),
+    budget_inr: Number(document.getElementById("budget_inr").value),
+    min_backup_hrs: Number(document.getElementById("min_backup_hrs").value),
+    policy_regime: document.getElementById("policy_regime").value,
+    has_ev: hasEv,
+    ev_daily_kwh: hasEv ? 10.0 : 0.0,
+    dispatch_start_hr: Number(document.getElementById("dispatch_start_hr").value),
+    include_dispatch_pay: document.getElementById("include_dispatch_pay").checked,
+    include_backup_credit: document.getElementById("include_backup_credit").checked,
+    subsidy_pct: Number(document.getElementById("subsidy_pct").value)
+  };
+  try {
+    const r = await apiFetch("/recommend", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const data = await r.json();
+    renderResult(data);
+  } catch (e) {
+    document.getElementById("outputArea").innerHTML = `<div class="err">API error: ${e.message}</div>`;
+  } finally {
+    btn.disabled = false; btn.textContent = "Run ML Recommendation";
+  }
+}
+
+async function loadMetrics() {
+  try {
+    const m = await (await apiFetch("/metrics")).json();
+    const res = m.sectors.residential, ind = m.sectors.industry;
+    document.getElementById("modelBadge").textContent = `Live API · ${m.version} · Res R² ${res.metrics.annual_saving_inr.r2_p50} / Ind R² ${ind.metrics.annual_saving_inr.r2_p50}`;
+    document.getElementById("metricsPanel").innerHTML =
+      `<b>Surrogate Audit (${m.version}):</b> Residential R²=${res.metrics.annual_saving_inr.r2_p50}, MAE=${fmtINR(res.metrics.annual_saving_inr.mae_p50_inr)}, CQR P10–P90=${(res.metrics.annual_saving_inr.cqr_p10_p90_coverage*100).toFixed(1)}% (${res.score_24_designs_ms} ms) &nbsp;|&nbsp; ` +
+      `Industry R²=${ind.metrics.annual_saving_inr.r2_p50}, MAE=${fmtINR(ind.metrics.annual_saving_inr.mae_p50_inr)}, CQR P10–P90=${(ind.metrics.annual_saving_inr.cqr_p10_p90_coverage*100).toFixed(1)}% (${ind.score_24_designs_ms} ms)<br/>` +
+      `<i>${m.disclaimer}</i>`;
+  } catch (e) {
+    document.getElementById("modelBadge").textContent = "API Offline";
+  }
+}
+
+syncSector();
+loadMetrics();
+runRecommend();
+</script>
+</body>
+</html>
