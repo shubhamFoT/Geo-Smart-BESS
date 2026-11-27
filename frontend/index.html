@@ -396,6 +396,40 @@
         <h2>ML Surrogate Validation (Pan-India Holdout)</h2>
         <div id="metricsContent" style="color:var(--muted);font-size:0.84rem">Loading validation metrics...</div>
       </section>
+
+      <section class="panel" id="researchPanel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <h2 style="margin:0">Scientific Pedigree &amp; Model Assumptions</h2>
+          <a href="https://github.com/shubhamFoT/Geo-Smart-BESS/blob/main/docs/EQUATIONS.md" target="_blank" rel="noopener"
+             style="font-size:0.77rem;color:var(--accent);text-decoration:none;font-weight:700">Full Equations Doc ↗</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <span class="pill b-blue">ECMWF ERA5 (Hersbach 2020)</span>
+          <span class="pill b-blue">Sandia SAPM (King 2004)</span>
+          <span class="pill b-blue">NREL PVWatts (Dobos 2014)</span>
+          <span class="pill b-green">Arrhenius LFP (Wang 2011)</span>
+          <span class="pill b-green">Split CQR (Romano, NeurIPS 2019)</span>
+          <span class="pill b-amber">L0 Proxies Flagged · Gate G1/L2 Pending</span>
+        </div>
+        <details style="margin-top:8px">
+          <summary>View Peer-Reviewed Sources &amp; L0 Assumption Boundary</summary>
+          <div style="overflow-x:auto;margin-top:8px">
+            <table>
+              <thead><tr><th>Layer</th><th>Model / Equation</th><th>Peer-Reviewed / Lab Source</th></tr></thead>
+              <tbody>
+                <tr><td><b>Weather</b></td><td>2023–2025 hourly GHI, DNI, DHI, T<sub>air</sub>, wind</td><td>Hersbach et al. (2020), <i>QJRMS</i> — ECMWF ERA5 Reanalysis</td></tr>
+                <tr><td><b>Solar PV</b></td><td>Isotropic POA + <code>sapm_cell</code> + <code>pvwatts</code></td><td>Liu &amp; Jordan (1960); King et al. (2004, Sandia); Dobos (2014, NREL) via <code>pvlib</code></td></tr>
+                <tr><td><b>Battery Ageing</b></td><td>Energy balance + Arrhenius acceleration AF</td><td>Wang et al. (2011), <i>J. Power Sources</i> (graphite-LiFePO<sub>4</sub> cycle life)</td></tr>
+                <tr><td><b>ML Intervals</b></td><td>LightGBM Quantiles + Split CQR calibration</td><td>Ke et al. (2017, NeurIPS); Romano, Patterson &amp; Cand&egrave;s (2019, NeurIPS)</td></tr>
+                <tr><td><b>Finance</b></td><td>11-yr NPV (8%), bisection IRR, 10-yr EMI</td><td>Standard DCF / annuity math + MNRE PM Surya Ghar CFA schedule</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="foot" style="margin-top:10px;line-height:1.55">
+            <b>Honest L0 Assumption Boundary:</b> Pack thermal-rise slopes, <code>Climate-Flex</code> PCM offset (<code>[ASSUMPTION]</code>), coastal moisture (<code>1.35&times;</code>) and cold-desert sub-zero (<code>1.45&times;</code>) ageing proxies, and synthetic CDH load curves are L0 engineering parameters gated behind <b>Gate G1</b> (4S1P bench) and <b>L2</b> (45&deg;C/50&deg;C thermal chamber) validation. Split CQR <code>R&sup2; = 0.99</code> / ~80% coverage measures surrogate fidelity to the physics twin, not unmeasured homes.
+          </div>
+        </details>
+      </section>
     </div>
   </div>
 </div>

@@ -47,3 +47,22 @@ $$\text{AF} = \exp\!\left[\frac{E_a}{R}\left(\frac{1}{T_{\text{ref}}} - \frac{1}
 
 
 * Top-ranked design is re-verified on the exact 3-year (`2023–2025 × 2 seeds`) ERA5 physics twin before returning monthly and seasonal tables.
+
+## 7. Peer-Reviewed References & Model-vs-Assumption Boundary
+
+### Established Scientific & Industry Backbone
+| Engine Layer | Model / Equation Used | Primary Citation |
+| :--- | :--- | :--- |
+| **Hourly Weather** | 2023–2025 hourly GHI, DNI, DHI, ambient temp, wind | Hersbach et al. (2020), *The ERA5 global reanalysis*, QJRMS 146:1999–2049 (via Open-Meteo Archive, CC BY 4.0) |
+| **Solar Geometry & POA** | Solar position + isotropic plane-of-array transposition | Liu & Jordan (1960), *Solar Energy* 4(3):1–19; implemented via `pvlib-python` (Sandia National Labs) |
+| **PV Cell Temperature** | `sapm_cell` thermal balance (irradiance, ambient, wind) | King, Boyson & Kratochvil (2004), *Photovoltaic Array Performance Model*, Sandia Report SAND2004-3535 |
+| **PV DC & Inverter AC** | `pvwatts_dc` & `pvwatts` inverter efficiency curve | Dobos (2014), *PVWatts Version 5 Manual*, NREL/TP-6A20-62641 |
+| **Battery Ageing** | Arrhenius thermal acceleration & cycle fade | Wang et al. (2011), *Cycle-life model for graphite-LiFePO4 cells*, Journal of Power Sources 196(8):3942–3948 |
+| **ML Uncertainty Bands** | LightGBM Quantiles + Split Conformalized Quantile Regression | Ke et al. (2017), *LightGBM*, NeurIPS; Romano, Patterson & Candes (2019), *Conformalized Quantile Regression*, NeurIPS |
+| **Project Finance** | 11-year DCF NPV, bisection IRR, 10-year amortizing EMI | Standard corporate finance DCF/annuity math + MNRE PM Surya Ghar CFA caps |
+
+### Transparent L0 Simulation Proxies (Pending Bench & Chamber Validation)
+* **Thermal & PCM offsets (`[MODEL]` / `[ASSUMPTION]`):** Enclosure temperature-rise slopes (`thermal_rise_per_c_rate_c`) and `Climate-Flex` PCM offset are L0 engineering targets pending Gate G1 (`4S1P` bench) and L2 (`45°C/50°C` environmental chamber) validation.
+* **Regional stress multipliers (`1.35×` humid coastal / `1.45×` cold-desert):** Moisture-ingress corrosion and sub-zero Li-plating (`< 0°C`) are documented failure mechanisms; the exact multipliers are conservative L0 simulation proxies until chamber verification.
+* **Load & outage templates:** Bottom-up cooling-degree-hour (CDH) and shift curves approximate site demand until field smart-meter telemetry is ingested.
+* **Surrogate guarantee scope:** Split CQR's ~80% coverage guarantees calibration against the physics digital twin on exchangeable inputs, not against unmeasured field households.
