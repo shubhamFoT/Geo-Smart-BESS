@@ -348,6 +348,11 @@ function renderResult(d) {
         <div class="kpi"><div class="lbl">11-Year Net Profit</div><div class="val" style="color:var(--accent)">${fmtINR(b.net_profit_11yr_inr)}</div><div class="sub">Includes thermal replacement cost</div></div>
         <div class="kpi"><div class="lbl">Simple Payback (P50)</div><div class="val">${b.payback_p50_yr} yr</div><div class="sub">vs ${b.est_batt_life_yr} yr thermal pack life</div></div>
       </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px">
+        <div class="kpi"><div class="lbl">11-Year NPV (8% Disc.)</div><div class="val" style="color:${(b.npv_11yr_inr ?? 0) >= 0 ? 'var(--green)' : 'var(--red)'}">${b.npv_11yr_inr != null ? fmtINR(b.npv_11yr_inr) : '—'}</div><div class="sub">IRR: <b>${b.irr_pct != null ? b.irr_pct + '%' : 'N/A'}</b> · 3% tariff esc.</div></div>
+        <div class="kpi"><div class="lbl">10-Yr Loan EMI (7%, 90% LTV)</div><div class="val">${b.monthly_emi_inr != null ? fmtINR(b.monthly_emi_inr) + '/mo' : '—'}</div><div class="sub">Saving: ${b.monthly_saving_inr != null ? fmtINR(b.monthly_saving_inr) + '/mo' : '—'} · ${b.emi_neutral ? '<b style="color:var(--green)">EMI-Neutral ✓</b>' : '<b style="color:var(--amber)">Needs Support</b>'}</div></div>
+        <div class="kpi"><div class="lbl">Valuation Basis</div><div class="val" style="font-size:1.02rem">System (PV + BESS)</div><div class="sub">Net of PV CFA &amp; BESS subsidy; Slide 5 isolates battery-only</div></div>
+      </div>
     </section>
 
     <section class="panel">

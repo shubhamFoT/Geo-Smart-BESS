@@ -23,6 +23,7 @@ EVAL_REPORT = json.loads((ROOT / "artifacts" / "eval_report.json").read_text())
 BUNDLE = joblib.load(ROOT / "artifacts" / "surrogate_bundle.joblib")
 
 TWIN = SourceFileLoader("physics_twin", str(ROOT / "src" / "03_physics_twin.py")).load_module()
+FIN = SourceFileLoader("finance_utils", str(ROOT / "src" / "finance_utils.py")).load_module()
 
 WEATHER_3YR = {}
 PV_1KWP = {}
@@ -250,6 +251,14 @@ def recommend(req: RecommendRequest):
         })
 
     def _fmt_card(row):
+        fin_m = FIN.evaluate_project_finance(
+            net_capex_inr=float(row["est_capex_inr"]),
+            annual_saving_p50_inr=float(row["saving_p50_inr"]),
+            batt_kwh=float(row["batt_kwh"]),
+            battery_key=str(row["battery"]),
+            catalog=CATALOG,
+            est_batt_life_yr=float(row["est_batt_life_yr"]),
+        )
         return {
             "panel_key": row["panel"],
             "panel_label": CATALOG["panels"][row["panel"]]["label"],
@@ -266,6 +275,11 @@ def recommend(req: RecommendRequest):
             "est_batt_life_yr": float(row["est_batt_life_yr"]),
             "peak_pack_temp_c": float(row["peak_pack_temp_c"]),
             "derate_hours": int(row["derate_hours"]),
+            "npv_11yr_inr": fin_m["npv_11yr_inr"],
+            "irr_pct": fin_m["irr_pct"],
+            "monthly_emi_inr": fin_m["monthly_emi_inr"],
+            "monthly_saving_inr": fin_m["monthly_saving_inr"],
+            "emi_neutral": fin_m["emi_neutral"],
         }
 
     return {
