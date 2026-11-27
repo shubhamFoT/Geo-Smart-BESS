@@ -263,6 +263,87 @@
   }
   details summary { cursor: pointer; color: var(--accent); font-weight: 700; font-size: 0.86rem; margin-top: 10px; }
   code { background: #EDE9FE; color: #5B21B6; padding: 1px 5px; border-radius: 4px; font-size: 0.82em; }
+
+  /* MOBILE_RESPONSIVE_V1 */
+  html, body { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+  button, select, input { touch-action: manipulation; }
+  .mobile-swipe-hint {
+    display: none; font-size: 0.72rem; color: var(--muted);
+    font-weight: 600; margin: 0 0 6px 2px;
+  }
+  .mobile-edit-btn {
+    display: none; background: #DBEAFE; color: #0F2A44;
+    border: 1px solid #93C5FD; border-radius: 999px;
+    padding: 5px 11px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+  }
+
+  @media (max-width: 768px) {
+    .inst-bar { padding: 8px 12px; gap: 8px; justify-content: center; }
+    .inst-group { gap: 10px; justify-content: center; width: 100%; }
+    .inst-bar img { height: 28px; }
+    .inst-bar img.fot { height: 26px; }
+    .inst-divider { height: 20px; }
+    .team-pill { padding: 4px 10px; }
+    .team-pill .tname { font-size: 0.8rem; }
+    .team-pill .tmembers { font-size: 0.69rem; }
+
+    header { padding: 12px 14px; gap: 8px; }
+    header h1 { font-size: 1.12rem; line-height: 1.25; }
+    header p { font-size: 0.77rem; }
+    .badge { font-size: 0.72rem; padding: 5px 10px; width: 100%; text-align: center; }
+
+    .wrap { padding: 12px 10px 28px; }
+    .panel { padding: 13px 12px; border-radius: 10px; }
+    .panel h2 { font-size: 0.85rem; }
+
+    .mobile-swipe-hint { display: block; }
+    .mobile-edit-btn { display: inline-block; }
+
+    /* Horizontal swipe carousel for 7 Indian climate zones */
+    .region-strip {
+      display: flex; overflow-x: auto; gap: 8px; padding-bottom: 6px;
+      margin-bottom: 12px; scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .region-strip::-webkit-scrollbar { display: none; }
+    .rbtn { flex: 0 0 156px; scroll-snap-align: start; padding: 9px 10px; }
+
+    /* Horizontal swipe strip for quick demo presets */
+    .presets {
+      flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .presets::-webkit-scrollbar { display: none; }
+    .pchip { flex: 0 0 auto; white-space: nowrap; padding: 7px 11px; font-size: 0.76rem; }
+
+    /* Touch-friendly controls (16px prevents iOS Safari auto-zoom) */
+    input, select { font-size: 16px; min-height: 44px; padding: 9px 10px; }
+    .mbtn { min-height: 42px; font-size: 0.84rem; }
+    button.primary { min-height: 48px; font-size: 0.96rem; }
+    .checkrow { font-size: 0.84rem; min-height: 30px; }
+    .checkrow input { width: 18px; height: 18px; flex: 0 0 auto; }
+
+    /* Compact 2x3 KPI grid on phones */
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .kpi { padding: 9px 10px; }
+    .kpi .lbl { font-size: 0.65rem; }
+    .kpi .val { font-size: 1.04rem; word-break: break-word; }
+    .kpi .sub { font-size: 0.69rem; }
+    .why-box { font-size: 0.82rem; padding: 9px 11px; }
+
+    /* Readable swipeable chart & tables */
+    .chart-wrap { padding: 8px; -webkit-overflow-scrolling: touch; }
+    .chart-wrap svg { min-width: 540px; }
+    table { min-width: 560px; font-size: 0.78rem; }
+    th, td { padding: 7px 6px; white-space: nowrap; }
+    .tabs { width: 100%; }
+    .tab { flex: 1; text-align: center; padding: 8px 6px; font-size: 0.76rem; }
+  }
+
+  @media (max-width: 440px) {
+    .row2 { grid-template-columns: 1fr; gap: 2px; }
+  }
+
 </style>
 </head>
 <body>
@@ -339,7 +420,7 @@
 
   <div class="grid">
     <!-- Left Control Panel -->
-    <section class="panel">
+    <section class="panel" id="configPanel">
       <h2>Configure Your Site</h2>
 
       <!-- Easy Homeowner vs Industry Switch -->
@@ -464,7 +545,7 @@
         <div class="hint" style="margin-top:6px">C&amp;I runs automatically on HT/LT ToD energy + monthly kVA maximum-demand shaving + DG diesel offset.</div>
       </div>
 
-      <button class="primary" id="runBtn" onclick="runRecommend()">Run Pan-India ML Recommendation</button>
+      <button class="primary" id="runBtn" onclick="runRecommend(true)">Run Pan-India ML Recommendation</button>
     </section>
 
     <!-- Right Output Area -->
@@ -651,7 +732,7 @@ function applyPreset(key) {
     document.getElementById("battery_filter").value = "auto";
   }
   syncBillHint(); syncRoofHint();
-  runRecommend();
+  runRecommend(true);
 }
 
 function renderSVGChart(monthly) {
@@ -827,7 +908,7 @@ function renderResult(d) {
   `;
 }
 
-async function runRecommend() {
+async function runRecommend(scrollOnMobile = false) {
   const btn = document.getElementById("runBtn");
   btn.disabled = true; btn.textContent = "Scoring Pan-India Twin...";
   const sec = document.getElementById("sector").value;
@@ -859,6 +940,9 @@ async function runRecommend() {
     });
     const data = await r.json();
     renderResult(data);
+    if (scrollOnMobile && window.innerWidth <= 980) {
+      document.getElementById("outputArea").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   } catch (e) {
     document.getElementById("outputArea").innerHTML = `<div class="err">API error: ${e.message}</div>`;
   } finally {
