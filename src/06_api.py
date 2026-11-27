@@ -329,6 +329,8 @@ def recommend(req: RecommendRequest):
             "annual_saving_p90_inr": float(row["saving_p90_inr"]),
             "net_profit_11yr_inr": float(row["net_profit_11yr_inr"]),
             "payback_p50_yr": float(row["payback_p50_yr"]),
+            "payback_p10_yr": round(float(row["est_capex_inr"]) / float(row["saving_p90_inr"]), 2) if float(row["saving_p90_inr"]) > 0 else 99.0,
+            "payback_p90_yr": round(float(row["est_capex_inr"]) / float(row["saving_p10_inr"]), 2) if float(row["saving_p10_inr"]) > 0 else 99.0,
             "est_batt_life_yr": float(row["est_batt_life_yr"]),
             "peak_pack_temp_c": float(row["peak_pack_temp_c"]),
             "derate_hours": int(row["derate_hours"]),
@@ -341,6 +343,45 @@ def recommend(req: RecommendRequest):
 
     city_cfg = CITIES[req.city]
     best_card = _fmt_card(best)
+
+    # Side-by-side Residential Policy Fork (isolates Battery-Only arbitrage vs 11-yr pack life)
+    policy_fork = []
+    if req.sector == "residential":
+        t_res = TARIFFS["residential"][req.city]
+        b_cfg = CATALOG["batteries"][str(best["battery"])]
+        batt_kwh_b = float(best["batt_kwh"])
+        batt_net_capex = batt_kwh_b * b_cfg["pack_capex_inr_per_kwh"] * (1.0 - req.subsidy_pct) + b_cfg["bos_install_inr_fixed_res"]
+        if req.include_backup_credit:
+            batt_net_capex = max(8000.0, batt_net_capex - 16000.0)
+        shifted_yr = max(1.0, sum(m["evening_shifted_kwh_p50"] for m in monthly_summary))
+        disp_yr = (
+            shifted_yr * t_res["dispatch_payment_inr_kwh"] * t_res["homeowner_dispatch_share"]
+            if req.include_dispatch_pay else 0.0
+        )
+        sub_yr = float(t_res.get("subscription_inr_yr", 600.0))
+        base_r = float(t_res["base_import_inr_kwh"])
+        tod_spread = base_r * (t_res["tod_peak_surcharge"] + t_res["tod_solar_discount"])
+        nb_spread = max(0.0, base_r - float(t_res["export_net_billing_inr_kwh"]))
+
+        for reg_key, reg_lbl, spread_inr, note in [
+            ("net_metering", "1:1 Net Metering", 0.0, "Zero bill arbitrage (export = import)"),
+            ("tod_only", "ToD Spread Only", tod_spread, "−20% solar / +15% peak ToD spread"),
+            ("net_billing", "Net Billing", nb_spread, "Full retail import vs feed-in export gap"),
+        ]:
+            # Pure bill arbitrage + verified dispatch payout - platform fee
+            ann_arb = max(0.0, shifted_yr * spread_inr + (disp_yr if reg_key != "net_metering" else 0.0) - sub_yr)
+            pb_yr = round(batt_net_capex / ann_arb, 2) if ann_arb > 100.0 else None
+            policy_fork.append({
+                "policy": reg_key,
+                "label": reg_lbl,
+                "active": reg_key == policy,
+                "spread_inr_kwh": round(spread_inr, 2),
+                "batt_only_capex_inr": round(batt_net_capex, 0),
+                "batt_only_saving_yr_inr": round(ann_arb, 0),
+                "batt_only_payback_yr": pb_yr,
+                "beats_pack_life": (pb_yr is not None and pb_yr < best_card["est_batt_life_yr"]),
+                "note": note,
+            })
     return {
         "site": {
             "city": city_cfg["name"],
@@ -360,5 +401,6 @@ def recommend(req: RecommendRequest):
         "top_3_alternatives": [_fmt_card(r) for _, r in top3.iterrows()],
         "seasonal_returns": seasonal_summary,
         "monthly_returns": monthly_summary,
+        "policy_fork": policy_fork,
         "disclaimer": EVAL_REPORT["disclaimer"],
     }

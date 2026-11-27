@@ -368,6 +368,52 @@
     .row2 { grid-template-columns: minmax(0, 1fr); }
   }
 
+
+  /* JUDGE_PROOF_UPGRADES_V3 */
+  .tag {
+    display: inline-block; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.04em;
+    padding: 2px 6px; border-radius: 4px; vertical-align: middle; margin-left: 4px;
+  }
+  .t-model { background: #DBEAFE; color: #1B3F63; }
+  .t-illus { background: #FEF3C7; color: #B45309; }
+  .t-assump { background: #EDE9FE; color: #5B21B6; }
+
+  .fork-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+  @media (max-width: 700px) { .fork-grid { grid-template-columns: minmax(0, 1fr); } }
+  .fcard {
+    background: #F6F8FB; border: 1px solid var(--border); border-top: 3px solid #94A3B8;
+    border-radius: 10px; padding: 11px 12px;
+  }
+  .fcard.active-fork { border-color: var(--navy); border-top: 3px solid var(--gold); background: #FFFFFF; box-shadow: 0 2px 8px rgba(15,42,68,0.09); }
+  .fcard .fname { font-size: 0.82rem; font-weight: 800; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
+  .fcard .fval { font-size: 1.18rem; font-weight: 800; margin-top: 4px; }
+
+  .stress-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  @media (max-width: 720px) { .stress-grid { grid-template-columns: minmax(0, 1fr); } }
+  .bar-bg { height: 10px; background: #DCE6F0; border-radius: 999px; overflow: hidden; margin: 6px 0 4px; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+
+  .tour-banner {
+    display: none; background: linear-gradient(135deg, #0F2A44, #1B3F63); color: #FFFFFF;
+    border: 1px solid var(--gold); border-radius: 10px; padding: 11px 14px; margin-bottom: 14px;
+    align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  .tour-banner.show { display: flex; }
+  .tour-btn {
+    background: var(--gold); color: #0F2A44; border: none; border-radius: 8px;
+    padding: 6px 12px; font-weight: 800; font-size: 0.78rem; cursor: pointer;
+  }
+  .tour-ghost {
+    background: transparent; color: #DBEAFE; border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 8px; padding: 6px 10px; font-weight: 700; font-size: 0.76rem; cursor: pointer;
+  }
+  .site-footer {
+    max-width: 1380px; margin: 0 auto 24px; padding: 14px 20px;
+    border-top: 2px solid var(--border); color: var(--muted); font-size: 0.78rem;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .site-footer a { color: var(--accent); font-weight: 700; text-decoration: none; }
+
 </style>
 </head>
 <body>
@@ -399,10 +445,22 @@
     <h1>Geo-Smart BESS — Pan-India Climate-Tuned Recommender</h1>
     <p>7 Indian Climatic Regions · Real 3-Year ERA5 Weather (2023–2025) · Sector LightGBM + Split CQR Twin</p>
   </div>
-  <div class="badge" id="modelBadge">Connecting to live ML engine...</div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="tour-btn" onclick="startTour()">▶ 60s Judge Tour</button><div class="badge" id="modelBadge">Loading Pan-India ERA5 twin...</div></div>
 </header>
 
 <div class="wrap">
+  <!-- Interactive 4-Step Guided Judge Tour Banner -->
+  <div class="tour-banner" id="tourBanner">
+    <div>
+      <div style="font-size:0.74rem;color:#F59E0B;font-weight:800;text-transform:uppercase" id="tourStepTag">Judge Tour · Step 1 of 4</div>
+      <div style="font-size:0.88rem;margin-top:2px" id="tourStepText"></div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="tour-btn" id="tourNextBtn" onclick="nextTourStep()">Next Step →</button>
+      <button type="button" class="tour-ghost" onclick="stopTour()">Close</button>
+    </div>
+  </div>
+
   <!-- Pan-India 7-Climate Region Selector -->
   <div class="region-strip" id="regionStrip">
     <button type="button" class="rbtn active" data-city="jaipur" onclick="selectCity('jaipur')">
@@ -581,8 +639,27 @@
         </p>
       </div>
 
+
+      <!-- Interactive Heat & Cold Climate Stress Lab (Matches Slide 4 Hardware Story) -->
+      <section class="panel" id="heatStressPanel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <h2 style="margin:0;border:none;padding:0">Climate Stress Lab: Ambient Temp vs. Usable Output <span class="tag t-model">MODEL</span></h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="pchip" onclick="setStressTemp(45)">🏜️ 45°C Jaipur Summer</button>
+            <button type="button" class="pchip" onclick="setStressTemp(-10)">❄️ −10°C Leh Winter</button>
+            <button type="button" class="pchip" onclick="setStressTemp(34)">🌧️ 34°C Kochi Monsoon</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <label for="stressTemp" style="margin:0;white-space:nowrap">Ambient Temperature: <b id="stressTempVal" style="color:var(--navy);font-size:1.05rem">45°C</b></label>
+          <input id="stressTemp" type="range" min="-15" max="50" step="1" value="45" oninput="renderHeatStress(this.value)" style="flex:1;min-width:180px;min-height:auto;padding:0" />
+        </div>
+        <div class="stress-grid" id="stressCards"></div>
+        <div class="foot">Driven by the exact <code>configs/hardware_catalog.json</code> derating &amp; cold-lockout thresholds (<code>0.5C</code> rated operation; NMC passive rise <code>+16.5°C/C</code> vs Tropic-Max forced-air <code>+5.6°C/C</code>).</div>
+      </section>
+
       <section class="panel" id="metricsPanel">
-        <h2>ML Surrogate Validation (Pan-India Holdout)</h2>
+        <h2>ML Surrogate Fidelity to Physics Twin <span class="tag t-model">BENCH PENDING</span></h2>
         <div id="metricsContent" style="color:var(--muted);font-size:0.84rem">Loading validation metrics...</div>
       </section>
 
@@ -623,6 +700,20 @@
   </div>
 </div>
 
+
+<footer class="site-footer">
+  <div>
+    <b>Team Strategos</b> (Shubham · Devansh Parashar) · Faculty of Technology, University of Delhi · BPCL × IIM Visakhapatnam Ideathon (Theme 2)<br/>
+    <span>Outputs are <b>illustrative L0 digital-twin simulations</b> (Gate G1 bench &amp; L2 thermal chamber validation pending). Weather: ECMWF ERA5 (2023–2025). Solar: Sandia SAPM / NREL PVWatts (<code>pvlib</code>).</span>
+  </div>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <a href="https://github.com/shubhamFoT/Geo-Smart-BESS" target="_blank" rel="noopener">GitHub Repo ↗</a>
+    <a href="https://github.com/shubhamFoT/Geo-Smart-BESS/blob/main/docs/EQUATIONS.md" target="_blank" rel="noopener">Equations &amp; Citations ↗</a>
+    <a href="https://geo-smart-bess.onrender.com/docs" target="_blank" rel="noopener">Swagger API ↗</a>
+    <button type="button" class="pchip" onclick="exportCSV()">⬇ Export CSV Report</button>
+  </div>
+</footer>
+
 <script>
 const RES_ARCHETYPES = [
   ["home_a", "Average Home — MIG (2–5 kWp, 1–2 ACs)"],
@@ -640,6 +731,101 @@ const CITY_DG = { jaipur: 26.0, leh: 32.0, kochi: 27.0, pune: 26.5, delhi: 26.5,
 
 let LAST_DATA = null;
 let CHART_MODE = "savings";
+
+let PRESET_CACHE = null;
+let LIVE_API_READY = false;
+let TOUR_IDX = -1;
+const TOUR_STEPS = [
+  { preset: "jaipur_home", target: "outputArea", text: "Jaipur Home (Thar Desert) at 33% subsidy ask: Tropic-Max LFP achieves EMI-neutrality while the Policy Fork proves Net Billing vs 1:1 Net Metering." },
+  { temp: 45, target: "heatStressPanel", text: "Slide 4 Heat-Stress Check at 45°C: Generic NMC hits severe thermal throttling while Tropic-Max LFP maintains >92% rated output." },
+  { preset: "leh_home", temp: -10, target: "outputArea", text: "Leh Cold Desert (−10°C winter): Li-ion packs hit 0°C charge lockout while Climate-Flex Na-Ion charges safely down to −20°C." },
+  { preset: "bpcl_outlet", target: "outputArea", text: "BPCL Solarised Retail Outlet + EV Charging Hub: C&I ToD + monthly kVA demand shaving + diesel displacement deliver immediate commercial payback." }
+];
+
+function startTour() {
+  TOUR_IDX = 0;
+  document.getElementById("tourBanner").classList.add("show");
+  runTourStep();
+}
+function nextTourStep() {
+  TOUR_IDX++;
+  if (TOUR_IDX >= TOUR_STEPS.length) { stopTour(); return; }
+  runTourStep();
+}
+function stopTour() {
+  TOUR_IDX = -1;
+  document.getElementById("tourBanner").classList.remove("show");
+}
+function runTourStep() {
+  const s = TOUR_STEPS[TOUR_IDX];
+  document.getElementById("tourStepTag").textContent = `Judge Guided Tour · Step ${TOUR_IDX + 1} of ${TOUR_STEPS.length}`;
+  document.getElementById("tourStepText").textContent = s.text;
+  document.getElementById("tourNextBtn").textContent = TOUR_IDX === TOUR_STEPS.length - 1 ? "Finish Tour ✓" : "Next Step →";
+  if (s.temp !== undefined) setStressTemp(s.temp);
+  if (s.preset) applyPreset(s.preset, false);
+  setTimeout(() => {
+    const el = document.getElementById(s.target);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 150);
+}
+
+function setStressTemp(val) {
+  const sl = document.getElementById("stressTemp");
+  if (sl) { sl.value = val; renderHeatStress(val); }
+}
+
+function renderHeatStress(tVal) {
+  const t = Number(tVal);
+  const lbl = document.getElementById("stressTempVal");
+  if (lbl) lbl.textContent = `${t}°C`;
+  const packs = [
+    { name: "Generic NMC (Passive Box)", derateStart: 34.0, cutoff: 61.5, rise: 16.5, lowChg: 0.0, pcm: 0.0 },
+    { name: "Tropic-Max LFP (Forced-Air)", derateStart: 47.0, cutoff: 58.0, rise: 5.6, lowChg: 0.0, pcm: 0.0 },
+    { name: "Climate-Flex Na-Ion (−20°C)", derateStart: 48.0, cutoff: 60.0, rise: 6.2, lowChg: -20.0, pcm: 0.0 }
+  ];
+  const holder = document.getElementById("stressCards");
+  if (!holder) return;
+  holder.innerHTML = packs.map(pk => {
+    const tEst = (t - pk.pcm) + pk.rise * 0.5;
+    let disPct = 100;
+    if (tEst >= pk.cutoff) disPct = 0;
+    else if (tEst > pk.derateStart) disPct = Math.round(100 * (1 - (tEst - pk.derateStart) / (pk.cutoff - pk.derateStart)));
+    const chgBlocked = t < pk.lowChg;
+    const chgPct = chgBlocked ? 0 : disPct;
+    const barColor = (chgBlocked || disPct < 55) ? "#DC2626" : (disPct < 90 ? "#F59E0B" : "#15803D");
+    const status = chgBlocked ? "❄️ Cold Charge Lockout (< 0°C)" : (disPct < 55 ? "🔥 Severe Thermal Derating" : (disPct < 95 ? "⚠️ Mild Thermal Derating" : "✓ Full Rated Output"));
+    return `<div class="kpi" style="border-top-color:${barColor}">
+      <div class="lbl">${pk.name}</div>
+      <div class="val" style="color:${barColor};font-size:1.12rem">${chgBlocked ? "0% Charge" : disPct + "% Output"}</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${chgBlocked ? 10 : disPct}%;background:${barColor}"></div></div>
+      <div class="sub">Est. Pack: <b>${tEst.toFixed(1)}°C</b> · ${status}</div>
+    </div>`;
+  }).join("");
+}
+
+function exportCSV() {
+  if (!LAST_DATA || LAST_DATA.error) { alert("Run a recommendation first to export CSV."); return; }
+  const d = LAST_DATA, b = d.best_recommendation;
+  const rows = [
+    ["Geo-Smart BESS Report (Team Strategos - Illustrative L0 Twin)"],
+    ["City", d.site.city, "Region", d.site.region_label, "DISCOM", d.site.discom, "Sector", d.site.sector],
+    ["Recommended PV", `${b.pv_kwp} kWp ${b.panel_label}`, "Recommended BESS", `${b.batt_kwh} kWh ${b.battery_label}`],
+    ["Net CAPEX (INR)", b.est_capex_inr, "Annual Saving P50 (INR)", b.annual_saving_p50_inr, "11-Yr NPV (INR)", b.npv_11yr_inr, "IRR (%)", b.irr_pct ?? "N/A"],
+    ["Payback P50 (yr)", b.payback_p50_yr, "Payback P10-P90 (yr)", `${b.payback_p10_yr}-${b.payback_p90_yr}`, "EMI (INR/mo)", b.monthly_emi_inr, "EMI-Neutral", b.emi_neutral],
+    [],
+    ["Month", "Season", "PV_kWh_P50", "Load_kWh_P50", "Evening_Shift_kWh", "Cycles", "Saving_P10_INR", "Saving_P50_INR", "Saving_P90_INR"],
+    ...d.monthly_returns.map(m => [m.month_name, m.season, m.pv_kwh_p50, m.load_kwh_p50, m.evening_shifted_kwh_p50, m.batt_cycles_p50, m.saving_p10_inr, m.saving_p50_inr, m.saving_p90_inr])
+  ];
+  const csv = rows.map(r => r.map(x => `"${String(x ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `geosmart_bess_${d.site.city.toLowerCase().replace(/\s+/g, "_")}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 
 const fmtINR = v => "₹" + Math.round(v).toLocaleString("en-IN");
 
@@ -693,7 +879,7 @@ function setSector(sec, keepValues = false) {
   syncRoofHint();
 }
 
-function applyPreset(key) {
+function applyPreset(key, doScroll = true) {
   if (key === "jaipur_home") {
     selectCity("jaipur"); setSector("residential");
     document.getElementById("archetype").value = "home_a";
@@ -756,7 +942,14 @@ function applyPreset(key) {
     document.getElementById("battery_filter").value = "auto";
   }
   syncBillHint(); syncRoofHint();
-  runRecommend(true);
+  if (!LIVE_API_READY && PRESET_CACHE && PRESET_CACHE.presets && PRESET_CACHE.presets[key]) {
+    renderResult(PRESET_CACHE.presets[key]);
+    if (doScroll && window.innerWidth <= 980) {
+      document.getElementById("outputArea").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    return;
+  }
+  runRecommend(doScroll);
 }
 
 function renderSVGChart(monthly) {
@@ -857,6 +1050,25 @@ function renderResult(d) {
       <div class="foot" style="margin-top:4px">PV: <b>${s.pv_kwh.toLocaleString()} kWh</b> · Eve Shift: <b>${s.evening_shifted_kwh.toLocaleString()} kWh</b></div>
     </div>`).join("");
 
+
+  const forkSection = (d.policy_fork && d.policy_fork.length) ? `
+    <div style="margin-top:16px">
+      <h2>Residential Policy Fork: Battery-Only Arbitrage vs. ${b.est_batt_life_yr}-Yr Pack Life <span class="tag t-illus">ILLUSTRATIVE</span></h2>
+      <div class="fork-grid">
+        ${d.policy_fork.map(f => {
+          const pbTxt = f.batt_only_payback_yr != null ? f.batt_only_payback_yr + " yr" : "∞ (No Arbitrage)";
+          const col = f.beats_pack_life ? "var(--green)" : "var(--red)";
+          return `<div class="fcard ${f.active ? 'active-fork' : ''}">
+            <div class="fname"><span>${f.label}</span>${f.active ? '<span class="pill b-amber">Active</span>' : ''}</div>
+            <div class="fval" style="color:${col}">${pbTxt}</div>
+            <div class="foot" style="margin-top:4px">Spread: <b>₹${f.spread_inr_kwh}/kWh</b> · Arb: <b>${fmtINR(f.batt_only_saving_yr_inr)}/yr</b></div>
+            <div class="foot">${f.note}</div>
+          </div>`;
+        }).join("")}
+      </div>
+      <div class="foot">Battery-only CAPEX net of selected subsidy &amp; inverter credit: <b>${fmtINR(d.policy_fork[0].batt_only_capex_inr)}</b>. Matches Slide 5 framing while top KPIs show combined Solar + BESS system returns.</div>
+    </div>` : "";
+
   const mRows = d.monthly_returns.map(m => `
     <tr>
       <td><b>${m.month_name}</b></td>
@@ -888,10 +1100,12 @@ function renderResult(d) {
       <div class="kpi"><div class="lbl">Net System CAPEX</div><div class="val">${fmtINR(b.est_capex_inr)}</div><div class="sub">After PV CFA, BESS subsidy &amp; credit</div></div>
       <div class="kpi"><div class="lbl">Annual Saving (P50)</div><div class="val" style="color:var(--green)">${fmtINR(b.annual_saving_p50_inr)}/yr</div><div class="sub">P10–P90: ${fmtINR(b.annual_saving_p10_inr)} – ${fmtINR(b.annual_saving_p90_inr)}</div></div>
       <div class="kpi"><div class="lbl">11-Year NPV (8% Disc.)</div><div class="val" style="color:${(b.npv_11yr_inr ?? 0) >= 0 ? 'var(--green)' : 'var(--red)'}">${fmtINR(b.npv_11yr_inr)}</div><div class="sub">IRR: <b>${b.irr_pct != null ? b.irr_pct + '%' : 'N/A'}</b> · 3% tariff esc.</div></div>
-      <div class="kpi"><div class="lbl">Simple Payback (P50)</div><div class="val">${b.payback_p50_yr} yr</div><div class="sub">vs ${b.est_batt_life_yr} yr thermal pack life</div></div>
+      <div class="kpi"><div class="lbl">Solar + BESS Payback <span class="tag t-model">MODEL</span></div><div class="val">${b.payback_p50_yr} yr</div><div class="sub">P10–P90: <b>${b.payback_p10_yr ?? b.payback_p50_yr}–${b.payback_p90_yr ?? b.payback_p50_yr} yr</b> · Life ${b.est_batt_life_yr} yr</div></div>
       <div class="kpi"><div class="lbl">10-Yr Loan EMI (7%, 90% LTV)</div><div class="val">${fmtINR(b.monthly_emi_inr)}/mo</div><div class="sub">Saving: ${fmtINR(b.monthly_saving_inr)}/mo · ${b.emi_neutral ? '<b style="color:var(--green)">EMI-Neutral ✓</b>' : '<b style="color:var(--amber)">Needs Support</b>'}</div></div>
       <div class="kpi"><div class="lbl">Valuation Basis</div><div class="val" style="font-size:1.0rem">System (PV + BESS)</div><div class="sub">Slide 5 isolates battery-only arbitrage</div></div>
     </div>
+
+    ${forkSection}
 
     <div style="margin-top:16px">
       <h2>Seasonal Return Breakdown (3-Year Real ERA5 Verified)</h2>
@@ -995,9 +1209,53 @@ async function loadMetrics() {
   }
 }
 
-setSector("residential", false);
-loadMetrics();
-runRecommend();
+function renderMetricsObj(m, suffix = "") {
+  const res = m.sectors.residential;
+  const ind = m.sectors.industry;
+  const rm = res.metrics.annual_saving_inr;
+  const im = ind.metrics.annual_saving_inr;
+  document.getElementById("modelBadge").textContent =
+    `Pan-India (${m.cities.length} Zones) · Home R²=${rm.r2_p50} · C&I R²=${im.r2_p50} · ${res.score_24_designs_ms}\u00A0ms${suffix}`;
+  document.getElementById("metricsContent").innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Residential CQR (7 Zones)</div><div class="val" style="color:var(--green)">R² = ${rm.r2_p50}</div><div class="sub">Twin fidelity · MAE ${fmtINR(rm.mae_p50_inr)}/yr · P10–P90 ${(rm.cqr_p10_p90_coverage*100).toFixed(1)}%</div></div>
+      <div class="kpi"><div class="lbl">Industry / C&amp;I CQR (7 Zones)</div><div class="val" style="color:var(--accent)">R² = ${im.r2_p50}</div><div class="sub">Twin fidelity · MAE ${fmtINR(im.mae_p50_inr)}/yr · P10–P90 ${(im.cqr_p10_p90_coverage*100).toFixed(1)}%</div></div>
+      <div class="kpi"><div class="lbl">Climatic Coverage</div><div class="val" style="font-size:1.05rem">${m.cities.length} Indian Regions</div><div class="sub">Real 2023–2025 ERA5 · ${m.version} · Gate G1 pending</div></div>
+    </div>`;
+}
+
+async function bootApp() {
+  setSector("residential", false);
+  renderHeatStress(45);
+  const urlPreset = new URLSearchParams(window.location.search).get("preset");
+  const initialPreset = (urlPreset && ["jaipur_home","leh_home","kochi_home","bpcl_outlet","pune_cold","chennai_factory"].includes(urlPreset))
+    ? urlPreset : "jaipur_home";
+
+  // Step 1: Instant 0ms render from verified ERA5 preset cache (prevents Render free-tier cold-start spinner)
+  try {
+    const cr = await fetch("./assets/preset_cache.json");
+    if (cr.ok) {
+      PRESET_CACHE = await cr.json();
+      if (PRESET_CACHE.metrics) renderMetricsObj(PRESET_CACHE.metrics, " · Instant Snapshot");
+      applyPreset(initialPreset, false);
+    }
+  } catch (_) {}
+
+  // Step 2: Wake live Render FastAPI in background without blocking the user
+  try {
+    const r = await (typeof apiFetch === "function" ? apiFetch("/metrics", {}, 6) : fetch("/metrics"));
+    if (r && r.ok) {
+      const m = await r.json();
+      LIVE_API_READY = true;
+      renderMetricsObj(m, " · Live API");
+      if (!PRESET_CACHE) runRecommend(false);
+    }
+  } catch (_) {
+    if (PRESET_CACHE && PRESET_CACHE.metrics) renderMetricsObj(PRESET_CACHE.metrics, " · Snapshot Mode");
+  }
+}
+
+bootApp();
 </script>
 </body>
 </html>
