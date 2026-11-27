@@ -1,34 +1,49 @@
+
 # Geo-Smart BESS — Physics Twin, Financial & ML Surrogate Equations
 
-**Team Strategos** · BPCL × IIM Visakhapatnam NTMIL Ideathon 2026–27 (Theme 2)
+**Team Strategos** · BPCL × IIM Visakhapatnam Ideathon (Theme 2) · Release `sector-cqr-v3-pan-india`
 
 ## 1. Meteorological Data (`src/01_fetch_weather.py`)
-* **Source:** 3 full years (2023–2025, ~26,304 hourly steps/city) of real ERA5 hourly irradiance, ambient temperature, and wind speed for **Jaipur** (hot-arid), **Kochi** (humid-monsoon), and **Pune** (moderate/C&I).
-* **Grid Outages (`src/02_load_synth.py`):** Season-weighted stochastic outage mask calibrated to regional reliability profiles (elevated during monsoon months in coastal Kerala).
+
+* **Source:** 3 full years (2023–2025, `26,304` hourly steps/city) of real Open-Meteo ERA5 hourly irradiance (`GHI`, `DNI`, `DHI`), ambient temperature, wind speed, and cloud cover across **7 Indian climatic zones**: **Jaipur** (Hot Desert), **Leh** (Cold Desert), **Kochi** (Humid Monsoon West), **Pune** (Deccan Plateau), **Delhi NCR** (Composite Plains), **Guwahati** (North-East Humid), and **Chennai** (Warm-Humid East).
+* **Grid Outages (`src/02_load_synth.py`):** Season-weighted stochastic 1–3 hour outage blocks preferentially timed to afternoon/evening load peaks (elevated in monsoon coastal/NE zones and winter Ladakh).
 
 ## 2. Solar PV Generation (`src/03_physics_twin.py`, `pvlib`)
-* Plane-of-array irradiance ($G_{\text{POA}}$) is computed via `pvlib` solar position + transposition for south-facing latitude tilt.
-* Cell temperature accounts for ambient temperature, irradiance, and wind cooling; DC output applies panel temperature coefficient ($\gamma$), system losses, and bifacial gain for **N-Type Bifacial TOPCon** vs **Mono PERC**.
 
-## 3. Electro-Thermal BESS & Arrhenius Ageing (`src/03_physics_twin.py`)
-* **Energy balance:** $E_{t+1} = E_t + \eta_c P_{c,t}\Delta t - \frac{P_{d,t}\Delta t}{\eta_d}$, constrained to $0 \le E_t \le E_{\text{usable}}$ with BMS temperature derating when $T_{\text{pack}}$ approaches the pack thermal ceiling.
-* **Lumped thermal balance:** Pack heating scales with $I^2 R_{\text{int}}$ and dissipates via enclosure-specific thermal resistance (`Tropic-Max` forced-air + dust filter, `Climate-Flex` IP65 sealed LFP, `Climate-Flex` Na-Ion with PCM `[ASSUMPTION]`, vs generic passive NMC).
-* **Arrhenius ageing acceleration:**
-  $$\text{AF} = \exp\!\left[\frac{E_a}{R}\left(\frac{1}{T_{\text{ref}}} - \frac{1}{T_{\text{mean}}}\right)\right]$$
-  with a `1.35x` coastal humidity/ingress ageing multiplier applied in `humid_monsoon` zones for non-IP65 enclosures.
+* Plane-of-array irradiance ($G_{\text{POA}}$) via `pvlib` solar position + isotropic transposition at south-facing city latitude tilt.
+* SAPM cell temperature accounts for ambient temperature, irradiance, and wind cooling; DC-to-AC conversion uses `pvwatts` with seasonal dust/soiling losses and rear-side bifacial gain (`+8%`) for **N-Type Bifacial TOPCon** vs **Mono PERC**.
 
-## 4. 2026 Indian DISCOM Tariffs (`configs/tariffs_2026_11.json`)
-* **Residential:** 1:1 Net Metering, ToD-only spread, and Net Billing across JVVNL (Jaipur), KSEB (Kochi), and MSEDCL (Pune), plus optional verified evening dispatch payment (`Rs 1.6/kWh`) and avoided lead-acid backup credit (`Rs 16,000`).
-* **C&I Industry:** Energy charge + ToD surcharge + monthly peak demand charge (`Rs/kVA`) + avoided diesel generator (DG) outage fuel offset.
+## 3. Electro-Thermal BESS & Climate Ageing (`src/03_physics_twin.py`)
 
-## 5. Valuation & Subsidies (`src/finance_utils.py`)
-* **PM Surya Ghar PV CFA (Residential):** `Rs 30,000/kW` for first 2 kW + `Rs 18,000` for 3rd kW, capped at `Rs 78,000`.
-* **Performance-Linked Battery Subsidy (Residential):** Configurable `0%` (baseline), `33%` (Team Strategos ask, ~`Rs 17.4k` on 5.12 kWh), or `50%` (Ember proposal).
-* **11-Year NPV & IRR:** Discount rate `8%`, tariff escalation `3%/yr`, PV degradation `0.5%/yr`, O&M `1%` of gross CAPEX; IRR solved via bisection.
-* **EMI Neutrality:** 10-year loan at `7%` p.a. on `90%` of net CAPEX compared directly against monthly savings (`annual_saving / 12`).
+* **Energy balance:** $E_{t+1} = E_t + \eta_c P_{c,t}\Delta t - \frac{P_{d,t}\Delta t}{\eta_d}$, bounded by $E_{\min} \le E_t \le E_{\max}$ with `15%` monsoon SoC backup reserve and linear BMS thermal derating between $T_{\text{derate}}$ and $T_{\text{cutoff}}$.
+* **Cold-charge lockout:** Charging halts when $T_{\text{amb}} < T_{\text{low,charge}}$ (`0°C` for Li-ion; `−20°C` for `Climate-Flex Na-Ion`).
+* **Arrhenius ageing & regional stress multipliers:**
 
-## 6. LightGBM + Split CQR Surrogate (`src/05_train_surrogate.py`, `sector-cqr-v2`)
-* Sector-specific quantile gradient-boosted trees (`P10`, `P50`, `P90`) trained on 3,600 8,760-hour twin runs, calibrated with Split Conformalized Quantile Regression ($\hat{q}$) on held-out calibration splits:
-  * **Residential:** $R^2 = 0.9899$, MAE `Rs 2,407/yr`, empirical P10–P90 coverage **79.6%** (target 80%), **2.48 ms** / 24 designs.
-  * **Industry (C&I):** $R^2 = 0.9860$, MAE `Rs 38,925/yr`, empirical P10–P90 coverage **82.7%** (target 80%), **2.19 ms** / 24 designs.
-* Top-ranked candidates are re-verified on the exact 3-year ERA5 physics twin before returning monthly and seasonal tables.
+$$\text{AF} = \exp\!\left[\frac{E_a}{R}\left(\frac{1}{T_{\text{ref}}} - \frac{1}{T_{\text{mean}}}\right)\right]$$
+
+
+* `1.35×` moisture-ingress ageing penalty for non-IP65 enclosures in `humid_monsoon`, `northeast_humid`, and `warm_humid_coastal`.
+* `1.45×` sub-zero Li-plating / cold-lockout wear penalty for unheated Li-ion packs in `cold_desert` (Leh).
+
+
+
+## 4. Load Archetypes & 2026 DISCOM Tariffs (`configs/tariffs_2026_11.json`)
+
+* **Residential (`home_a`, `home_b` + optional EV):** `net_metering` (1:1), `tod_only` (`−20%` solar / `+15%` peak), and `net_billing`, plus verified evening dispatch payout (`₹1.40–1.80/kWh`, 60% homeowner share) and optional `₹16,000` avoided lead-acid backup credit.
+* **Industry / C&I (`ci_bpcl_ev_hub`, `ci_cold_storage`, `ci_commercial_it`, `ci_1shift`, `ci_2shift`, `ci_continuous`):** ToD energy charges + monthly maximum demand charge (`₹/kVA`) + avoided diesel generator (DG) outage fuel offset (user-editable `₹/kWh`).
+
+## 5. Valuation & Subsidies (`src/finance_utils.py`, `src/06_api.py`)
+
+* **PM Surya Ghar PV CFA (Residential):** `₹30,000/kW` (first 2 kW) + `₹18,000` (3rd kW), capped at `₹78,000`.
+* **Performance-Linked BESS Subsidy (Residential):** Configurable `0%`, `20%`, `33%` (Team Strategos ask), or `50%` (Ember proposal).
+* **11-Year NPV & IRR:** `8%` discount rate, `3%/yr` tariff escalation, `0.5%/yr` PV degradation, `1%` O&M, and thermal battery replacement (at `4%/yr` pack cost decline when thermal life `< 11 yr`); IRR solved via pure-Python bisection.
+* **EMI Neutrality:** 10-year loan at `7%` p.a. on `90%` of net CAPEX compared directly against `annual_saving_p50 / 12`.
+
+## 6. LightGBM + Split CQR Surrogate (`src/05_train_surrogate.py`, `sector-cqr-v3-pan-india`)
+
+* Sector-specific 500-tree LightGBM quantile models (`P10`, `P50`, `P90`) trained on **5,600** multi-year twin runs (70/15/15 city-stratified split) with Split Conformalized Quantile Regression ($\hat{q}$) calibrated to 80% coverage:
+* **Residential (`n_test=461`):** $R^2 = 0.9916$, MAE `₹2,186/yr`, CQR coverage **83.1%**, **4.44 ms** / 24 designs.
+* **Industry / C&I (`n_test=380`):** $R^2 = 0.9899$, MAE `₹32,943/yr`, CQR coverage **77.6%**, **5.49 ms** / 24 designs.
+
+
+* Top-ranked design is re-verified on the exact 3-year (`2023–2025 × 2 seeds`) ERA5 physics twin before returning monthly and seasonal tables.

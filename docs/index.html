@@ -777,7 +777,7 @@ async function loadMetrics() {
     const rm = res.metrics.annual_saving_inr;
     const im = ind.metrics.annual_saving_inr;
     document.getElementById("modelBadge").textContent =
-      `Pan-India (${m.cities.length} Zones) · Home R²=${rm.r2_p50} · C&I R²=${im.r2_p50} · <3 ms`;
+      `Pan-India (${m.cities.length} Zones) · Home R²=${rm.r2_p50} · C&I R²=${im.r2_p50} · ${res.score_24_designs_ms} ms`;
     document.getElementById("metricsContent").innerHTML = `
       <div class="kpis">
         <div class="kpi"><div class="lbl">Residential CQR (7 Zones)</div><div class="val" style="color:var(--green)">R² = ${rm.r2_p50}</div><div class="sub">MAE ${fmtINR(rm.mae_p50_inr)}/yr · P10–P90 cov ${(rm.cqr_p10_p90_coverage*100).toFixed(1)}% · ${res.score_24_designs_ms} ms</div></div>
