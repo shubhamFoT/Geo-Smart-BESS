@@ -102,7 +102,7 @@ def _run_chunk(args: tuple[int, int, int]) -> list[dict]:
             inc_bkp = bool(rng.random() < 0.50)
             sub_pct = float(rng.choice([0.0, 0.20, 0.33, 0.50]))
         else:
-            archetype = str(rng.choice(["ci_cold_storage", "ci_1shift", "ci_2shift", "ci_continuous"]))
+            archetype = str(rng.choice(["ci_cold_storage", "ci_1shift", "ci_2shift", "ci_continuous", "ci_bpcl_ev_hub", "ci_commercial_it"]))
             monthly_kwh = float(rng.uniform(5000, 45000))
             # Realistic load factor -> contract kVA
             lf = float(rng.uniform(0.32, 0.65))
@@ -198,4 +198,4 @@ def main(total_samples: int = 3600):
 
 
 if __name__ == "__main__":
-    main(3600)
+    main(5600)

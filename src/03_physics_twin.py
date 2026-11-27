@@ -34,6 +34,7 @@ class DesignSpec:
     include_dispatch_pay: bool = True
     include_backup_credit: bool = False
     subsidy_pct: float = 0.0     # Battery subsidy fraction (0.0 to 0.50)
+    dg_cost_override: float | None = None
 
 
 def compute_hourly_pv_kw(weather_df: pd.DataFrame, city_cfg: dict, panel_key: str, pv_kwp: float) -> np.ndarray:
@@ -233,8 +234,10 @@ def simulate_year(
     mean_t_k = float(np.mean(pack_temp)) + 273.15
     ref_t_k = 25.0 + 273.15
     accel = float(np.exp(batt["arrhenius_ea_over_r"] * (1.0 / ref_t_k - 1.0 / mean_t_k)))
-    if city_cfg["climate_zone"] == "humid_monsoon" and spec.battery_key != "climate_flex_ip65":
-        accel *= 1.35  # Coastal humidity/ingress ageing penalty for non-IP65 enclosures
+    if city_cfg["climate_zone"] in ("humid_monsoon", "northeast_humid", "warm_humid_coastal") and spec.battery_key != "climate_flex_ip65":
+        accel *= 1.35  # Coastal / NE humidity ingress ageing penalty for non-IP65 enclosures
+    if city_cfg["climate_zone"] == "cold_desert" and batt["t_low_charge_c"] >= 0.0:
+        accel *= 1.45  # Sub-zero Li-plating & cold-lockout wear penalty for unheated Li-ion in Ladakh
     eff_cycles = batt["rated_cycles"] / max(1.0, accel)
     est_life_yr = min(15.0, eff_cycles / max(1.0, total_cycles_yr)) if cap_kwh > 0 else 25.0
 
@@ -293,12 +296,12 @@ def simulate_year(
                 elif h in peak_set:
                     hr_rates[i] = tariff["tod_peak_inr_kwh"]
 
-            base_dg = float(m_load[m_out].sum()) * tariff["dg_cost_inr_kwh"]
+            base_dg = float(m_load[m_out].sum()) * (spec.dg_cost_override if spec.dg_cost_override is not None else tariff["dg_cost_inr_kwh"])
             base_kva = float(m_load[~m_out].max() / pf) if np.any(~m_out) else 0.0
             base_bill = float(np.sum(m_load[~m_out] * hr_rates[~m_out])) + base_kva * tariff["demand_charge_inr_kva_mo"] + base_dg
 
             new_kva = float(m_imp.max() / pf) if len(m_imp) > 0 else 0.0
-            new_dg = float(m_dg.sum()) * tariff["dg_cost_inr_kwh"]
+            new_dg = float(m_dg.sum()) * (spec.dg_cost_override if spec.dg_cost_override is not None else tariff["dg_cost_inr_kwh"])
             new_bill = max(0.0, float(np.sum(m_imp * hr_rates) - m_exp.sum() * tariff["export_inr_kwh"])) + new_kva * tariff["demand_charge_inr_kva_mo"] + new_dg
 
             disp_pay = 0.0

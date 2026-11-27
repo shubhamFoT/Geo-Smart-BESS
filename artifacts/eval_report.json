@@ -1,5 +1,5 @@
 {
-  "version": "sector-cqr-v2",
+  "version": "sector-cqr-v3-pan-india",
   "weather_years": [
     2023,
     2024,
@@ -7,95 +7,99 @@
   ],
   "cities": [
     "jaipur",
+    "leh",
     "kochi",
-    "pune"
+    "pune",
+    "delhi",
+    "guwahati",
+    "chennai"
   ],
   "sectors": {
     "residential": {
-      "n_train": 1417,
-      "n_cal": 304,
-      "n_test": 304,
-      "score_24_designs_ms": 2.48,
+      "n_train": 2149,
+      "n_cal": 460,
+      "n_test": 461,
+      "score_24_designs_ms": 4.44,
       "metrics": {
         "annual_saving_inr": {
-          "r2_p50": 0.9899,
-          "mae_p50_inr": 2406.6,
-          "raw_p10_p90_coverage": 0.602,
-          "cqr_p10_p90_coverage": 0.7961,
-          "cqr_q_hat_inr": 968.2,
+          "r2_p50": 0.9916,
+          "mae_p50_inr": 2185.5,
+          "raw_p10_p90_coverage": 0.5683,
+          "cqr_p10_p90_coverage": 0.8308,
+          "cqr_q_hat_inr": 1037.2,
           "target_coverage": 0.8
         },
         "net_profit_11yr_inr": {
           "r2": 0.9597,
-          "mae": 33700.68
+          "mae": 30345.33
         },
         "summer_saving_inr": {
-          "r2": 0.989,
-          "mae": 977.21
+          "r2": 0.9913,
+          "mae": 823.45
         },
         "monsoon_saving_inr": {
-          "r2": 0.9877,
-          "mae": 910.57
+          "r2": 0.987,
+          "mae": 922.95
         },
         "winter_saving_inr": {
-          "r2": 0.9911,
-          "mae": 833.89
+          "r2": 0.9924,
+          "mae": 692.96
         },
         "est_batt_life_yr": {
-          "r2": 0.9835,
-          "mae": 0.36
+          "r2": 0.9767,
+          "mae": 0.42
         },
         "derate_hours": {
-          "r2": 0.999,
-          "mae": 33.97
+          "r2": 0.9966,
+          "mae": 56.0
         },
         "peak_pack_temp_c": {
-          "r2": 0.9272,
-          "mae": 1.0
+          "r2": 0.9427,
+          "mae": 0.98
         }
       }
     },
     "industry": {
-      "n_train": 1102,
-      "n_cal": 236,
-      "n_test": 237,
-      "score_24_designs_ms": 2.19,
+      "n_train": 1771,
+      "n_cal": 379,
+      "n_test": 380,
+      "score_24_designs_ms": 5.49,
       "metrics": {
         "annual_saving_inr": {
-          "r2_p50": 0.986,
-          "mae_p50_inr": 38924.5,
-          "raw_p10_p90_coverage": 0.5443,
-          "cqr_p10_p90_coverage": 0.827,
-          "cqr_q_hat_inr": 18061.9,
+          "r2_p50": 0.9899,
+          "mae_p50_inr": 32943.0,
+          "raw_p10_p90_coverage": 0.5421,
+          "cqr_p10_p90_coverage": 0.7763,
+          "cqr_q_hat_inr": 11552.7,
           "target_coverage": 0.8
         },
         "net_profit_11yr_inr": {
-          "r2": 0.966,
-          "mae": 484384.53
+          "r2": 0.9813,
+          "mae": 370813.62
         },
         "summer_saving_inr": {
-          "r2": 0.9864,
-          "mae": 14590.97
+          "r2": 0.9913,
+          "mae": 11072.64
         },
         "monsoon_saving_inr": {
-          "r2": 0.9857,
-          "mae": 14347.79
+          "r2": 0.9885,
+          "mae": 12812.1
         },
         "winter_saving_inr": {
-          "r2": 0.9898,
-          "mae": 12319.74
+          "r2": 0.9901,
+          "mae": 10529.65
         },
         "est_batt_life_yr": {
-          "r2": 0.8665,
-          "mae": 0.66
+          "r2": 0.8456,
+          "mae": 0.75
         },
         "derate_hours": {
-          "r2": 0.9982,
-          "mae": 50.02
+          "r2": 0.9928,
+          "mae": 96.88
         },
         "peak_pack_temp_c": {
-          "r2": 0.9166,
-          "mae": 0.97
+          "r2": 0.9408,
+          "mae": 0.98
         }
       }
     }

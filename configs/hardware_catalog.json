@@ -78,7 +78,7 @@
       "rated_cycles": 3800,
       "t_derate_start_c": 48.0,
       "t_cutoff_c": 60.0,
-      "t_low_charge_c": -15.0,
+      "t_low_charge_c": -20.0,
       "pcm_offset_c": 3.5,
       "thermal_rise_per_c_rate_c": 6.0,
       "arrhenius_ea_over_r": 1400.0,

@@ -84,6 +84,17 @@ def generate_hourly_load_and_outages(
             shift = ((hour >= 6) & (hour < 22)).astype(float)
             sunday = (dow == 6).astype(float)
             raw = 0.20 + 1.25 * shift * (1.0 - 0.80 * sunday) + 0.015 * cdh * shift
+        elif profile.archetype == "ci_bpcl_ev_hub":
+            # BPCL solarised fuel outlet + DC fast EV chargers (morning & evening rush peaks + 24x7 canopy/mart)
+            ev_morning = ((hour >= 8) & (hour <= 11)).astype(float) * 0.75
+            ev_evening = ((hour >= 17) & (hour <= 22)).astype(float) * 1.45
+            midday = ((hour >= 12) & (hour <= 16)).astype(float) * 0.55
+            raw = 0.35 + ev_morning + midday + ev_evening + 0.018 * cdh
+        elif profile.archetype == "ci_commercial_it":
+            # IT park / commercial complex / hospital wing (strong daytime HVAC + evening overlap)
+            occ = ((hour >= 8) & (hour <= 20)).astype(float)
+            sunday = (dow == 6).astype(float)
+            raw = 0.25 + 1.15 * occ * (1.0 - 0.55 * sunday) + 0.026 * cdh * occ
         else:
             # Continuous 3-shift process
             raw = 0.95 + 0.010 * cdh + 0.08 * ((hour >= 9) & (hour <= 17))

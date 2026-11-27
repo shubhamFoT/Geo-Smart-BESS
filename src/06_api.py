@@ -1,24 +1,26 @@
 """
-Module 06 (v2): FastAPI Geo-Smart BESS Recommender API
-Uses sector-specific LightGBM + CQR calibrated P10/P50/P90 surrogates plus exact
-3-year (2023-2025) physics-twin verification for monthly and seasonal returns.
+Module 06 (v3): FastAPI Geo-Smart BESS Pan-India Recommender API
+7 Indian climatic zones (real 2023-2025 ERA5), sector-specific LightGBM + Split CQR surrogates,
+exact 3-year physics verification, NPV/IRR/EMI-neutrality, and C&I optimization controls.
 """
 import json
 import time
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
-from typing import Literal
+from typing import Literal, Optional
 import joblib
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parents[1]
 CITIES = json.loads((ROOT / "configs" / "cities.json").read_text())
 CATALOG = json.loads((ROOT / "configs" / "hardware_catalog.json").read_text())
+TARIFFS = json.loads((ROOT / "configs" / "tariffs_2026_11.json").read_text())
 EVAL_REPORT = json.loads((ROOT / "artifacts" / "eval_report.json").read_text())
 BUNDLE = joblib.load(ROOT / "artifacts" / "surrogate_bundle.joblib")
 
@@ -47,7 +49,7 @@ def _cached_pv(weather_df, city_cfg, panel_key, pv_kwp):
 
 TWIN.compute_hourly_pv_kw = _cached_pv
 
-app = FastAPI(title="Geo-Smart BESS ML Recommender API", version="2.0.0")
+app = FastAPI(title="Geo-Smart BESS Pan-India ML Recommender API", version="3.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -55,16 +57,25 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+ASSETS_DIR = ROOT / "frontend" / "assets"
+if ASSETS_DIR.exists():
+    app.mount("/assets", StaticFiles(directory=str(ASSETS_DIR)), name="assets")
+
 
 class RecommendRequest(BaseModel):
-    city: Literal["jaipur", "kochi", "pune"] = "jaipur"
+    city: Literal["jaipur", "leh", "kochi", "pune", "delhi", "guwahati", "chennai"] = "jaipur"
     sector: Literal["residential", "industry"] = "residential"
-    archetype: Literal["home_a", "home_b", "ci_cold_storage", "ci_1shift", "ci_2shift", "ci_continuous"] = "home_a"
-    monthly_kwh: float = Field(510.0, gt=50, le=200000)
-    contract_kva: float = Field(5.0, gt=1, le=500)
-    roof_area_m2: float = Field(60.0, gt=10, le=10000)
-    budget_inr: float = Field(250000.0, gt=50000, le=50000000)
+    archetype: Literal[
+        "home_a", "home_b",
+        "ci_cold_storage", "ci_1shift", "ci_2shift", "ci_continuous",
+        "ci_bpcl_ev_hub", "ci_commercial_it"
+    ] = "home_a"
+    monthly_kwh: float = Field(510.0, gt=50, le=300000)
+    contract_kva: float = Field(5.0, gt=1, le=1000)
+    roof_area_m2: float = Field(60.0, gt=10, le=20000)
+    budget_inr: float = Field(250000.0, gt=50000, le=100000000)
     min_backup_hrs: float = Field(2.5, ge=0.0, le=12.0)
+    critical_load_pct: float = Field(80.0, ge=15.0, le=100.0)
     policy_regime: Literal["net_metering", "tod_only", "net_billing", "ci_tod_kva"] = "net_billing"
     has_ev: bool = False
     ev_daily_kwh: float = 0.0
@@ -72,6 +83,9 @@ class RecommendRequest(BaseModel):
     include_dispatch_pay: bool = True
     include_backup_credit: bool = True
     subsidy_pct: float = Field(0.0, ge=0.0, le=0.50)
+    objective: Literal["max_npv", "fastest_payback", "max_life"] = "max_npv"
+    battery_filter: Literal["auto", "lfp_tropic_max", "climate_flex_ip65", "climate_flex_naion", "nmc_generic"] = "auto"
+    dg_cost_inr_kwh: Optional[float] = Field(None, ge=10.0, le=60.0)
 
 
 def _estimate_capex(req: RecommendRequest, panel_key: str, pv_kwp: float, batt_key: str, batt_kwh: float) -> float:
@@ -99,14 +113,43 @@ def _encode_df(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def _climate_rationale(city_cfg: dict, batt_key: str, sector: str, peak_temp: float, derate_hrs: int) -> str:
+    zone = city_cfg["climate_zone"]
+    if zone == "cold_desert" and batt_key == "climate_flex_naion":
+        return f"Cold-Desert match ({city_cfg['name']}): Na-Ion charges safely down to −20°C with zero lithium plating while avoiding winter lockout."
+    if zone in ("humid_monsoon", "northeast_humid", "warm_humid_coastal") and batt_key == "climate_flex_ip65":
+        return f"Humid-Coastal match ({city_cfg['name']}): Sealed IP65 LFP avoids the 1.35× moisture-ingress ageing penalty during monsoon peaks."
+    if zone in ("hot_arid", "composite_plains") and batt_key == "lfp_tropic_max":
+        return f"Heat-Stress match ({city_cfg['name']}): Forced-air Tropic-Max LFP caps peak temperature at {peak_temp}°C ({derate_hrs}h derating) vs generic NMC thermal throttling."
+    if sector == "industry":
+        return f"C&I Demand-Charge & ToD match ({city_cfg['name']} · {city_cfg['discom']}): Shaves monthly kVA peaks, offsets evening ToD surcharge, and displaces diesel backup."
+    return f"Balanced climate-tariff fit for {city_cfg['name']} ({city_cfg['region_label']}) under {city_cfg['discom']} tariffs."
+
 
 @app.get("/")
 def serve_ui():
     return FileResponse(ROOT / "frontend" / "index.html")
 
+
 @app.get("/health")
 def health():
     return {"status": "ok", "cities": list(CITIES.keys()), "model_version": EVAL_REPORT["version"]}
+
+
+@app.get("/cities")
+def cities():
+    return {
+        k: {
+            "name": v["name"],
+            "state": v["state"],
+            "discom": v["discom"],
+            "climate_zone": v["climate_zone"],
+            "region_label": v.get("region_label", v["climate_zone"]),
+            "default_dg_cost": TARIFFS["industry"][k]["dg_cost_inr_kwh"],
+            "demand_charge_kva": TARIFFS["industry"][k]["demand_charge_inr_kva_mo"],
+        }
+        for k, v in CITIES.items()
+    }
 
 
 @app.get("/metrics")
@@ -127,14 +170,20 @@ def recommend(req: RecommendRequest):
         batt_grid = [25.0, 50.0, 75.0, 100.0, 150.0, 200.0]
 
     avg_kw = req.monthly_kwh / 720.0
-    min_batt_needed = avg_kw * req.min_backup_hrs * 0.80
+    min_batt_needed = avg_kw * req.min_backup_hrs * (req.critical_load_pct / 100.0)
+
+    batt_items = (
+        [(req.battery_filter, CATALOG["batteries"][req.battery_filter])]
+        if req.battery_filter != "auto"
+        else list(CATALOG["batteries"].items())
+    )
 
     candidates = []
     for p_key, p_cfg in CATALOG["panels"].items():
         for pv_kwp in pv_grid:
             if pv_kwp * p_cfg["area_m2_per_kwp"] > req.roof_area_m2:
                 continue
-            for b_key, b_cfg in CATALOG["batteries"].items():
+            for b_key, b_cfg in batt_items:
                 for batt_kwh in batt_grid:
                     if batt_kwh * b_cfg["dod"] < min_batt_needed:
                         continue
@@ -161,7 +210,7 @@ def recommend(req: RecommendRequest):
                     })
 
     if not candidates:
-        return {"error": "No hardware combination fits inside the given roof area, backup hours, and budget constraints."}
+        return {"error": "No hardware combination fits inside your roof area, backup autonomy, and budget. Try increasing budget or lowering backup hours / critical load %."}
 
     cand_df = pd.DataFrame(candidates)
     X_cand = _encode_df(cand_df)
@@ -188,7 +237,14 @@ def recommend(req: RecommendRequest):
     )
 
     surrogate_ms = (time.perf_counter() - t0) * 1000.0
-    ranked = cand_df.sort_values("net_profit_11yr_inr", ascending=False)
+
+    if req.objective == "fastest_payback":
+        ranked = cand_df.sort_values(["payback_p50_yr", "net_profit_11yr_inr"], ascending=[True, False])
+    elif req.objective == "max_life":
+        ranked = cand_df.sort_values(["est_batt_life_yr", "net_profit_11yr_inr"], ascending=[False, False])
+    else:
+        ranked = cand_df.sort_values("net_profit_11yr_inr", ascending=False)
+
     top3 = ranked.drop_duplicates(subset=["panel", "battery"]).head(3)
     best = top3.iloc[0]
 
@@ -212,6 +268,7 @@ def recommend(req: RecommendRequest):
         include_dispatch_pay=req.include_dispatch_pay,
         include_backup_credit=req.include_backup_credit,
         subsidy_pct=req.subsidy_pct,
+        dg_cost_override=req.dg_cost_inr_kwh if req.sector == "industry" else None,
     )
 
     monthly_runs = []
@@ -282,11 +339,24 @@ def recommend(req: RecommendRequest):
             "emi_neutral": fin_m["emi_neutral"],
         }
 
+    city_cfg = CITIES[req.city]
+    best_card = _fmt_card(best)
     return {
-        "site": {"city": CITIES[req.city]["name"], "discom": CITIES[req.city]["discom"], "sector": req.sector, "policy": policy},
+        "site": {
+            "city": city_cfg["name"],
+            "state": city_cfg["state"],
+            "discom": city_cfg["discom"],
+            "climate_zone": city_cfg["climate_zone"],
+            "region_label": city_cfg.get("region_label", city_cfg["climate_zone"]),
+            "sector": req.sector,
+            "archetype": req.archetype,
+            "policy": policy,
+            "objective": req.objective,
+        },
+        "why_it_won": _climate_rationale(city_cfg, best_card["battery_key"], req.sector, best_card["peak_pack_temp_c"], best_card["derate_hours"]),
         "candidates_evaluated": int(len(cand_df)),
         "surrogate_scoring_ms": round(surrogate_ms, 2),
-        "best_recommendation": _fmt_card(best),
+        "best_recommendation": best_card,
         "top_3_alternatives": [_fmt_card(r) for _, r in top3.iterrows()],
         "seasonal_returns": seasonal_summary,
         "monthly_returns": monthly_summary,

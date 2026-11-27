@@ -33,8 +33,8 @@ NUM_COLS = [
 FEATURE_COLS = CAT_COLS + NUM_COLS
 
 CATEGORY_MAPS = {
-    "city": ["jaipur", "kochi", "pune"],
-    "archetype": ["home_a", "home_b", "ci_cold_storage", "ci_1shift", "ci_2shift", "ci_continuous"],
+    "city": ["jaipur", "leh", "kochi", "pune", "delhi", "guwahati", "chennai"],
+    "archetype": ["home_a", "home_b", "ci_cold_storage", "ci_1shift", "ci_2shift", "ci_continuous", "ci_bpcl_ev_hub", "ci_commercial_it"],
     "panel": ["mono_perc", "topcon_bifacial"],
     "battery": ["nmc_generic", "lfp_tropic_max", "climate_flex_ip65", "climate_flex_naion"],
     "policy": ["net_metering", "tod_only", "net_billing", "ci_tod_kva"],
@@ -53,7 +53,7 @@ def encode_features(df: pd.DataFrame) -> pd.DataFrame:
 
 def fit_lgbm(X_tr, y_tr, objective: str = "regression", alpha: float = 0.5):
     params = dict(
-        n_estimators=400,
+        n_estimators=500,
         learning_rate=0.05,
         num_leaves=31,
         min_child_samples=15,
@@ -164,7 +164,7 @@ def main():
         sectors_report[sec] = sr
 
     eval_report = {
-        "version": "sector-cqr-v2",
+        "version": "sector-cqr-v3-pan-india",
         "weather_years": [2023, 2024, 2025],
         "cities": CATEGORY_MAPS["city"],
         "sectors": sectors_report,
