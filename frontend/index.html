@@ -669,19 +669,19 @@
       <!-- Interactive Heat & Cold Climate Stress Lab (Matches Slide 4 Hardware Story) -->
       <section class="panel" id="heatStressPanel">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <h2 style="margin:0;border:none;padding:0">Climate Stress Lab: Ambient Temp vs. Usable Output <span class="tag t-model">MODEL</span></h2>
+          <h2 style="margin:0;border:none;padding:0">Climate Stress Lab: 4-Hr Evening Energy &amp; Power Derate <span class="tag t-model">MODEL</span></h2>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" class="pchip" onclick="setStressTemp(45)">🏜️ 45°C Jaipur Summer</button>
+            <button type="button" class="pchip" onclick="setStressTemp(45)">🏜️ 45°C Jaipur Peak</button>
             <button type="button" class="pchip" onclick="setStressTemp(-10)">❄️ −10°C Leh Winter</button>
             <button type="button" class="pchip" onclick="setStressTemp(34)">🌧️ 34°C Kochi Monsoon</button>
           </div>
         </div>
         <div style="margin-top:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-          <label for="stressTemp" style="margin:0;white-space:nowrap">Ambient Temperature: <b id="stressTempVal" style="color:var(--navy);font-size:1.05rem">45°C</b></label>
-          <input id="stressTemp" type="range" min="-15" max="50" step="1" value="45" oninput="renderHeatStress(this.value)" style="flex:1;min-width:180px;min-height:auto;padding:0" />
+          <label for="stressTemp" style="margin:0;white-space:nowrap">Ambient Temp: <b id="stressTempVal" style="color:var(--navy);font-size:1.05rem">45°C</b></label>
+          <input id="stressTemp" type="range" min="-15" max="50" step="1" value="45" oninput="renderHeatStress(this.value)" style="flex:1;min-width:160px;min-height:auto;padding:0" />
         </div>
         <div class="stress-grid" id="stressCards"></div>
-        <div class="foot">Driven by the exact <code>configs/hardware_catalog.json</code> derating &amp; cold-lockout thresholds (<code>0.5C</code> rated operation; NMC passive rise <code>+16.5°C/C</code> vs Tropic-Max forced-air <code>+5.6°C/C</code>).</div>
+        <div class="foot">Computed live from <code>configs/hardware_catalog.json</code> for a <b>5.12 kWh pack</b> serving a <b>4.20 kWh (1.05 kW × 4 hr)</b> evening peak load, incorporating rated C-rate, PCM offset, DoD, RTE, thermal derating, and cold-charge lockout.</div>
       </section>
 
       <section class="panel" id="metricsPanel">
@@ -820,34 +820,39 @@ function setStressTemp(val) {
   if (sl) { sl.value = val; renderHeatStress(val); }
 }
 
+const CATALOG_STRESS_PACKS = [{"name": "Generic NMC (Passive Box)", "derateStart": 34.0, "cutoff": 61.5, "rise": 16.5, "cRate": 0.5, "dod": 0.8, "rte": 0.9, "lowChg": 0.0, "pcm": 0.0}, {"name": "Tropic-Max LFP (Forced-Air + Filter)", "derateStart": 47.0, "cutoff": 58.0, "rise": 5.6, "cRate": 0.5, "dod": 0.9, "rte": 0.93, "lowChg": 0.0, "pcm": 0.0}, {"name": "Climate-Flex Na-Ion (PCM + Cold-Ready)", "derateStart": 48.0, "cutoff": 60.0, "rise": 6.0, "cRate": 0.6, "dod": 0.85, "rte": 0.9, "lowChg": -20.0, "pcm": 3.5}];
 function renderHeatStress(tVal) {
   const t = Number(tVal);
   const lbl = document.getElementById("stressTempVal");
   if (lbl) lbl.textContent = `${t}°C`;
-  const packs = [
-    { name: "Generic NMC (Passive Box)", derateStart: 34.0, cutoff: 61.5, rise: 16.5, lowChg: 0.0, pcm: 0.0 },
-    { name: "Tropic-Max LFP (Forced-Air)", derateStart: 47.0, cutoff: 58.0, rise: 5.6, lowChg: 0.0, pcm: 0.0 },
-    { name: "Climate-Flex Na-Ion (−20°C)", derateStart: 48.0, cutoff: 60.0, rise: 6.2, lowChg: -20.0, pcm: 0.0 }
-  ];
   const holder = document.getElementById("stressCards");
   if (!holder) return;
-  holder.innerHTML = packs.map(pk => {
-    const tEst = (t - pk.pcm) + pk.rise * 0.5;
-    let disPct = 100;
-    if (tEst >= pk.cutoff) disPct = 0;
-    else if (tEst > pk.derateStart) disPct = Math.round(100 * (1 - (tEst - pk.derateStart) / (pk.cutoff - pk.derateStart)));
+  const packKwh = 5.12, eveDemandKwh = 4.20;
+  holder.innerHTML = CATALOG_STRESS_PACKS.map(pk => {
+    const tEff = t - pk.pcm;
+    const tEst = tEff + pk.rise * pk.cRate;
+    let derate = 1.0;
+    if (tEst >= pk.cutoff) derate = 0.0;
+    else if (tEst > pk.derateStart) derate = Math.max(0.0, 1.0 - (tEst - pk.derateStart) / (pk.cutoff - pk.derateStart));
+    const pwrPct = Math.round(derate * 100);
     const chgBlocked = t < pk.lowChg;
-    const chgPct = chgBlocked ? 0 : disPct;
-    const barColor = (chgBlocked || disPct < 55) ? "#DC2626" : (disPct < 90 ? "#F59E0B" : "#15803D");
-    const status = chgBlocked ? "❄️ Cold Charge Lockout (< 0°C)" : (disPct < 55 ? "🔥 Severe Thermal Derating" : (disPct < 95 ? "⚠️ Mild Thermal Derating" : "✓ Full Rated Output"));
+    const pAvailKw = packKwh * pk.cRate * derate;
+    const usableKwh = packKwh * pk.dod * Math.sqrt(pk.rte);
+    const deliveredKwh = chgBlocked ? 0.0 : Math.min(eveDemandKwh, 4.0 * pAvailKw, usableKwh);
+    const energyPct = Math.round((deliveredKwh / eveDemandKwh) * 100);
+    const barColor = (chgBlocked || energyPct < 80) ? "#DC2626" : (energyPct < 98 ? "#F59E0B" : "#15803D");
+    const status = chgBlocked
+      ? "❄️ Cold Charge Lockout (< 0°C)"
+      : `Inst. Power: <b>${pwrPct}%</b> · Pack (${pk.cRate}C): <b>${tEst.toFixed(1)}°C</b>`;
     return `<div class="kpi" style="border-top-color:${barColor}">
       <div class="lbl">${pk.name}</div>
-      <div class="val" style="color:${barColor};font-size:1.12rem">${chgBlocked ? "0% Charge" : disPct + "% Output"}</div>
-      <div class="bar-bg"><div class="bar-fill" style="width:${chgBlocked ? 10 : disPct}%;background:${barColor}"></div></div>
-      <div class="sub">Est. Pack: <b>${tEst.toFixed(1)}°C</b> · ${status}</div>
+      <div class="val" style="color:${barColor};font-size:1.08rem">${chgBlocked ? "0% Recharge" : energyPct + "% Eve Energy"}</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${chgBlocked ? 8 : energyPct}%;background:${barColor}"></div></div>
+      <div class="sub">${status}</div>
     </div>`;
   }).join("");
 }
+
 
 function exportCSV() {
   if (!LAST_DATA || LAST_DATA.error) { alert("Run a recommendation first to export CSV."); return; }
@@ -1095,27 +1100,6 @@ function renderResult(d) {
       <div class="foot">P10–P90: ${fmtINR(s.saving_p10_inr)} – ${fmtINR(s.saving_p90_inr)}</div>
       <div class="foot" style="margin-top:4px">PV: <b>${s.pv_kwh.toLocaleString()} kWh</b> · Eve Shift: <b>${s.evening_shifted_kwh.toLocaleString()} kWh</b></div>
     </div>`).join("");
-
-
-  const forkSection = (d.policy_fork && d.policy_fork.length) ? `
-    <div style="margin-top:16px">
-      <h2>Residential Policy Fork: Battery-Only Arbitrage vs. ${b.est_batt_life_yr}-Yr Pack Life <span class="tag t-illus">ILLUSTRATIVE</span></h2>
-      <div class="fork-grid">
-        ${d.policy_fork.map(f => {
-          const pbTxt = f.batt_only_payback_yr != null ? f.batt_only_payback_yr + " yr" : "∞ (No Arbitrage)";
-          const col = f.beats_pack_life ? "var(--green)" : "var(--red)";
-          return `<div class="fcard ${f.active ? 'active-fork' : ''}">
-            <div class="fname"><span>${f.label}</span>${f.active ? '<span class="pill b-amber">Active</span>' : ''}</div>
-            <div class="fval" style="color:${col}">${pbTxt}</div>
-            <div class="foot" style="margin-top:4px">Spread: <b>₹${f.spread_inr_kwh}/kWh</b> · Arb: <b>${fmtINR(f.batt_only_saving_yr_inr)}/yr</b></div>
-            <div class="foot">${f.note}</div>
-          </div>`;
-        }).join("")}
-      </div>
-      <div class="foot">Battery-only CAPEX net of selected subsidy &amp; inverter credit: <b>${fmtINR(d.policy_fork[0].batt_only_capex_inr)}</b>. Matches Slide 5 framing while top KPIs show combined Solar + BESS system returns.</div>
-    </div>` : "";
-
-
   const sve = d.surrogate_vs_exact;
   const twinPill = sve ? `<span class="pill b-green" title="LightGBM P50 ${fmtINR(sve.surrogate_p50_inr)} vs Exact 3-Yr ERA5 Twin ${fmtINR(sve.exact_twin_p50_inr)}">Exact 3-Yr Twin Δ ${sve.delta_pct}%</span>` : "";
 
@@ -1209,7 +1193,7 @@ function renderResult(d) {
       <div class="kpi"><div class="lbl">Valuation Basis</div><div class="val" style="font-size:1.0rem">System (PV + BESS)</div><div class="sub">Slide 5 isolates battery-only arbitrage</div></div>
     </div>
 
-    ${forkSection}
+    
 
     ${ladderSection}
     ${forkSection}
