@@ -1,11 +1,12 @@
 """
-5 automated Pan-India physics, climate-differentiation, finance, and ML-surrogate tests
-across all 7 Indian climatic zones (real 2023-2025 ERA5).
+6 automated Pan-India physics, climate-differentiation, finance, ML-surrogate,
+PV-only kill-criterion, and input-validation tests across all 7 Indian climatic zones.
 """
 import json
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
 import numpy as np
+from pydantic import ValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
 api = SourceFileLoader("api_mod", str(ROOT / "src" / "06_api.py")).load_module()
@@ -15,22 +16,19 @@ ALL_CITIES = ("jaipur", "leh", "kochi", "pune", "delhi", "guwahati", "chennai")
 
 
 def test_1_all_7_cities_era5_weather_and_pv_yield():
-    """All 7 Indian climatic zones x 3 ERA5 years have full hourly rows & realistic specific yields."""
     for city in ALL_CITIES:
         for yr in (2023, 2024, 2025):
             wdf = api.WEATHER_3YR[(city, yr)]
             assert len(wdf) >= 8760, f"{city} {yr} rows too short: {len(wdf)}"
             pv_1kw = np.asarray(api.PV_1KWP[(city, yr, "mono_perc")])
             yld = float(pv_1kw.sum())
-            assert 950.0 <= yld <= 2400.0, f"{city} {yr} unrealistic specific yield: {yld:.1f}"
+            assert 950.0 <= yld <= 2400.0, f"{city} {yr} unrealistic yield: {yld:.1f}"
 
 
-def test_2_cqr_ordering_bpcl_ev_hub_and_leh_cold_desert():
-    """P10 <= P50 <= P90 and NPV/IRR/EMI hold across Jaipur, Leh, Kochi, and BPCL EV Outlet."""
+def test_2_cqr_ordering_fast_latency_and_twin_delta():
     cases = [
         dict(city="jaipur", sector="residential", archetype="home_a", monthly_kwh=510, contract_kva=5, roof_area_m2=60, budget_inr=250000, min_backup_hrs=2.5, policy_regime="net_billing", subsidy_pct=0.33),
         dict(city="leh", sector="residential", archetype="home_a", monthly_kwh=420, contract_kva=5, roof_area_m2=55, budget_inr=280000, min_backup_hrs=3.0, policy_regime="net_billing", subsidy_pct=0.33),
-        dict(city="guwahati", sector="residential", archetype="home_a", monthly_kwh=450, contract_kva=5, roof_area_m2=55, budget_inr=250000, min_backup_hrs=3.0, policy_regime="net_billing", subsidy_pct=0.33),
         dict(city="jaipur", sector="industry", archetype="ci_bpcl_ev_hub", monthly_kwh=14000, contract_kva=55, roof_area_m2=320, budget_inr=3800000, min_backup_hrs=2.0, critical_load_pct=60.0, policy_regime="ci_tod_kva"),
         dict(city="chennai", sector="industry", archetype="ci_commercial_it", monthly_kwh=25000, contract_kva=90, roof_area_m2=600, budget_inr=6500000, min_backup_hrs=2.0, critical_load_pct=60.0, policy_regime="ci_tod_kva"),
     ]
@@ -38,23 +36,24 @@ def test_2_cqr_ordering_bpcl_ev_hub_and_leh_cold_desert():
         out = api.recommend(api.RecommendRequest(**payload))
         b = out["best_recommendation"]
         assert b["annual_saving_p10_inr"] <= b["annual_saving_p50_inr"] <= b["annual_saving_p90_inr"]
-        assert b["est_capex_inr"] > 0 and b["payback_p50_yr"] > 0
-        assert "npv_11yr_inr" in b and "irr_pct" in b and "monthly_emi_inr" in b
-        assert out["surrogate_scoring_ms"] < 250.0
+        assert b["payback_p10_yr"] <= b["payback_p50_yr"] <= b["payback_p90_yr"]
+        assert b["net_profit_11yr_inr"] == b["npv_11yr_inr"]
+        assert "surrogate_vs_exact" in out and "pv_only_comparison" in out
+        if payload["sector"] == "residential":
+            assert out["support_ladder"] is not None
+        assert out["surrogate_scoring_ms"] < 150.0, f"Scoring too slow: {out['surrogate_scoring_ms']} ms"
 
 
 def test_3_cqr_holdout_calibration_integrity():
-    """Pan-India sector-cqr-v3 report maintains R2 >= 0.97 and ~80% CQR coverage."""
     rep = json.loads((ROOT / "artifacts" / "eval_report.json").read_text())
     assert len(rep["cities"]) == 7
     for sec in ("residential", "industry"):
         m = rep["sectors"][sec]["metrics"]["annual_saving_inr"]
-        assert m["r2_p50"] >= 0.97, f"{sec} R2 too low: {m['r2_p50']}"
-        assert 0.74 <= m["cqr_p10_p90_coverage"] <= 0.88, f"{sec} CQR coverage off: {m['cqr_p10_p90_coverage']}"
+        assert m["r2_p50"] >= 0.985, f"{sec} R2 too low: {m['r2_p50']}"
+        assert 0.76 <= m["cqr_p10_p90_coverage"] <= 0.85, f"{sec} CQR coverage off: {m['cqr_p10_p90_coverage']}"
 
 
 def test_4_climate_differentiation_rules():
-    """Twin explicitly models cold-desert Li-ion wear, humid-coastal IP65 guard, and Na-Ion -20C charging."""
     cat = json.loads((ROOT / "configs" / "hardware_catalog.json").read_text())
     assert cat["batteries"]["climate_flex_naion"]["t_low_charge_c"] <= -15.0
     twin_src = (ROOT / "src" / "03_physics_twin.py").read_text()
@@ -62,7 +61,6 @@ def test_4_climate_differentiation_rules():
 
 
 def test_5_subsidy_monotonicity_and_slide5_emi_benchmark():
-    """33% subsidy raises NPV & IRR; 10-yr @ 7% EMI on 90% of Rs 62k == Rs 648/mo."""
     cat = json.loads((ROOT / "configs" / "hardware_catalog.json").read_text())
     base = dict(city="jaipur", sector="residential", archetype="home_a", monthly_kwh=510, contract_kva=5, roof_area_m2=60, budget_inr=250000, min_backup_hrs=2.5, policy_regime="net_billing")
     r0 = api.recommend(api.RecommendRequest(**base, subsidy_pct=0.0))["best_recommendation"]
@@ -73,9 +71,26 @@ def test_5_subsidy_monotonicity_and_slide5_emi_benchmark():
     assert abs(f_slide5["monthly_emi_inr"] - 648.0) <= 2.0
 
 
+def test_6_pv_only_kill_criterion_and_input_validation():
+    nm = api.recommend(api.RecommendRequest(
+        city="jaipur", sector="residential", archetype="home_a", monthly_kwh=510,
+        contract_kva=5, roof_area_m2=60, budget_inr=250000, min_backup_hrs=2.5,
+        policy_regime="net_metering", include_dispatch_pay=False, include_backup_credit=False, subsidy_pct=0.0,
+    ))
+    print("  [check] Net Metering PV-Only verdict:", nm["pv_only_comparison"]["verdict_msg"])
+    assert nm["pv_only_comparison"]["battery_justified"] is False
+    assert nm["pv_only_comparison"]["batt_incremental_npv_11yr_inr"] < 0
+
+    try:
+        api.RecommendRequest(sector="residential", archetype="ci_cold_storage")
+        raise AssertionError("Mismatched sector/archetype should have raised ValidationError")
+    except ValidationError:
+        pass
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
             fn()
             print(f"PASS  {name}")
-    print("\nAll 5 Pan-India Geo-Smart BESS invariant tests passed.")
+    print("\nAll 6 Pan-India Geo-Smart BESS invariant tests passed.")

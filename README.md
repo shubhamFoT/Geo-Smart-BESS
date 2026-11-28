@@ -6,7 +6,7 @@ Faculty of Technology, University of Delhi · **BPCL × IIM Visakhapatnam Ideath
 [![Live Web App](https://img.shields.io/badge/Live%20Web%20App-GitHub%20Pages-0284c7?style=flat-square)](https://shubhamfot.github.io/Geo-Smart-BESS/)
 [![Live ML API](https://img.shields.io/badge/Live%20ML%20API-Render%20Docker-22c55e?style=flat-square)](https://geo-smart-bess.onrender.com/docs)
 [![Model](https://img.shields.io/badge/Surrogate-LightGBM%20%2B%20Split%20CQR%20v3-f59e0b?style=flat-square)](artifacts/eval_report.json)
-[![Tests](https://img.shields.io/badge/Physics%20%26%20Finance%20Tests-5%2F5%20Passing-16a34a?style=flat-square)](tests/test_physics.py)
+[![Tests](https://img.shields.io/badge/Physics%20%26%20Finance%20Tests-6%2F6%20Passing-16a34a?style=flat-square)](tests/test_physics.py)
 
 > *"India put solar panels on 65 lakh rooftops that make cheap power at noon, but the grid runs short after sunset. Geo-Smart BESS pairs climate-tuned home & C&I batteries with a physics-informed ML twin and an open verification rail so homeowners, DISCOMs, lenders, installers, and BPCL outlets can price evening peak relief."*
 
@@ -83,7 +83,7 @@ Geo-Smart-BESS/
 │   ├── assets/                     # IIMV, BPCL, and FoT-DU logos
 │   └── EQUATIONS.md                # Full physics, tariff, finance, and ML equations
 ├── artifacts/                      # Trained surrogate_bundle.joblib & eval_report.json
-├── tests/test_physics.py           # 5 automated physics, climate, CQR, and finance invariants
+├── tests/test_physics.py           # 6 automated physics, climate, CQR, and finance invariants
 ├── Dockerfile                      # Production container for Render deployment
 └── requirements.txt
 
@@ -99,7 +99,7 @@ Geo-Smart-BESS/
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# Run the 5 automated physics, climate, CQR & finance invariant tests
+# Run the 6 automated physics, climate, CQR & finance invariant tests
 python tests/test_physics.py
 
 # Start the API + Dashboard on [http://127.0.0.1:8000](http://127.0.0.1:8000)

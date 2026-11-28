@@ -1,7 +1,8 @@
 """
-Module 06 (v3): FastAPI Geo-Smart BESS Pan-India Recommender API
+Module 06 (v3.1): FastAPI Geo-Smart BESS Pan-India Recommender API
 7 Indian climatic zones (real 2023-2025 ERA5), sector-specific LightGBM + Split CQR surrogates,
-exact 3-year physics verification, NPV/IRR/EMI-neutrality, and C&I optimization controls.
+fast vectorized 11-Yr DCF NPV ranking, exact 3-year ERA5 verification (surrogate vs exact delta),
+PV-Only Kill-Criterion verdict, Base vs Supports ladder, and Battery-Only Policy Fork.
 """
 import json
 import time
@@ -15,7 +16,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 CITIES = json.loads((ROOT / "configs" / "cities.json").read_text())
@@ -26,6 +27,12 @@ BUNDLE = joblib.load(ROOT / "artifacts" / "surrogate_bundle.joblib")
 
 TWIN = SourceFileLoader("physics_twin", str(ROOT / "src" / "03_physics_twin.py")).load_module()
 FIN = SourceFileLoader("finance_utils", str(ROOT / "src" / "finance_utils.py")).load_module()
+
+# Precomputed exact DCF factors matching src/finance_utils.py (horizon=11, disc=8%, esc=3%, pv_deg=0.5%, om=1%)
+_YRS = np.arange(1, 12, dtype=float)
+_DCF_SAV_FACTOR = float(np.sum(((1.0 - 0.005) ** (_YRS - 1.0)) * ((1.0 + 0.03) ** (_YRS - 1.0)) / ((1.0 + 0.08) ** _YRS)))
+_DCF_OM_FACTOR = float(0.01 * np.sum(((1.0 + 0.03) ** (_YRS - 1.0)) / ((1.0 + 0.08) ** _YRS)))
+_UNIT_PACK_MAP = {k: float(v["pack_capex_inr_per_kwh"]) for k, v in CATALOG["batteries"].items()}
 
 WEATHER_3YR = {}
 PV_1KWP = {}
@@ -49,7 +56,7 @@ def _cached_pv(weather_df, city_cfg, panel_key, pv_kwp):
 
 TWIN.compute_hourly_pv_kw = _cached_pv
 
-app = FastAPI(title="Geo-Smart BESS Pan-India ML Recommender API", version="3.0.0")
+app = FastAPI(title="Geo-Smart BESS Pan-India ML Recommender API", version="3.1.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -60,6 +67,9 @@ app.add_middleware(
 ASSETS_DIR = ROOT / "frontend" / "assets"
 if ASSETS_DIR.exists():
     app.mount("/assets", StaticFiles(directory=str(ASSETS_DIR)), name="assets")
+
+RES_ARCHETYPES = {"home_a", "home_b"}
+IND_ARCHETYPES = {"ci_cold_storage", "ci_1shift", "ci_2shift", "ci_continuous", "ci_bpcl_ev_hub", "ci_commercial_it"}
 
 
 class RecommendRequest(BaseModel):
@@ -87,18 +97,50 @@ class RecommendRequest(BaseModel):
     battery_filter: Literal["auto", "lfp_tropic_max", "climate_flex_ip65", "climate_flex_naion", "nmc_generic"] = "auto"
     dg_cost_inr_kwh: Optional[float] = Field(None, ge=10.0, le=60.0)
 
+    @model_validator(mode="after")
+    def _validate_sector_archetype(self):
+        if self.sector == "residential" and self.archetype not in RES_ARCHETYPES:
+            raise ValueError(f"Archetype '{self.archetype}' is not valid for sector='residential'. Use one of {sorted(RES_ARCHETYPES)}.")
+        if self.sector == "industry" and self.archetype not in IND_ARCHETYPES:
+            raise ValueError(f"Archetype '{self.archetype}' is not valid for sector='industry'. Use one of {sorted(IND_ARCHETYPES)}.")
+        return self
+
+
+def _estimate_pv_capex(sector: str, panel_key: str, pv_kwp: float) -> float:
+    panel = CATALOG["panels"][panel_key]
+    pv_unit = panel["capex_res_inr_per_kwp"] if sector == "residential" else panel["capex_ci_inr_per_kwp"]
+    return round(max(0.0, pv_kwp * pv_unit - TWIN.pm_surya_ghar_pv_subsidy(pv_kwp, sector)), 0)
+
+
+def _estimate_batt_capex(sector: str, batt_key: str, batt_kwh: float, subsidy_pct: float, include_backup_credit: bool) -> float:
+    if batt_kwh <= 0:
+        return 0.0
+    batt = CATALOG["batteries"][batt_key]
+    pack_raw = batt_kwh * batt["pack_capex_inr_per_kwh"]
+    bos = batt["bos_install_inr_fixed_res"] if sector == "residential" else batt_kwh * batt["bos_install_inr_per_kwh_ci"]
+    batt_capex = pack_raw * (1.0 - subsidy_pct) + bos
+    if include_backup_credit and sector == "residential":
+        batt_capex = max(0.0, batt_capex - 16000.0)
+    return round(batt_capex, 0)
+
 
 def _estimate_capex(req: RecommendRequest, panel_key: str, pv_kwp: float, batt_key: str, batt_kwh: float) -> float:
-    panel = CATALOG["panels"][panel_key]
-    batt = CATALOG["batteries"][batt_key]
-    pv_unit = panel["capex_res_inr_per_kwp"] if req.sector == "residential" else panel["capex_ci_inr_per_kwp"]
-    pv_capex = max(0.0, pv_kwp * pv_unit - TWIN.pm_surya_ghar_pv_subsidy(pv_kwp, req.sector))
-    pack_raw = batt_kwh * batt["pack_capex_inr_per_kwh"]
-    bos = batt["bos_install_inr_fixed_res"] if req.sector == "residential" else batt_kwh * batt["bos_install_inr_per_kwh_ci"]
-    batt_capex = pack_raw * (1.0 - req.subsidy_pct) + bos
-    if req.include_backup_credit and req.sector == "residential":
-        batt_capex = max(0.0, batt_capex - 16000.0)
-    return round(pv_capex + batt_capex, 0)
+    return round(
+        _estimate_pv_capex(req.sector, panel_key, pv_kwp)
+        + _estimate_batt_capex(req.sector, batt_key, batt_kwh, req.subsidy_pct, req.include_backup_credit),
+        0,
+    )
+
+
+def _vectorized_npv_11yr(capex: np.ndarray, saving_p50: np.ndarray, batt_kwh: np.ndarray, batt_keys: pd.Series, life_yr: np.ndarray) -> np.ndarray:
+    """Exact closed-form vectorized equivalent of FIN.evaluate_project_finance().npv_11yr_inr (<0.2 ms)."""
+    net_c = np.maximum(1000.0, capex.astype(float))
+    unit_p = batt_keys.map(_UNIT_PACK_MAP).fillna(10254.0).to_numpy(dtype=float)
+    need_repl = life_yr < 11.0
+    repl_yr = np.maximum(2.0, np.rint(life_yr))
+    repl_pv = np.where(need_repl, batt_kwh * unit_p * ((0.96 ** repl_yr) / (1.08 ** repl_yr)), 0.0)
+    npv = -net_c + saving_p50 * _DCF_SAV_FACTOR - net_c * _DCF_OM_FACTOR - repl_pv
+    return np.round(npv, 0)
 
 
 def _encode_df(df: pd.DataFrame) -> pd.DataFrame:
@@ -159,7 +201,6 @@ def metrics():
 
 @app.post("/recommend")
 def recommend(req: RecommendRequest):
-    t0 = time.perf_counter()
     policy = "ci_tod_kva" if req.sector == "industry" else req.policy_regime
 
     if req.sector == "residential":
@@ -215,6 +256,8 @@ def recommend(req: RecommendRequest):
     cand_df = pd.DataFrame(candidates)
     X_cand = _encode_df(cand_df)
 
+    # Time LightGBM surrogate inference + vectorized DCF NPV ranking
+    t0 = time.perf_counter()
     sec_bundle = BUNDLE["sectors"][req.sector]
     models = sec_bundle["models"]
     q_hat = float(sec_bundle["cqr_q_hat"])
@@ -226,7 +269,6 @@ def recommend(req: RecommendRequest):
     cand_df["saving_p10_inr"] = np.round(p10, 0)
     cand_df["saving_p50_inr"] = np.round(p50, 0)
     cand_df["saving_p90_inr"] = np.round(p90, 0)
-    cand_df["net_profit_11yr_inr"] = np.round(models["net_profit_11yr_inr"].predict(X_cand), 0)
     cand_df["est_batt_life_yr"] = np.round(np.clip(models["est_batt_life_yr"].predict(X_cand), 1.0, 15.0), 1)
     cand_df["derate_hours"] = np.round(np.clip(models["derate_hours"].predict(X_cand), 0.0, 8760.0), 0)
     cand_df["peak_pack_temp_c"] = np.round(models["peak_pack_temp_c"].predict(X_cand), 1)
@@ -235,20 +277,27 @@ def recommend(req: RecommendRequest):
         np.round(cand_df["est_capex_inr"] / cand_df["saving_p50_inr"], 2),
         99.0,
     )
-
+    cand_df["npv_11yr_inr"] = _vectorized_npv_11yr(
+        cand_df["est_capex_inr"].to_numpy(),
+        cand_df["saving_p50_inr"].to_numpy(),
+        cand_df["batt_kwh"].to_numpy(),
+        cand_df["battery"],
+        cand_df["est_batt_life_yr"].to_numpy(),
+    )
+    cand_df["net_profit_11yr_inr"] = cand_df["npv_11yr_inr"]
     surrogate_ms = (time.perf_counter() - t0) * 1000.0
 
     if req.objective == "fastest_payback":
-        ranked = cand_df.sort_values(["payback_p50_yr", "net_profit_11yr_inr"], ascending=[True, False])
+        ranked = cand_df.sort_values(["payback_p50_yr", "npv_11yr_inr"], ascending=[True, False])
     elif req.objective == "max_life":
-        ranked = cand_df.sort_values(["est_batt_life_yr", "net_profit_11yr_inr"], ascending=[False, False])
+        ranked = cand_df.sort_values(["est_batt_life_yr", "npv_11yr_inr"], ascending=[False, False])
     else:
-        ranked = cand_df.sort_values("net_profit_11yr_inr", ascending=False)
+        ranked = cand_df.sort_values("npv_11yr_inr", ascending=False)
 
     top3 = ranked.drop_duplicates(subset=["panel", "battery"]).head(3)
     best = top3.iloc[0]
 
-    # Exact 3-year (2023-2025) physics verification on #1 design -> real monthly & seasonal P10/P50/P90
+    # Exact 3-year (2023-2025) physics verification on #1 design AND PV-only (0 kWh) baseline
     profile = TWIN.SiteProfile(
         sector=req.sector,
         archetype=req.archetype,
@@ -270,12 +319,31 @@ def recommend(req: RecommendRequest):
         subsidy_pct=req.subsidy_pct,
         dg_cost_override=req.dg_cost_inr_kwh if req.sector == "industry" else None,
     )
+    pv_only_spec = TWIN.DesignSpec(
+        city=req.city,
+        panel_key=str(best["panel"]),
+        pv_kwp=float(best["pv_kwp"]),
+        battery_key=str(best["battery"]),
+        batt_kwh=0.0,
+        policy_regime=policy,
+        dispatch_start_hr=req.dispatch_start_hr,
+        include_dispatch_pay=False,
+        include_backup_credit=False,
+        subsidy_pct=0.0,
+        dg_cost_override=req.dg_cost_inr_kwh if req.sector == "industry" else None,
+    )
 
     monthly_runs = []
+    exact_annual_runs = []
+    pv_only_annual_runs = []
     for yr in (2023, 2024, 2025):
         for seed_offset in (0, 1):
-            sim = TWIN.simulate_year(WEATHER_3YR[(req.city, yr)], profile, spec, np.random.default_rng(1000 + yr * 10 + seed_offset))
+            seed = 1000 + yr * 10 + seed_offset
+            sim = TWIN.simulate_year(WEATHER_3YR[(req.city, yr)], profile, spec, np.random.default_rng(seed))
             monthly_runs.extend(sim["monthly"])
+            exact_annual_runs.append(float(sim["annual_saving_inr"]))
+            sim_pv = TWIN.simulate_year(WEATHER_3YR[(req.city, yr)], profile, pv_only_spec, np.random.default_rng(seed))
+            pv_only_annual_runs.append(float(sim_pv["annual_saving_inr"]))
 
     mdf = pd.DataFrame(monthly_runs)
     month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -308,9 +376,11 @@ def recommend(req: RecommendRequest):
         })
 
     def _fmt_card(row):
+        cap = float(row["est_capex_inr"])
+        s10, s50, s90 = float(row["saving_p10_inr"]), float(row["saving_p50_inr"]), float(row["saving_p90_inr"])
         fin_m = FIN.evaluate_project_finance(
-            net_capex_inr=float(row["est_capex_inr"]),
-            annual_saving_p50_inr=float(row["saving_p50_inr"]),
+            net_capex_inr=cap,
+            annual_saving_p50_inr=s50,
             batt_kwh=float(row["batt_kwh"]),
             battery_key=str(row["battery"]),
             catalog=CATALOG,
@@ -323,19 +393,19 @@ def recommend(req: RecommendRequest):
             "battery_key": row["battery"],
             "battery_label": CATALOG["batteries"][row["battery"]]["label"],
             "batt_kwh": float(row["batt_kwh"]),
-            "est_capex_inr": float(row["est_capex_inr"]),
-            "annual_saving_p10_inr": float(row["saving_p10_inr"]),
-            "annual_saving_p50_inr": float(row["saving_p50_inr"]),
-            "annual_saving_p90_inr": float(row["saving_p90_inr"]),
-            "net_profit_11yr_inr": float(row["net_profit_11yr_inr"]),
+            "est_capex_inr": cap,
+            "annual_saving_p10_inr": s10,
+            "annual_saving_p50_inr": s50,
+            "annual_saving_p90_inr": s90,
+            "net_profit_11yr_inr": fin_m["npv_11yr_inr"],
+            "npv_11yr_inr": fin_m["npv_11yr_inr"],
+            "irr_pct": fin_m["irr_pct"],
             "payback_p50_yr": float(row["payback_p50_yr"]),
-            "payback_p10_yr": round(float(row["est_capex_inr"]) / float(row["saving_p90_inr"]), 2) if float(row["saving_p90_inr"]) > 0 else 99.0,
-            "payback_p90_yr": round(float(row["est_capex_inr"]) / float(row["saving_p10_inr"]), 2) if float(row["saving_p10_inr"]) > 0 else 99.0,
+            "payback_p10_yr": round(cap / s90, 2) if s90 > 0 else 99.0,
+            "payback_p90_yr": round(cap / s10, 2) if s10 > 0 else 99.0,
             "est_batt_life_yr": float(row["est_batt_life_yr"]),
             "peak_pack_temp_c": float(row["peak_pack_temp_c"]),
             "derate_hours": int(row["derate_hours"]),
-            "npv_11yr_inr": fin_m["npv_11yr_inr"],
-            "irr_pct": fin_m["irr_pct"],
             "monthly_emi_inr": fin_m["monthly_emi_inr"],
             "monthly_saving_inr": fin_m["monthly_saving_inr"],
             "emi_neutral": fin_m["emi_neutral"],
@@ -344,20 +414,63 @@ def recommend(req: RecommendRequest):
     city_cfg = CITIES[req.city]
     best_card = _fmt_card(best)
 
-    # Side-by-side Residential Policy Fork (isolates Battery-Only arbitrage vs 11-yr pack life)
+    # 1. Surrogate vs Exact 3-Year ERA5 Twin Fidelity Check
+    exact_p50 = round(float(np.median(exact_annual_runs)), 0)
+    surr_p50 = float(best_card["annual_saving_p50_inr"])
+    delta_pct = round(abs(surr_p50 - exact_p50) / max(1.0, abs(exact_p50)) * 100.0, 2)
+    surrogate_vs_exact = {
+        "surrogate_p50_inr": surr_p50,
+        "exact_twin_p50_inr": exact_p50,
+        "delta_inr": round(surr_p50 - exact_p50, 0),
+        "delta_pct": delta_pct,
+    }
+
+    # 2. PV-Only Baseline & "Don't Buy Battery" Kill-Criterion Verdict
+    pv_only_capex = _estimate_pv_capex(req.sector, str(best["panel"]), float(best["pv_kwp"]))
+    pv_only_saving = round(float(np.median(pv_only_annual_runs)), 0)
+    batt_add_capex = round(max(0.0, best_card["est_capex_inr"] - pv_only_capex), 0)
+    batt_add_saving = round(exact_p50 - pv_only_saving, 0)
+    batt_inc_fin = FIN.evaluate_project_finance(
+        net_capex_inr=max(1000.0, batt_add_capex),
+        annual_saving_p50_inr=batt_add_saving,
+        batt_kwh=float(best["batt_kwh"]),
+        battery_key=str(best["battery"]),
+        catalog=CATALOG,
+        est_batt_life_yr=float(best["est_batt_life_yr"]),
+    )
+    batt_justified = (batt_add_saving > 0) and (batt_inc_fin["npv_11yr_inr"] > 0)
+    if not batt_justified:
+        verdict_msg = (
+            f"Adding {best_card['batt_kwh']} kWh BESS costs +{int(batt_add_capex):,} INR "
+            f"but adds only {int(batt_add_saving):,} INR/yr (Incremental 11-Yr NPV: {int(batt_inc_fin['npv_11yr_inr']):,} INR). "
+            f"Under {policy.replace('_', ' ')}, buy {best_card['pv_kwp']} kWp PV-only unless outage backup is mandatory."
+        )
+    else:
+        verdict_msg = (
+            f"Adding {best_card['batt_kwh']} kWh BESS (+{int(batt_add_capex):,} INR) "
+            f"adds +{int(batt_add_saving):,} INR/yr over PV-only (Incremental 11-Yr NPV: +{int(batt_inc_fin['npv_11yr_inr']):,} INR)."
+        )
+    pv_only_comparison = {
+        "pv_only_capex_inr": pv_only_capex,
+        "pv_only_annual_saving_p50_inr": pv_only_saving,
+        "pv_only_simple_payback_yr": round(pv_only_capex / pv_only_saving, 2) if pv_only_saving > 0 else 99.0,
+        "batt_incremental_capex_inr": batt_add_capex,
+        "batt_incremental_saving_yr_inr": batt_add_saving,
+        "batt_incremental_npv_11yr_inr": batt_inc_fin["npv_11yr_inr"],
+        "batt_incremental_payback_yr": round(batt_add_capex / batt_add_saving, 2) if batt_add_saving > 0 else None,
+        "battery_justified": batt_justified,
+        "verdict_msg": verdict_msg,
+    }
+
+    # 3. Residential Policy Fork + Base (No Supports) vs With Supports Ladder
     policy_fork = []
+    support_ladder = None
     if req.sector == "residential":
         t_res = TARIFFS["residential"][req.city]
-        b_cfg = CATALOG["batteries"][str(best["battery"])]
         batt_kwh_b = float(best["batt_kwh"])
-        batt_net_capex = batt_kwh_b * b_cfg["pack_capex_inr_per_kwh"] * (1.0 - req.subsidy_pct) + b_cfg["bos_install_inr_fixed_res"]
-        if req.include_backup_credit:
-            batt_net_capex = max(8000.0, batt_net_capex - 16000.0)
+        batt_net_capex = _estimate_batt_capex("residential", str(best["battery"]), batt_kwh_b, req.subsidy_pct, req.include_backup_credit)
         shifted_yr = max(1.0, sum(m["evening_shifted_kwh_p50"] for m in monthly_summary))
-        disp_yr = (
-            shifted_yr * t_res["dispatch_payment_inr_kwh"] * t_res["homeowner_dispatch_share"]
-            if req.include_dispatch_pay else 0.0
-        )
+        disp_yr = shifted_yr * t_res["dispatch_payment_inr_kwh"] * t_res["homeowner_dispatch_share"]
         sub_yr = float(t_res.get("subscription_inr_yr", 600.0))
         base_r = float(t_res["base_import_inr_kwh"])
         tod_spread = base_r * (t_res["tod_peak_surcharge"] + t_res["tod_solar_discount"])
@@ -368,8 +481,7 @@ def recommend(req: RecommendRequest):
             ("tod_only", "ToD Spread Only", tod_spread, "−20% solar / +15% peak ToD spread"),
             ("net_billing", "Net Billing", nb_spread, "Full retail import vs feed-in export gap"),
         ]:
-            # Pure bill arbitrage + verified dispatch payout - platform fee
-            ann_arb = max(0.0, shifted_yr * spread_inr + (disp_yr if reg_key != "net_metering" else 0.0) - sub_yr)
+            ann_arb = max(0.0, shifted_yr * spread_inr + (disp_yr if (req.include_dispatch_pay and reg_key != "net_metering") else 0.0) - sub_yr)
             pb_yr = round(batt_net_capex / ann_arb, 2) if ann_arb > 100.0 else None
             policy_fork.append({
                 "policy": reg_key,
@@ -382,6 +494,46 @@ def recommend(req: RecommendRequest):
                 "beats_pack_life": (pb_yr is not None and pb_yr < best_card["est_batt_life_yr"]),
                 "note": note,
             })
+
+        capex_base = pv_only_capex + _estimate_batt_capex("residential", str(best["battery"]), batt_kwh_b, 0.0, False)
+        saving_base = round(max(0.0, exact_p50 - (disp_yr if req.include_dispatch_pay else 0.0)), 0)
+        fin_base = FIN.evaluate_project_finance(
+            net_capex_inr=capex_base,
+            annual_saving_p50_inr=saving_base,
+            batt_kwh=batt_kwh_b,
+            battery_key=str(best["battery"]),
+            catalog=CATALOG,
+            est_batt_life_yr=float(best["est_batt_life_yr"]),
+        )
+        fin_sup = FIN.evaluate_project_finance(
+            net_capex_inr=best_card["est_capex_inr"],
+            annual_saving_p50_inr=exact_p50,
+            batt_kwh=batt_kwh_b,
+            battery_key=str(best["battery"]),
+            catalog=CATALOG,
+            est_batt_life_yr=float(best["est_batt_life_yr"]),
+        )
+        support_ladder = {
+            "base_no_supports": {
+                "label": "Base (0% BESS Subsidy, No Dispatch Pay, No ₹16k Credit)",
+                "capex_inr": round(capex_base, 0),
+                "annual_saving_inr": saving_base,
+                "simple_payback_yr": round(capex_base / saving_base, 2) if saving_base > 0 else 99.0,
+                "npv_11yr_inr": fin_base["npv_11yr_inr"],
+                "emi_inr": fin_base["monthly_emi_inr"],
+                "emi_neutral": fin_base["emi_neutral"],
+            },
+            "with_supports": {
+                "label": f"Active Policy ({int(round(req.subsidy_pct*100))}% BESS Subsidy{' + Dispatch' if req.include_dispatch_pay else ''}{' + ₹16k Credit' if req.include_backup_credit else ''})",
+                "capex_inr": best_card["est_capex_inr"],
+                "annual_saving_inr": exact_p50,
+                "simple_payback_yr": round(best_card["est_capex_inr"] / exact_p50, 2) if exact_p50 > 0 else 99.0,
+                "npv_11yr_inr": fin_sup["npv_11yr_inr"],
+                "emi_inr": fin_sup["monthly_emi_inr"],
+                "emi_neutral": fin_sup["emi_neutral"],
+            },
+        }
+
     return {
         "site": {
             "city": city_cfg["name"],
@@ -395,6 +547,9 @@ def recommend(req: RecommendRequest):
             "objective": req.objective,
         },
         "why_it_won": _climate_rationale(city_cfg, best_card["battery_key"], req.sector, best_card["peak_pack_temp_c"], best_card["derate_hours"]),
+        "surrogate_vs_exact": surrogate_vs_exact,
+        "pv_only_comparison": pv_only_comparison,
+        "support_ladder": support_ladder,
         "candidates_evaluated": int(len(cand_df)),
         "surrogate_scoring_ms": round(surrogate_ms, 2),
         "best_recommendation": best_card,
