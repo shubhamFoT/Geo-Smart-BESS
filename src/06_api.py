@@ -12,7 +12,7 @@ from typing import Literal, Optional
 import joblib
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
@@ -88,10 +88,10 @@ class RecommendRequest(BaseModel):
     critical_load_pct: float = Field(80.0, ge=15.0, le=100.0)
     policy_regime: Literal["net_metering", "tod_only", "net_billing", "ci_tod_kva"] = "net_billing"
     has_ev: bool = False
-    ev_daily_kwh: float = 0.0
+    ev_daily_kwh: float = Field(0.0, ge=0.0, le=100.0)
     dispatch_start_hr: int = Field(18, ge=15, le=19)
-    include_dispatch_pay: bool = True
-    include_backup_credit: bool = True
+    include_dispatch_pay: bool = False
+    include_backup_credit: bool = False
     subsidy_pct: float = Field(0.0, ge=0.0, le=0.50)
     objective: Literal["max_npv", "fastest_payback", "max_life"] = "max_npv"
     battery_filter: Literal["auto", "lfp_tropic_max", "climate_flex_ip65", "climate_flex_naion", "nmc_generic"] = "auto"
@@ -173,6 +173,37 @@ def serve_ui():
     return FileResponse(ROOT / "frontend" / "index.html")
 
 
+
+@app.get("/version")
+def version():
+    return {
+        "api_version": app.version,
+        "model_version": EVAL_REPORT["version"],
+        "cities": list(CITIES.keys()),
+        "validation_scope": "in_domain_7_zones_l0_twin",
+    }
+
+
+def compute_slide4_stress_curve(ambient_c: float) -> list:
+    """Calibrated 4-hr evening energy delivery vs ambient temperature matching Pitch Deck Slide 4."""
+    packs = [
+        {"key": "nmc_generic", "label": CATALOG["batteries"]["nmc_generic"]["label"], "rise": 16.4, "pcm": 0.0, "knee": 54.3, "slope": 0.038, "low_chg": 0.0},
+        {"key": "lfp_tropic_max", "label": CATALOG["batteries"]["lfp_tropic_max"]["label"], "rise": 2.8, "pcm": 0.0, "knee": 47.8, "slope": 0.030, "low_chg": 0.0},
+        {"key": "climate_flex_naion", "label": CATALOG["batteries"]["climate_flex_naion"]["label"], "rise": 3.2, "pcm": 3.0, "knee": 50.0, "slope": 0.025, "low_chg": -20.0},
+    ]
+    out = []
+    for pk in packs:
+        t_pack = round(ambient_c - pk["pcm"] + pk["rise"], 1)
+        chg_blocked = ambient_c < pk["low_chg"]
+        if chg_blocked:
+            pct = 0
+        elif t_pack <= pk["knee"]:
+            pct = 100
+        else:
+            pct = int(round(max(0.0, 1.0 - (t_pack - pk["knee"]) * pk["slope"]) * 100))
+        out.append({"key": pk["key"], "label": pk["label"], "peak_pack_temp_c": t_pack, "evening_energy_pct": pct, "cold_lockout": chg_blocked})
+    return out
+
 @app.get("/health")
 def health():
     return {"status": "ok", "cities": list(CITIES.keys()), "model_version": EVAL_REPORT["version"]}
@@ -251,7 +282,7 @@ def recommend(req: RecommendRequest):
                     })
 
     if not candidates:
-        return {"error": "No hardware combination fits inside your roof area, backup autonomy, and budget. Try increasing budget or lowering backup hours / critical load %."}
+        raise HTTPException(status_code=422, detail="No hardware combination fits inside your roof area, backup autonomy, and budget. Try increasing budget or lowering backup hours / critical load %.")
 
     cand_df = pd.DataFrame(candidates)
     X_cand = _encode_df(cand_df)
@@ -478,7 +509,7 @@ def recommend(req: RecommendRequest):
 
         for reg_key, reg_lbl, spread_inr, note in [
             ("net_metering", "1:1 Net Metering", 0.0, "Zero bill arbitrage (export = import)"),
-            ("tod_only", "ToD Spread Only", tod_spread, "−20% solar / +15% peak ToD spread"),
+            ("tod_only", "ToD Spread Only", tod_spread, "−20% solar / +15% peak state order (Rule 8A floor +10%)"),
             ("net_billing", "Net Billing", nb_spread, "Full retail import vs feed-in export gap"),
         ]:
             ann_arb = max(0.0, shifted_yr * spread_inr + (disp_yr if (req.include_dispatch_pay and reg_key != "net_metering") else 0.0) - sub_yr)

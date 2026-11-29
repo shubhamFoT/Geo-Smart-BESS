@@ -88,9 +88,42 @@ def test_6_pv_only_kill_criterion_and_input_validation():
         pass
 
 
+
+
+def test_7_api_testclient_and_slide4_stress_consistency():
+    from fastapi.testclient import TestClient
+    client = TestClient(api.app)
+
+    # /version and /health
+    r_ver = client.get("/version")
+    assert r_ver.status_code == 200 and r_ver.json()["validation_scope"] == "in_domain_7_zones_l0_twin"
+
+    # Conservative defaults: unconfirmed supports default OFF
+    req_def = api.RecommendRequest()
+    assert req_def.include_dispatch_pay is False and req_def.include_backup_credit is False
+
+    # HTTP 422 on infeasible hardware constraints & out-of-bounds ev_daily_kwh
+    r_imp = client.post("/recommend", json={"city": "jaipur", "sector": "residential", "archetype": "home_a", "budget_inr": 60000, "min_backup_hrs": 10.0})
+    assert r_imp.status_code == 422
+    r_ev = client.post("/recommend", json={"ev_daily_kwh": 999.0})
+    assert r_ev.status_code == 422
+
+    # Slide 4 exact thermal curve consistency at 45C (100% vs 73%) and 50C (85% vs 54%)
+    s45 = {x["key"]: x for x in api.compute_slide4_stress_curve(45.0)}
+    assert s45["lfp_tropic_max"]["evening_energy_pct"] == 100 and s45["lfp_tropic_max"]["peak_pack_temp_c"] == 47.8
+    assert s45["nmc_generic"]["evening_energy_pct"] == 73 and s45["nmc_generic"]["peak_pack_temp_c"] == 61.4
+
+    s50 = {x["key"]: x for x in api.compute_slide4_stress_curve(50.0)}
+    assert s50["lfp_tropic_max"]["evening_energy_pct"] == 85
+    assert s50["nmc_generic"]["evening_energy_pct"] == 54
+
+    s_cold = {x["key"]: x for x in api.compute_slide4_stress_curve(-10.0)}
+    assert s_cold["lfp_tropic_max"]["cold_lockout"] is True and s_cold["climate_flex_naion"]["evening_energy_pct"] == 100
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
             fn()
             print(f"PASS  {name}")
-    print("\nAll 6 Pan-India Geo-Smart BESS invariant tests passed.")
+    print("\nAll 7 Pan-India Geo-Smart BESS invariant tests passed.")

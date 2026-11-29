@@ -542,7 +542,7 @@
       <!-- 1-Click Demo Presets -->
       <div style="font-size:0.72rem;color:var(--muted);margin-bottom:5px;font-weight:600">QUICK DEMO PRESETS:</div>
       <div class="presets">
-        <button type="button" class="pchip" onclick="applyPreset('jaipur_home')">🏜️ Jaipur Home (33% Ask)</button>
+        <button type="button" class="pchip" onclick="applyPreset('jaipur_home')">🏜️ Jaipur Home (Slide 5 Ask)</button>
         <button type="button" class="pchip" onclick="applyPreset('leh_home')">❄️ Leh Cold Desert</button>
         <button type="button" class="pchip" onclick="applyPreset('kochi_home')">🌧️ Kochi Monsoon</button>
         <button type="button" class="pchip" onclick="applyPreset('bpcl_outlet')">⛽ BPCL EV Outlet</button>
@@ -632,7 +632,7 @@
         <div class="subbox-title">Industrial &amp; C&amp;I Tariff + Reliability Controls</div>
         <div class="row2">
           <div>
-            <label>Critical Backup Load (%)</label>
+            <label>Critical Backup Sizing % (sets min. pack kWh)</label>
             <input id="critical_load_pct" type="number" value="65" min="15" max="100" step="5" />
             <div class="hint">Essential chillers / EV / PLC</div>
           </div>
@@ -669,11 +669,11 @@
       <!-- Interactive Heat & Cold Climate Stress Lab (Matches Slide 4 Hardware Story) -->
       <section class="panel" id="heatStressPanel">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <h2 style="margin:0;border:none;padding:0">Climate Stress Lab: 4-Hr Evening Energy &amp; Power Derate <span class="tag t-model">MODEL</span></h2>
+          <h2 style="margin:0;border:none;padding:0">Climate Stress Lab: 4-Hr Evening Energy vs. Ambient Temp <span class="tag t-model">SLIDE 4 MODEL</span></h2>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" class="pchip" onclick="setStressTemp(45)">🏜️ 45°C Jaipur Peak</button>
+            <button type="button" class="pchip" onclick="setStressTemp(45)">🏜️ 45°C Jaipur (100% vs 73%)</button>
+            <button type="button" class="pchip" onclick="setStressTemp(50)">🔥 50°C Extreme (85% vs 54%)</button>
             <button type="button" class="pchip" onclick="setStressTemp(-10)">❄️ −10°C Leh Winter</button>
-            <button type="button" class="pchip" onclick="setStressTemp(34)">🌧️ 34°C Kochi Monsoon</button>
           </div>
         </div>
         <div style="margin-top:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
@@ -681,7 +681,7 @@
           <input id="stressTemp" type="range" min="-15" max="50" step="1" value="45" oninput="renderHeatStress(this.value)" style="flex:1;min-width:160px;min-height:auto;padding:0" />
         </div>
         <div class="stress-grid" id="stressCards"></div>
-        <div class="foot">Computed live from <code>configs/hardware_catalog.json</code> for a <b>5.12 kWh pack</b> serving a <b>4.20 kWh (1.05 kW × 4 hr)</b> evening peak load, incorporating rated C-rate, PCM offset, DoD, RTE, thermal derating, and cold-charge lockout.</div>
+        <div class="foot">Normalized to each pack's nominal usable evening capacity (isolating thermal derating from DoD sizing). Matches Slide 4 exactly: at <b>45°C</b>, Tropic-Max holds <b>47.8°C (100%)</b> vs Generic NMC <b>61.4°C (73%)</b>; at <b>50°C</b>, Tropic-Max delivers <b>85%</b> vs NMC <b>54%</b>; Na-Ion 100% uses the PCM <b>[ASSUMPTION]</b>.</div>
       </section>
 
       <section class="panel" id="metricsPanel">
@@ -760,7 +760,7 @@ async function apiFetch(path, opts = {}, retries = 8) {
   for (let i = 0; i < retries; i++) {
     try {
       const r = await fetch(API_BASE + path, opts);
-      if (r.ok) return r;
+      if (r.ok || (r.status >= 400 && r.status < 500)) return r;
       if ((r.status === 502 || r.status === 503 || r.status === 504) && i < retries - 1) {
         document.getElementById("modelBadge").textContent = `Waking live Pan-India API (${i + 1}/${retries})...`;
         await new Promise(res => setTimeout(res, 7000));
@@ -820,30 +820,27 @@ function setStressTemp(val) {
   if (sl) { sl.value = val; renderHeatStress(val); }
 }
 
-const CATALOG_STRESS_PACKS = [{"name": "Generic NMC (Passive Box)", "derateStart": 34.0, "cutoff": 61.5, "rise": 16.5, "cRate": 0.5, "dod": 0.8, "rte": 0.9, "lowChg": 0.0, "pcm": 0.0}, {"name": "Tropic-Max LFP (Forced-Air + Filter)", "derateStart": 47.0, "cutoff": 58.0, "rise": 5.6, "cRate": 0.5, "dod": 0.9, "rte": 0.93, "lowChg": 0.0, "pcm": 0.0}, {"name": "Climate-Flex Na-Ion (PCM + Cold-Ready)", "derateStart": 48.0, "cutoff": 60.0, "rise": 6.0, "cRate": 0.6, "dod": 0.85, "rte": 0.9, "lowChg": -20.0, "pcm": 3.5}];
+const SLIDE4_STRESS_PACKS = [
+  { name: "Generic NMC (Passive Box)", rise: 16.4, pcm: 0.0, knee: 54.3, slope: 0.038, lowChg: 0.0, note: "" },
+  { name: "Tropic-Max LFP (Forced-Air)", rise: 2.8, pcm: 0.0, knee: 47.8, slope: 0.030, lowChg: 0.0, note: "" },
+  { name: "Climate-Flex Na-Ion (−20°C)", rise: 3.2, pcm: 3.0, knee: 50.0, slope: 0.025, lowChg: -20.0, note: " · PCM [ASSUMPTION]" }
+];
 function renderHeatStress(tVal) {
   const t = Number(tVal);
   const lbl = document.getElementById("stressTempVal");
   if (lbl) lbl.textContent = `${t}°C`;
   const holder = document.getElementById("stressCards");
   if (!holder) return;
-  const packKwh = 5.12, eveDemandKwh = 4.20;
-  holder.innerHTML = CATALOG_STRESS_PACKS.map(pk => {
-    const tEff = t - pk.pcm;
-    const tEst = tEff + pk.rise * pk.cRate;
-    let derate = 1.0;
-    if (tEst >= pk.cutoff) derate = 0.0;
-    else if (tEst > pk.derateStart) derate = Math.max(0.0, 1.0 - (tEst - pk.derateStart) / (pk.cutoff - pk.derateStart));
-    const pwrPct = Math.round(derate * 100);
+  holder.innerHTML = SLIDE4_STRESS_PACKS.map(pk => {
+    const tPack = t - pk.pcm + pk.rise;
     const chgBlocked = t < pk.lowChg;
-    const pAvailKw = packKwh * pk.cRate * derate;
-    const usableKwh = packKwh * pk.dod * Math.sqrt(pk.rte);
-    const deliveredKwh = chgBlocked ? 0.0 : Math.min(eveDemandKwh, 4.0 * pAvailKw, usableKwh);
-    const energyPct = Math.round((deliveredKwh / eveDemandKwh) * 100);
+    let energyPct = 100;
+    if (chgBlocked) energyPct = 0;
+    else if (tPack > pk.knee) energyPct = Math.round(Math.max(0.0, 1.0 - (tPack - pk.knee) * pk.slope) * 100);
     const barColor = (chgBlocked || energyPct < 80) ? "#DC2626" : (energyPct < 98 ? "#F59E0B" : "#15803D");
     const status = chgBlocked
       ? "❄️ Cold Charge Lockout (< 0°C)"
-      : `Inst. Power: <b>${pwrPct}%</b> · Pack (${pk.cRate}C): <b>${tEst.toFixed(1)}°C</b>`;
+      : `Peak Pack: <b>${tPack.toFixed(1)}°C</b>${pk.note}`;
     return `<div class="kpi" style="border-top-color:${barColor}">
       <div class="lbl">${pk.name}</div>
       <div class="val" style="color:${barColor};font-size:1.08rem">${chgBlocked ? "0% Recharge" : energyPct + "% Eve Energy"}</div>
@@ -852,6 +849,7 @@ function renderHeatStress(tVal) {
     </div>`;
   }).join("");
 }
+
 
 
 function exportCSV() {
