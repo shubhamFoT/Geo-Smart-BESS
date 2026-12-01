@@ -613,3 +613,17 @@ def customer_policy(req: _POLICY_MOD.CustomerPolicyRequest):
     except ValueError as exc:
         from fastapi import HTTPException
         raise HTTPException(status_code=400, detail=str(exc))
+
+# === BHASHINI 22-LANGUAGE ENDPOINTS ===
+from importlib.machinery import SourceFileLoader as _BhashiniLoader
+_BHASHINI_MOD = _BhashiniLoader("bhashini_translator", str(ROOT / "src" / "bhashini_translator.py")).load_module()
+
+
+@app.get("/languages")
+def get_supported_languages():
+    return {"languages": _BHASHINI_MOD.SUPPORTED_LANGUAGES}
+
+
+@app.post("/translate")
+def translate_texts(req: _BHASHINI_MOD.TranslateRequest):
+    return _BHASHINI_MOD.translate_batch(req)

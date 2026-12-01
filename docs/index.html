@@ -366,6 +366,31 @@
     <p>11 Indian Climatic Regions · 2026 State DISCOM Rules · Real 3-Year ERA5 Weather (2023–2025) · Sector LightGBM + Split CQR Twin</p>
   </div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <select id="langSelect" aria-label="Language" onchange="onLanguageChange(this.value)" style="width:auto;min-width:138px;padding:5px 10px;border-radius:8px;font-size:0.78rem;font-weight:700;background:#FFFFFF;color:#0F2A44;border:1px solid #F59E0B;cursor:pointer">
+      <option value="en">🌐 English</option>
+      <option value="hi">हिन्दी (Hindi)</option>
+      <option value="bn">বাংলা (Bengali)</option>
+      <option value="te">తెలుగు (Telugu)</option>
+      <option value="mr">मराठी (Marathi)</option>
+      <option value="ta">தமிழ் (Tamil)</option>
+      <option value="ur">اردو (Urdu)</option>
+      <option value="gu">ગુજરાતી (Gujarati)</option>
+      <option value="kn">ಕನ್ನಡ (Kannada)</option>
+      <option value="ml">മലയാളം (Malayalam)</option>
+      <option value="or">ଓଡ଼ିଆ (Odia)</option>
+      <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+      <option value="as">অসমীয়া (Assamese)</option>
+      <option value="mai">मैथिली (Maithili)</option>
+      <option value="sat">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
+      <option value="ks">कॉशुर (Kashmiri)</option>
+      <option value="ne">नेपाली (Nepali)</option>
+      <option value="sd">सिन्धी (Sindhi)</option>
+      <option value="doi">डोगरी (Dogri)</option>
+      <option value="kok">कोंकणी (Konkani)</option>
+      <option value="mni">মৈতৈলোন্ (Manipuri)</option>
+      <option value="brx">बड़ो (Bodo)</option>
+      <option value="sa">संस्कृतम् (Sanskrit)</option>
+    </select>
     <button type="button" class="tour-btn" onclick="startTour()">▶ 60s Judge Tour</button>
     <div class="badge" id="modelBadge">Loading Pan-India 11-Zone ERA5 twin...</div>
   </div>
@@ -1083,8 +1108,9 @@ function switchChart(mode) {
 function renderResult(d) {
   LAST_DATA = d;
   const out = document.getElementById("outputArea");
-  if (d.error) {
-    out.innerHTML = `<div class="err">${d.error}</div>`;
+  if (d.error || !d.best_recommendation) {
+    const msg = d.error || (typeof d.detail === "string" ? d.detail : JSON.stringify(d.detail || "Backend still updating to 11 zones — retry in 60s."));
+    out.innerHTML = `<div class="err">${msg}</div>`;
     return;
   }
   const b = d.best_recommendation;
@@ -1246,6 +1272,7 @@ function renderResult(d) {
     </details>
     <div class="foot">${d.disclaimer}</div>
   `;
+  if (typeof ACTIVE_LANG !== "undefined" && ACTIVE_LANG !== "en") applyBhashiniTranslation();
 }
 
 async function runRecommend(scrollOnMobile = false) {
@@ -1337,6 +1364,72 @@ async function bootApp() {
   } catch (_) {
     if (PRESET_CACHE && PRESET_CACHE.metrics) renderMetricsObj(PRESET_CACHE.metrics, " · Snapshot Mode");
   }
+}
+
+
+// === BHASHINI 22-LANGUAGE CLIENT BRIDGE ===
+let ACTIVE_LANG = "en";
+const CLIENT_TRANS_CACHE = {};
+
+async function onLanguageChange(langCode) {
+  ACTIVE_LANG = langCode || "en";
+  await applyBhashiniTranslation();
+}
+
+async function applyBhashiniTranslation() {
+  const nodes = Array.from(document.querySelectorAll(
+    "header h1, header p, #configPanel > h2, #outputArea .why-box, #outputArea .pvonly-ok, #outputArea .pvonly-warn, #outputArea .discom-box li"
+  ));
+  if (!nodes.length) return;
+
+  // Snapshot original English text on first encounter
+  nodes.forEach(el => {
+    if (!el.dataset.origEn) el.dataset.origEn = el.textContent.trim();
+  });
+
+  if (ACTIVE_LANG === "en") {
+    nodes.forEach(el => { if (el.dataset.origEn) el.textContent = el.dataset.origEn; });
+    return;
+  }
+
+  const origTexts = nodes.map(el => el.dataset.origEn);
+  const uncachedIdx = [];
+  const uncachedTexts = [];
+
+  origTexts.forEach((t, i) => {
+    const key = ACTIVE_LANG + "::" + t;
+    if (CLIENT_TRANS_CACHE[key]) {
+      nodes[i].textContent = CLIENT_TRANS_CACHE[key];
+    } else {
+      uncachedIdx.push(i);
+      uncachedTexts.push(t);
+    }
+  });
+
+  if (!uncachedTexts.length) return;
+
+  try {
+    const r = await apiFetch("/translate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ target_lang: ACTIVE_LANG, texts: uncachedTexts, source_lang: "en" })
+    }, 2);
+    if (!r || !r.ok) return;
+    const data = await r.json();
+    if (Array.isArray(data.translations)) {
+      uncachedIdx.forEach((nodeIdx, j) => {
+        const translated = data.translations[j] || uncachedTexts[j];
+        if (!data.fallback) CLIENT_TRANS_CACHE[ACTIVE_LANG + "::" + uncachedTexts[j]] = translated;
+        nodes[nodeIdx].textContent = translated;
+      });
+    }
+    if (data.fallback && data.status === "missing_api_key") {
+      const badge = document.getElementById("modelBadge");
+      if (badge && !badge.textContent.includes("Bhashini key pending")) {
+        badge.textContent += " · Bhashini key pending (EN fallback)";
+      }
+    }
+  } catch (_) {}
 }
 
 bootApp();
