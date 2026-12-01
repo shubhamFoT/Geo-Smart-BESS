@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 api = SourceFileLoader("api_mod", str(ROOT / "src" / "06_api.py")).load_module()
 fin = SourceFileLoader("fin_mod", str(ROOT / "src" / "finance_utils.py")).load_module()
 
-ALL_CITIES = ("jaipur", "leh", "kochi", "pune", "delhi", "guwahati", "chennai")
+ALL_CITIES = ("jaipur", "leh", "kochi", "pune", "delhi", "guwahati", "chennai", "patna", "bhopal", "mumbai", "dehradun")
 
 
 def test_1_all_7_cities_era5_weather_and_pv_yield():
@@ -46,7 +46,7 @@ def test_2_cqr_ordering_fast_latency_and_twin_delta():
 
 def test_3_cqr_holdout_calibration_integrity():
     rep = json.loads((ROOT / "artifacts" / "eval_report.json").read_text())
-    assert len(rep["cities"]) == 7
+    assert len(rep["cities"]) == 11
     for sec in ("residential", "industry"):
         m = rep["sectors"][sec]["metrics"]["annual_saving_inr"]
         assert m["r2_p50"] >= 0.985, f"{sec} R2 too low: {m['r2_p50']}"
@@ -96,7 +96,7 @@ def test_7_api_testclient_and_slide4_stress_consistency():
 
     # /version and /health
     r_ver = client.get("/version")
-    assert r_ver.status_code == 200 and r_ver.json()["validation_scope"] == "in_domain_7_zones_l0_twin"
+    assert r_ver.status_code == 200 and r_ver.json()["validation_scope"] == "in_domain_11_zones_l0_twin"
 
     # Conservative defaults: unconfirmed supports default OFF
     req_def = api.RecommendRequest()

@@ -73,7 +73,7 @@ IND_ARCHETYPES = {"ci_cold_storage", "ci_1shift", "ci_2shift", "ci_continuous", 
 
 
 class RecommendRequest(BaseModel):
-    city: Literal["jaipur", "leh", "kochi", "pune", "delhi", "guwahati", "chennai"] = "jaipur"
+    city: Literal["jaipur", "leh", "kochi", "pune", "delhi", "guwahati", "chennai", "patna", "bhopal", "mumbai", "dehradun"] = "jaipur"
     sector: Literal["residential", "industry"] = "residential"
     archetype: Literal[
         "home_a", "home_b",
@@ -157,11 +157,11 @@ def _encode_df(df: pd.DataFrame) -> pd.DataFrame:
 
 def _climate_rationale(city_cfg: dict, batt_key: str, sector: str, peak_temp: float, derate_hrs: int) -> str:
     zone = city_cfg["climate_zone"]
-    if zone == "cold_desert" and batt_key == "climate_flex_naion":
+    if zone in ("cold_desert", "sub_himalayan_cold") and batt_key == "climate_flex_naion":
         return f"Cold-Desert match ({city_cfg['name']}): Na-Ion charges safely down to −20°C with zero lithium plating while avoiding winter lockout."
-    if zone in ("humid_monsoon", "northeast_humid", "warm_humid_coastal") and batt_key == "climate_flex_ip65":
+    if zone in ("humid_monsoon", "northeast_humid", "warm_humid_coastal", "west_coast_monsoon") and batt_key == "climate_flex_ip65":
         return f"Humid-Coastal match ({city_cfg['name']}): Sealed IP65 LFP avoids the 1.35× moisture-ingress ageing penalty during monsoon peaks."
-    if zone in ("hot_arid", "composite_plains") and batt_key == "lfp_tropic_max":
+    if zone in ("hot_arid", "composite_plains", "lower_gangetic_humid", "central_plateau") and batt_key == "lfp_tropic_max":
         return f"Heat-Stress match ({city_cfg['name']}): Forced-air Tropic-Max LFP caps peak temperature at {peak_temp}°C ({derate_hrs}h derating) vs generic NMC thermal throttling."
     if sector == "industry":
         return f"C&I Demand-Charge & ToD match ({city_cfg['name']} · {city_cfg['discom']}): Shaves monthly kVA peaks, offsets evening ToD surcharge, and displaces diesel backup."
@@ -180,7 +180,7 @@ def version():
         "api_version": app.version,
         "model_version": EVAL_REPORT["version"],
         "cities": list(CITIES.keys()),
-        "validation_scope": "in_domain_7_zones_l0_twin",
+        "validation_scope": "in_domain_11_zones_l0_twin",
     }
 
 
@@ -590,3 +590,26 @@ def recommend(req: RecommendRequest):
         "policy_fork": policy_fork,
         "disclaimer": EVAL_REPORT["disclaimer"],
     }
+
+# === 11-ZONE POLICY ENDPOINTS ===
+from importlib.machinery import SourceFileLoader as _PolicyLoader
+_POLICY_MOD = _PolicyLoader("policy_zone_engine", str(ROOT / "src" / "policy_zone_engine.py")).load_module()
+
+
+@app.get("/zones")
+def get_climate_zones():
+    return _POLICY_MOD.load_zones()
+
+
+@app.get("/discom-rules")
+def get_discom_rules():
+    return _POLICY_MOD.load_discom_rules()
+
+
+@app.post("/customer-policy")
+def customer_policy(req: _POLICY_MOD.CustomerPolicyRequest):
+    try:
+        return _POLICY_MOD.evaluate_customer_policy(req)
+    except ValueError as exc:
+        from fastapi import HTTPException
+        raise HTTPException(status_code=400, detail=str(exc))

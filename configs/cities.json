@@ -9,8 +9,16 @@
     "lon": 75.7873,
     "altitude_m": 431,
     "default_tilt": 26,
-    "soiling_by_season": {"summer": 0.08, "monsoon": 0.02, "winter": 0.05},
-    "outage_hours_per_yr": {"summer": 35, "monsoon": 45, "winter": 15}
+    "soiling_by_season": {
+      "summer": 0.08,
+      "monsoon": 0.02,
+      "winter": 0.05
+    },
+    "outage_hours_per_yr": {
+      "summer": 35,
+      "monsoon": 45,
+      "winter": 15
+    }
   },
   "leh": {
     "name": "Leh",
@@ -22,8 +30,16 @@
     "lon": 77.5771,
     "altitude_m": 3500,
     "default_tilt": 34,
-    "soiling_by_season": {"summer": 0.04, "monsoon": 0.03, "winter": 0.06},
-    "outage_hours_per_yr": {"summer": 45, "monsoon": 55, "winter": 110}
+    "soiling_by_season": {
+      "summer": 0.04,
+      "monsoon": 0.03,
+      "winter": 0.06
+    },
+    "outage_hours_per_yr": {
+      "summer": 45,
+      "monsoon": 55,
+      "winter": 110
+    }
   },
   "kochi": {
     "name": "Kochi",
@@ -35,8 +51,16 @@
     "lon": 76.2673,
     "altitude_m": 5,
     "default_tilt": 12,
-    "soiling_by_season": {"summer": 0.03, "monsoon": 0.01, "winter": 0.02},
-    "outage_hours_per_yr": {"summer": 25, "monsoon": 95, "winter": 15}
+    "soiling_by_season": {
+      "summer": 0.03,
+      "monsoon": 0.01,
+      "winter": 0.02
+    },
+    "outage_hours_per_yr": {
+      "summer": 25,
+      "monsoon": 95,
+      "winter": 15
+    }
   },
   "pune": {
     "name": "Pune",
@@ -48,21 +72,100 @@
     "lon": 73.8567,
     "altitude_m": 560,
     "default_tilt": 19,
-    "soiling_by_season": {"summer": 0.05, "monsoon": 0.015, "winter": 0.04},
-    "outage_hours_per_yr": {"summer": 20, "monsoon": 40, "winter": 10}
+    "soiling_by_season": {
+      "summer": 0.05,
+      "monsoon": 0.015,
+      "winter": 0.04
+    },
+    "outage_hours_per_yr": {
+      "summer": 20,
+      "monsoon": 40,
+      "winter": 10
+    }
   },
   "delhi": {
     "name": "Delhi NCR",
     "state": "Delhi",
     "discom": "BSES / TPDDL",
     "climate_zone": "composite_plains",
-    "region_label": "Composite Plains (North)",
+    "region_label": "Upper Gangetic Composite Plains",
     "lat": 28.6139,
-    "lon": 77.2090,
+    "lon": 77.209,
     "altitude_m": 216,
     "default_tilt": 28,
-    "soiling_by_season": {"summer": 0.09, "monsoon": 0.02, "winter": 0.07},
-    "outage_hours_per_yr": {"summer": 30, "monsoon": 35, "winter": 15}
+    "soiling_by_season": {
+      "summer": 0.09,
+      "monsoon": 0.02,
+      "winter": 0.07
+    },
+    "outage_hours_per_yr": {
+      "summer": 30,
+      "monsoon": 35,
+      "winter": 15
+    }
+  },
+  "patna": {
+    "name": "Patna",
+    "state": "Bihar",
+    "discom": "SBPDCL / NBPDCL",
+    "climate_zone": "lower_gangetic_humid",
+    "region_label": "Middle-Lower Gangetic Humid Plains",
+    "lat": 25.5941,
+    "lon": 85.1376,
+    "altitude_m": 53,
+    "default_tilt": 25,
+    "soiling_by_season": {
+      "summer": 0.06,
+      "monsoon": 0.015,
+      "winter": 0.05
+    },
+    "outage_hours_per_yr": {
+      "summer": 65,
+      "monsoon": 85,
+      "winter": 40
+    }
+  },
+  "bhopal": {
+    "name": "Bhopal",
+    "state": "Madhya Pradesh",
+    "discom": "MPMKVVCL",
+    "climate_zone": "central_plateau",
+    "region_label": "Central Plateau Composite",
+    "lat": 23.2599,
+    "lon": 77.4126,
+    "altitude_m": 527,
+    "default_tilt": 23,
+    "soiling_by_season": {
+      "summer": 0.06,
+      "monsoon": 0.015,
+      "winter": 0.04
+    },
+    "outage_hours_per_yr": {
+      "summer": 35,
+      "monsoon": 50,
+      "winter": 20
+    }
+  },
+  "mumbai": {
+    "name": "Mumbai",
+    "state": "Maharashtra",
+    "discom": "MSEDCL / Adani / Tata",
+    "climate_zone": "west_coast_monsoon",
+    "region_label": "West Coast Konkan Monsoon",
+    "lat": 19.076,
+    "lon": 72.8777,
+    "altitude_m": 14,
+    "default_tilt": 19,
+    "soiling_by_season": {
+      "summer": 0.04,
+      "monsoon": 0.01,
+      "winter": 0.03
+    },
+    "outage_hours_per_yr": {
+      "summer": 15,
+      "monsoon": 35,
+      "winter": 10
+    }
   },
   "guwahati": {
     "name": "Guwahati",
@@ -74,8 +177,16 @@
     "lon": 91.7362,
     "altitude_m": 55,
     "default_tilt": 25,
-    "soiling_by_season": {"summer": 0.03, "monsoon": 0.01, "winter": 0.03},
-    "outage_hours_per_yr": {"summer": 50, "monsoon": 105, "winter": 30}
+    "soiling_by_season": {
+      "summer": 0.03,
+      "monsoon": 0.01,
+      "winter": 0.03
+    },
+    "outage_hours_per_yr": {
+      "summer": 50,
+      "monsoon": 105,
+      "winter": 30
+    }
   },
   "chennai": {
     "name": "Chennai",
@@ -87,7 +198,36 @@
     "lon": 80.2707,
     "altitude_m": 6,
     "default_tilt": 13,
-    "soiling_by_season": {"summer": 0.04, "monsoon": 0.015, "winter": 0.02},
-    "outage_hours_per_yr": {"summer": 35, "monsoon": 55, "winter": 25}
+    "soiling_by_season": {
+      "summer": 0.04,
+      "monsoon": 0.015,
+      "winter": 0.02
+    },
+    "outage_hours_per_yr": {
+      "summer": 35,
+      "monsoon": 55,
+      "winter": 25
+    }
+  },
+  "dehradun": {
+    "name": "Dehradun",
+    "state": "Uttarakhand",
+    "discom": "UPCL",
+    "climate_zone": "sub_himalayan_cold",
+    "region_label": "Sub-Himalayan Cold Foothills",
+    "lat": 30.3165,
+    "lon": 78.0322,
+    "altitude_m": 640,
+    "default_tilt": 30,
+    "soiling_by_season": {
+      "summer": 0.04,
+      "monsoon": 0.015,
+      "winter": 0.03
+    },
+    "outage_hours_per_yr": {
+      "summer": 30,
+      "monsoon": 65,
+      "winter": 45
+    }
   }
 }

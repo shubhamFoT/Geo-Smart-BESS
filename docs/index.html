@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Geo-Smart BESS · Pan-India Climate-Tuned Recommender | Team Strategos</title>
+<title>Geo-Smart BESS · Pan-India 11-Zone Climate-Tuned Recommender | Team Strategos</title>
 <style>
   :root {
     --bg: #F6F8FB;
@@ -22,6 +22,7 @@
     --purple: #7C3AED;
   }
   * { box-sizing: border-box; }
+  html, body { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
     font-family: "Calibri", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -32,6 +33,7 @@
   h1, h2, h3, .tname, .rcity, .val, button.primary, .mbtn {
     font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
   }
+  button, select, input { touch-action: manipulation; }
 
   /* Official Organiser + College Bar (Matches Slide 1 Header) */
   .inst-bar {
@@ -85,12 +87,13 @@
 
   .wrap { max-width: 1380px; margin: 0 auto; padding: 18px 20px 38px; }
 
-  /* Pan-India 7-Climate Strip */
+  /* Pan-India 11-Climate Grid (All 11 Zones Visible At Once) */
   .region-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(162px, 1fr));
-    gap: 9px;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 8px;
     margin-bottom: 18px;
+    width: 100%;
   }
   .rbtn {
     background: #FFFFFF;
@@ -98,7 +101,7 @@
     border-top: 3px solid var(--border);
     color: var(--navy);
     border-radius: 10px;
-    padding: 10px 12px;
+    padding: 9px 11px;
     text-align: left;
     cursor: pointer;
     box-shadow: 0 1px 3px rgba(15, 42, 68, 0.04);
@@ -112,15 +115,16 @@
     color: #FFFFFF;
     box-shadow: 0 4px 12px rgba(15, 42, 68, 0.18);
   }
-  .rbtn .rcity { font-weight: 700; font-size: 0.9rem; display: flex; justify-content: space-between; }
-  .rbtn .rzone { font-size: 0.75rem; color: var(--accent); font-weight: 700; margin-top: 2px; }
+  .rbtn .rcity { font-weight: 700; font-size: 0.88rem; display: flex; justify-content: space-between; }
+  .rbtn .rzone { font-size: 0.73rem; color: var(--accent); font-weight: 700; margin-top: 2px; }
   .rbtn.active .rzone { color: #F59E0B; }
-  .rbtn .rdisc { font-size: 0.71rem; color: var(--muted); margin-top: 2px; }
+  .rbtn .rdisc { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
   .rbtn.active .rdisc { color: #DBEAFE; }
 
   /* Main Grid */
-  .grid { display: grid; grid-template-columns: 385px 1fr; gap: 18px; align-items: start; }
-  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+  .grid { display: grid; grid-template-columns: 385px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .grid > *, .panel, .row2 > *, .subbox, .mode-switch > *, .kpis > * { min-width: 0; max-width: 100%; }
+  @media (max-width: 980px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 
   .panel {
     background: var(--panel);
@@ -128,6 +132,7 @@
     border-radius: 12px;
     padding: 18px 20px;
     box-shadow: 0 2px 8px rgba(15, 42, 68, 0.05);
+    width: 100%;
   }
   .panel h2 {
     margin: 0 0 12px;
@@ -159,7 +164,7 @@
   .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
   .pchip {
     background: #FFFFFF; border: 1px solid var(--border); color: var(--navy-2);
-    font-size: 0.75rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    font-size: 0.74rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer;
     transition: all 0.15s ease;
   }
   .pchip:hover { background: #FEF3C7; border-color: var(--gold); color: var(--navy); }
@@ -184,10 +189,10 @@
     letter-spacing: 0.05em; color: var(--navy); margin-bottom: 6px;
   }
   .checkrow {
-    display: flex; align-items: center; gap: 8px; margin-top: 8px;
-    font-size: 0.83rem; color: var(--navy);
+    display: flex; align-items: flex-start; gap: 8px; margin-top: 8px;
+    font-size: 0.83rem; color: var(--navy); line-height: 1.35;
   }
-  .checkrow input { width: auto; accent-color: var(--navy); }
+  .checkrow input { width: auto; accent-color: var(--navy); margin-top: 2px; }
 
   button.primary {
     width: 100%; margin-top: 14px; padding: 12px; border: none; border-radius: 10px;
@@ -206,10 +211,25 @@
     border-left: 4px solid var(--green);
     border-radius: 8px;
     padding: 10px 14px;
-    margin: 10px 0 14px;
+    margin: 10px 0 12px;
     font-size: 0.88rem;
     color: #0F2A44;
   }
+  .discom-box {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 10px 0 12px;
+    font-size: 0.83rem;
+    color: #0F2A44;
+  }
+  .discom-box ul { margin: 5px 0 0; padding-left: 18px; }
+  .discom-box li { margin-bottom: 2px; }
+
+  .pvonly-ok { background: #DCFCE7; border: 1px solid #86EFAC; border-left: 4px solid #15803D; border-radius: 8px; padding: 10px 13px; margin: 10px 0 12px; font-size: 0.85rem; color: #0F2A44; }
+  .pvonly-warn { background: #FEE2E2; border: 1px solid #FCA5A5; border-left: 4px solid #DC2626; border-radius: 8px; padding: 10px 13px; margin: 10px 0 12px; font-size: 0.85rem; color: #7F1D1D; }
 
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)); gap: 10px; }
   .kpi {
@@ -229,6 +249,10 @@
   .b-red { background: #FEE2E2; color: #DC2626; }
   .b-blue { background: #DBEAFE; color: #1B3F63; }
 
+  .tag { display: inline-block; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.04em; padding: 2px 6px; border-radius: 4px; vertical-align: middle; margin-left: 4px; }
+  .t-model { background: #DBEAFE; color: #1B3F63; }
+  .t-illus { background: #FEF3C7; color: #B45309; }
+
   .seasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
   @media (max-width: 680px) { .seasons { grid-template-columns: 1fr; } }
   .scard {
@@ -238,12 +262,24 @@
   }
   .scard h3 { margin: 0 0 6px; font-size: 0.9rem; text-transform: capitalize; color: var(--navy); }
 
+  .ladder-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+  @media (max-width: 700px) { .ladder-grid { grid-template-columns: minmax(0, 1fr); } }
+  .lcard { background: #F6F8FB; border: 1px solid var(--border); border-top: 3px solid #94A3B8; border-radius: 10px; padding: 11px 13px; }
+  .lcard.l-sup { background: #FFFFFF; border-color: var(--navy); border-top: 3px solid #15803D; }
+
+  .fork-grid, .stress-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+  @media (max-width: 720px) { .fork-grid, .stress-grid { grid-template-columns: minmax(0, 1fr); } }
+  .fcard { background: #F6F8FB; border: 1px solid var(--border); border-top: 3px solid #94A3B8; border-radius: 10px; padding: 11px 12px; }
+  .fcard.active-fork { border-color: var(--navy); border-top: 3px solid var(--gold); background: #FFFFFF; }
+  .fcard .fname { font-size: 0.82rem; font-weight: 800; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
+  .fcard .fval { font-size: 1.16rem; font-weight: 800; margin-top: 4px; }
+
+  .bar-bg { height: 10px; background: #DCE6F0; border-radius: 999px; overflow: hidden; margin: 6px 0 4px; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+
   table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
   th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; }
-  th {
-    background: #F6F8FB; color: var(--navy); font-weight: 700;
-    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em;
-  }
+  th { background: #F6F8FB; color: var(--navy); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; }
   tr:hover td { background: #F1F5FA; }
 
   .chart-wrap {
@@ -264,182 +300,40 @@
   details summary { cursor: pointer; color: var(--accent); font-weight: 700; font-size: 0.86rem; margin-top: 10px; }
   code { background: #EDE9FE; color: #5B21B6; padding: 1px 5px; border-radius: 4px; font-size: 0.82em; }
 
-  /* MOBILE_RESPONSIVE_V1 */
-  html, body { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
-  button, select, input { touch-action: manipulation; }
-  .mobile-swipe-hint {
-    display: none; font-size: 0.72rem; color: var(--muted);
-    font-weight: 600; margin: 0 0 6px 2px;
-  }
-  .mobile-edit-btn {
-    display: none; background: #DBEAFE; color: #0F2A44;
-    border: 1px solid #93C5FD; border-radius: 999px;
-    padding: 5px 11px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
-  }
+  .tour-banner { display: none; background: linear-gradient(135deg, #0F2A44, #1B3F63); color: #FFFFFF; border: 1px solid var(--gold); border-radius: 10px; padding: 11px 14px; margin-bottom: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .tour-banner.show { display: flex; }
+  .tour-btn { background: var(--gold); color: #0F2A44; border: none; border-radius: 8px; padding: 6px 12px; font-weight: 800; font-size: 0.78rem; cursor: pointer; }
+  .tour-ghost { background: transparent; color: #DBEAFE; border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; padding: 6px 10px; font-weight: 700; font-size: 0.76rem; cursor: pointer; }
+
+  .site-footer { max-width: 1380px; margin: 0 auto 24px; padding: 14px 20px; border-top: 2px solid var(--border); color: var(--muted); font-size: 0.78rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .site-footer a { color: var(--accent); font-weight: 700; text-decoration: none; }
 
   @media (max-width: 768px) {
     .inst-bar { padding: 8px 12px; gap: 8px; justify-content: center; }
     .inst-group { gap: 10px; justify-content: center; width: 100%; }
     .inst-bar img { height: 28px; }
     .inst-bar img.fot { height: 26px; }
-    .inst-divider { height: 20px; }
-    .team-pill { padding: 4px 10px; }
-    .team-pill .tname { font-size: 0.8rem; }
-    .team-pill .tmembers { font-size: 0.69rem; }
-
     header { padding: 12px 14px; gap: 8px; }
     header h1 { font-size: 1.12rem; line-height: 1.25; }
     header p { font-size: 0.77rem; }
-    .badge { font-size: 0.72rem; padding: 5px 10px; width: 100%; text-align: center; }
-
+    .badge { font-size: 0.70rem; padding: 5px 10px; width: 100%; text-align: center; }
     .wrap { padding: 12px 10px 28px; }
     .panel { padding: 13px 12px; border-radius: 10px; }
-    .panel h2 { font-size: 0.85rem; }
-
-    .mobile-swipe-hint { display: block; }
-    .mobile-edit-btn { display: inline-block; }
-
-    /* Horizontal swipe carousel for 7 Indian climate zones */
     .region-strip {
       display: flex; overflow-x: auto; gap: 8px; padding-bottom: 6px;
-      margin-bottom: 12px; scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      margin-bottom: 12px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
     }
-    .region-strip::-webkit-scrollbar { display: none; }
-    .rbtn { flex: 0 0 156px; scroll-snap-align: start; padding: 9px 10px; }
-
-    /* Horizontal swipe strip for quick demo presets */
-    .presets {
-      flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px;
-      -webkit-overflow-scrolling: touch; scrollbar-width: none;
-    }
-    .presets::-webkit-scrollbar { display: none; }
+    .rbtn { flex: 0 0 162px; scroll-snap-align: start; padding: 9px 10px; }
+    .presets { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
     .pchip { flex: 0 0 auto; white-space: nowrap; padding: 7px 11px; font-size: 0.76rem; }
-
-    /* Touch-friendly controls (16px prevents iOS Safari auto-zoom) */
     input, select { font-size: 16px; min-height: 44px; padding: 9px 10px; }
     .mbtn { min-height: 42px; font-size: 0.84rem; }
     button.primary { min-height: 48px; font-size: 0.96rem; }
-    .checkrow { font-size: 0.84rem; min-height: 30px; }
-    .checkrow input { width: 18px; height: 18px; flex: 0 0 auto; }
-
-    /* Compact 2x3 KPI grid on phones */
     .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .kpi { padding: 9px 10px; }
-    .kpi .lbl { font-size: 0.65rem; }
-    .kpi .val { font-size: 1.04rem; word-break: break-word; }
-    .kpi .sub { font-size: 0.69rem; }
-    .why-box { font-size: 0.82rem; padding: 9px 11px; }
-
-    /* Readable swipeable chart & tables */
-    .chart-wrap { padding: 8px; -webkit-overflow-scrolling: touch; }
     .chart-wrap svg { min-width: 540px; }
     table { min-width: 560px; font-size: 0.78rem; }
     th, td { padding: 7px 6px; white-space: nowrap; }
-    .tabs { width: 100%; }
-    .tab { flex: 1; text-align: center; padding: 8px 6px; font-size: 0.76rem; }
   }
-
-  
-
-
-  /* MOBILE_GRID_OVERFLOW_FIX_V2 */
-  .grid { grid-template-columns: 385px minmax(0, 1fr); }
-  .grid > *, .panel, .row2 > *, .subbox, .mode-switch > *, .kpis > * {
-    min-width: 0;
-    max-width: 100%;
-  }
-  .panel { width: 100%; }
-  .presets { width: 100%; max-width: 100%; }
-  .region-strip { width: 100%; max-width: 100%; }
-  .checkrow { align-items: flex-start; line-height: 1.35; }
-  .checkrow input { margin-top: 2px; }
-
-  @media (max-width: 980px) {
-    .grid { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (max-width: 768px) {
-    .mode-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .row2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .badge { font-size: 0.70rem; line-height: 1.35; padding: 5px 10px; }
-    input, select { max-width: 100%; width: 100%; }
-  }
-  @media (max-width: 330px) {
-    .row2 { grid-template-columns: minmax(0, 1fr); }
-  }
-
-
-  /* JUDGE_PROOF_UPGRADES_V3 */
-  .tag {
-    display: inline-block; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.04em;
-    padding: 2px 6px; border-radius: 4px; vertical-align: middle; margin-left: 4px;
-  }
-  .t-model { background: #DBEAFE; color: #1B3F63; }
-  .t-illus { background: #FEF3C7; color: #B45309; }
-  .t-assump { background: #EDE9FE; color: #5B21B6; }
-
-  .fork-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
-  @media (max-width: 700px) { .fork-grid { grid-template-columns: minmax(0, 1fr); } }
-  .fcard {
-    background: #F6F8FB; border: 1px solid var(--border); border-top: 3px solid #94A3B8;
-    border-radius: 10px; padding: 11px 12px;
-  }
-  .fcard.active-fork { border-color: var(--navy); border-top: 3px solid var(--gold); background: #FFFFFF; box-shadow: 0 2px 8px rgba(15,42,68,0.09); }
-  .fcard .fname { font-size: 0.82rem; font-weight: 800; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
-  .fcard .fval { font-size: 1.18rem; font-weight: 800; margin-top: 4px; }
-
-  .stress-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
-  @media (max-width: 720px) { .stress-grid { grid-template-columns: minmax(0, 1fr); } }
-  .bar-bg { height: 10px; background: #DCE6F0; border-radius: 999px; overflow: hidden; margin: 6px 0 4px; }
-  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
-
-  .tour-banner {
-    display: none; background: linear-gradient(135deg, #0F2A44, #1B3F63); color: #FFFFFF;
-    border: 1px solid var(--gold); border-radius: 10px; padding: 11px 14px; margin-bottom: 14px;
-    align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-  }
-  .tour-banner.show { display: flex; }
-  .tour-btn {
-    background: var(--gold); color: #0F2A44; border: none; border-radius: 8px;
-    padding: 6px 12px; font-weight: 800; font-size: 0.78rem; cursor: pointer;
-  }
-  .tour-ghost {
-    background: transparent; color: #DBEAFE; border: 1px solid rgba(255,255,255,0.35);
-    border-radius: 8px; padding: 6px 10px; font-weight: 700; font-size: 0.76rem; cursor: pointer;
-  }
-  .site-footer {
-    max-width: 1380px; margin: 0 auto 24px; padding: 14px 20px;
-    border-top: 2px solid var(--border); color: var(--muted); font-size: 0.78rem;
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-  }
-  .site-footer a { color: var(--accent); font-weight: 700; text-decoration: none; }
-
-
-  /* JUDGE_PROOF_V31 */
-  .tag { display: inline-block; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.04em; padding: 2px 6px; border-radius: 4px; vertical-align: middle; margin-left: 4px; }
-  .t-model { background: #DBEAFE; color: #1B3F63; }
-  .t-illus { background: #FEF3C7; color: #B45309; }
-  .pvonly-ok { background: #DCFCE7; border: 1px solid #86EFAC; border-left: 4px solid #15803D; border-radius: 8px; padding: 10px 13px; margin: 10px 0 12px; font-size: 0.85rem; color: #0F2A44; }
-  .pvonly-warn { background: #FEE2E2; border: 1px solid #FCA5A5; border-left: 4px solid #DC2626; border-radius: 8px; padding: 10px 13px; margin: 10px 0 12px; font-size: 0.85rem; color: #7F1D1D; }
-  .ladder-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
-  @media (max-width: 700px) { .ladder-grid { grid-template-columns: minmax(0, 1fr); } }
-  .lcard { background: #F6F8FB; border: 1px solid var(--border); border-top: 3px solid #94A3B8; border-radius: 10px; padding: 11px 13px; }
-  .lcard.l-sup { background: #FFFFFF; border-color: var(--navy); border-top: 3px solid #15803D; }
-  .fork-grid, .stress-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
-  @media (max-width: 720px) { .fork-grid, .stress-grid { grid-template-columns: minmax(0, 1fr); } }
-  .fcard { background: #F6F8FB; border: 1px solid var(--border); border-top: 3px solid #94A3B8; border-radius: 10px; padding: 11px 12px; }
-  .fcard.active-fork { border-color: var(--navy); border-top: 3px solid var(--gold); background: #FFFFFF; }
-  .fcard .fname { font-size: 0.82rem; font-weight: 800; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
-  .fcard .fval { font-size: 1.16rem; font-weight: 800; margin-top: 4px; }
-  .bar-bg { height: 10px; background: #DCE6F0; border-radius: 999px; overflow: hidden; margin: 6px 0 4px; }
-  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
-  .tour-banner { display: none; background: linear-gradient(135deg, #0F2A44, #1B3F63); color: #FFFFFF; border: 1px solid var(--gold); border-radius: 10px; padding: 11px 14px; margin-bottom: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-  .tour-banner.show { display: flex; }
-  .tour-btn { background: var(--gold); color: #0F2A44; border: none; border-radius: 8px; padding: 6px 12px; font-weight: 800; font-size: 0.78rem; cursor: pointer; }
-  .tour-ghost { background: transparent; color: #DBEAFE; border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; padding: 6px 10px; font-weight: 700; font-size: 0.76rem; cursor: pointer; }
-  .site-footer { max-width: 1380px; margin: 0 auto 24px; padding: 14px 20px; border-top: 2px solid var(--border); color: var(--muted); font-size: 0.78rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-  .site-footer a { color: var(--accent); font-weight: 700; text-decoration: none; }
-
 </style>
 </head>
 <body>
@@ -469,16 +363,19 @@
 <header>
   <div>
     <h1>Geo-Smart BESS — Pan-India Climate-Tuned Recommender</h1>
-    <p>7 Indian Climatic Regions · Real 3-Year ERA5 Weather (2023–2025) · Sector LightGBM + Split CQR Twin</p>
+    <p>11 Indian Climatic Regions · 2026 State DISCOM Rules · Real 3-Year ERA5 Weather (2023–2025) · Sector LightGBM + Split CQR Twin</p>
   </div>
-  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="tour-btn" onclick="startTour()">▶ 60s Judge Tour</button><div class="badge" id="modelBadge">Loading Pan-India ERA5 twin...</div></div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="tour-btn" onclick="startTour()">▶ 60s Judge Tour</button>
+    <div class="badge" id="modelBadge">Loading Pan-India 11-Zone ERA5 twin...</div>
+  </div>
 </header>
 
 <div class="wrap">
-  <!-- Interactive 4-Step Guided Judge Tour Banner -->
+  <!-- Interactive Guided Judge Tour Banner -->
   <div class="tour-banner" id="tourBanner">
     <div>
-      <div style="font-size:0.74rem;color:#F59E0B;font-weight:800;text-transform:uppercase" id="tourStepTag">Judge Tour · Step 1 of 4</div>
+      <div style="font-size:0.74rem;color:#F59E0B;font-weight:800;text-transform:uppercase" id="tourStepTag">Judge Tour · Step 1 of 5</div>
       <div style="font-size:0.88rem;margin-top:2px" id="tourStepText"></div>
     </div>
     <div style="display:flex;gap:8px">
@@ -487,51 +384,71 @@
     </div>
   </div>
 
-  <!-- Pan-India 7-Climate Region Selector -->
+  <!-- Pan-India 11-Climate Region Selector (All 11 Zones Directly Clickable) -->
   <div class="region-strip" id="regionStrip">
     <button type="button" class="rbtn active" data-city="jaipur" onclick="selectCity('jaipur')">
       <div class="rcity"><span>🏜️ Jaipur</span><span>RJ</span></div>
       <div class="rzone">Hot Desert (Thar)</div>
-      <div class="rdisc">JVVNL · 46°C+ peaks</div>
+      <div class="rdisc">JVVNL · 46.5°C+ peaks</div>
     </button>
-    <button type="button" class="rbtn" data-city="leh" onclick="selectCity('leh')">
-      <div class="rcity"><span>❄️ Leh</span><span>LA</span></div>
-      <div class="rzone">Cold Desert (Himalaya)</div>
-      <div class="rdisc">LPDD · Sub-zero nights</div>
+    <button type="button" class="rbtn" data-city="delhi" onclick="selectCity('delhi')">
+      <div class="rcity"><span>🌆 Delhi NCR</span><span>DL</span></div>
+      <div class="rzone">Upper Gangetic Plains</div>
+      <div class="rdisc">BSES/TPDDL · Extreme swing</div>
     </button>
-    <button type="button" class="rbtn" data-city="kochi" onclick="selectCity('kochi')">
-      <div class="rcity"><span>🌧️ Kochi</span><span>KL</span></div>
-      <div class="rzone">Humid Monsoon (West)</div>
-      <div class="rdisc">KSEB · Coastal IP65</div>
+    <button type="button" class="rbtn" data-city="patna" onclick="selectCity('patna')">
+      <div class="rcity"><span>🌾 Patna</span><span>BR</span></div>
+      <div class="rzone">Lower Gangetic Humid</div>
+      <div class="rdisc">SBPDCL · Heat + Fog + Outages</div>
+    </button>
+    <button type="button" class="rbtn" data-city="bhopal" onclick="selectCity('bhopal')">
+      <div class="rcity"><span>🧭 Bhopal</span><span>MP</span></div>
+      <div class="rzone">Central Plateau</div>
+      <div class="rdisc">MPMKVVCL · Composite belt</div>
+    </button>
+    <button type="button" class="rbtn" data-city="mumbai" onclick="selectCity('mumbai')">
+      <div class="rcity"><span>🌊 Mumbai</span><span>MH</span></div>
+      <div class="rzone">West Coast Monsoon</div>
+      <div class="rdisc">MSEDCL/Adani · Marine IP65</div>
     </button>
     <button type="button" class="rbtn" data-city="pune" onclick="selectCity('pune')">
       <div class="rcity"><span>⛰️ Pune</span><span>MH</span></div>
       <div class="rzone">Deccan Plateau</div>
-      <div class="rdisc">MSEDCL · C&amp;I hub</div>
+      <div class="rdisc">MSEDCL · Temperate C&amp;I hub</div>
     </button>
-    <button type="button" class="rbtn" data-city="delhi" onclick="selectCity('delhi')">
-      <div class="rcity"><span>🌆 Delhi NCR</span><span>DL</span></div>
-      <div class="rzone">Composite Plains</div>
-      <div class="rdisc">BSES/TPDDL · Extreme swing</div>
+    <button type="button" class="rbtn" data-city="chennai" onclick="selectCity('chennai')">
+      <div class="rcity"><span>🌀 Chennai</span><span>TN</span></div>
+      <div class="rzone">East Coast Warm-Humid</div>
+      <div class="rdisc">TANGEDCO · Cyclone + Salt</div>
+    </button>
+    <button type="button" class="rbtn" data-city="kochi" onclick="selectCity('kochi')">
+      <div class="rcity"><span>🌧️ Kochi</span><span>KL</span></div>
+      <div class="rzone">Equatorial Malabar</div>
+      <div class="rdisc">KSEB · Storage mandate + IP65</div>
     </button>
     <button type="button" class="rbtn" data-city="guwahati" onclick="selectCity('guwahati')">
       <div class="rcity"><span>🌿 Guwahati</span><span>AS</span></div>
       <div class="rzone">North-East Humid</div>
-      <div class="rdisc">APDCL · High outages</div>
+      <div class="rdisc">APDCL · Heavy rain + Outages</div>
     </button>
-    <button type="button" class="rbtn" data-city="chennai" onclick="selectCity('chennai')">
-      <div class="rcity"><span>🌊 Chennai</span><span>TN</span></div>
-      <div class="rzone">Warm-Humid (East)</div>
-      <div class="rdisc">TANGEDCO · NE monsoon</div>
+    <button type="button" class="rbtn" data-city="dehradun" onclick="selectCity('dehradun')">
+      <div class="rcity"><span>🏔️ Dehradun</span><span>UK</span></div>
+      <div class="rzone">Sub-Himalayan Cold</div>
+      <div class="rdisc">UPCL · Cold nights + ₹85.8k CFA</div>
+    </button>
+    <button type="button" class="rbtn" data-city="leh" onclick="selectCity('leh')">
+      <div class="rcity"><span>❄️ Leh</span><span>LA</span></div>
+      <div class="rzone">Cold Desert (Himalaya)</div>
+      <div class="rdisc">LPDD · Sub-zero Na-Ion</div>
     </button>
   </div>
 
   <div class="grid">
-    <!-- Left Control Panel -->
+    <!-- Left Control Panel (Original Clean Options Preserved + Subsidy in BOTH Customer & Industry) -->
     <section class="panel" id="configPanel">
       <h2>Configure Your Site</h2>
 
-      <!-- Easy Homeowner vs Industry Switch -->
+      <!-- Homeowner vs Industry Switch -->
       <div class="mode-switch">
         <button type="button" id="btnRes" class="mbtn active" onclick="setSector('residential')">🏠 Homeowner</button>
         <button type="button" id="btnInd" class="mbtn" onclick="setSector('industry')">🏭 Industry &amp; C&amp;I</button>
@@ -543,8 +460,10 @@
       <div style="font-size:0.72rem;color:var(--muted);margin-bottom:5px;font-weight:600">QUICK DEMO PRESETS:</div>
       <div class="presets">
         <button type="button" class="pchip" onclick="applyPreset('jaipur_home')">🏜️ Jaipur Home (Slide 5 Ask)</button>
+        <button type="button" class="pchip" onclick="applyPreset('patna_home')">🌾 Patna Home (Bihar)</button>
         <button type="button" class="pchip" onclick="applyPreset('leh_home')">❄️ Leh Cold Desert</button>
         <button type="button" class="pchip" onclick="applyPreset('kochi_home')">🌧️ Kochi Monsoon</button>
+        <button type="button" class="pchip" onclick="applyPreset('dehradun_home')">🏔️ Dehradun Foothills</button>
         <button type="button" class="pchip" onclick="applyPreset('bpcl_outlet')">⛽ BPCL EV Outlet</button>
         <button type="button" class="pchip" onclick="applyPreset('pune_cold')">🧊 Pune Cold Storage</button>
         <button type="button" class="pchip" onclick="applyPreset('chennai_factory')">🏭 Chennai Factory</button>
@@ -594,7 +513,7 @@
         </div>
       </div>
 
-      <!-- Residential Policy & Subsidy Lab -->
+      <!-- Residential Policy & Subsidy Lab (All Original Options Restored) -->
       <div id="resExtras" class="subbox">
         <div class="subbox-title">Tariff &amp; PM Surya Ghar 2.0 Policy Lab</div>
         <label style="margin-top:2px">State Tariff Regime</label>
@@ -627,12 +546,12 @@
         <div class="checkrow"><input id="has_ev" type="checkbox" /> Home EV Night Charger (+10 kWh/day)</div>
       </div>
 
-      <!-- Industry / C&I Engineering Controls -->
+      <!-- Industry / C&I Engineering Controls (Original Options + BESS Subsidy / VGF Selector Added) -->
       <div id="indExtras" class="subbox" style="display:none">
-        <div class="subbox-title">Industrial &amp; C&amp;I Tariff + Reliability Controls</div>
+        <div class="subbox-title">Industrial &amp; C&amp;I Tariff, Subsidy &amp; Reliability Controls</div>
         <div class="row2">
           <div>
-            <label>Critical Backup Sizing % (sets min. pack kWh)</label>
+            <label>Critical Backup Sizing %</label>
             <input id="critical_load_pct" type="number" value="65" min="15" max="100" step="5" />
             <div class="hint">Essential chillers / EV / PLC</div>
           </div>
@@ -642,36 +561,50 @@
             <div class="hint">Avoided outage fuel cost</div>
           </div>
         </div>
-        <label>Hardware Chemistry Filter (Compare or Auto-Select)</label>
-        <select id="battery_filter">
-          <option value="auto" selected>Auto — Let ML Pick Climate-Optimal Chemistry</option>
-          <option value="lfp_tropic_max">Force: Tropic-Max LFP (Forced-Air + Filter)</option>
-          <option value="climate_flex_ip65">Force: Climate-Flex IP65 LFP (Monsoon Sealed)</option>
-          <option value="climate_flex_naion">Force: Climate-Flex Na-Ion (Cold-Desert)</option>
-          <option value="nmc_generic">Benchmark: Generic NMC (Passive Box)</option>
-        </select>
-        <div class="hint" style="margin-top:6px">C&amp;I runs automatically on HT/LT ToD energy + monthly kVA maximum-demand shaving + DG diesel offset.</div>
+        <div class="row2">
+          <div>
+            <label>BESS Subsidy / VGF (%)</label>
+            <select id="ind_subsidy_pct">
+              <option value="0" selected>0% (Commercial Baseline)</option>
+              <option value="0.15">15% (State Capital Subsidy)</option>
+              <option value="0.25">25% (C&amp;I Green Storage Grant)</option>
+              <option value="0.33">33% (MNRE / VGF Pilot)</option>
+              <option value="0.40">40% (MoP VGF Cap)</option>
+              <option value="0.50">50% (Max Pilot Grant)</option>
+            </select>
+          </div>
+          <div>
+            <label>Hardware Chemistry Filter</label>
+            <select id="battery_filter">
+              <option value="auto" selected>Auto — ML Climate Optimal</option>
+              <option value="lfp_tropic_max">Force: Tropic-Max LFP</option>
+              <option value="climate_flex_ip65">Force: Climate-Flex IP65</option>
+              <option value="climate_flex_naion">Force: Climate-Flex Na-Ion</option>
+              <option value="nmc_generic">Benchmark: Generic NMC</option>
+            </select>
+          </div>
+        </div>
+        <div class="hint" style="margin-top:6px">C&amp;I runs automatically on HT/LT ToD energy + monthly kVA maximum-demand shaving + DG diesel offset + selected BESS VGF/subsidy.</div>
       </div>
 
       <button class="primary" id="runBtn" onclick="runRecommend(true)">Run Pan-India ML Recommendation</button>
     </section>
 
-    <!-- Right Output Area -->
+    <!-- Right Output Area (Main Result FIRST — Exactly Like Before) -->
     <div style="display:flex;flex-direction:column;gap:16px">
       <div id="outputArea" class="panel">
-        <h2>Ready — Pick Any Indian Climate Region</h2>
+        <h2>Ready — Pick Any of the 11 Indian Climate Regions</h2>
         <p style="color:var(--muted);margin:0">
-          Choose a region above (or click any quick demo preset like <b>Jaipur Home</b>, <b>Leh Cold Desert</b>, or <b>BPCL EV Outlet</b>) to run the real 3-year ERA5 LightGBM + Split CQR engine.
+          Choose a region above (or click any quick demo preset like <b>Jaipur Home</b>, <b>Patna Home</b>, <b>Leh Cold Desert</b>, or <b>BPCL EV Outlet</b>) to run the real 3-year ERA5 LightGBM + Split CQR engine.
         </p>
       </div>
-
 
       <!-- Interactive Heat & Cold Climate Stress Lab (Matches Slide 4 Hardware Story) -->
       <section class="panel" id="heatStressPanel">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <h2 style="margin:0;border:none;padding:0">Climate Stress Lab: 4-Hr Evening Energy vs. Ambient Temp <span class="tag t-model">SLIDE 4 MODEL</span></h2>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" class="pchip" onclick="setStressTemp(45)">🏜️ 45°C Jaipur (100% vs 73%)</button>
+            <button type="button" class="pchip" onclick="setStressTemp(45)">🏜️ 45°C Jaipur/Patna (100% vs 73%)</button>
             <button type="button" class="pchip" onclick="setStressTemp(50)">🔥 50°C Extreme (85% vs 54%)</button>
             <button type="button" class="pchip" onclick="setStressTemp(-10)">❄️ −10°C Leh Winter</button>
           </div>
@@ -685,13 +618,13 @@
       </section>
 
       <section class="panel" id="metricsPanel">
-        <h2>ML Surrogate Fidelity to Physics Twin <span class="tag t-model">BENCH PENDING</span></h2>
+        <h2>ML Surrogate Fidelity to Physics Twin (11 Climatic Zones) <span class="tag t-model">BENCH PENDING</span></h2>
         <div id="metricsContent" style="color:var(--muted);font-size:0.84rem">Loading validation metrics...</div>
       </section>
 
       <section class="panel" id="researchPanel">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <h2 style="margin:0">Scientific Pedigree &amp; Model Assumptions</h2>
+          <h2 style="margin:0;border:none;padding:0">Scientific Pedigree &amp; Model Assumptions</h2>
           <a href="https://github.com/shubhamFoT/Geo-Smart-BESS/blob/main/docs/EQUATIONS.md" target="_blank" rel="noopener"
              style="font-size:0.77rem;color:var(--accent);text-decoration:none;font-weight:700">Full Equations Doc ↗</a>
         </div>
@@ -701,7 +634,7 @@
           <span class="pill b-blue">NREL PVWatts (Dobos 2014)</span>
           <span class="pill b-green">Arrhenius LFP (Wang 2011)</span>
           <span class="pill b-green">Split CQR (Romano, NeurIPS 2019)</span>
-          <span class="pill b-amber">L0 Proxies Flagged · Gate G1/L2 Pending</span>
+          <span class="pill b-amber">11 Indian Micro-Climates · 2026 SERC Rules</span>
         </div>
         <details style="margin-top:8px">
           <summary>View Peer-Reviewed Sources &amp; L0 Assumption Boundary</summary>
@@ -709,16 +642,16 @@
             <table>
               <thead><tr><th>Layer</th><th>Model / Equation</th><th>Peer-Reviewed / Lab Source</th></tr></thead>
               <tbody>
-                <tr><td><b>Weather</b></td><td>2023–2025 hourly GHI, DNI, DHI, T<sub>air</sub>, wind</td><td>Hersbach et al. (2020), <i>QJRMS</i> — ECMWF ERA5 Reanalysis</td></tr>
+                <tr><td><b>Weather</b></td><td>2023–2025 hourly GHI, DNI, DHI, T<sub>air</sub>, wind (11 anchors)</td><td>Hersbach et al. (2020), <i>QJRMS</i> — ECMWF ERA5 Reanalysis</td></tr>
                 <tr><td><b>Solar PV</b></td><td>Isotropic POA + <code>sapm_cell</code> + <code>pvwatts</code></td><td>Liu &amp; Jordan (1960); King et al. (2004, Sandia); Dobos (2014, NREL) via <code>pvlib</code></td></tr>
                 <tr><td><b>Battery Ageing</b></td><td>Energy balance + Arrhenius acceleration AF</td><td>Wang et al. (2011), <i>J. Power Sources</i> (graphite-LiFePO<sub>4</sub> cycle life)</td></tr>
                 <tr><td><b>ML Intervals</b></td><td>LightGBM Quantiles + Split CQR calibration</td><td>Ke et al. (2017, NeurIPS); Romano, Patterson &amp; Cand&egrave;s (2019, NeurIPS)</td></tr>
-                <tr><td><b>Finance</b></td><td>11-yr NPV (8%), bisection IRR, 10-yr EMI</td><td>Standard DCF / annuity math + MNRE PM Surya Ghar CFA schedule</td></tr>
+                <tr><td><b>Policy &amp; Finance</b></td><td>11-yr NPV (8%), bisection IRR, 10-yr EMI + 2026 State SERCs</td><td>MNRE PM Surya Ghar CFA + State SERC Orders (RERC/DERC/BERC/MPERC/MERC/TNERC/KSERC/AERC/UERC/JERC)</td></tr>
               </tbody>
             </table>
           </div>
           <div class="foot" style="margin-top:10px;line-height:1.55">
-            <b>Honest L0 Assumption Boundary:</b> Pack thermal-rise slopes, <code>Climate-Flex</code> PCM offset (<code>[ASSUMPTION]</code>), coastal moisture (<code>1.35&times;</code>) and cold-desert sub-zero (<code>1.45&times;</code>) ageing proxies, and synthetic CDH load curves are L0 engineering parameters gated behind <b>Gate G1</b> (4S1P bench) and <b>L2</b> (45&deg;C/50&deg;C thermal chamber) validation. Split CQR <code>R&sup2; = 0.99</code> / 78–83% coverage measures surrogate fidelity to the physics twin, not unmeasured homes.
+            <b>Honest L0 Assumption Boundary:</b> Pack thermal-rise slopes, <code>Climate-Flex</code> PCM offset (<code>[ASSUMPTION]</code>), coastal moisture (<code>1.35&times;</code>), sub-Himalayan cold (<code>1.22&times;</code>), and cold-desert sub-zero (<code>1.45&times;</code>) ageing proxies, and synthetic CDH load curves are L0 engineering parameters gated behind <b>Gate G1</b> (4S1P bench) and <b>L2</b> (45&deg;C/50&deg;C thermal chamber) validation.
           </div>
         </details>
       </section>
@@ -726,11 +659,10 @@
   </div>
 </div>
 
-
 <footer class="site-footer">
   <div>
     <b>Team Strategos</b> (Shubham · Devansh Parashar) · Faculty of Technology, University of Delhi · BPCL × IIM Visakhapatnam Ideathon (Theme 2)<br/>
-    <span>Outputs are <b>illustrative L0 digital-twin simulations</b> (Gate G1 bench &amp; L2 thermal chamber validation pending). Weather: ECMWF ERA5 (2023–2025). Solar: Sandia SAPM / NREL PVWatts (<code>pvlib</code>).</span>
+    <span>Outputs are <b>illustrative L0 digital-twin simulations</b> across 11 Indian climatic zones (Gate G1 bench &amp; L2 thermal chamber validation pending). Weather: ECMWF ERA5 (2023–2025). Solar: Sandia SAPM / NREL PVWatts (<code>pvlib</code>).</span>
   </div>
   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
     <a href="https://github.com/shubhamFoT/Geo-Smart-BESS" target="_blank" rel="noopener">GitHub Repo ↗</a>
@@ -741,6 +673,10 @@
 </footer>
 
 <script>
+const ZONES_BY_CITY = {"jaipur": {"zone_id": "Z01_HOT_ARID", "climate_zone_key": "hot_arid", "era5_anchor_city": "jaipur", "label": "Hot-Arid Desert (Thar)", "nbc_parent": "Hot-Dry", "representative_cities": ["Jaipur", "Jodhpur", "Bikaner", "Bhuj", "Ahmedabad"], "thermal_profile": {"summer_peak_c": 46.5, "winter_min_c": 7.0, "ambient_derating_pct": 13.5, "arrhenius_aging_factor": 1.38, "dust_ingress_risk": "extreme"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 5.3, "monsoon_cloud_drop_pct": 14, "pv_oversize_ratio": 1.0}, "bess_hardware_spec": {"recommended_catalog_key": "lfp_tropic_max", "thermal_management": "forced_air_finned_dust_filter", "enclosure_ip": "IP65_SAND_SEALED", "cold_lockout_heater": false, "hardware_bom_adder_inr": 5000}, "ui_badge": {"color": "#D97706", "tag": "46°C Heat + Dust Shield LFP"}}, "delhi": {"zone_id": "Z02_UPPER_GANGETIC", "climate_zone_key": "composite_plains", "era5_anchor_city": "delhi", "label": "Upper Gangetic Composite Plains", "nbc_parent": "Composite", "representative_cities": ["Delhi NCR", "Lucknow", "Chandigarh", "Kanpur", "Gurugram"], "thermal_profile": {"summer_peak_c": 45.5, "winter_min_c": 4.5, "ambient_derating_pct": 11.0, "arrhenius_aging_factor": 1.25, "dust_ingress_risk": "high"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 4.5, "monsoon_cloud_drop_pct": 24, "winter_fog_drop_pct": 28, "pv_oversize_ratio": 1.08}, "bess_hardware_spec": {"recommended_catalog_key": "lfp_tropic_max", "thermal_management": "dual_season_forced_air_bms_guard", "enclosure_ip": "IP54", "cold_lockout_heater": false, "hardware_bom_adder_inr": 4000}, "ui_badge": {"color": "#EA580C", "tag": "45°C Summer + Winter Smog Guard"}}, "patna": {"zone_id": "Z03_LOWER_GANGETIC_HUMID", "climate_zone_key": "lower_gangetic_humid", "era5_anchor_city": "patna", "label": "Middle-Lower Gangetic Humid Plains", "nbc_parent": "Composite", "representative_cities": ["Patna", "Varanasi", "Gaya", "Muzaffarpur", "Bhagalpur"], "thermal_profile": {"summer_peak_c": 44.0, "winter_min_c": 6.5, "ambient_derating_pct": 10.0, "arrhenius_aging_factor": 1.22, "dust_ingress_risk": "high"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 4.3, "monsoon_cloud_drop_pct": 32, "winter_fog_drop_pct": 34, "pv_oversize_ratio": 1.12}, "bess_hardware_spec": {"recommended_catalog_key": "lfp_tropic_max", "thermal_management": "forced_air_humid_conformal_bms", "enclosure_ip": "IP65", "cold_lockout_heater": false, "hardware_bom_adder_inr": 4500}, "ui_badge": {"color": "#CA8A04", "tag": "Gangetic Heat + Fog + Outage LFP"}}, "bhopal": {"zone_id": "Z04_CENTRAL_PLATEAU", "climate_zone_key": "central_plateau", "era5_anchor_city": "bhopal", "label": "Central Plateau Composite", "nbc_parent": "Composite", "representative_cities": ["Bhopal", "Indore", "Raipur", "Ranchi", "Nagpur"], "thermal_profile": {"summer_peak_c": 43.0, "winter_min_c": 8.0, "ambient_derating_pct": 8.0, "arrhenius_aging_factor": 1.18, "dust_ingress_risk": "medium"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 4.8, "monsoon_cloud_drop_pct": 26, "pv_oversize_ratio": 1.05}, "bess_hardware_spec": {"recommended_catalog_key": "lfp_tropic_max", "thermal_management": "thermally_controlled_fan", "enclosure_ip": "IP54", "cold_lockout_heater": false, "hardware_bom_adder_inr": 3000}, "ui_badge": {"color": "#65A30D", "tag": "Balanced Composite LFP"}}, "mumbai": {"zone_id": "Z05_WEST_COAST_MONSOON", "climate_zone_key": "west_coast_monsoon", "era5_anchor_city": "mumbai", "label": "West Coast Konkan Monsoon", "nbc_parent": "Warm-Humid", "representative_cities": ["Mumbai", "Panaji", "Mangaluru", "Ratnagiri", "Udupi"], "thermal_profile": {"summer_peak_c": 36.5, "winter_min_c": 18.0, "ambient_derating_pct": 4.0, "arrhenius_aging_factor": 1.08, "dust_ingress_risk": "low", "salt_mist_corrosion": "severe"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 4.2, "monsoon_cloud_drop_pct": 48, "pv_oversize_ratio": 1.15}, "bess_hardware_spec": {"recommended_catalog_key": "climate_flex_ip65", "thermal_management": "sealed_passive_conduction_anti_condensation", "enclosure_ip": "IP65_C4_MARINE_COAT", "cold_lockout_heater": false, "hardware_bom_adder_inr": 5200}, "ui_badge": {"color": "#0284C7", "tag": "IP65 Marine Salt & Monsoon Sealed"}}, "pune": {"zone_id": "Z06_TEMPERATE_PLATEAU", "climate_zone_key": "moderate_industrial", "era5_anchor_city": "pune", "label": "Temperate Deccan Plateau", "nbc_parent": "Temperate", "representative_cities": ["Pune", "Bengaluru", "Mysuru", "Nashik", "Coimbatore"], "thermal_profile": {"summer_peak_c": 36.0, "winter_min_c": 12.0, "ambient_derating_pct": 2.0, "arrhenius_aging_factor": 1.0, "dust_ingress_risk": "low"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 4.8, "monsoon_cloud_drop_pct": 22, "pv_oversize_ratio": 1.0}, "bess_hardware_spec": {"recommended_catalog_key": "lfp_tropic_max", "thermal_management": "passive_natural_convection", "enclosure_ip": "IP54", "cold_lockout_heater": false, "hardware_bom_adder_inr": 0}, "ui_badge": {"color": "#16A34A", "tag": "Temperate Passive LFP (Max Life)"}}, "chennai": {"zone_id": "Z07_EAST_COAST_CYCLONE", "climate_zone_key": "warm_humid_coastal", "era5_anchor_city": "chennai", "label": "East Coast Warm-Humid & Cyclone", "nbc_parent": "Warm-Humid", "representative_cities": ["Chennai", "Visakhapatnam", "Bhubaneswar", "Kolkata", "Puri"], "thermal_profile": {"summer_peak_c": 41.0, "winter_min_c": 17.0, "ambient_derating_pct": 7.5, "arrhenius_aging_factor": 1.16, "dust_ingress_risk": "medium", "salt_mist_corrosion": "severe"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 4.6, "monsoon_cloud_drop_pct": 30, "pv_oversize_ratio": 1.1, "cyclone_reserve_soc_floor_pct": 30}, "bess_hardware_spec": {"recommended_catalog_key": "climate_flex_ip65", "thermal_management": "closed_loop_finned_heat_exchanger", "enclosure_ip": "IP65_C4_MARINE_COAT", "cold_lockout_heater": false, "hardware_bom_adder_inr": 6000}, "ui_badge": {"color": "#0891B2", "tag": "Cyclone Reserve + Marine IP65"}}, "kochi": {"zone_id": "Z08_TROPICAL_EQUATORIAL", "climate_zone_key": "humid_monsoon", "era5_anchor_city": "kochi", "label": "Tropical Equatorial & Malabar", "nbc_parent": "Warm-Humid", "representative_cities": ["Kochi", "Thiruvananthapuram", "Kozhikode", "Port Blair"], "thermal_profile": {"summer_peak_c": 35.5, "winter_min_c": 21.0, "ambient_derating_pct": 3.5, "arrhenius_aging_factor": 1.07, "dust_ingress_risk": "low", "salt_mist_corrosion": "high"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 4.3, "monsoon_cloud_drop_pct": 40, "pv_oversize_ratio": 1.12}, "bess_hardware_spec": {"recommended_catalog_key": "climate_flex_ip65", "thermal_management": "passive_conduction_desiccant_breather", "enclosure_ip": "IP65_CONFORMAL_BMS", "cold_lockout_heater": false, "hardware_bom_adder_inr": 4500}, "ui_badge": {"color": "#0D9488", "tag": "Humidity-Proof Peak Shifter"}}, "guwahati": {"zone_id": "Z09_NORTHEAST_HUMID", "climate_zone_key": "northeast_humid", "era5_anchor_city": "guwahati", "label": "North-East Extreme Rainfall", "nbc_parent": "Warm-Humid", "representative_cities": ["Guwahati", "Shillong", "Dibrugarh", "Itanagar", "Aizawl"], "thermal_profile": {"summer_peak_c": 35.0, "winter_min_c": 9.0, "ambient_derating_pct": 3.0, "arrhenius_aging_factor": 1.04, "dust_ingress_risk": "low"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 3.6, "monsoon_cloud_drop_pct": 55, "pv_oversize_ratio": 1.28}, "bess_hardware_spec": {"recommended_catalog_key": "climate_flex_ip65", "thermal_management": "sealed_passive_anti_moisture", "enclosure_ip": "IP66", "cold_lockout_heater": false, "hardware_bom_adder_inr": 4800}, "ui_badge": {"color": "#2563EB", "tag": "1.28x Cloud-Compensated IP66"}}, "dehradun": {"zone_id": "Z10_SUB_HIMALAYAN_COLD", "climate_zone_key": "sub_himalayan_cold", "era5_anchor_city": "dehradun", "label": "Sub-Himalayan Cold Foothills", "nbc_parent": "Cold", "representative_cities": ["Dehradun", "Shimla", "Dharamshala", "Nainital", "Srinagar"], "thermal_profile": {"summer_peak_c": 36.0, "winter_min_c": 1.0, "ambient_derating_pct": 5.0, "arrhenius_aging_factor": 1.05, "dust_ingress_risk": "low"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 4.3, "monsoon_cloud_drop_pct": 32, "pv_oversize_ratio": 1.08}, "bess_hardware_spec": {"recommended_catalog_key": "climate_flex_naion", "thermal_management": "pcm_insulated_preheat_cold_charge_lockout", "enclosure_ip": "IP65_THERMAL_JACKET", "cold_lockout_heater": true, "hardware_bom_adder_inr": 5500}, "ui_badge": {"color": "#4F46E5", "tag": "Cold Charge Lockout + PCM"}}, "leh": {"zone_id": "Z11_COLD_DESERT", "climate_zone_key": "cold_desert", "era5_anchor_city": "leh", "label": "Trans-Himalayan Extreme Cold", "nbc_parent": "Cold", "representative_cities": ["Leh", "Kargil", "Keylong", "Tawang"], "thermal_profile": {"summer_peak_c": 26.0, "winter_min_c": -22.0, "ambient_derating_pct": 12.0, "arrhenius_aging_factor": 1.1, "dust_ingress_risk": "medium"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 5.6, "monsoon_cloud_drop_pct": 10, "pv_oversize_ratio": 1.0}, "bess_hardware_spec": {"recommended_catalog_key": "climate_flex_naion", "thermal_management": "aerogel_insulated_no_li_plating_minus20c", "enclosure_ip": "IP65_COLD_RATED", "cold_lockout_heater": false, "hardware_bom_adder_inr": 3500}, "ui_badge": {"color": "#7C3AED", "tag": "Sodium-Ion (-20°C Safe)"}}};
+const STATES_BY_CITY = {"jaipur": {"state_name": "Rajasthan", "regulator": "RERC", "discoms": ["JVVNL (Jaipur)", "AVVNL", "JdVVNL (Jodhpur)"], "special_category_cfa": false, "state_subsidy": {"active": true, "flat_inr": 17000, "min_kw": 1, "max_cap_inr": 17000, "notes": "Mukhyamantri Nishulk Bijli Yojana flat top-up (verify active portal window)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 1000, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 3.4, "avg_domestic_tariff_inr_kwh": 7.5}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["VNM & GNM active under RERC amendment; 1 MW cap", "Deemed feasible up to 10 kW; highest solar yield in India"]}, "delhi": {"state_name": "Delhi", "regulator": "DERC", "discoms": ["BSES Rajdhani (BRPL)", "BSES Yamuna (BYPL)", "Tata Power-DDL"], "special_category_cfa": false, "state_subsidy": {"active": true, "per_kw_inr": 26000, "max_kw": 3, "max_cap_inr": 78000, "notes": "Up to ₹26,000/kW up to 3 kW under Delhi Solar Policy (verify live portal route)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 500, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 3.0, "avg_domestic_tariff_inr_kwh": 8.0}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["DERC July 2026 2nd Amendment: 2-stage digital workflow", "Zero feasibility fee & online click-box Connection Agreement up to 10 kW"]}, "patna": {"state_name": "Bihar", "regulator": "BERC", "discoms": ["SBPDCL (Patna)", "NBPDCL"], "special_category_cfa": false, "state_subsidy": {"active": true, "per_kw_inr": 10000, "max_kw": 2, "max_cap_inr": 20000, "notes": "Aug 2026 Bihar Cabinet top-up: ₹10,000/kW up to ₹20,000 (combined ₹98,000 at 3 kW)"}, "metering": {"regime": "net_metering_1to1", "draft_status": "BERC_2nd_Amendment_Draft_Oct_2026", "supports_vnm_gnm": false, "domestic_cap_kw": 500, "cap_bound_by_sanctioned_load": true, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "dt_hosting_cap_pct": 80, "surplus_export_rate_inr_kwh": 1.36, "avg_domestic_tariff_inr_kwh": 7.4}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Aug 2026 state top-up adds up to ₹20,000 over central CFA", "Oct 2026 Draft sets year-end surplus at 50% FiT (~₹1.36/kWh) — size tightly to household load"]}, "bhopal": {"state_name": "Madhya Pradesh", "regulator": "MPERC", "discoms": ["MPMKVVCL (Bhopal)", "MPPKVVCL (Indore)", "MPPoKVVCL (Jabalpur)"], "special_category_cfa": false, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Central PM Surya Ghar CFA (₹78k max)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 500, "cap_bound_by_sanctioned_load": true, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 2.65, "avg_domestic_tariff_inr_kwh": 7.1}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Deemed feasible up to 10 kW under PM Surya Ghar", "Group Net Metering allowed for domestic multi-connection premises"]}, "mumbai": {"state_name": "Maharashtra", "regulator": "MERC", "discoms": ["MSEDCL", "Tata Power Mumbai", "Adani Electricity", "BEST"], "special_category_cfa": false, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Central CFA (₹78k); SMART low-consumption scheme separate"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 500, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 3.5, "avg_domestic_tariff_inr_kwh": 9.2}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["High upper-slab domestic tariffs (~₹9–11/kWh) give rapid solar payback", "Net metering up to 500 kW residential / 5 MW C&I"]}, "pune": {"state_name": "Maharashtra", "regulator": "MERC", "discoms": ["MSEDCL", "Tata Power Mumbai", "Adani Electricity", "BEST"], "special_category_cfa": false, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Central CFA (₹78k); SMART low-consumption scheme separate"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 500, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 3.5, "avg_domestic_tariff_inr_kwh": 9.2}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["High upper-slab domestic tariffs (~₹9–11/kWh) give rapid solar payback", "Net metering up to 500 kW residential / 5 MW C&I"]}, "chennai": {"state_name": "Tamil Nadu", "regulator": "TNERC", "discoms": ["TANGEDCO (TNPDCL)"], "special_category_cfa": false, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Central PM Surya Ghar CFA (₹78k max)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": false, "domestic_cap_kw": 500, "cap_bound_by_sanctioned_load": true, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 2.75, "avg_domestic_tariff_inr_kwh": 7.8}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Technical feasibility waived up to 10 kW", "Bi-monthly slab billing rewards self-consumption & right-sized PV"]}, "kochi": {"state_name": "Kerala", "regulator": "KSERC", "discoms": ["KSEB Ltd"], "special_category_cfa": false, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Central PM Surya Ghar CFA only"}, "metering": {"regime": "net_billing_hybrid_incentivized", "supports_vnm_gnm": true, "domestic_cap_kw": 20, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 3.08, "avg_domestic_tariff_inr_kwh": 7.2}, "storage_policy": {"mandate_active": true, "mandate_threshold_kw": 10, "upcoming_threshold_kw_apr2027": 5, "peak_storage_fit_inr_kwh": 7.0}, "paperwork_highlights": ["Storage-backed evening export creates India's strongest residential BESS ROI", "Hybrid storage rules tighten on larger domestic systems (>5–10 kW)"]}, "guwahati": {"state_name": "Assam", "regulator": "AERC", "discoms": ["APDCL (Guwahati / Statewide)"], "special_category_cfa": true, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Eligible for ₹85,800 special-category central CFA (North-East +10% slab)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 500, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 2.5, "avg_domestic_tariff_inr_kwh": 7.4}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Special-category central subsidy up to ₹85,800 at 3 kW", "High monsoon cloud drop & outage hours favor hybrid backup + IP66 enclosure"]}, "dehradun": {"state_name": "Uttarakhand", "regulator": "UERC", "discoms": ["UPCL (Dehradun / Statewide)"], "special_category_cfa": true, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Eligible for ₹85,800 special-category central CFA (old UREDA top-up ended Mar 2025)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 1000, "cap_bound_by_sanctioned_load": false, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 2.0, "avg_domestic_tariff_inr_kwh": 6.4}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Special-category central subsidy up to ₹85,800 at 3 kW", "Domestic capacity allowed irrespective of sanctioned load (up to 1 MW)"]}, "leh": {"state_name": "Ladakh", "regulator": "JERC (J&K and Ladakh)", "discoms": ["LPDD (Ladakh Power Development Dept)"], "special_category_cfa": true, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Eligible for ₹85,800 special-category central CFA"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": false, "domestic_cap_kw": 500, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 2.4, "avg_domestic_tariff_inr_kwh": 5.5}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Sub-zero winters block standard Li-ion charging; Na-ion prevents lithium plating"]}};
+const CENTRAL_RULES = {"pm_surya_ghar": {"scheme_closing_date": "2027-03-31", "dcr_panels_mandatory": true, "hybrid_battery_cfa_eligible": true, "standard_slabs_inr": {"per_kw_upto_2kw": 30000, "third_kw": 18000, "max_cap": 78000}, "special_category_slabs_inr": {"per_kw_upto_2kw": 33000, "third_kw": 19800, "max_cap": 85800}, "rwa_common_per_kw": 18000}, "mop_nov_2026_draft_toggle": {"draft_date": "2026-11-23", "comments_deadline": "2026-12-23", "general_commencement": "2027-04-01", "default_storage_mandate_above_kw": 10, "storage_min_daily_generation_pct": 20, "storage_mandate_effective_date": "2028-04-01", "tod_above_10kw_date": "2028-04-01", "tod_residential_date": "2029-04-01", "simulated_tod_solar_discount_pct": 20, "simulated_tod_evening_peak_surcharge_pct": 20, "allow_non_rooftop_premises_solar": true}};
+
 const RES_ARCHETYPES = [
   ["home_a", "Average Home — MIG (2–5 kWp, 1–2 ACs)"],
   ["home_b", "Affluent / Villa — HIG (6–15 kWp, Central HVAC)"]
@@ -753,7 +689,10 @@ const IND_ARCHETYPES = [
   ["ci_2shift", "Manufacturing — 2-Shift (06:00–22:00)"],
   ["ci_continuous", "Continuous 3-Shift Industrial Process (24×7)"]
 ];
-const CITY_DG = { jaipur: 26.0, leh: 32.0, kochi: 27.0, pune: 26.5, delhi: 26.5, guwahati: 27.5, chennai: 26.5 };
+const CITY_DG = {
+  jaipur: 26.0, delhi: 26.5, patna: 27.0, bhopal: 26.5, mumbai: 26.5,
+  pune: 26.5, chennai: 26.5, kochi: 27.0, guwahati: 27.5, dehradun: 27.5, leh: 32.0
+};
 
 const API_BASE = window.location.hostname.endsWith("github.io") ? "https://geo-smart-bess.onrender.com" : "";
 async function apiFetch(path, opts = {}, retries = 8) {
@@ -777,15 +716,16 @@ async function apiFetch(path, opts = {}, retries = 8) {
 
 let LAST_DATA = null;
 let CHART_MODE = "savings";
-
 let PRESET_CACHE = null;
 let LIVE_API_READY = false;
 let TOUR_IDX = -1;
+
 const TOUR_STEPS = [
   { preset: "jaipur_home", target: "outputArea", text: "Jaipur Home (Thar Desert) at 33% subsidy ask: Tropic-Max LFP achieves EMI-neutrality while the Policy Fork proves Net Billing vs 1:1 Net Metering." },
-  { temp: 45, target: "heatStressPanel", text: "Slide 4 Heat-Stress Check at 45°C: Generic NMC hits severe thermal throttling while Tropic-Max LFP maintains >92% rated output." },
+  { preset: "patna_home", target: "outputArea", text: "Patna Home (Lower Gangetic Humid): Real 2023–2025 ERA5 heat + fog profile paired with BERC 2026 rules and ₹98k combined central + Bihar cabinet solar subsidy." },
+  { temp: 45, target: "heatStressPanel", text: "Slide 4 Heat-Stress Check at 45°C: Generic NMC hits severe thermal throttling (73%) while Tropic-Max LFP maintains 100% rated evening output." },
   { preset: "leh_home", temp: -10, target: "outputArea", text: "Leh Cold Desert (−10°C winter): Li-ion packs hit 0°C charge lockout while Climate-Flex Na-Ion charges safely down to −20°C." },
-  { preset: "bpcl_outlet", target: "outputArea", text: "BPCL Solarised Retail Outlet + EV Charging Hub: C&I ToD + monthly kVA demand shaving + diesel displacement deliver immediate commercial payback." }
+  { preset: "bpcl_outlet", target: "outputArea", text: "BPCL Solarised Retail Outlet + EV Charging Hub: C&I ToD + monthly kVA demand shaving + diesel displacement + optional VGF subsidy deliver rapid payback." }
 ];
 
 function startTour() {
@@ -850,13 +790,11 @@ function renderHeatStress(tVal) {
   }).join("");
 }
 
-
-
 function exportCSV() {
   if (!LAST_DATA || LAST_DATA.error) { alert("Run a recommendation first to export CSV."); return; }
   const d = LAST_DATA, b = d.best_recommendation;
   const rows = [
-    ["Geo-Smart BESS Report (Team Strategos - Illustrative L0 Twin)"],
+    ["Geo-Smart BESS Report (Team Strategos - 11-Zone Illustrative L0 Twin)"],
     ["City", d.site.city, "Region", d.site.region_label, "DISCOM", d.site.discom, "Sector", d.site.sector],
     ["Recommended PV", `${b.pv_kwp} kWp ${b.panel_label}`, "Recommended BESS", `${b.batt_kwh} kWh ${b.battery_label}`],
     ["Net CAPEX (INR)", b.est_capex_inr, "Annual Saving P50 (INR)", b.annual_saving_p50_inr, "11-Yr NPV (INR)", b.npv_11yr_inr, "IRR (%)", b.irr_pct ?? "N/A"],
@@ -875,13 +813,14 @@ function exportCSV() {
   URL.revokeObjectURL(url);
 }
 
-
 const fmtINR = v => "₹" + Math.round(v).toLocaleString("en-IN");
 
 function syncBillHint() {
   const kwh = Number(document.getElementById("monthly_kwh").value) || 0;
   const sec = document.getElementById("sector").value;
-  const rate = sec === "industry" ? 9.5 : 7.5;
+  const c = document.getElementById("city").value;
+  const st = STATES_BY_CITY[c];
+  const rate = sec === "industry" ? 9.5 : (st ? st.metering.avg_domestic_tariff_inr_kwh : 7.5);
   document.getElementById("billHint").textContent = `≈ ${fmtINR(kwh * rate)}/mo typical bill`;
 }
 function syncRoofHint() {
@@ -893,6 +832,8 @@ function selectCity(c) {
   document.getElementById("city").value = c;
   document.querySelectorAll(".rbtn").forEach(b => b.classList.toggle("active", b.dataset.city === c));
   if (CITY_DG[c]) document.getElementById("dg_cost_inr_kwh").value = CITY_DG[c];
+  syncBillHint();
+  if (LIVE_API_READY) runRecommend(false);
 }
 
 function setSector(sec, keepValues = false) {
@@ -929,6 +870,8 @@ function setSector(sec, keepValues = false) {
 }
 
 function applyPreset(key, doScroll = true) {
+  const prevLive = LIVE_API_READY;
+  LIVE_API_READY = false; // prevent double-fire inside selectCity
   if (key === "jaipur_home") {
     selectCity("jaipur"); setSector("residential");
     document.getElementById("archetype").value = "home_a";
@@ -939,6 +882,27 @@ function applyPreset(key, doScroll = true) {
     document.getElementById("policy_regime").value = "net_billing";
     document.getElementById("subsidy_pct").value = "0.33";
     document.getElementById("dispatch_start_hr").value = "17";
+  } else if (key === "patna_home") {
+    selectCity("patna"); setSector("residential");
+    document.getElementById("archetype").value = "home_a";
+    document.getElementById("monthly_kwh").value = 540;
+    document.getElementById("contract_kva").value = 5;
+    document.getElementById("roof_area_m2").value = 55;
+    document.getElementById("budget_inr").value = 260000;
+    document.getElementById("min_backup_hrs").value = 3.0;
+    document.getElementById("policy_regime").value = "net_billing";
+    document.getElementById("subsidy_pct").value = "0.33";
+    document.getElementById("dispatch_start_hr").value = "18";
+  } else if (key === "dehradun_home") {
+    selectCity("dehradun"); setSector("residential");
+    document.getElementById("archetype").value = "home_a";
+    document.getElementById("monthly_kwh").value = 450;
+    document.getElementById("contract_kva").value = 5;
+    document.getElementById("roof_area_m2").value = 55;
+    document.getElementById("budget_inr").value = 260000;
+    document.getElementById("min_backup_hrs").value = 3.0;
+    document.getElementById("policy_regime").value = "net_billing";
+    document.getElementById("subsidy_pct").value = "0.33";
   } else if (key === "leh_home") {
     selectCity("leh"); setSector("residential");
     document.getElementById("archetype").value = "home_a";
@@ -968,6 +932,7 @@ function applyPreset(key, doScroll = true) {
     document.getElementById("budget_inr").value = 3800000;
     document.getElementById("min_backup_hrs").value = 2.0;
     document.getElementById("critical_load_pct").value = 60;
+    document.getElementById("ind_subsidy_pct").value = "0";
     document.getElementById("battery_filter").value = "auto";
   } else if (key === "pune_cold") {
     selectCity("pune"); setSector("industry");
@@ -978,6 +943,7 @@ function applyPreset(key, doScroll = true) {
     document.getElementById("budget_inr").value = 5500000;
     document.getElementById("min_backup_hrs").value = 2.5;
     document.getElementById("critical_load_pct").value = 70;
+    document.getElementById("ind_subsidy_pct").value = "0";
     document.getElementById("battery_filter").value = "auto";
   } else if (key === "chennai_factory") {
     selectCity("chennai"); setSector("industry");
@@ -988,8 +954,10 @@ function applyPreset(key, doScroll = true) {
     document.getElementById("budget_inr").value = 7000000;
     document.getElementById("min_backup_hrs").value = 2.0;
     document.getElementById("critical_load_pct").value = 55;
+    document.getElementById("ind_subsidy_pct").value = "0";
     document.getElementById("battery_filter").value = "auto";
   }
+  LIVE_API_READY = prevLive;
   syncBillHint(); syncRoofHint();
   if (!LIVE_API_READY && PRESET_CACHE && PRESET_CACHE.presets && PRESET_CACHE.presets[key]) {
     renderResult(PRESET_CACHE.presets[key]);
@@ -999,6 +967,48 @@ function applyPreset(key, doScroll = true) {
     return;
   }
   runRecommend(doScroll);
+}
+
+function buildStateDiscomCard(cityKey, pvKwp, sector) {
+  const st = STATES_BY_CITY[cityKey];
+  const z = ZONES_BY_CITY[cityKey];
+  if (!st || !z) return "";
+
+  const slabs = st.special_category_cfa
+    ? CENTRAL_RULES.pm_surya_ghar.special_category_slabs_inr
+    : CENTRAL_RULES.pm_surya_ghar.standard_slabs_inr;
+  let centralCfa = 0;
+  if (sector === "residential") {
+    if (pvKwp <= 2) centralCfa = pvKwp * slabs.per_kw_upto_2kw;
+    else if (pvKwp < 3) centralCfa = 2 * slabs.per_kw_upto_2kw + (pvKwp - 2) * slabs.third_kw;
+    else centralCfa = slabs.max_cap;
+  }
+  let stateTopUp = 0;
+  if (sector === "residential" && st.state_subsidy.active) {
+    stateTopUp = st.state_subsidy.flat_inr
+      ? st.state_subsidy.flat_inr
+      : Math.min(pvKwp, st.state_subsidy.max_kw) * st.state_subsidy.per_kw_inr;
+  }
+
+  const subText = sector === "residential"
+    ? `PM Surya Ghar CFA: <b>${fmtINR(centralCfa)}</b>${stateTopUp > 0 ? ` + ${st.state_name} State Top-Up: <b>${fmtINR(stateTopUp)}</b> (Total PV Subsidy: <b>${fmtINR(centralCfa + stateTopUp)}</b>)` : ''} · Closes ${CENTRAL_RULES.pm_surya_ghar.scheme_closing_date}`
+    : `C&I Regulatory Scope (${st.regulator}): Net metering / ToD + kVA demand-charge regime · MoP Nov 2026 Draft proposes ≥20% storage above 10 kW from Apr 2028`;
+
+  return `
+    <div class="discom-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+        <b>🏛️ ${st.state_name} DISCOM &amp; Solar Law Check (${st.regulator} · ${st.discoms.join(" / ")})</b>
+        <span class="pill" style="background:${z.ui_badge.color}22;color:${z.ui_badge.color};border:1px solid ${z.ui_badge.color}">${z.ui_badge.tag}</span>
+      </div>
+      <div style="margin-top:4px">${subText}</div>
+      <div style="margin-top:4px;font-size:0.78rem;color:var(--navy-2)">
+        <b>Surplus Export:</b> ₹${st.metering.surplus_export_rate_inr_kwh.toFixed(2)}/kWh &nbsp;|&nbsp;
+        <b>1Φ Cap:</b> ${st.metering.single_phase_cap_kw} kW &nbsp;|&nbsp;
+        <b>Feasibility Waived:</b> ≤${st.metering.feasibility_waived_upto_kw} kW &nbsp;|&nbsp;
+        <b>VNM/GNM:</b> ${st.metering.supports_vnm_gnm ? "Active ✓" : "No"}
+      </div>
+      <ul>${st.paperwork_highlights.map(h => `<li>${h}</li>`).join("")}</ul>
+    </div>`;
 }
 
 function renderSVGChart(monthly) {
@@ -1079,6 +1089,7 @@ function renderResult(d) {
   }
   const b = d.best_recommendation;
   const lifeBadge = b.est_batt_life_yr >= 10 ? "b-green" : (b.est_batt_life_yr >= 7 ? "b-amber" : "b-red");
+  const activeCityKey = document.getElementById("city").value;
 
   const altRows = d.top_3_alternatives.map((a, idx) => `
     <tr>
@@ -1098,6 +1109,7 @@ function renderResult(d) {
       <div class="foot">P10–P90: ${fmtINR(s.saving_p10_inr)} – ${fmtINR(s.saving_p90_inr)}</div>
       <div class="foot" style="margin-top:4px">PV: <b>${s.pv_kwh.toLocaleString()} kWh</b> · Eve Shift: <b>${s.evening_shifted_kwh.toLocaleString()} kWh</b></div>
     </div>`).join("");
+
   const sve = d.surrogate_vs_exact;
   const twinPill = sve ? `<span class="pill b-green" title="LightGBM P50 ${fmtINR(sve.surrogate_p50_inr)} vs Exact 3-Yr ERA5 Twin ${fmtINR(sve.exact_twin_p50_inr)}">Exact 3-Yr Twin Δ ${sve.delta_pct}%</span>` : "";
 
@@ -1115,6 +1127,8 @@ function renderResult(d) {
       <b>${pvo.battery_justified ? '✓ Battery Value Check (vs. PV-Only):' : '⚠️ Kill Criterion — PV-Only Wins:'}</b> ${pvo.verdict_msg}
       <div class="foot" style="margin-top:4px;color:inherit">PV-Only (${b.pv_kwp} kWp): CAPEX <b>${fmtINR(pvo.pv_only_capex_inr)}</b> · Saving <b>${fmtINR(pvo.pv_only_annual_saving_p50_inr)}/yr</b> (${pvo.pv_only_simple_payback_yr ?? '—'} yr) &nbsp;|&nbsp; Exact 3-Yr PV+BESS Saving: <b>${sve ? fmtINR(sve.exact_twin_p50_inr) : fmtINR(b.annual_saving_p50_inr)}/yr</b></div>
     </div>` : "";
+
+  const discomCard = buildStateDiscomCard(activeCityKey, b.pv_kwp, d.site.sector);
 
   const lad = d.support_ladder;
   const ladderSection = lad ? `
@@ -1180,6 +1194,7 @@ function renderResult(d) {
 
     <div class="why-box"><b>Climate &amp; Tariff Fit:</b> ${d.why_it_won}</div>
     ${pvOnlyBox}
+    ${discomCard}
     ${kpiNote}
 
     <div class="kpis">
@@ -1191,8 +1206,6 @@ function renderResult(d) {
       <div class="kpi"><div class="lbl">Valuation Basis</div><div class="val" style="font-size:1.0rem">System (PV + BESS)</div><div class="sub">Slide 5 isolates battery-only arbitrage</div></div>
     </div>
 
-    
-
     ${ladderSection}
     ${forkSection}
 
@@ -1203,7 +1216,7 @@ function renderResult(d) {
 
     <div style="margin-top:16px">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-        <h2 style="margin:0">12-Month Performance &amp; Uncertainty Band</h2>
+        <h2 style="margin:0;border:none;padding:0">12-Month Performance &amp; Uncertainty Band</h2>
         <div class="tabs">
           <button class="tab active" data-mode="savings" onclick="switchChart('savings')">Monthly Savings (P10–P90)</button>
           <button class="tab" data-mode="energy" onclick="switchChart('energy')">Solar PV vs Evening Shift</button>
@@ -1237,9 +1250,13 @@ function renderResult(d) {
 
 async function runRecommend(scrollOnMobile = false) {
   const btn = document.getElementById("runBtn");
-  btn.disabled = true; btn.textContent = "Scoring Pan-India Twin...";
+  btn.disabled = true; btn.textContent = "Scoring Pan-India 11-Zone Twin...";
   const sec = document.getElementById("sector").value;
   const hasEv = document.getElementById("has_ev").checked;
+  const activeSubsidy = sec === "residential"
+    ? Number(document.getElementById("subsidy_pct").value)
+    : Number(document.getElementById("ind_subsidy_pct").value);
+
   const payload = {
     city: document.getElementById("city").value,
     sector: sec,
@@ -1256,7 +1273,7 @@ async function runRecommend(scrollOnMobile = false) {
     dispatch_start_hr: Number(document.getElementById("dispatch_start_hr").value),
     include_dispatch_pay: document.getElementById("include_dispatch_pay").checked,
     include_backup_credit: document.getElementById("include_backup_credit").checked,
-    subsidy_pct: sec === "residential" ? Number(document.getElementById("subsidy_pct").value) : 0.0,
+    subsidy_pct: activeSubsidy,
     objective: document.getElementById("objective").value,
     battery_filter: sec === "industry" ? document.getElementById("battery_filter").value : "auto",
     dg_cost_inr_kwh: sec === "industry" ? Number(document.getElementById("dg_cost_inr_kwh").value) : null
@@ -1277,39 +1294,19 @@ async function runRecommend(scrollOnMobile = false) {
   }
 }
 
-async function loadMetrics() {
-  try {
-    const r = await apiFetch("/metrics");
-    const m = await r.json();
-    const res = m.sectors.residential;
-    const ind = m.sectors.industry;
-    const rm = res.metrics.annual_saving_inr;
-    const im = ind.metrics.annual_saving_inr;
-    document.getElementById("modelBadge").textContent =
-      `Pan-India (${m.cities.length} Zones) · Home R²=${rm.r2_p50} · C&I R²=${im.r2_p50} · ${res.score_24_designs_ms}\u00A0ms`;
-    document.getElementById("metricsContent").innerHTML = `
-      <div class="kpis">
-        <div class="kpi"><div class="lbl">Residential CQR (7 Zones)</div><div class="val" style="color:var(--green)">R² = ${rm.r2_p50}</div><div class="sub">MAE ${fmtINR(rm.mae_p50_inr)}/yr · 78–83% CQR cov ${(rm.cqr_p10_p90_coverage*100).toFixed(1)}% · ${res.score_24_designs_ms} ms</div></div>
-        <div class="kpi"><div class="lbl">Industry / C&amp;I CQR (7 Zones)</div><div class="val" style="color:var(--accent)">R² = ${im.r2_p50}</div><div class="sub">MAE ${fmtINR(im.mae_p50_inr)}/yr · 78–83% CQR cov ${(im.cqr_p10_p90_coverage*100).toFixed(1)}% · ${ind.score_24_designs_ms} ms</div></div>
-        <div class="kpi"><div class="lbl">Climatic Coverage</div><div class="val" style="font-size:1.05rem">${m.cities.length} Indian Regions</div><div class="sub">Real 2023–2025 ERA5 hourly data · ${m.version}</div></div>
-      </div>`;
-  } catch (e) {
-    document.getElementById("modelBadge").textContent = "API unavailable";
-  }
-}
-
 function renderMetricsObj(m, suffix = "") {
+  const nZones = m.cities.length;
   const res = m.sectors.residential;
   const ind = m.sectors.industry;
   const rm = res.metrics.annual_saving_inr;
   const im = ind.metrics.annual_saving_inr;
   document.getElementById("modelBadge").textContent =
-    `Pan-India (${m.cities.length} Zones) · Home R²=${rm.r2_p50} · C&I R²=${im.r2_p50} · ${res.score_24_designs_ms}\u00A0ms${suffix}`;
+    `Pan-India (${nZones} Zones) · Home R²=${rm.r2_p50} · C&I R²=${im.r2_p50} · ${res.score_24_designs_ms}\u00A0ms${suffix}`;
   document.getElementById("metricsContent").innerHTML = `
     <div class="kpis">
-      <div class="kpi"><div class="lbl">Residential CQR (7 Zones)</div><div class="val" style="color:var(--green)">R² = ${rm.r2_p50}</div><div class="sub">Twin fidelity · MAE ${fmtINR(rm.mae_p50_inr)}/yr · P10–P90 ${(rm.cqr_p10_p90_coverage*100).toFixed(1)}%</div></div>
-      <div class="kpi"><div class="lbl">Industry / C&amp;I CQR (7 Zones)</div><div class="val" style="color:var(--accent)">R² = ${im.r2_p50}</div><div class="sub">Twin fidelity · MAE ${fmtINR(im.mae_p50_inr)}/yr · P10–P90 ${(im.cqr_p10_p90_coverage*100).toFixed(1)}%</div></div>
-      <div class="kpi"><div class="lbl">Climatic Coverage</div><div class="val" style="font-size:1.05rem">${m.cities.length} Indian Regions</div><div class="sub">Real 2023–2025 ERA5 · ${m.version} · Gate G1 pending</div></div>
+      <div class="kpi"><div class="lbl">Residential CQR (${nZones} Zones)</div><div class="val" style="color:var(--green)">R² = ${rm.r2_p50}</div><div class="sub">Twin fidelity · MAE ${fmtINR(rm.mae_p50_inr)}/yr · P10–P90 ${(rm.cqr_p10_p90_coverage*100).toFixed(1)}%</div></div>
+      <div class="kpi"><div class="lbl">Industry / C&amp;I CQR (${nZones} Zones)</div><div class="val" style="color:var(--accent)">R² = ${im.r2_p50}</div><div class="sub">Twin fidelity · MAE ${fmtINR(im.mae_p50_inr)}/yr · P10–P90 ${(im.cqr_p10_p90_coverage*100).toFixed(1)}%</div></div>
+      <div class="kpi"><div class="lbl">Climatic Coverage</div><div class="val" style="font-size:1.05rem">${nZones} Indian Regions</div><div class="sub">Real 2023–2025 ERA5 · ${m.version} · Gate G1 pending</div></div>
     </div>`;
 }
 
@@ -1317,10 +1314,9 @@ async function bootApp() {
   setSector("residential", false);
   renderHeatStress(45);
   const urlPreset = new URLSearchParams(window.location.search).get("preset");
-  const initialPreset = (urlPreset && ["jaipur_home","leh_home","kochi_home","bpcl_outlet","pune_cold","chennai_factory"].includes(urlPreset))
-    ? urlPreset : "jaipur_home";
+  const validPresets = ["jaipur_home", "patna_home", "dehradun_home", "leh_home", "kochi_home", "bpcl_outlet", "pune_cold", "chennai_factory"];
+  const initialPreset = (urlPreset && validPresets.includes(urlPreset)) ? urlPreset : "jaipur_home";
 
-  // Step 1: Instant 0ms render from verified ERA5 preset cache (prevents Render free-tier cold-start spinner)
   try {
     const cr = await fetch("./assets/preset_cache.json");
     if (cr.ok) {
@@ -1330,9 +1326,8 @@ async function bootApp() {
     }
   } catch (_) {}
 
-  // Step 2: Wake live Render FastAPI in background without blocking the user
   try {
-    const r = await (typeof apiFetch === "function" ? apiFetch("/metrics", {}, 6) : apiFetch("/metrics"));
+    const r = await apiFetch("/metrics", {}, 6);
     if (r && r.ok) {
       const m = await r.json();
       LIVE_API_READY = true;

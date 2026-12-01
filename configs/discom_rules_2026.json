@@ -1,0 +1,620 @@
+{
+  "schema_version": "2026.12-optionB",
+  "central_baseline": {
+    "pm_surya_ghar": {
+      "scheme_closing_date": "2027-03-31",
+      "dcr_panels_mandatory": true,
+      "hybrid_battery_cfa_eligible": true,
+      "standard_slabs_inr": {
+        "per_kw_upto_2kw": 30000,
+        "third_kw": 18000,
+        "max_cap": 78000
+      },
+      "special_category_slabs_inr": {
+        "per_kw_upto_2kw": 33000,
+        "third_kw": 19800,
+        "max_cap": 85800
+      },
+      "rwa_common_per_kw": 18000
+    },
+    "mop_nov_2026_draft_toggle": {
+      "draft_date": "2026-11-23",
+      "comments_deadline": "2026-12-23",
+      "general_commencement": "2027-04-01",
+      "default_storage_mandate_above_kw": 10,
+      "storage_min_daily_generation_pct": 20,
+      "storage_mandate_effective_date": "2028-04-01",
+      "tod_above_10kw_date": "2028-04-01",
+      "tod_residential_date": "2029-04-01",
+      "simulated_tod_solar_discount_pct": 20,
+      "simulated_tod_evening_peak_surcharge_pct": 20,
+      "allow_non_rooftop_premises_solar": true
+    }
+  },
+  "states": {
+    "RJ": {
+      "state_name": "Rajasthan",
+      "regulator": "RERC",
+      "discoms": [
+        "JVVNL (Jaipur)",
+        "AVVNL",
+        "JdVVNL (Jodhpur)"
+      ],
+      "special_category_cfa": false,
+      "state_subsidy": {
+        "active": true,
+        "flat_inr": 17000,
+        "min_kw": 1,
+        "max_cap_inr": 17000,
+        "notes": "Mukhyamantri Nishulk Bijli Yojana flat top-up (verify active portal window)"
+      },
+      "metering": {
+        "regime": "net_metering_1to1",
+        "supports_vnm_gnm": true,
+        "domestic_cap_kw": 1000,
+        "single_phase_cap_kw": 5,
+        "feasibility_waived_upto_kw": 10,
+        "surplus_export_rate_inr_kwh": 3.4,
+        "avg_domestic_tariff_inr_kwh": 7.5
+      },
+      "storage_policy": {
+        "mandate_active": false,
+        "mandate_threshold_kw": null,
+        "peak_storage_fit_inr_kwh": null
+      },
+      "paperwork_highlights": [
+        "VNM & GNM active under RERC amendment; 1 MW cap",
+        "Deemed feasible up to 10 kW; highest solar yield in India"
+      ]
+    },
+    "DL": {
+      "state_name": "Delhi",
+      "regulator": "DERC",
+      "discoms": [
+        "BSES Rajdhani (BRPL)",
+        "BSES Yamuna (BYPL)",
+        "Tata Power-DDL"
+      ],
+      "special_category_cfa": false,
+      "state_subsidy": {
+        "active": true,
+        "per_kw_inr": 26000,
+        "max_kw": 3,
+        "max_cap_inr": 78000,
+        "notes": "Up to ₹26,000/kW up to 3 kW under Delhi Solar Policy (verify live portal route)"
+      },
+      "metering": {
+        "regime": "net_metering_1to1",
+        "supports_vnm_gnm": true,
+        "domestic_cap_kw": 500,
+        "single_phase_cap_kw": 5,
+        "feasibility_waived_upto_kw": 10,
+        "surplus_export_rate_inr_kwh": 3.0,
+        "avg_domestic_tariff_inr_kwh": 8.0
+      },
+      "storage_policy": {
+        "mandate_active": false,
+        "mandate_threshold_kw": null,
+        "peak_storage_fit_inr_kwh": null
+      },
+      "paperwork_highlights": [
+        "DERC July 2026 2nd Amendment: 2-stage digital workflow",
+        "Zero feasibility fee & online click-box Connection Agreement up to 10 kW"
+      ]
+    },
+    "BR": {
+      "state_name": "Bihar",
+      "regulator": "BERC",
+      "discoms": [
+        "SBPDCL (Patna)",
+        "NBPDCL"
+      ],
+      "special_category_cfa": false,
+      "state_subsidy": {
+        "active": true,
+        "per_kw_inr": 10000,
+        "max_kw": 2,
+        "max_cap_inr": 20000,
+        "notes": "Aug 2026 Bihar Cabinet top-up: ₹10,000/kW up to ₹20,000 (combined ₹98,000 at 3 kW)"
+      },
+      "metering": {
+        "regime": "net_metering_1to1",
+        "draft_status": "BERC_2nd_Amendment_Draft_Oct_2026",
+        "supports_vnm_gnm": false,
+        "domestic_cap_kw": 500,
+        "cap_bound_by_sanctioned_load": true,
+        "single_phase_cap_kw": 5,
+        "feasibility_waived_upto_kw": 10,
+        "dt_hosting_cap_pct": 80,
+        "surplus_export_rate_inr_kwh": 1.36,
+        "avg_domestic_tariff_inr_kwh": 7.4
+      },
+      "storage_policy": {
+        "mandate_active": false,
+        "mandate_threshold_kw": null,
+        "peak_storage_fit_inr_kwh": null
+      },
+      "paperwork_highlights": [
+        "Aug 2026 state top-up adds up to ₹20,000 over central CFA",
+        "Oct 2026 Draft sets year-end surplus at 50% FiT (~₹1.36/kWh) — size tightly to household load"
+      ]
+    },
+    "MP": {
+      "state_name": "Madhya Pradesh",
+      "regulator": "MPERC",
+      "discoms": [
+        "MPMKVVCL (Bhopal)",
+        "MPPKVVCL (Indore)",
+        "MPPoKVVCL (Jabalpur)"
+      ],
+      "special_category_cfa": false,
+      "state_subsidy": {
+        "active": false,
+        "per_kw_inr": 0,
+        "max_kw": 0,
+        "max_cap_inr": 0,
+        "notes": "Central PM Surya Ghar CFA (₹78k max)"
+      },
+      "metering": {
+        "regime": "net_metering_1to1",
+        "supports_vnm_gnm": true,
+        "domestic_cap_kw": 500,
+        "cap_bound_by_sanctioned_load": true,
+        "single_phase_cap_kw": 5,
+        "feasibility_waived_upto_kw": 10,
+        "surplus_export_rate_inr_kwh": 2.65,
+        "avg_domestic_tariff_inr_kwh": 7.1
+      },
+      "storage_policy": {
+        "mandate_active": false,
+        "mandate_threshold_kw": null,
+        "peak_storage_fit_inr_kwh": null
+      },
+      "paperwork_highlights": [
+        "Deemed feasible up to 10 kW under PM Surya Ghar",
+        "Group Net Metering allowed for domestic multi-connection premises"
+      ]
+    },
+    "MH": {
+      "state_name": "Maharashtra",
+      "regulator": "MERC",
+      "discoms": [
+        "MSEDCL",
+        "Tata Power Mumbai",
+        "Adani Electricity",
+        "BEST"
+      ],
+      "special_category_cfa": false,
+      "state_subsidy": {
+        "active": false,
+        "per_kw_inr": 0,
+        "max_kw": 0,
+        "max_cap_inr": 0,
+        "notes": "Central CFA (₹78k); SMART low-consumption scheme separate"
+      },
+      "metering": {
+        "regime": "net_metering_1to1",
+        "supports_vnm_gnm": true,
+        "domestic_cap_kw": 500,
+        "single_phase_cap_kw": 5,
+        "feasibility_waived_upto_kw": 10,
+        "surplus_export_rate_inr_kwh": 3.5,
+        "avg_domestic_tariff_inr_kwh": 9.2
+      },
+      "storage_policy": {
+        "mandate_active": false,
+        "mandate_threshold_kw": null,
+        "peak_storage_fit_inr_kwh": null
+      },
+      "paperwork_highlights": [
+        "High upper-slab domestic tariffs (~₹9–11/kWh) give rapid solar payback",
+        "Net metering up to 500 kW residential / 5 MW C&I"
+      ]
+    },
+    "TN": {
+      "state_name": "Tamil Nadu",
+      "regulator": "TNERC",
+      "discoms": [
+        "TANGEDCO (TNPDCL)"
+      ],
+      "special_category_cfa": false,
+      "state_subsidy": {
+        "active": false,
+        "per_kw_inr": 0,
+        "max_kw": 0,
+        "max_cap_inr": 0,
+        "notes": "Central PM Surya Ghar CFA (₹78k max)"
+      },
+      "metering": {
+        "regime": "net_metering_1to1",
+        "supports_vnm_gnm": false,
+        "domestic_cap_kw": 500,
+        "cap_bound_by_sanctioned_load": true,
+        "single_phase_cap_kw": 5,
+        "feasibility_waived_upto_kw": 10,
+        "surplus_export_rate_inr_kwh": 2.75,
+        "avg_domestic_tariff_inr_kwh": 7.8
+      },
+      "storage_policy": {
+        "mandate_active": false,
+        "mandate_threshold_kw": null,
+        "peak_storage_fit_inr_kwh": null
+      },
+      "paperwork_highlights": [
+        "Technical feasibility waived up to 10 kW",
+        "Bi-monthly slab billing rewards self-consumption & right-sized PV"
+      ]
+    },
+    "KL": {
+      "state_name": "Kerala",
+      "regulator": "KSERC",
+      "discoms": [
+        "KSEB Ltd"
+      ],
+      "special_category_cfa": false,
+      "state_subsidy": {
+        "active": false,
+        "per_kw_inr": 0,
+        "max_kw": 0,
+        "max_cap_inr": 0,
+        "notes": "Central PM Surya Ghar CFA only"
+      },
+      "metering": {
+        "regime": "net_billing_hybrid_incentivized",
+        "supports_vnm_gnm": true,
+        "domestic_cap_kw": 20,
+        "single_phase_cap_kw": 5,
+        "feasibility_waived_upto_kw": 10,
+        "surplus_export_rate_inr_kwh": 3.08,
+        "avg_domestic_tariff_inr_kwh": 7.2
+      },
+      "storage_policy": {
+        "mandate_active": true,
+        "mandate_threshold_kw": 10,
+        "upcoming_threshold_kw_apr2027": 5,
+        "peak_storage_fit_inr_kwh": 7.0
+      },
+      "paperwork_highlights": [
+        "Storage-backed evening export creates India's strongest residential BESS ROI",
+        "Hybrid storage rules tighten on larger domestic systems (>5–10 kW)"
+      ]
+    },
+    "AS": {
+      "state_name": "Assam",
+      "regulator": "AERC",
+      "discoms": [
+        "APDCL (Guwahati / Statewide)"
+      ],
+      "special_category_cfa": true,
+      "state_subsidy": {
+        "active": false,
+        "per_kw_inr": 0,
+        "max_kw": 0,
+        "max_cap_inr": 0,
+        "notes": "Eligible for ₹85,800 special-category central CFA (North-East +10% slab)"
+      },
+      "metering": {
+        "regime": "net_metering_1to1",
+        "supports_vnm_gnm": true,
+        "domestic_cap_kw": 500,
+        "single_phase_cap_kw": 5,
+        "feasibility_waived_upto_kw": 10,
+        "surplus_export_rate_inr_kwh": 2.5,
+        "avg_domestic_tariff_inr_kwh": 7.4
+      },
+      "storage_policy": {
+        "mandate_active": false,
+        "mandate_threshold_kw": null,
+        "peak_storage_fit_inr_kwh": null
+      },
+      "paperwork_highlights": [
+        "Special-category central subsidy up to ₹85,800 at 3 kW",
+        "High monsoon cloud drop & outage hours favor hybrid backup + IP66 enclosure"
+      ]
+    },
+    "UK": {
+      "state_name": "Uttarakhand",
+      "regulator": "UERC",
+      "discoms": [
+        "UPCL (Dehradun / Statewide)"
+      ],
+      "special_category_cfa": true,
+      "state_subsidy": {
+        "active": false,
+        "per_kw_inr": 0,
+        "max_kw": 0,
+        "max_cap_inr": 0,
+        "notes": "Eligible for ₹85,800 special-category central CFA (old UREDA top-up ended Mar 2025)"
+      },
+      "metering": {
+        "regime": "net_metering_1to1",
+        "supports_vnm_gnm": true,
+        "domestic_cap_kw": 1000,
+        "cap_bound_by_sanctioned_load": false,
+        "single_phase_cap_kw": 5,
+        "feasibility_waived_upto_kw": 10,
+        "surplus_export_rate_inr_kwh": 2.0,
+        "avg_domestic_tariff_inr_kwh": 6.4
+      },
+      "storage_policy": {
+        "mandate_active": false,
+        "mandate_threshold_kw": null,
+        "peak_storage_fit_inr_kwh": null
+      },
+      "paperwork_highlights": [
+        "Special-category central subsidy up to ₹85,800 at 3 kW",
+        "Domestic capacity allowed irrespective of sanctioned load (up to 1 MW)"
+      ]
+    },
+    "LA": {
+      "state_name": "Ladakh",
+      "regulator": "JERC (J&K and Ladakh)",
+      "discoms": [
+        "LPDD (Ladakh Power Development Dept)"
+      ],
+      "special_category_cfa": true,
+      "state_subsidy": {
+        "active": false,
+        "per_kw_inr": 0,
+        "max_kw": 0,
+        "max_cap_inr": 0,
+        "notes": "Eligible for ₹85,800 special-category central CFA"
+      },
+      "metering": {
+        "regime": "net_metering_1to1",
+        "supports_vnm_gnm": false,
+        "domestic_cap_kw": 500,
+        "single_phase_cap_kw": 5,
+        "feasibility_waived_upto_kw": 10,
+        "surplus_export_rate_inr_kwh": 2.4,
+        "avg_domestic_tariff_inr_kwh": 5.5
+      },
+      "storage_policy": {
+        "mandate_active": false,
+        "mandate_threshold_kw": null,
+        "peak_storage_fit_inr_kwh": null
+      },
+      "paperwork_highlights": [
+        "Sub-zero winters block standard Li-ion charging; Na-ion prevents lithium plating"
+      ]
+    },
+    "AP": {
+      "state_name": "Andhra Pradesh",
+      "regulator": "APERC",
+      "discoms": [
+        "APEPDCL (Visakhapatnam)",
+        "APCPDCL (Vijayawada)",
+        "APSPDCL (Tirupati)"
+      ],
+      "special_category_cfa": false,
+      "state_subsidy": {
+        "active": false,
+        "per_kw_inr": 0,
+        "max_kw": 0,
+        "max_cap_inr": 0,
+        "notes": "Central PM Surya Ghar CFA only"
+      },
+      "metering": {
+        "regime": "net_metering_1to1",
+        "supports_vnm_gnm": true,
+        "domestic_cap_kw": 500,
+        "single_phase_cap_kw": 5,
+        "feasibility_waived_upto_kw": 10,
+        "surplus_export_rate_inr_kwh": 3.2,
+        "avg_domestic_tariff_inr_kwh": 7.6
+      },
+      "storage_policy": {
+        "mandate_active": false,
+        "mandate_threshold_kw": null,
+        "peak_storage_fit_inr_kwh": null
+      },
+      "paperwork_highlights": [
+        "Aug 2026 APERC order: single-phase limit raised from 3 kW to 5 kW",
+        "Application & net-metering fees waived up to 10 kW under PM Surya Ghar"
+      ]
+    },
+    "UP": {
+      "state_name": "Uttar Pradesh",
+      "regulator": "UPERC",
+      "discoms": [
+        "MVVNL (Lucknow)",
+        "PVVNL (Noida/West)",
+        "PuVVNL",
+        "DVVNL",
+        "KESCO"
+      ],
+      "special_category_cfa": false,
+      "state_subsidy": {
+        "active": true,
+        "per_kw_inr": 15000,
+        "max_kw": 2,
+        "max_cap_inr": 30000,
+        "notes": "UPNEDA DBT top-up (₹15,000/kW up to 2 kW; combined max ₹1,08,000 at 3 kW+)"
+      },
+      "metering": {
+        "regime": "net_metering_1to1",
+        "supports_vnm_gnm": true,
+        "domestic_cap_kw": 500,
+        "single_phase_cap_kw": 5,
+        "feasibility_waived_upto_kw": 10,
+        "dt_hosting_cap_pct": 75,
+        "surplus_export_rate_inr_kwh": 3.0,
+        "avg_domestic_tariff_inr_kwh": 7.2
+      },
+      "storage_policy": {
+        "mandate_active": false,
+        "mandate_threshold_kw": null,
+        "peak_storage_fit_inr_kwh": null
+      },
+      "paperwork_highlights": [
+        "Deemed technically feasible up to 10 kW",
+        "UPNEDA-empanelled vendor + DCR panels required for ₹1.08L combined subsidy"
+      ]
+    },
+    "GJ": {
+      "state_name": "Gujarat",
+      "regulator": "GERC",
+      "discoms": [
+        "UGVCL",
+        "DGVCL",
+        "PGVCL",
+        "MGVCL",
+        "Torrent Power"
+      ],
+      "special_category_cfa": false,
+      "state_subsidy": {
+        "active": false,
+        "per_kw_inr": 0,
+        "max_kw": 0,
+        "max_cap_inr": 0,
+        "notes": "Central PM Surya Ghar CFA (₹78k)"
+      },
+      "metering": {
+        "regime": "net_metering_1to1",
+        "supports_vnm_gnm": true,
+        "domestic_cap_kw": 1000,
+        "single_phase_cap_kw": 6,
+        "feasibility_waived_upto_kw": 10,
+        "surplus_export_rate_inr_kwh": 2.25,
+        "avg_domestic_tariff_inr_kwh": 6.8
+      },
+      "storage_policy": {
+        "mandate_active": false,
+        "mandate_threshold_kw": null,
+        "peak_storage_fit_inr_kwh": null
+      },
+      "paperwork_highlights": [
+        "Low surplus export rate (~₹2.25/kWh) rewards sizing closely to household load"
+      ]
+    },
+    "KA": {
+      "state_name": "Karnataka",
+      "regulator": "KERC",
+      "discoms": [
+        "BESCOM (Bengaluru)",
+        "MESCOM",
+        "HESCOM",
+        "GESCOM",
+        "CESC"
+      ],
+      "special_category_cfa": false,
+      "state_subsidy": {
+        "active": false,
+        "per_kw_inr": 0,
+        "max_kw": 0,
+        "max_cap_inr": 0,
+        "notes": "Central PM Surya Ghar CFA only"
+      },
+      "metering": {
+        "regime": "net_metering_1to1",
+        "supports_vnm_gnm": true,
+        "domestic_cap_kw": 10,
+        "single_phase_cap_kw": 5,
+        "feasibility_waived_upto_kw": 10,
+        "surplus_export_rate_inr_kwh": 3.0,
+        "avg_domestic_tariff_inr_kwh": 7.6
+      },
+      "storage_policy": {
+        "mandate_active": false,
+        "mandate_threshold_kw": null,
+        "peak_storage_fit_inr_kwh": null
+      },
+      "paperwork_highlights": [
+        "Mandatory storage proposal dropped in Aug 2026 KERC DSPV regulations",
+        "Temperate climate maximizes passive LFP cycle life"
+      ]
+    }
+  },
+  "city_lookup": {
+    "Jaipur": {
+      "state": "RJ",
+      "zone": "Z01_HOT_ARID",
+      "era5_anchor": "jaipur",
+      "pin_prefix": "30"
+    },
+    "Delhi NCR": {
+      "state": "DL",
+      "zone": "Z02_UPPER_GANGETIC",
+      "era5_anchor": "delhi",
+      "pin_prefix": "11"
+    },
+    "Patna": {
+      "state": "BR",
+      "zone": "Z03_LOWER_GANGETIC_HUMID",
+      "era5_anchor": "patna",
+      "pin_prefix": "80"
+    },
+    "Bhopal": {
+      "state": "MP",
+      "zone": "Z04_CENTRAL_PLATEAU",
+      "era5_anchor": "bhopal",
+      "pin_prefix": "46"
+    },
+    "Mumbai": {
+      "state": "MH",
+      "zone": "Z05_WEST_COAST_MONSOON",
+      "era5_anchor": "mumbai",
+      "pin_prefix": "40"
+    },
+    "Pune": {
+      "state": "MH",
+      "zone": "Z06_TEMPERATE_PLATEAU",
+      "era5_anchor": "pune",
+      "pin_prefix": "41"
+    },
+    "Chennai": {
+      "state": "TN",
+      "zone": "Z07_EAST_COAST_CYCLONE",
+      "era5_anchor": "chennai",
+      "pin_prefix": "60"
+    },
+    "Kochi": {
+      "state": "KL",
+      "zone": "Z08_TROPICAL_EQUATORIAL",
+      "era5_anchor": "kochi",
+      "pin_prefix": "68"
+    },
+    "Guwahati": {
+      "state": "AS",
+      "zone": "Z09_NORTHEAST_HUMID",
+      "era5_anchor": "guwahati",
+      "pin_prefix": "78"
+    },
+    "Dehradun": {
+      "state": "UK",
+      "zone": "Z10_SUB_HIMALAYAN_COLD",
+      "era5_anchor": "dehradun",
+      "pin_prefix": "24"
+    },
+    "Leh": {
+      "state": "LA",
+      "zone": "Z11_COLD_DESERT",
+      "era5_anchor": "leh",
+      "pin_prefix": "19"
+    },
+    "Visakhapatnam": {
+      "state": "AP",
+      "zone": "Z07_EAST_COAST_CYCLONE",
+      "era5_anchor": "chennai",
+      "pin_prefix": "53"
+    },
+    "Lucknow": {
+      "state": "UP",
+      "zone": "Z02_UPPER_GANGETIC",
+      "era5_anchor": "delhi",
+      "pin_prefix": "22"
+    },
+    "Ahmedabad": {
+      "state": "GJ",
+      "zone": "Z01_HOT_ARID",
+      "era5_anchor": "jaipur",
+      "pin_prefix": "38"
+    },
+    "Bengaluru": {
+      "state": "KA",
+      "zone": "Z06_TEMPERATE_PLATEAU",
+      "era5_anchor": "pune",
+      "pin_prefix": "56"
+    }
+  }
+}

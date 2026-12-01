@@ -1,0 +1,416 @@
+{
+  "schema_version": "2026.12-optionB",
+  "zones": [
+    {
+      "zone_id": "Z01_HOT_ARID",
+      "climate_zone_key": "hot_arid",
+      "era5_anchor_city": "jaipur",
+      "label": "Hot-Arid Desert (Thar)",
+      "nbc_parent": "Hot-Dry",
+      "representative_cities": [
+        "Jaipur",
+        "Jodhpur",
+        "Bikaner",
+        "Bhuj",
+        "Ahmedabad"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 46.5,
+        "winter_min_c": 7.0,
+        "ambient_derating_pct": 13.5,
+        "arrhenius_aging_factor": 1.38,
+        "dust_ingress_risk": "extreme"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 5.3,
+        "monsoon_cloud_drop_pct": 14,
+        "pv_oversize_ratio": 1.0
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "lfp_tropic_max",
+        "thermal_management": "forced_air_finned_dust_filter",
+        "enclosure_ip": "IP65_SAND_SEALED",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 5000
+      },
+      "ui_badge": {
+        "color": "#D97706",
+        "tag": "46°C Heat + Dust Shield LFP"
+      }
+    },
+    {
+      "zone_id": "Z02_UPPER_GANGETIC",
+      "climate_zone_key": "composite_plains",
+      "era5_anchor_city": "delhi",
+      "label": "Upper Gangetic Composite Plains",
+      "nbc_parent": "Composite",
+      "representative_cities": [
+        "Delhi NCR",
+        "Lucknow",
+        "Chandigarh",
+        "Kanpur",
+        "Gurugram"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 45.5,
+        "winter_min_c": 4.5,
+        "ambient_derating_pct": 11.0,
+        "arrhenius_aging_factor": 1.25,
+        "dust_ingress_risk": "high"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 4.5,
+        "monsoon_cloud_drop_pct": 24,
+        "winter_fog_drop_pct": 28,
+        "pv_oversize_ratio": 1.08
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "lfp_tropic_max",
+        "thermal_management": "dual_season_forced_air_bms_guard",
+        "enclosure_ip": "IP54",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 4000
+      },
+      "ui_badge": {
+        "color": "#EA580C",
+        "tag": "45°C Summer + Winter Smog Guard"
+      }
+    },
+    {
+      "zone_id": "Z03_LOWER_GANGETIC_HUMID",
+      "climate_zone_key": "lower_gangetic_humid",
+      "era5_anchor_city": "patna",
+      "label": "Middle-Lower Gangetic Humid Plains",
+      "nbc_parent": "Composite",
+      "representative_cities": [
+        "Patna",
+        "Varanasi",
+        "Gaya",
+        "Muzaffarpur",
+        "Bhagalpur"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 44.0,
+        "winter_min_c": 6.5,
+        "ambient_derating_pct": 10.0,
+        "arrhenius_aging_factor": 1.22,
+        "dust_ingress_risk": "high"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 4.3,
+        "monsoon_cloud_drop_pct": 32,
+        "winter_fog_drop_pct": 34,
+        "pv_oversize_ratio": 1.12
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "lfp_tropic_max",
+        "thermal_management": "forced_air_humid_conformal_bms",
+        "enclosure_ip": "IP65",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 4500
+      },
+      "ui_badge": {
+        "color": "#CA8A04",
+        "tag": "Gangetic Heat + Fog + Outage LFP"
+      }
+    },
+    {
+      "zone_id": "Z04_CENTRAL_PLATEAU",
+      "climate_zone_key": "central_plateau",
+      "era5_anchor_city": "bhopal",
+      "label": "Central Plateau Composite",
+      "nbc_parent": "Composite",
+      "representative_cities": [
+        "Bhopal",
+        "Indore",
+        "Raipur",
+        "Ranchi",
+        "Nagpur"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 43.0,
+        "winter_min_c": 8.0,
+        "ambient_derating_pct": 8.0,
+        "arrhenius_aging_factor": 1.18,
+        "dust_ingress_risk": "medium"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 4.8,
+        "monsoon_cloud_drop_pct": 26,
+        "pv_oversize_ratio": 1.05
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "lfp_tropic_max",
+        "thermal_management": "thermally_controlled_fan",
+        "enclosure_ip": "IP54",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 3000
+      },
+      "ui_badge": {
+        "color": "#65A30D",
+        "tag": "Balanced Composite LFP"
+      }
+    },
+    {
+      "zone_id": "Z05_WEST_COAST_MONSOON",
+      "climate_zone_key": "west_coast_monsoon",
+      "era5_anchor_city": "mumbai",
+      "label": "West Coast Konkan Monsoon",
+      "nbc_parent": "Warm-Humid",
+      "representative_cities": [
+        "Mumbai",
+        "Panaji",
+        "Mangaluru",
+        "Ratnagiri",
+        "Udupi"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 36.5,
+        "winter_min_c": 18.0,
+        "ambient_derating_pct": 4.0,
+        "arrhenius_aging_factor": 1.08,
+        "dust_ingress_risk": "low",
+        "salt_mist_corrosion": "severe"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 4.2,
+        "monsoon_cloud_drop_pct": 48,
+        "pv_oversize_ratio": 1.15
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "climate_flex_ip65",
+        "thermal_management": "sealed_passive_conduction_anti_condensation",
+        "enclosure_ip": "IP65_C4_MARINE_COAT",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 5200
+      },
+      "ui_badge": {
+        "color": "#0284C7",
+        "tag": "IP65 Marine Salt & Monsoon Sealed"
+      }
+    },
+    {
+      "zone_id": "Z06_TEMPERATE_PLATEAU",
+      "climate_zone_key": "moderate_industrial",
+      "era5_anchor_city": "pune",
+      "label": "Temperate Deccan Plateau",
+      "nbc_parent": "Temperate",
+      "representative_cities": [
+        "Pune",
+        "Bengaluru",
+        "Mysuru",
+        "Nashik",
+        "Coimbatore"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 36.0,
+        "winter_min_c": 12.0,
+        "ambient_derating_pct": 2.0,
+        "arrhenius_aging_factor": 1.0,
+        "dust_ingress_risk": "low"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 4.8,
+        "monsoon_cloud_drop_pct": 22,
+        "pv_oversize_ratio": 1.0
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "lfp_tropic_max",
+        "thermal_management": "passive_natural_convection",
+        "enclosure_ip": "IP54",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 0
+      },
+      "ui_badge": {
+        "color": "#16A34A",
+        "tag": "Temperate Passive LFP (Max Life)"
+      }
+    },
+    {
+      "zone_id": "Z07_EAST_COAST_CYCLONE",
+      "climate_zone_key": "warm_humid_coastal",
+      "era5_anchor_city": "chennai",
+      "label": "East Coast Warm-Humid & Cyclone",
+      "nbc_parent": "Warm-Humid",
+      "representative_cities": [
+        "Chennai",
+        "Visakhapatnam",
+        "Bhubaneswar",
+        "Kolkata",
+        "Puri"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 41.0,
+        "winter_min_c": 17.0,
+        "ambient_derating_pct": 7.5,
+        "arrhenius_aging_factor": 1.16,
+        "dust_ingress_risk": "medium",
+        "salt_mist_corrosion": "severe"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 4.6,
+        "monsoon_cloud_drop_pct": 30,
+        "pv_oversize_ratio": 1.1,
+        "cyclone_reserve_soc_floor_pct": 30
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "climate_flex_ip65",
+        "thermal_management": "closed_loop_finned_heat_exchanger",
+        "enclosure_ip": "IP65_C4_MARINE_COAT",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 6000
+      },
+      "ui_badge": {
+        "color": "#0891B2",
+        "tag": "Cyclone Reserve + Marine IP65"
+      }
+    },
+    {
+      "zone_id": "Z08_TROPICAL_EQUATORIAL",
+      "climate_zone_key": "humid_monsoon",
+      "era5_anchor_city": "kochi",
+      "label": "Tropical Equatorial & Malabar",
+      "nbc_parent": "Warm-Humid",
+      "representative_cities": [
+        "Kochi",
+        "Thiruvananthapuram",
+        "Kozhikode",
+        "Port Blair"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 35.5,
+        "winter_min_c": 21.0,
+        "ambient_derating_pct": 3.5,
+        "arrhenius_aging_factor": 1.07,
+        "dust_ingress_risk": "low",
+        "salt_mist_corrosion": "high"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 4.3,
+        "monsoon_cloud_drop_pct": 40,
+        "pv_oversize_ratio": 1.12
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "climate_flex_ip65",
+        "thermal_management": "passive_conduction_desiccant_breather",
+        "enclosure_ip": "IP65_CONFORMAL_BMS",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 4500
+      },
+      "ui_badge": {
+        "color": "#0D9488",
+        "tag": "Humidity-Proof Peak Shifter"
+      }
+    },
+    {
+      "zone_id": "Z09_NORTHEAST_HUMID",
+      "climate_zone_key": "northeast_humid",
+      "era5_anchor_city": "guwahati",
+      "label": "North-East Extreme Rainfall",
+      "nbc_parent": "Warm-Humid",
+      "representative_cities": [
+        "Guwahati",
+        "Shillong",
+        "Dibrugarh",
+        "Itanagar",
+        "Aizawl"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 35.0,
+        "winter_min_c": 9.0,
+        "ambient_derating_pct": 3.0,
+        "arrhenius_aging_factor": 1.04,
+        "dust_ingress_risk": "low"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 3.6,
+        "monsoon_cloud_drop_pct": 55,
+        "pv_oversize_ratio": 1.28
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "climate_flex_ip65",
+        "thermal_management": "sealed_passive_anti_moisture",
+        "enclosure_ip": "IP66",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 4800
+      },
+      "ui_badge": {
+        "color": "#2563EB",
+        "tag": "1.28x Cloud-Compensated IP66"
+      }
+    },
+    {
+      "zone_id": "Z10_SUB_HIMALAYAN_COLD",
+      "climate_zone_key": "sub_himalayan_cold",
+      "era5_anchor_city": "dehradun",
+      "label": "Sub-Himalayan Cold Foothills",
+      "nbc_parent": "Cold",
+      "representative_cities": [
+        "Dehradun",
+        "Shimla",
+        "Dharamshala",
+        "Nainital",
+        "Srinagar"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 36.0,
+        "winter_min_c": 1.0,
+        "ambient_derating_pct": 5.0,
+        "arrhenius_aging_factor": 1.05,
+        "dust_ingress_risk": "low"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 4.3,
+        "monsoon_cloud_drop_pct": 32,
+        "pv_oversize_ratio": 1.08
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "climate_flex_naion",
+        "thermal_management": "pcm_insulated_preheat_cold_charge_lockout",
+        "enclosure_ip": "IP65_THERMAL_JACKET",
+        "cold_lockout_heater": true,
+        "hardware_bom_adder_inr": 5500
+      },
+      "ui_badge": {
+        "color": "#4F46E5",
+        "tag": "Cold Charge Lockout + PCM"
+      }
+    },
+    {
+      "zone_id": "Z11_COLD_DESERT",
+      "climate_zone_key": "cold_desert",
+      "era5_anchor_city": "leh",
+      "label": "Trans-Himalayan Extreme Cold",
+      "nbc_parent": "Cold",
+      "representative_cities": [
+        "Leh",
+        "Kargil",
+        "Keylong",
+        "Tawang"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 26.0,
+        "winter_min_c": -22.0,
+        "ambient_derating_pct": 12.0,
+        "arrhenius_aging_factor": 1.1,
+        "dust_ingress_risk": "medium"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 5.6,
+        "monsoon_cloud_drop_pct": 10,
+        "pv_oversize_ratio": 1.0
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "climate_flex_naion",
+        "thermal_management": "aerogel_insulated_no_li_plating_minus20c",
+        "enclosure_ip": "IP65_COLD_RATED",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 3500
+      },
+      "ui_badge": {
+        "color": "#7C3AED",
+        "tag": "Sodium-Ion (-20°C Safe)"
+      }
+    }
+  ]
+}

@@ -12,94 +12,98 @@
     "pune",
     "delhi",
     "guwahati",
-    "chennai"
+    "chennai",
+    "patna",
+    "bhopal",
+    "mumbai",
+    "dehradun"
   ],
   "sectors": {
     "residential": {
-      "n_train": 2149,
+      "n_train": 2147,
       "n_cal": 460,
       "n_test": 461,
-      "score_24_designs_ms": 4.44,
+      "score_24_designs_ms": 4.5,
       "metrics": {
         "annual_saving_inr": {
-          "r2_p50": 0.9916,
-          "mae_p50_inr": 2185.5,
-          "raw_p10_p90_coverage": 0.5683,
-          "cqr_p10_p90_coverage": 0.8308,
-          "cqr_q_hat_inr": 1037.2,
+          "r2_p50": 0.9876,
+          "mae_p50_inr": 2589.1,
+          "raw_p10_p90_coverage": 0.5575,
+          "cqr_p10_p90_coverage": 0.7852,
+          "cqr_q_hat_inr": 1078.0,
           "target_coverage": 0.8
         },
         "net_profit_11yr_inr": {
-          "r2": 0.9597,
-          "mae": 30345.33
+          "r2": 0.9524,
+          "mae": 32700.68
         },
         "summer_saving_inr": {
-          "r2": 0.9913,
-          "mae": 823.45
+          "r2": 0.9902,
+          "mae": 844.43
         },
         "monsoon_saving_inr": {
-          "r2": 0.987,
-          "mae": 922.95
+          "r2": 0.9861,
+          "mae": 922.33
         },
         "winter_saving_inr": {
-          "r2": 0.9924,
-          "mae": 692.96
+          "r2": 0.9906,
+          "mae": 792.73
         },
         "est_batt_life_yr": {
-          "r2": 0.9767,
-          "mae": 0.42
+          "r2": 0.9803,
+          "mae": 0.4
         },
         "derate_hours": {
-          "r2": 0.9966,
-          "mae": 56.0
+          "r2": 0.9955,
+          "mae": 56.18
         },
         "peak_pack_temp_c": {
-          "r2": 0.9427,
-          "mae": 0.98
+          "r2": 0.9132,
+          "mae": 1.09
         }
       }
     },
     "industry": {
-      "n_train": 1771,
-      "n_cal": 379,
+      "n_train": 1772,
+      "n_cal": 380,
       "n_test": 380,
-      "score_24_designs_ms": 5.49,
+      "score_24_designs_ms": 2.76,
       "metrics": {
         "annual_saving_inr": {
-          "r2_p50": 0.9899,
-          "mae_p50_inr": 32943.0,
-          "raw_p10_p90_coverage": 0.5421,
-          "cqr_p10_p90_coverage": 0.7763,
-          "cqr_q_hat_inr": 11552.7,
+          "r2_p50": 0.9896,
+          "mae_p50_inr": 32465.2,
+          "raw_p10_p90_coverage": 0.5868,
+          "cqr_p10_p90_coverage": 0.8132,
+          "cqr_q_hat_inr": 12586.3,
           "target_coverage": 0.8
         },
         "net_profit_11yr_inr": {
-          "r2": 0.9813,
-          "mae": 370813.62
+          "r2": 0.9775,
+          "mae": 394044.57
         },
         "summer_saving_inr": {
-          "r2": 0.9913,
-          "mae": 11072.64
+          "r2": 0.9889,
+          "mae": 12418.92
         },
         "monsoon_saving_inr": {
-          "r2": 0.9885,
-          "mae": 12812.1
+          "r2": 0.9862,
+          "mae": 13333.52
         },
         "winter_saving_inr": {
-          "r2": 0.9901,
-          "mae": 10529.65
+          "r2": 0.9891,
+          "mae": 11160.99
         },
         "est_batt_life_yr": {
-          "r2": 0.8456,
+          "r2": 0.8204,
           "mae": 0.75
         },
         "derate_hours": {
-          "r2": 0.9928,
-          "mae": 96.88
+          "r2": 0.9926,
+          "mae": 90.38
         },
         "peak_pack_temp_c": {
-          "r2": 0.9408,
-          "mae": 0.98
+          "r2": 0.8918,
+          "mae": 1.23
         }
       }
     }

@@ -1,167 +1,556 @@
 {
-  "version": "2026-11",
-  "notes": "Dated illustrative 2026 DISCOM tariff parameters across 7 Pan-India climatic zones; verify against live SERC orders before commercial quotes.",
+  "version": "2026-12",
+  "notes": "Dated illustrative 2026 DISCOM tariff parameters across 11 Pan-India climatic zones; verify against live SERC orders before commercial quotes.",
   "seasons": {
-    "summer": [3, 4, 5, 6],
-    "monsoon": [7, 8, 9, 10],
-    "winter": [11, 12, 1, 2]
+    "summer": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "monsoon": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "winter": [
+      11,
+      12,
+      1,
+      2
+    ]
   },
   "residential": {
     "jaipur": {
-      "base_import_inr_kwh": 7.50,
-      "export_net_billing_inr_kwh": 2.80,
-      "tod_solar_discount": 0.20,
+      "base_import_inr_kwh": 7.5,
+      "export_net_billing_inr_kwh": 2.8,
+      "tod_solar_discount": 0.2,
       "tod_peak_surcharge": 0.15,
-      "peak_hours": [18, 19, 20, 21],
-      "solar_hours": [9, 10, 11, 12, 13, 14, 15],
-      "dispatch_payment_inr_kwh": 1.60,
-      "homeowner_dispatch_share": 0.60,
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "dispatch_payment_inr_kwh": 1.6,
+      "homeowner_dispatch_share": 0.6,
       "subscription_inr_yr": 600
     },
     "leh": {
-      "base_import_inr_kwh": 5.50,
-      "export_net_billing_inr_kwh": 2.40,
-      "tod_solar_discount": 0.20,
+      "base_import_inr_kwh": 5.5,
+      "export_net_billing_inr_kwh": 2.4,
+      "tod_solar_discount": 0.2,
       "tod_peak_surcharge": 0.15,
-      "peak_hours": [18, 19, 20, 21],
-      "solar_hours": [9, 10, 11, 12, 13, 14, 15],
-      "dispatch_payment_inr_kwh": 1.80,
-      "homeowner_dispatch_share": 0.60,
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "dispatch_payment_inr_kwh": 1.8,
+      "homeowner_dispatch_share": 0.6,
       "subscription_inr_yr": 600
     },
     "kochi": {
-      "base_import_inr_kwh": 7.20,
-      "export_net_billing_inr_kwh": 2.60,
-      "tod_solar_discount": 0.20,
+      "base_import_inr_kwh": 7.2,
+      "export_net_billing_inr_kwh": 2.6,
+      "tod_solar_discount": 0.2,
       "tod_peak_surcharge": 0.15,
-      "peak_hours": [18, 19, 20, 21],
-      "solar_hours": [9, 10, 11, 12, 13, 14, 15],
-      "dispatch_payment_inr_kwh": 1.40,
-      "homeowner_dispatch_share": 0.60,
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "dispatch_payment_inr_kwh": 1.4,
+      "homeowner_dispatch_share": 0.6,
       "subscription_inr_yr": 600
     },
     "pune": {
-      "base_import_inr_kwh": 8.20,
-      "export_net_billing_inr_kwh": 3.00,
-      "tod_solar_discount": 0.20,
+      "base_import_inr_kwh": 8.2,
+      "export_net_billing_inr_kwh": 3.0,
+      "tod_solar_discount": 0.2,
       "tod_peak_surcharge": 0.15,
-      "peak_hours": [18, 19, 20, 21],
-      "solar_hours": [9, 10, 11, 12, 13, 14, 15],
-      "dispatch_payment_inr_kwh": 1.50,
-      "homeowner_dispatch_share": 0.60,
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "dispatch_payment_inr_kwh": 1.5,
+      "homeowner_dispatch_share": 0.6,
       "subscription_inr_yr": 600
     },
     "delhi": {
-      "base_import_inr_kwh": 8.00,
-      "export_net_billing_inr_kwh": 2.90,
-      "tod_solar_discount": 0.20,
+      "base_import_inr_kwh": 8.0,
+      "export_net_billing_inr_kwh": 2.9,
+      "tod_solar_discount": 0.2,
       "tod_peak_surcharge": 0.15,
-      "peak_hours": [18, 19, 20, 21],
-      "solar_hours": [9, 10, 11, 12, 13, 14, 15],
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
       "dispatch_payment_inr_kwh": 1.65,
-      "homeowner_dispatch_share": 0.60,
+      "homeowner_dispatch_share": 0.6,
+      "subscription_inr_yr": 600
+    },
+    "patna": {
+      "base_import_inr_kwh": 7.4,
+      "export_net_billing_inr_kwh": 1.36,
+      "tod_solar_discount": 0.2,
+      "tod_peak_surcharge": 0.15,
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "dispatch_payment_inr_kwh": 1.55,
+      "homeowner_dispatch_share": 0.6,
+      "subscription_inr_yr": 600
+    },
+    "bhopal": {
+      "base_import_inr_kwh": 7.1,
+      "export_net_billing_inr_kwh": 2.65,
+      "tod_solar_discount": 0.2,
+      "tod_peak_surcharge": 0.15,
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "dispatch_payment_inr_kwh": 1.5,
+      "homeowner_dispatch_share": 0.6,
+      "subscription_inr_yr": 600
+    },
+    "mumbai": {
+      "base_import_inr_kwh": 9.8,
+      "export_net_billing_inr_kwh": 3.5,
+      "tod_solar_discount": 0.2,
+      "tod_peak_surcharge": 0.15,
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "dispatch_payment_inr_kwh": 1.7,
+      "homeowner_dispatch_share": 0.6,
       "subscription_inr_yr": 600
     },
     "guwahati": {
-      "base_import_inr_kwh": 7.40,
-      "export_net_billing_inr_kwh": 2.50,
-      "tod_solar_discount": 0.20,
+      "base_import_inr_kwh": 7.4,
+      "export_net_billing_inr_kwh": 2.5,
+      "tod_solar_discount": 0.2,
       "tod_peak_surcharge": 0.15,
-      "peak_hours": [18, 19, 20, 21],
-      "solar_hours": [9, 10, 11, 12, 13, 14, 15],
-      "dispatch_payment_inr_kwh": 1.50,
-      "homeowner_dispatch_share": 0.60,
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "dispatch_payment_inr_kwh": 1.5,
+      "homeowner_dispatch_share": 0.6,
       "subscription_inr_yr": 600
     },
     "chennai": {
-      "base_import_inr_kwh": 7.80,
+      "base_import_inr_kwh": 7.8,
       "export_net_billing_inr_kwh": 2.75,
-      "tod_solar_discount": 0.20,
+      "tod_solar_discount": 0.2,
       "tod_peak_surcharge": 0.15,
-      "peak_hours": [18, 19, 20, 21],
-      "solar_hours": [9, 10, 11, 12, 13, 14, 15],
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
       "dispatch_payment_inr_kwh": 1.55,
-      "homeowner_dispatch_share": 0.60,
+      "homeowner_dispatch_share": 0.6,
+      "subscription_inr_yr": 600
+    },
+    "dehradun": {
+      "base_import_inr_kwh": 6.4,
+      "export_net_billing_inr_kwh": 2.0,
+      "tod_solar_discount": 0.2,
+      "tod_peak_surcharge": 0.15,
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "dispatch_payment_inr_kwh": 1.45,
+      "homeowner_dispatch_share": 0.6,
       "subscription_inr_yr": 600
     }
   },
   "industry": {
     "jaipur": {
-      "base_import_inr_kwh": 8.60,
-      "tod_solar_inr_kwh": 7.10,
-      "tod_peak_inr_kwh": 10.40,
-      "export_inr_kwh": 2.70,
+      "base_import_inr_kwh": 8.6,
+      "tod_solar_inr_kwh": 7.1,
+      "tod_peak_inr_kwh": 10.4,
+      "export_inr_kwh": 2.7,
       "demand_charge_inr_kva_mo": 450.0,
       "power_factor": 0.92,
       "dg_cost_inr_kwh": 26.0,
-      "peak_hours": [18, 19, 20, 21],
-      "solar_hours": [9, 10, 11, 12, 13, 14, 15]
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
     },
     "leh": {
-      "base_import_inr_kwh": 6.80,
-      "tod_solar_inr_kwh": 5.60,
-      "tod_peak_inr_kwh": 8.40,
-      "export_inr_kwh": 2.40,
+      "base_import_inr_kwh": 6.8,
+      "tod_solar_inr_kwh": 5.6,
+      "tod_peak_inr_kwh": 8.4,
+      "export_inr_kwh": 2.4,
       "demand_charge_inr_kva_mo": 340.0,
       "power_factor": 0.92,
       "dg_cost_inr_kwh": 32.0,
-      "peak_hours": [18, 19, 20, 21],
-      "solar_hours": [9, 10, 11, 12, 13, 14, 15]
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
     },
     "kochi": {
-      "base_import_inr_kwh": 8.10,
-      "tod_solar_inr_kwh": 6.80,
-      "tod_peak_inr_kwh": 9.90,
-      "export_inr_kwh": 2.50,
+      "base_import_inr_kwh": 8.1,
+      "tod_solar_inr_kwh": 6.8,
+      "tod_peak_inr_kwh": 9.9,
+      "export_inr_kwh": 2.5,
       "demand_charge_inr_kva_mo": 420.0,
       "power_factor": 0.92,
       "dg_cost_inr_kwh": 27.0,
-      "peak_hours": [18, 19, 20, 21],
-      "solar_hours": [9, 10, 11, 12, 13, 14, 15]
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
     },
     "pune": {
-      "base_import_inr_kwh": 9.40,
-      "tod_solar_inr_kwh": 7.60,
-      "tod_peak_inr_kwh": 11.30,
-      "export_inr_kwh": 3.00,
+      "base_import_inr_kwh": 9.4,
+      "tod_solar_inr_kwh": 7.6,
+      "tod_peak_inr_kwh": 11.3,
+      "export_inr_kwh": 3.0,
       "demand_charge_inr_kva_mo": 520.0,
       "power_factor": 0.93,
       "dg_cost_inr_kwh": 26.5,
-      "peak_hours": [18, 19, 20, 21],
-      "solar_hours": [9, 10, 11, 12, 13, 14, 15]
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
     },
     "delhi": {
-      "base_import_inr_kwh": 9.20,
-      "tod_solar_inr_kwh": 7.40,
-      "tod_peak_inr_kwh": 11.20,
-      "export_inr_kwh": 2.90,
+      "base_import_inr_kwh": 9.2,
+      "tod_solar_inr_kwh": 7.4,
+      "tod_peak_inr_kwh": 11.2,
+      "export_inr_kwh": 2.9,
       "demand_charge_inr_kva_mo": 480.0,
       "power_factor": 0.93,
       "dg_cost_inr_kwh": 26.5,
-      "peak_hours": [18, 19, 20, 21],
-      "solar_hours": [9, 10, 11, 12, 13, 14, 15]
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "patna": {
+      "base_import_inr_kwh": 8.4,
+      "tod_solar_inr_kwh": 6.9,
+      "tod_peak_inr_kwh": 10.2,
+      "export_inr_kwh": 1.8,
+      "demand_charge_inr_kva_mo": 410.0,
+      "power_factor": 0.92,
+      "dg_cost_inr_kwh": 27.0,
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "bhopal": {
+      "base_import_inr_kwh": 8.2,
+      "tod_solar_inr_kwh": 6.75,
+      "tod_peak_inr_kwh": 9.95,
+      "export_inr_kwh": 2.65,
+      "demand_charge_inr_kva_mo": 430.0,
+      "power_factor": 0.92,
+      "dg_cost_inr_kwh": 26.5,
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "mumbai": {
+      "base_import_inr_kwh": 10.4,
+      "tod_solar_inr_kwh": 8.3,
+      "tod_peak_inr_kwh": 12.5,
+      "export_inr_kwh": 3.5,
+      "demand_charge_inr_kva_mo": 560.0,
+      "power_factor": 0.93,
+      "dg_cost_inr_kwh": 26.5,
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
     },
     "guwahati": {
-      "base_import_inr_kwh": 8.30,
-      "tod_solar_inr_kwh": 6.90,
-      "tod_peak_inr_kwh": 10.10,
-      "export_inr_kwh": 2.50,
+      "base_import_inr_kwh": 8.3,
+      "tod_solar_inr_kwh": 6.9,
+      "tod_peak_inr_kwh": 10.1,
+      "export_inr_kwh": 2.5,
       "demand_charge_inr_kva_mo": 400.0,
       "power_factor": 0.92,
       "dg_cost_inr_kwh": 27.5,
-      "peak_hours": [18, 19, 20, 21],
-      "solar_hours": [9, 10, 11, 12, 13, 14, 15]
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
     },
     "chennai": {
-      "base_import_inr_kwh": 8.90,
-      "tod_solar_inr_kwh": 7.20,
-      "tod_peak_inr_kwh": 10.90,
+      "base_import_inr_kwh": 8.9,
+      "tod_solar_inr_kwh": 7.2,
+      "tod_peak_inr_kwh": 10.9,
       "export_inr_kwh": 2.75,
       "demand_charge_inr_kva_mo": 500.0,
       "power_factor": 0.93,
       "dg_cost_inr_kwh": 26.5,
-      "peak_hours": [18, 19, 20, 21],
-      "solar_hours": [9, 10, 11, 12, 13, 14, 15]
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "dehradun": {
+      "base_import_inr_kwh": 7.5,
+      "tod_solar_inr_kwh": 6.1,
+      "tod_peak_inr_kwh": 9.1,
+      "export_inr_kwh": 2.0,
+      "demand_charge_inr_kva_mo": 390.0,
+      "power_factor": 0.92,
+      "dg_cost_inr_kwh": 27.5,
+      "peak_hours": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "solar_hours": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
     }
   }
 }

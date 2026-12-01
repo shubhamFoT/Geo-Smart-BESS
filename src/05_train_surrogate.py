@@ -33,7 +33,7 @@ NUM_COLS = [
 FEATURE_COLS = CAT_COLS + NUM_COLS
 
 CATEGORY_MAPS = {
-    "city": ["jaipur", "leh", "kochi", "pune", "delhi", "guwahati", "chennai"],
+    "city": ["jaipur", "leh", "kochi", "pune", "delhi", "guwahati", "chennai", "patna", "bhopal", "mumbai", "dehradun"],
     "archetype": ["home_a", "home_b", "ci_cold_storage", "ci_1shift", "ci_2shift", "ci_continuous", "ci_bpcl_ev_hub", "ci_commercial_it"],
     "panel": ["mono_perc", "topcon_bifacial"],
     "battery": ["nmc_generic", "lfp_tropic_max", "climate_flex_ip65", "climate_flex_naion"],

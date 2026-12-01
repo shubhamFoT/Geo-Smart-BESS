@@ -234,10 +234,12 @@ def simulate_year(
     mean_t_k = float(np.mean(pack_temp)) + 273.15
     ref_t_k = 25.0 + 273.15
     accel = float(np.exp(batt["arrhenius_ea_over_r"] * (1.0 / ref_t_k - 1.0 / mean_t_k)))
-    if city_cfg["climate_zone"] in ("humid_monsoon", "northeast_humid", "warm_humid_coastal") and spec.battery_key != "climate_flex_ip65":
+    if city_cfg["climate_zone"] in ("humid_monsoon", "northeast_humid", "warm_humid_coastal", "west_coast_monsoon") and spec.battery_key != "climate_flex_ip65":
         accel *= 1.35  # Coastal / NE humidity ingress ageing penalty for non-IP65 enclosures
     if city_cfg["climate_zone"] == "cold_desert" and batt["t_low_charge_c"] >= 0.0:
         accel *= 1.45  # Sub-zero Li-plating & cold-lockout wear penalty for unheated Li-ion in Ladakh
+    if city_cfg["climate_zone"] == "sub_himalayan_cold" and batt["t_low_charge_c"] >= 0.0:
+        accel *= 1.22  # Winter night cold-charge derating/wear penalty in sub-Himalayan foothills
     eff_cycles = batt["rated_cycles"] / max(1.0, accel)
     est_life_yr = min(15.0, eff_cycles / max(1.0, total_cycles_yr)) if cap_kwh > 0 else 25.0
 
