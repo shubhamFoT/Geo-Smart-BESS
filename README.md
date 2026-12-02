@@ -49,7 +49,7 @@ All weather series are **real hourly ERA5 observations** (2023–2025, `26,304` 
    * *Residential:* Average Home (MIG, `home_a`), Villa / Affluent Home (HIG, `home_b`), optional evening EV charging.
    * *Industry / C&I:* **BPCL Solarised Retail Outlet + EV Charging Hub** (`ci_bpcl_ev_hub`), Cold Storage (`ci_cold_storage`), IT Park / Commercial Complex (`ci_commercial_it`), 1-Shift, 2-Shift, and 24×7 Continuous manufacturing.
 3. **Sector-Specific LightGBM + Split CQR (`src/05_train_surrogate.py`):** Trained on **5,600** 8,760-hour multi-year twin runs (`artifacts/synthetic_grid.parquet`) across all 11 zones to score all feasible roof/budget/backup candidates in milliseconds with calibrated **80% P10–P90** savings intervals.
-4. **Exact 3-Year Verification + Financial Engine (`src/06_api.py`, `src/finance_utils.py`):** Re-simulates the #1 ranked hardware configuration across all 3 real ERA5 years (`2023–2025 × 2 seeds`) for monthly & seasonal P10/P50/P90 returns, and computes **PM Surya Ghar PV CFA**, **BESS subsidy / VGF**, **11-Year NPV (8% discount)**, **bisection IRR (%)**, and **10-Year 7% Loan EMI neutrality (90% LTV)**.
+4. **Exact 3-Year Verification + Financial Engine (`src/06_api.py`, `src/finance_utils.py`):** Re-simulates the #1 ranked hardware configuration across all 3 real ERA5 years (`2023–2025 × 6 seeds`) for monthly & seasonal P10/P50/P90 returns, and computes **PM Surya Ghar PV CFA**, **BESS subsidy / VGF**, **11-Year NPV (8% discount)**, **bisection IRR (%)**, and **10-Year 7% Loan EMI neutrality (90% LTV)**.
 
 ---
 
@@ -59,8 +59,8 @@ All weather series are **real hourly ERA5 observations** (2023–2025, `26,304` 
 
 | Sector | Holdout Samples | Annual Saving $R^2$ (P50) | MAE (₹/yr) | CQR P10–P90 Coverage *(Target 80%)* | 11-Yr Profit $R^2$ | Derate Hours $R^2$ | 24-Design Latency |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Residential (11 Zones)** | 461 | **0.9876** | ₹2,589 | **78.5%** | 0.9524 | 0.9955 | **4.50 ms** |
-| **Industry / C&I (11 Zones)** | 380 | **0.9896** | ₹32,465 | **81.3%** | 0.9775 | 0.9926 | **2.76 ms** |
+| **Residential (11 Zones)** | 472 | **0.9921** | ₹2,165 | **85.2%** | 0.9627 | 0.9543 | **4.85 ms** |
+| **Industry / C&I (11 Zones)** | 369 | **0.9887** | ₹35,158 | **84.6%** | 0.9737 | 0.7711 | **6.26 ms** |
 
 ---
 

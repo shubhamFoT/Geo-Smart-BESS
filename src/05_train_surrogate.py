@@ -29,6 +29,7 @@ NUM_COLS = [
     "include_dispatch_pay",
     "include_backup_credit",
     "subsidy_pct",
+    "critical_pct",
 ]
 FEATURE_COLS = CAT_COLS + NUM_COLS
 

@@ -20,90 +20,90 @@
   ],
   "sectors": {
     "residential": {
-      "n_train": 2147,
-      "n_cal": 460,
-      "n_test": 461,
-      "score_24_designs_ms": 4.5,
+      "n_train": 2202,
+      "n_cal": 472,
+      "n_test": 472,
+      "score_24_designs_ms": 4.85,
       "metrics": {
         "annual_saving_inr": {
-          "r2_p50": 0.9876,
-          "mae_p50_inr": 2589.1,
-          "raw_p10_p90_coverage": 0.5575,
-          "cqr_p10_p90_coverage": 0.7852,
-          "cqr_q_hat_inr": 1078.0,
+          "r2_p50": 0.9921,
+          "mae_p50_inr": 2165.1,
+          "raw_p10_p90_coverage": 0.5784,
+          "cqr_p10_p90_coverage": 0.8517,
+          "cqr_q_hat_inr": 1267.5,
           "target_coverage": 0.8
         },
         "net_profit_11yr_inr": {
-          "r2": 0.9524,
-          "mae": 32700.68
+          "r2": 0.9627,
+          "mae": 31165.28
         },
         "summer_saving_inr": {
-          "r2": 0.9902,
-          "mae": 844.43
+          "r2": 0.9922,
+          "mae": 781.33
         },
         "monsoon_saving_inr": {
-          "r2": 0.9861,
-          "mae": 922.33
+          "r2": 0.9889,
+          "mae": 806.09
         },
         "winter_saving_inr": {
-          "r2": 0.9906,
-          "mae": 792.73
+          "r2": 0.9892,
+          "mae": 797.02
         },
         "est_batt_life_yr": {
-          "r2": 0.9803,
-          "mae": 0.4
+          "r2": 0.9974,
+          "mae": 0.23
         },
         "derate_hours": {
-          "r2": 0.9955,
-          "mae": 56.18
+          "r2": 0.9543,
+          "mae": 21.26
         },
         "peak_pack_temp_c": {
-          "r2": 0.9132,
-          "mae": 1.09
+          "r2": 0.9238,
+          "mae": 1.75
         }
       }
     },
     "industry": {
-      "n_train": 1772,
-      "n_cal": 380,
-      "n_test": 380,
-      "score_24_designs_ms": 2.76,
+      "n_train": 1717,
+      "n_cal": 368,
+      "n_test": 369,
+      "score_24_designs_ms": 6.26,
       "metrics": {
         "annual_saving_inr": {
-          "r2_p50": 0.9896,
-          "mae_p50_inr": 32465.2,
-          "raw_p10_p90_coverage": 0.5868,
-          "cqr_p10_p90_coverage": 0.8132,
-          "cqr_q_hat_inr": 12586.3,
+          "r2_p50": 0.9887,
+          "mae_p50_inr": 35157.5,
+          "raw_p10_p90_coverage": 0.5366,
+          "cqr_p10_p90_coverage": 0.8455,
+          "cqr_q_hat_inr": 17139.8,
           "target_coverage": 0.8
         },
         "net_profit_11yr_inr": {
-          "r2": 0.9775,
-          "mae": 394044.57
+          "r2": 0.9737,
+          "mae": 415031.78
         },
         "summer_saving_inr": {
-          "r2": 0.9889,
-          "mae": 12418.92
+          "r2": 0.9865,
+          "mae": 13644.72
         },
         "monsoon_saving_inr": {
-          "r2": 0.9862,
-          "mae": 13333.52
+          "r2": 0.9851,
+          "mae": 13963.95
         },
         "winter_saving_inr": {
-          "r2": 0.9891,
-          "mae": 11160.99
+          "r2": 0.9864,
+          "mae": 11985.59
         },
         "est_batt_life_yr": {
-          "r2": 0.8204,
-          "mae": 0.75
+          "r2": 0.9595,
+          "mae": 0.77
         },
         "derate_hours": {
-          "r2": 0.9926,
-          "mae": 90.38
+          "r2": 0.7711,
+          "mae": 45.91
         },
         "peak_pack_temp_c": {
-          "r2": 0.8918,
-          "mae": 1.23
+          "r2": 0.8549,
+          "mae": 2.17
         }
       }
     }

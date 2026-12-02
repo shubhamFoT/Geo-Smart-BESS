@@ -3,6 +3,7 @@ Module 03: Coupled hourly PV (pvlib) + Electro-Thermal BESS + Tariff & Economics
 Supports both Residential (Home A/B) and Industrial (C&I kVA + ToD + DG) deployments.
 """
 import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
 import numpy as np
@@ -31,10 +32,11 @@ class DesignSpec:
     batt_kwh: float
     policy_regime: str = "net_billing"   # residential: "net_metering" | "tod_only" | "net_billing"; industry: "ci_tod_kva"
     dispatch_start_hr: int = 18
-    include_dispatch_pay: bool = True
+    include_dispatch_pay: bool = False
     include_backup_credit: bool = False
     subsidy_pct: float = 0.0     # Battery subsidy fraction (0.0 to 0.50)
     dg_cost_override: float | None = None
+    critical_pct: float = 0.8   # share of load kept alive in outages; the rest is shed
 
 
 def compute_hourly_pv_kw(weather_df: pd.DataFrame, city_cfg: dict, panel_key: str, pv_kwp: float) -> np.ndarray:
@@ -93,6 +95,84 @@ def pm_surya_ghar_pv_subsidy(pv_kwp: float, sector: str) -> float:
     return min(78000.0, 60000.0 + 18000.0 * (pv_kwp - 2.0))
 
 
+MODULE_KWH = 5.12   # one thermal module = 5.12 kWh, 51.2 V, 100 Ah
+
+
+def _thermal_params(batt: dict) -> dict:
+    return dict(
+        rth=float(batt.get("rth_k_per_w", 0.341)),      # K/W per module, calibrated so uncurbed peak = deck value at 45 C
+        c=float(batt.get("c_j_per_k", 30000.0)),        # J/K per module
+        rint=float(batt.get("rint_ohm", 0.15)),         # ohm per module
+        v=float(batt.get("v_nom", 51.2)),
+        sd=float(batt.get("start_offset_c", 0.0)),
+    )
+
+
+def _thermal_step(T: float, t_eff: float, p_mod_kw: float, th: dict) -> float:
+    """Exact 1-hour solution of C dT/dt = Q - (T - T_eff)/Rth with Q = (P*1000/V)^2 * R_int."""
+    q = (p_mod_kw * 1000.0 / th["v"]) ** 2 * th["rint"]
+    tinf = t_eff + q * th["rth"]
+    return tinf + (T - tinf) * math.exp(-3600.0 / (th["rth"] * th["c"]))
+
+
+def _guard_scale(T: float, t_eff: float, p_mod_kw: float, th: dict, t_hi: float) -> float:
+    """Largest power scale s in [0,1] such that end-of-hour cell temperature stays <= t_hi (sub-hour BMS guard)."""
+    if p_mod_kw <= 0.0:
+        return 1.0
+    if T >= t_hi:
+        return 0.0
+    if _thermal_step(T, t_eff, p_mod_kw, th) <= t_hi:
+        return 1.0
+    lo, hi = 0.0, 1.0
+    for _ in range(10):
+        mid = 0.5 * (lo + hi)
+        if _thermal_step(T, t_eff, p_mod_kw * mid, th) > t_hi:
+            hi = mid
+        else:
+            lo = mid
+    return lo
+
+
+def evening_stress(battery_key: str, t_amb: float, demand_kwh: float = 4.20, pack_kwh: float = 5.12) -> dict:
+    """One-day stress duty for the dashboard Stress Lab:
+    solar charge 09-15 h, discharge 18-22 h, hourly thermal state, BMS derate f=(60-T)/10 multiplies discharge power."""
+    batt = CATALOG["batteries"][battery_key]
+    th = _thermal_params(batt)
+    eta = math.sqrt(batt["rte"])
+    usable = pack_kwh * batt["dod"]
+    pmax = pack_kwh * batt["max_c_rate"]
+    t_lo = batt["t_derate_start_c"]
+    t_hi = batt["t_cutoff_c"]
+    t_eff = t_amb - batt["pcm_offset_c"]
+    T = t_eff + th["sd"]
+    target = min(demand_kwh, usable * eta)
+    if t_amb < batt["t_low_charge_c"]:
+        return dict(pct=0.0, kwh=0.0, peak_t=round(t_eff, 1), blocked=True, target=round(target, 2))
+    n_mod = pack_kwh / MODULE_KWH
+    w_c = {h: max(0.0, math.sin(math.pi * (h + 0.5 - 6) / 12)) ** 1.3 for h in range(9, 15)}
+    w_d = {h: 0.5 + 0.9 * math.exp(-(((h + 0.5) - 20) / 2.2) ** 2) for h in range(18, 22)}
+    sc, sd_ = sum(w_c.values()), sum(w_d.values())
+    soc = 0.0
+    delivered = 0.0
+    peak = T
+    for h in range(24):
+        f = 1.0 if T <= t_lo else (0.0 if T >= t_hi else (t_hi - T) / (t_hi - t_lo))
+        pc = pd_ = 0.0
+        if h in w_c:
+            pc = min((usable / eta) * w_c[h] / sc, pmax, (usable - soc) / eta)
+        elif h in w_d:
+            pd_ = min(target * w_d[h] / sd_, soc * eta) * f
+        s = _guard_scale(T, t_eff, max(pc, pd_) / n_mod / eta, th, t_hi)
+        pc *= s
+        pd_ *= s
+        soc = min(max(soc + eta * pc - pd_ / eta, 0.0), usable)
+        delivered += pd_
+        T = _thermal_step(T, t_eff, max(pc, pd_) / n_mod / eta, th)
+        peak = max(peak, T)
+    return dict(pct=round(100.0 * delivered / target, 1), kwh=round(delivered, 2), peak_t=round(peak, 1), blocked=False, target=round(target, 2))
+
+
+
 def simulate_year(
     weather_year_df: pd.DataFrame,
     profile: SiteProfile,
@@ -124,6 +204,14 @@ def simulate_year(
     peak_set = set(tariff["peak_hours"])
     solar_set = set(tariff["solar_hours"])
 
+    # v3.2: dynamic thermal state (replaces static ambient + rise proxy) and critical-load share
+    t_lo = float(batt["t_derate_start_c"])
+    t_hi = float(batt["t_cutoff_c"])
+    th = _thermal_params(batt)
+    n_mod = cap_kwh / MODULE_KWH if cap_kwh > 0 else 1.0
+    T = float(temps[0]) - batt["pcm_offset_c"] + th["sd"]
+    crit = float(np.clip(getattr(spec, "critical_pct", 0.8), 0.1, 1.0))
+
     # Hourly arrays for monthly/seasonal accounting
     grid_import = np.zeros(n)
     grid_export = np.zeros(n)
@@ -140,114 +228,115 @@ def simulate_year(
 
     for t in range(n):
         hr = int(hours[t])
-        t_amb = temps[t]
-        pv = pv_kw[t]
-        ld = load_kw[t]
+        t_amb = float(temps[t])
+        pv = float(pv_kw[t])
+        ld = float(load_kw[t])
         is_out = bool(outage[t])
-
-        # Effective ambient with PCM damping
         t_eff_amb = t_amb - batt["pcm_offset_c"]
 
-        # Estimate pack operating temp & thermal derating factor
-        t_est = t_eff_amb + batt["thermal_rise_per_c_rate_c"] * batt["max_c_rate"]
-        if t_est <= batt["t_derate_start_c"]:
-            derate = 1.0
-        elif t_est >= batt["t_cutoff_c"]:
+        # BMS derate from CURRENT cell temperature (50 C -> 60 C); multiplies discharge power
+        if T >= t_hi:
             derate = 0.0
-            derate_hours += 1
+        elif T <= t_lo:
+            derate = 1.0
         else:
-            derate = max(0.0, 1.0 - (t_est - batt["t_derate_start_c"]) / (batt["t_cutoff_c"] - batt["t_derate_start_c"]))
+            derate = (t_hi - T) / (t_hi - t_lo)
+        if derate < 1.0 and cap_kwh > 0:
             derate_hours += 1
 
-        # Cold-charge lockout (relevant for Li-ion < 0C; Na-ion charges down to -15C)
         charge_allowed = (t_amb >= batt["t_low_charge_c"])
-        p_avail_disch = max_p_kw * derate
-        p_avail_chg = max_p_kw * derate if charge_allowed else 0.0
-
-        # Reserve 20% SoC during monsoon or outage-prone hours unless an outage is active
+        p_avail_disch = max_p_kw
+        p_avail_chg = max_p_kw if charge_allowed else 0.0
         reserve_kwh = soc_min + (0.15 * cap_kwh * dod if SEASON_MAP[int(months[t])] == "monsoon" else 0.0)
 
-        net = pv - ld  # >0 surplus PV, <0 deficit
-        chg = 0.0
-        dis = 0.0
-
-        if cap_kwh > 0:
-            if net > 0:
-                # Charge from solar surplus
-                room = max(0.0, soc_max - soc)
-                chg = min(net, p_avail_chg, room / rte_sqrt)
-                soc += chg * rte_sqrt
-                surplus_after = net - chg
-                if not is_out:
-                    grid_export[t] = surplus_after
-            else:
-                deficit = -net
-                if is_out:
-                    # Outage backup: allow discharge down to soc_min
-                    avail_e = max(0.0, soc - soc_min) * rte_sqrt
-                    dis = min(deficit, p_avail_disch, avail_e)
-                    soc -= dis / rte_sqrt
-                    rem = deficit - dis
-                    if profile.sector == "industry":
-                        dg_kwh[t] = rem
-                    else:
-                        unserved_kwh[t] = rem
+        chg_req = dis_req = 0.0
+        need = 0.0
+        deficit = 0.0
+        if is_out:
+            crit_load = ld * crit
+            need = max(0.0, crit_load - pv)          # only critical share is served; rest is shed
+            if cap_kwh > 0:
+                avail_e = max(0.0, soc - soc_min) * rte_sqrt
+                dis_req = min(need, p_avail_disch, avail_e) * derate
+                if pv > crit_load:
+                    chg_req = min(pv - crit_load, p_avail_chg, max(0.0, soc_max - soc) / rte_sqrt)
+        else:
+            net = pv - ld
+            if cap_kwh > 0:
+                if net > 0:
+                    chg_req = min(net, p_avail_chg, max(0.0, soc_max - soc) / rte_sqrt)
                 else:
-                    # Normal grid-connected dispatch
+                    deficit = -net
                     should_disch = False
                     if profile.sector == "residential":
                         if hr >= spec.dispatch_start_hr and hr <= 21:
                             should_disch = True
                     else:
-                        # Industry: shave peak ToD hours OR clip kVA spikes above peak_target_kw
                         if (hr in peak_set) or (deficit > peak_target_kw):
                             should_disch = True
-
                     if should_disch:
                         avail_e = max(0.0, soc - reserve_kwh) * rte_sqrt
                         target_dis = deficit if profile.sector == "residential" else (
                             deficit if hr in peak_set else max(0.0, deficit - peak_target_kw)
                         )
-                        dis = min(target_dis, p_avail_disch, avail_e)
-                        soc -= dis / rte_sqrt
-                        if hr in peak_set:
-                            eve_disch[t] = dis
-                    grid_import[t] = max(0.0, deficit - dis)
+                        dis_req = min(target_dis, p_avail_disch, avail_e) * derate
+
+        # Hourly thermal guard: never let end-of-hour cell temperature exceed cut-off
+        chg, dis = chg_req, dis_req
+        if cap_kwh > 0 and (chg_req > 0 or dis_req > 0):
+            s_ = _guard_scale(T, t_eff_amb, max(chg_req, dis_req) / n_mod / rte_sqrt, th, t_hi)
+            chg, dis = chg_req * s_, dis_req * s_
+        if chg > 0:
+            soc += chg * rte_sqrt
+        if dis > 0:
+            soc -= dis / rte_sqrt
+
+        if is_out:
+            rem = max(0.0, need - dis)
+            if profile.sector == "industry":
+                dg_kwh[t] = rem
+            else:
+                unserved_kwh[t] = rem
         else:
-            if net >= 0 and not is_out:
-                grid_export[t] = net
-            elif net < 0:
-                if is_out:
-                    if profile.sector == "industry":
-                        dg_kwh[t] = -net
-                    else:
-                        unserved_kwh[t] = -net
-                else:
-                    grid_import[t] = -net
-
+            net = pv - ld
+            if net > 0:
+                grid_export[t] = max(0.0, net - chg)
+            else:
+                grid_import[t] = max(0.0, -net - dis)
+                if hr in peak_set:
+                    eve_disch[t] = dis
         batt_disch[t] = dis
-        actual_c = (chg + dis) / cap_kwh if cap_kwh > 0 else 0.0
-        pack_temp[t] = t_eff_amb + batt["thermal_rise_per_c_rate_c"] * actual_c
+        if cap_kwh > 0:
+            T = _thermal_step(T, t_eff_amb, max(chg, dis) / n_mod / rte_sqrt, th)
+            pack_temp[t] = T
+        else:
+            pack_temp[t] = t_amb
 
-    # Effective pack life via Arrhenius thermal acceleration
+    # Effective pack life: cycle fade + calendar fade, Arrhenius-accelerated by mean cell temp + 11-zone environmental multipliers
     total_cycles_yr = (batt_disch.sum() / (cap_kwh * dod)) if cap_kwh > 0 else 0.0
     mean_t_k = float(np.mean(pack_temp)) + 273.15
     ref_t_k = 25.0 + 273.15
     accel = float(np.exp(batt["arrhenius_ea_over_r"] * (1.0 / ref_t_k - 1.0 / mean_t_k)))
     if city_cfg["climate_zone"] in ("humid_monsoon", "northeast_humid", "warm_humid_coastal", "west_coast_monsoon") and spec.battery_key != "climate_flex_ip65":
-        accel *= 1.35  # Coastal / NE humidity ingress ageing penalty for non-IP65 enclosures
+        accel *= 1.35  # Coastal / NE / Konkan humidity ingress ageing penalty for non-IP65 enclosures
     if city_cfg["climate_zone"] == "cold_desert" and batt["t_low_charge_c"] >= 0.0:
         accel *= 1.45  # Sub-zero Li-plating & cold-lockout wear penalty for unheated Li-ion in Ladakh
     if city_cfg["climate_zone"] == "sub_himalayan_cold" and batt["t_low_charge_c"] >= 0.0:
         accel *= 1.22  # Winter night cold-charge derating/wear penalty in sub-Himalayan foothills
-    eff_cycles = batt["rated_cycles"] / max(1.0, accel)
-    est_life_yr = min(15.0, eff_cycles / max(1.0, total_cycles_yr)) if cap_kwh > 0 else 25.0
+    if cap_kwh > 0:
+        eff_cycles = batt["rated_cycles"] / max(1.0, accel)
+        cycle_fade = 0.2 * total_cycles_yr / max(eff_cycles, 1.0)
+        cal_fade = float(batt.get("calendar_fade_per_yr", 0.01)) * max(1.0, accel)
+        est_life_yr = float(min(15.0, 0.2 / max(cycle_fade + cal_fade, 1e-6)))
+    else:
+        est_life_yr = 25.0
 
     # --- Monthly & Seasonal Billing ---
     monthly_rows = []
     total_base_bill = 0.0
     total_new_bill = 0.0
     total_dispatch_inc = 0.0
+    bank_kwh = 0.0
 
     for m in range(1, 13):
         idx = (months == m)
@@ -275,8 +364,14 @@ def simulate_year(
             base_bill = float(np.sum(m_load[~m_out] * hr_rates[~m_out]))
 
             if spec.policy_regime == "net_metering":
-                net_kwh = max(0.0, float(m_imp.sum() - m_exp.sum()))
-                new_bill = net_kwh * base_rate
+                net_kwh = float(m_imp.sum() - m_exp.sum())
+                if net_kwh < 0:
+                    bank_kwh += -net_kwh; bill_kwh = 0.0
+                else:
+                    use_kwh = min(bank_kwh, net_kwh); bank_kwh -= use_kwh; bill_kwh = net_kwh - use_kwh
+                new_bill = bill_kwh * base_rate
+                if m == 12 and bank_kwh > 0:
+                    new_bill -= bank_kwh * exp_rate   # year-end settlement of banked surplus
             elif spec.policy_regime == "tod_only":
                 new_bill = max(0.0, float(np.sum(m_imp * hr_rates) - np.sum(m_exp * base_rate * (1.0 - tariff["tod_solar_discount"]))))
             else:  # net_billing
@@ -298,7 +393,7 @@ def simulate_year(
                 elif h in peak_set:
                     hr_rates[i] = tariff["tod_peak_inr_kwh"]
 
-            base_dg = float(m_load[m_out].sum()) * (spec.dg_cost_override if spec.dg_cost_override is not None else tariff["dg_cost_inr_kwh"])
+            base_dg = float(m_load[m_out].sum()) * crit * (spec.dg_cost_override if spec.dg_cost_override is not None else tariff["dg_cost_inr_kwh"])
             base_kva = float(m_load[~m_out].max() / pf) if np.any(~m_out) else 0.0
             base_bill = float(np.sum(m_load[~m_out] * hr_rates[~m_out])) + base_kva * tariff["demand_charge_inr_kva_mo"] + base_dg
 
@@ -365,6 +460,8 @@ def simulate_year(
         "annual_pv_kwh": round(float(pv_kw.sum()), 1),
         "annual_shifted_kwh": round(float(eve_disch.sum()), 1),
         "unserved_outage_kwh": round(float(unserved_kwh.sum()), 1),
+        "dg_kwh_yr": round(float(dg_kwh.sum()), 1),
+        "critical_pct": crit,
         "total_capex_inr": round(total_capex, 0),
         "annual_saving_inr": round(annual_saving, 0),
         "simple_payback_yr": round(min(99.0, payback_yr), 2),

@@ -1,6 +1,6 @@
 """
 Module 04: Generate a multi-year (2023-2025) physics-simulated training dataset
-for both Residential and Industrial sites across Jaipur, Kochi, and Pune.
+for both Residential and Industrial sites across all 11 Indian climate zones.
 """
 import json
 import os
@@ -78,6 +78,7 @@ def _run_chunk(args: tuple[int, int, int]) -> list[dict]:
         sector = "residential" if rng.random() < 0.55 else "industry"
         panel = str(rng.choice(panel_keys))
         battery = str(rng.choice(batt_keys))
+        crit_pct = 0.8
 
         if sector == "residential":
             archetype = "home_a" if rng.random() < 0.65 else "home_b"
@@ -117,6 +118,10 @@ def _run_chunk(args: tuple[int, int, int]) -> list[dict]:
             inc_bkp = False
             sub_pct = 0.0
 
+        if rng.random() < 0.12:
+            batt_kwh = 0.0   # PV-only designs so the surrogate can recommend 'no battery'
+        if sector == "industry":
+            crit_pct = float(rng.choice([0.4, 0.55, 0.7, 0.85, 1.0]))
         profile = _TWIN.SiteProfile(
             sector=sector,
             archetype=archetype,
@@ -136,6 +141,7 @@ def _run_chunk(args: tuple[int, int, int]) -> list[dict]:
             include_dispatch_pay=inc_disp,
             include_backup_credit=inc_bkp,
             subsidy_pct=sub_pct,
+            critical_pct=crit_pct,
         )
         res = _TWIN.simulate_year(_WEATHER_CACHE[(city, year)], profile, spec, rng)
         net_11yr, repl_cost = compute_11yr_net_profit(res)
@@ -160,6 +166,7 @@ def _run_chunk(args: tuple[int, int, int]) -> list[dict]:
             "include_dispatch_pay": int(inc_disp),
             "include_backup_credit": int(inc_bkp),
             "subsidy_pct": sub_pct,
+            "critical_pct": crit_pct,
             # Targets
             "total_capex_inr": res["total_capex_inr"],
             "annual_pv_kwh": res["annual_pv_kwh"],
@@ -198,4 +205,7 @@ def main(total_samples: int = 3600):
 
 
 if __name__ == "__main__":
-    main(5600)
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--samples", type=int, default=int(os.environ.get("GEOSMART_SAMPLES", "5600")))
+    main(ap.parse_args().samples)

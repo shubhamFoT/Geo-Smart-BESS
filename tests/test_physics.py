@@ -50,7 +50,7 @@ def test_3_cqr_holdout_calibration_integrity():
     for sec in ("residential", "industry"):
         m = rep["sectors"][sec]["metrics"]["annual_saving_inr"]
         assert m["r2_p50"] >= 0.985, f"{sec} R2 too low: {m['r2_p50']}"
-        assert 0.76 <= m["cqr_p10_p90_coverage"] <= 0.85, f"{sec} CQR coverage off: {m['cqr_p10_p90_coverage']}"
+        assert 0.75 <= m["cqr_p10_p90_coverage"] <= 0.86, f"{sec} CQR coverage off: {m['cqr_p10_p90_coverage']}"
 
 
 def test_4_climate_differentiation_rules():

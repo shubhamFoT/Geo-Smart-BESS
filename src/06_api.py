@@ -13,7 +13,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, model_validator
@@ -56,7 +56,7 @@ def _cached_pv(weather_df, city_cfg, panel_key, pv_kwp):
 
 TWIN.compute_hourly_pv_kw = _cached_pv
 
-app = FastAPI(title="Geo-Smart BESS Pan-India ML Recommender API", version="3.1.0")
+app = FastAPI(title="Geo-Smart BESS Pan-India ML Recommender API", version="3.2.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -181,6 +181,7 @@ def version():
         "model_version": EVAL_REPORT["version"],
         "cities": list(CITIES.keys()),
         "validation_scope": "in_domain_11_zones_l0_twin",
+        "thermal_model": "dynamic-hourly-lumped",
     }
 
 
@@ -256,7 +257,7 @@ def recommend(req: RecommendRequest):
             if pv_kwp * p_cfg["area_m2_per_kwp"] > req.roof_area_m2:
                 continue
             for b_key, b_cfg in batt_items:
-                for batt_kwh in batt_grid:
+                for batt_kwh in ([0.0] + list(batt_grid) if b_key == batt_items[0][0] else batt_grid):
                     if batt_kwh * b_cfg["dod"] < min_batt_needed:
                         continue
                     capex = _estimate_capex(req, p_key, pv_kwp, b_key, batt_kwh)
@@ -278,6 +279,7 @@ def recommend(req: RecommendRequest):
                         "include_dispatch_pay": int(req.include_dispatch_pay),
                         "include_backup_credit": int(req.include_backup_credit),
                         "subsidy_pct": req.subsidy_pct,
+                        "critical_pct": (req.critical_load_pct / 100.0 if req.sector == "industry" else 0.8),
                         "est_capex_inr": capex,
                     })
 
@@ -325,10 +327,12 @@ def recommend(req: RecommendRequest):
     else:
         ranked = cand_df.sort_values("npv_11yr_inr", ascending=False)
 
-    top3 = ranked.drop_duplicates(subset=["panel", "battery"]).head(3)
+    ranked = ranked.assign(has_batt=(ranked["batt_kwh"] > 0).astype(int))
+    top3 = ranked.drop_duplicates(subset=["panel", "battery", "has_batt"]).head(3)
     best = top3.iloc[0]
 
     # Exact 3-year (2023-2025) physics verification on #1 design AND PV-only (0 kWh) baseline
+    crit_pct = req.critical_load_pct / 100.0 if req.sector == "industry" else 0.8
     profile = TWIN.SiteProfile(
         sector=req.sector,
         archetype=req.archetype,
@@ -349,6 +353,7 @@ def recommend(req: RecommendRequest):
         include_backup_credit=req.include_backup_credit,
         subsidy_pct=req.subsidy_pct,
         dg_cost_override=req.dg_cost_inr_kwh if req.sector == "industry" else None,
+        critical_pct=crit_pct,
     )
     pv_only_spec = TWIN.DesignSpec(
         city=req.city,
@@ -362,13 +367,14 @@ def recommend(req: RecommendRequest):
         include_backup_credit=False,
         subsidy_pct=0.0,
         dg_cost_override=req.dg_cost_inr_kwh if req.sector == "industry" else None,
+        critical_pct=crit_pct,
     )
 
     monthly_runs = []
     exact_annual_runs = []
     pv_only_annual_runs = []
     for yr in (2023, 2024, 2025):
-        for seed_offset in (0, 1):
+        for seed_offset in range(6):
             seed = 1000 + yr * 10 + seed_offset
             sim = TWIN.simulate_year(WEATHER_3YR[(req.city, yr)], profile, spec, np.random.default_rng(seed))
             monthly_runs.extend(sim["monthly"])
@@ -470,7 +476,9 @@ def recommend(req: RecommendRequest):
         est_batt_life_yr=float(best["est_batt_life_yr"]),
     )
     batt_justified = (batt_add_saving > 0) and (batt_inc_fin["npv_11yr_inr"] > 0)
-    if not batt_justified:
+    if float(best["batt_kwh"]) <= 0:
+        verdict_msg = (f"PV-only wins: {best_card['pv_kwp']} kWp has the best 11-Yr NPV under {policy.replace('_', ' ')}; no battery is needed for the backup hours you asked for.")
+    elif not batt_justified:
         verdict_msg = (
             f"Adding {best_card['batt_kwh']} kWh BESS costs +{int(batt_add_capex):,} INR "
             f"but adds only {int(batt_add_saving):,} INR/yr (Incremental 11-Yr NPV: {int(batt_inc_fin['npv_11yr_inr']):,} INR). "
@@ -577,7 +585,7 @@ def recommend(req: RecommendRequest):
             "policy": policy,
             "objective": req.objective,
         },
-        "why_it_won": _climate_rationale(city_cfg, best_card["battery_key"], req.sector, best_card["peak_pack_temp_c"], best_card["derate_hours"]),
+        "why_it_won": ("PV-only design: a battery does not pay for the backup hours requested, so solar alone ranks first." if float(best["batt_kwh"]) <= 0 else _climate_rationale(city_cfg, best_card["battery_key"], req.sector, best_card["peak_pack_temp_c"], best_card["derate_hours"])),
         "surrogate_vs_exact": surrogate_vs_exact,
         "pv_only_comparison": pv_only_comparison,
         "support_ladder": support_ladder,
@@ -589,6 +597,7 @@ def recommend(req: RecommendRequest):
         "monthly_returns": monthly_summary,
         "policy_fork": policy_fork,
         "disclaimer": EVAL_REPORT["disclaimer"],
+        "percentile_basis": "P10/P50/P90 across 3 ERA5 weather years x 6 load/outage seeds (18 exact runs per month)",
     }
 
 # === 11-ZONE POLICY ENDPOINTS ===

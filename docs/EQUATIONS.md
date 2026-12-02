@@ -46,7 +46,7 @@ $$\text{AF} = \exp\!\left[\frac{E_a}{R}\left(\frac{1}{T_{\text{ref}}} - \frac{1}
 * **Industry / C&I (`n_test=380`):** $R^2 = 0.9899$, MAE `₹32,943/yr`, CQR coverage **77.6%**, **5.49 ms** / 24 designs.
 
 
-* Top-ranked design is re-verified on the exact 3-year (`2023–2025 × 2 seeds`) ERA5 physics twin before returning monthly and seasonal tables.
+* Top-ranked design is re-verified on the exact 3-year (`2023–2025 × 6 seeds`) ERA5 physics twin before returning monthly and seasonal tables.
 
 ## 7. Peer-Reviewed References & Model-vs-Assumption Boundary
 
@@ -66,3 +66,14 @@ $$\text{AF} = \exp\!\left[\frac{E_a}{R}\left(\frac{1}{T_{\text{ref}}} - \frac{1}
 * **Regional stress multipliers (`1.35×` humid coastal / `1.45×` cold-desert):** Moisture-ingress corrosion and sub-zero Li-plating (`< 0°C`) are documented failure mechanisms; the exact multipliers are conservative L0 simulation proxies until chamber verification.
 * **Load & outage templates:** Bottom-up cooling-degree-hour (CDH) and shift curves approximate site demand until field smart-meter telemetry is ingested.
 * **Surrogate guarantee scope:** Split CQR's ~80% coverage guarantees calibration against the physics digital twin on exchangeable inputs, not against unmeasured field households.
+
+
+## 8. v3.2 changes (11-zone edition, applied by `geosmart_fixes_11zone.py`)
+
+* **Dynamic thermal state (replaces the static ambient + rise proxy).** Per 5.12 kWh module: $Q=(P_m\,1000/V)^2R_{int}$, $T_\infty=T_{eff}+Q\,R_{th}$, $T_{t+1}=T_\infty+(T_t-T_\infty)e^{-3600/(R_{th}C)}$ with $C=30{,}000$ J/K, $R_{int}=0.15\,\Omega$, $V=51.2$ V. $R_{th}$ is calibrated per cooling design so the uncurbed peak is 61.4 / 47.8 / 43.5 °C at 45 °C ambient. BMS derate $f=\mathrm{clip}\big((60-T)/(60-50),0,1\big)$ multiplies discharge power (the same rule as the pitch-deck twin); an hourly guard scales power so the end-of-hour temperature never exceeds 60 °C.
+* **Battery life (11 zones preserved):** $\text{life}=\min\!\big(15,\;0.2/(\text{cycle fade}+\text{calendar fade})\big)$, both Arrhenius-accelerated by mean cell temperature (calendar fade 0.8–1.5 %/yr at 25 °C), retaining coastal/Konkan (`1.35×`), sub-Himalayan (`1.22×`), and cold-desert (`1.45×`) environmental ageing multipliers.
+* **Critical load:** in an outage the system serves $c\cdot\text{load}$ from PV then battery; the remainder is shed. Industry baseline and new-case diesel both cover only the critical share.
+* **Net metering:** surplus kWh are banked month to month; leftover credit at year end is paid at the export rate.
+* **Supports:** DISCOM dispatch pay and the Rs 16,000 backup credit are opt-in (default off). ToD peak surcharge is +10 %, solar-hour discount −20 % across all 11 residential cities.
+* **PV-only designs** (zero battery) are in the training set and the candidate grid; **PV capex** Rs 55,000/kWp (mono PERC) and Rs 59,400/kWp (TOPCon); **roof area** 8.6 / 8.0 m² per kWp.
+* **Validation:** `src/07_loco_eval.py` reports 11-city leave-one-city-out accuracy next to the in-distribution split; monthly P10/P50/P90 use 3 weather years × 6 load/outage seeds (18 runs/month).
