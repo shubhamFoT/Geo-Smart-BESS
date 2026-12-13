@@ -1,0 +1,2208 @@
+{
+  "schema_version": 1,
+  "source": "Repository ERA5 reanalysis dataset, 2023-2025",
+  "cities": {
+    "jaipur": {
+      "config": {
+        "name": "Jaipur",
+        "state": "Rajasthan",
+        "discom": "JVVNL",
+        "climate_zone": "hot_arid",
+        "region_label": "Hot Desert (Thar)",
+        "lat": 26.9124,
+        "lon": 75.7873,
+        "altitude_m": 431,
+        "default_tilt": 26,
+        "soiling_by_season": {
+          "summer": 0.08,
+          "monsoon": 0.02,
+          "winter": 0.05
+        },
+        "outage_hours_per_yr": {
+          "summer": 35,
+          "monsoon": 45,
+          "winter": 15
+        }
+      },
+      "hours": 26304,
+      "max_temp_c": 46.6,
+      "min_temp_c": 3.2,
+      "mean_temp_c": 24.9,
+      "ghi_daily": 5.047,
+      "wind_ms": 2.37,
+      "hours_above_40": 490,
+      "hours_above_45": 17,
+      "hours_below_zero": 0,
+      "monthly": [
+        {
+          "month": 1,
+          "mean_temp_c": 13.94,
+          "max_temp_c": 26.6,
+          "min_temp_c": 3.2,
+          "ghi_daily": 4.021,
+          "wind_ms": 1.88,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 2,
+          "mean_temp_c": 19.02,
+          "max_temp_c": 31.7,
+          "min_temp_c": 6.8,
+          "ghi_daily": 4.922,
+          "wind_ms": 2.31,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 3,
+          "mean_temp_c": 23.82,
+          "max_temp_c": 38.4,
+          "min_temp_c": 10.5,
+          "ghi_daily": 5.795,
+          "wind_ms": 2.36,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 4,
+          "mean_temp_c": 29.73,
+          "max_temp_c": 42.3,
+          "min_temp_c": 15.2,
+          "ghi_daily": 6.357,
+          "wind_ms": 2.72,
+          "hot_hours": 29,
+          "freezing_hours": 0
+        },
+        {
+          "month": 5,
+          "mean_temp_c": 32.87,
+          "max_temp_c": 46.6,
+          "min_temp_c": 17.9,
+          "ghi_daily": 6.068,
+          "wind_ms": 2.88,
+          "hot_hours": 312,
+          "freezing_hours": 0
+        },
+        {
+          "month": 6,
+          "mean_temp_c": 31.8,
+          "max_temp_c": 44.2,
+          "min_temp_c": 21.1,
+          "ghi_daily": 5.412,
+          "wind_ms": 3.03,
+          "hot_hours": 149,
+          "freezing_hours": 0
+        },
+        {
+          "month": 7,
+          "mean_temp_c": 28.66,
+          "max_temp_c": 36.5,
+          "min_temp_c": 23.1,
+          "ghi_daily": 5.056,
+          "wind_ms": 2.38,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 8,
+          "mean_temp_c": 27.8,
+          "max_temp_c": 35.5,
+          "min_temp_c": 23.1,
+          "ghi_daily": 5.029,
+          "wind_ms": 2.78,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 9,
+          "mean_temp_c": 27.65,
+          "max_temp_c": 36.1,
+          "min_temp_c": 21.2,
+          "ghi_daily": 5.154,
+          "wind_ms": 2.52,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 10,
+          "mean_temp_c": 25.83,
+          "max_temp_c": 35.6,
+          "min_temp_c": 16.7,
+          "ghi_daily": 4.86,
+          "wind_ms": 2.17,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 11,
+          "mean_temp_c": 20.91,
+          "max_temp_c": 32.7,
+          "min_temp_c": 11.4,
+          "ghi_daily": 4.176,
+          "wind_ms": 1.64,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 12,
+          "mean_temp_c": 16.6,
+          "max_temp_c": 27.3,
+          "min_temp_c": 6.6,
+          "ghi_daily": 3.738,
+          "wind_ms": 1.78,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        }
+      ]
+    },
+    "leh": {
+      "config": {
+        "name": "Leh",
+        "state": "Ladakh",
+        "discom": "LPDD",
+        "climate_zone": "cold_desert",
+        "region_label": "Cold Desert (Himalayan)",
+        "lat": 34.1526,
+        "lon": 77.5771,
+        "altitude_m": 3500,
+        "default_tilt": 34,
+        "soiling_by_season": {
+          "summer": 0.04,
+          "monsoon": 0.03,
+          "winter": 0.06
+        },
+        "outage_hours_per_yr": {
+          "summer": 45,
+          "monsoon": 55,
+          "winter": 110
+        }
+      },
+      "hours": 26304,
+      "max_temp_c": 31.7,
+      "min_temp_c": -21.7,
+      "mean_temp_c": 4.63,
+      "ghi_daily": 5.906,
+      "wind_ms": 1.43,
+      "hours_above_40": 0,
+      "hours_above_45": 0,
+      "hours_below_zero": 9841,
+      "monthly": [
+        {
+          "month": 1,
+          "mean_temp_c": -7.45,
+          "max_temp_c": 3.4,
+          "min_temp_c": -19.8,
+          "ghi_daily": 3.873,
+          "wind_ms": 2.06,
+          "hot_hours": 0,
+          "freezing_hours": 2131
+        },
+        {
+          "month": 2,
+          "mean_temp_c": -7.94,
+          "max_temp_c": 3.4,
+          "min_temp_c": -21.7,
+          "ghi_daily": 5.033,
+          "wind_ms": 1.94,
+          "hot_hours": 0,
+          "freezing_hours": 1982
+        },
+        {
+          "month": 3,
+          "mean_temp_c": -4.01,
+          "max_temp_c": 5.5,
+          "min_temp_c": -21.3,
+          "ghi_daily": 6.483,
+          "wind_ms": 1.63,
+          "hot_hours": 0,
+          "freezing_hours": 1833
+        },
+        {
+          "month": 4,
+          "mean_temp_c": 1.79,
+          "max_temp_c": 14.4,
+          "min_temp_c": -10.0,
+          "ghi_daily": 7.374,
+          "wind_ms": 1.39,
+          "hot_hours": 0,
+          "freezing_hours": 730
+        },
+        {
+          "month": 5,
+          "mean_temp_c": 7.91,
+          "max_temp_c": 21.7,
+          "min_temp_c": -3.8,
+          "ghi_daily": 7.738,
+          "wind_ms": 1.22,
+          "hot_hours": 0,
+          "freezing_hours": 77
+        },
+        {
+          "month": 6,
+          "mean_temp_c": 12.92,
+          "max_temp_c": 29.0,
+          "min_temp_c": 0.0,
+          "ghi_daily": 7.706,
+          "wind_ms": 1.25,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 7,
+          "mean_temp_c": 17.51,
+          "max_temp_c": 31.7,
+          "min_temp_c": 7.1,
+          "ghi_daily": 6.931,
+          "wind_ms": 1.33,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 8,
+          "mean_temp_c": 17.32,
+          "max_temp_c": 30.6,
+          "min_temp_c": 5.9,
+          "ghi_daily": 6.514,
+          "wind_ms": 1.25,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 9,
+          "mean_temp_c": 14.12,
+          "max_temp_c": 25.4,
+          "min_temp_c": 2.9,
+          "ghi_daily": 6.281,
+          "wind_ms": 1.17,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 10,
+          "mean_temp_c": 5.86,
+          "max_temp_c": 19.6,
+          "min_temp_c": -6.0,
+          "ghi_daily": 5.299,
+          "wind_ms": 1.21,
+          "hot_hours": 0,
+          "freezing_hours": 333
+        },
+        {
+          "month": 11,
+          "mean_temp_c": 1.08,
+          "max_temp_c": 13.6,
+          "min_temp_c": -8.7,
+          "ghi_daily": 4.248,
+          "wind_ms": 1.25,
+          "hot_hours": 0,
+          "freezing_hours": 957
+        },
+        {
+          "month": 12,
+          "mean_temp_c": -4.25,
+          "max_temp_c": 8.6,
+          "min_temp_c": -18.2,
+          "ghi_daily": 3.379,
+          "wind_ms": 1.5,
+          "hot_hours": 0,
+          "freezing_hours": 1798
+        }
+      ]
+    },
+    "kochi": {
+      "config": {
+        "name": "Kochi",
+        "state": "Kerala",
+        "discom": "KSEB",
+        "climate_zone": "humid_monsoon",
+        "region_label": "Humid Monsoon (West Coast)",
+        "lat": 9.9312,
+        "lon": 76.2673,
+        "altitude_m": 5,
+        "default_tilt": 12,
+        "soiling_by_season": {
+          "summer": 0.03,
+          "monsoon": 0.01,
+          "winter": 0.02
+        },
+        "outage_hours_per_yr": {
+          "summer": 25,
+          "monsoon": 95,
+          "winter": 15
+        }
+      },
+      "hours": 26304,
+      "max_temp_c": 35.1,
+      "min_temp_c": 20.4,
+      "mean_temp_c": 27.03,
+      "ghi_daily": 5.156,
+      "wind_ms": 2.16,
+      "hours_above_40": 0,
+      "hours_above_45": 0,
+      "hours_below_zero": 0,
+      "monthly": [
+        {
+          "month": 1,
+          "mean_temp_c": 27.01,
+          "max_temp_c": 34.2,
+          "min_temp_c": 21.5,
+          "ghi_daily": 5.485,
+          "wind_ms": 2.0,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 2,
+          "mean_temp_c": 27.96,
+          "max_temp_c": 35.1,
+          "min_temp_c": 21.5,
+          "ghi_daily": 6.287,
+          "wind_ms": 2.33,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 3,
+          "mean_temp_c": 28.48,
+          "max_temp_c": 34.9,
+          "min_temp_c": 22.8,
+          "ghi_daily": 6.28,
+          "wind_ms": 2.24,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 4,
+          "mean_temp_c": 28.49,
+          "max_temp_c": 34.2,
+          "min_temp_c": 23.1,
+          "ghi_daily": 6.124,
+          "wind_ms": 2.03,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 5,
+          "mean_temp_c": 27.87,
+          "max_temp_c": 34.6,
+          "min_temp_c": 23.6,
+          "ghi_daily": 4.611,
+          "wind_ms": 2.25,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 6,
+          "mean_temp_c": 26.42,
+          "max_temp_c": 30.7,
+          "min_temp_c": 23.2,
+          "ghi_daily": 4.252,
+          "wind_ms": 2.27,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 7,
+          "mean_temp_c": 25.87,
+          "max_temp_c": 29.5,
+          "min_temp_c": 23.1,
+          "ghi_daily": 4.117,
+          "wind_ms": 2.71,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 8,
+          "mean_temp_c": 26.21,
+          "max_temp_c": 29.8,
+          "min_temp_c": 23.2,
+          "ghi_daily": 5.209,
+          "wind_ms": 2.58,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 9,
+          "mean_temp_c": 26.06,
+          "max_temp_c": 30.7,
+          "min_temp_c": 23.1,
+          "ghi_daily": 4.898,
+          "wind_ms": 2.31,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 10,
+          "mean_temp_c": 26.39,
+          "max_temp_c": 31.5,
+          "min_temp_c": 23.1,
+          "ghi_daily": 4.814,
+          "wind_ms": 1.87,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 11,
+          "mean_temp_c": 26.76,
+          "max_temp_c": 32.7,
+          "min_temp_c": 22.9,
+          "ghi_daily": 4.769,
+          "wind_ms": 1.6,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 12,
+          "mean_temp_c": 26.95,
+          "max_temp_c": 33.2,
+          "min_temp_c": 20.4,
+          "ghi_daily": 5.108,
+          "wind_ms": 1.69,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        }
+      ]
+    },
+    "pune": {
+      "config": {
+        "name": "Pune",
+        "state": "Maharashtra",
+        "discom": "MSEDCL",
+        "climate_zone": "moderate_industrial",
+        "region_label": "Deccan Plateau (Temperate)",
+        "lat": 18.5204,
+        "lon": 73.8567,
+        "altitude_m": 560,
+        "default_tilt": 19,
+        "soiling_by_season": {
+          "summer": 0.05,
+          "monsoon": 0.015,
+          "winter": 0.04
+        },
+        "outage_hours_per_yr": {
+          "summer": 20,
+          "monsoon": 40,
+          "winter": 10
+        }
+      },
+      "hours": 26304,
+      "max_temp_c": 41.7,
+      "min_temp_c": 12.1,
+      "mean_temp_c": 25.08,
+      "ghi_daily": 5.378,
+      "wind_ms": 2.79,
+      "hours_above_40": 46,
+      "hours_above_45": 0,
+      "hours_below_zero": 0,
+      "monthly": [
+        {
+          "month": 1,
+          "mean_temp_c": 22.44,
+          "max_temp_c": 34.1,
+          "min_temp_c": 12.1,
+          "ghi_daily": 5.092,
+          "wind_ms": 1.72,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 2,
+          "mean_temp_c": 25.27,
+          "max_temp_c": 35.3,
+          "min_temp_c": 14.1,
+          "ghi_daily": 5.994,
+          "wind_ms": 1.79,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 3,
+          "mean_temp_c": 27.23,
+          "max_temp_c": 39.5,
+          "min_temp_c": 14.4,
+          "ghi_daily": 6.462,
+          "wind_ms": 2.23,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 4,
+          "mean_temp_c": 29.64,
+          "max_temp_c": 41.0,
+          "min_temp_c": 16.9,
+          "ghi_daily": 6.626,
+          "wind_ms": 2.45,
+          "hot_hours": 37,
+          "freezing_hours": 0
+        },
+        {
+          "month": 5,
+          "mean_temp_c": 28.18,
+          "max_temp_c": 41.7,
+          "min_temp_c": 19.8,
+          "ghi_daily": 6.178,
+          "wind_ms": 3.17,
+          "hot_hours": 9,
+          "freezing_hours": 0
+        },
+        {
+          "month": 6,
+          "mean_temp_c": 25.93,
+          "max_temp_c": 38.9,
+          "min_temp_c": 21.0,
+          "ghi_daily": 5.368,
+          "wind_ms": 4.1,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 7,
+          "mean_temp_c": 24.01,
+          "max_temp_c": 30.0,
+          "min_temp_c": 21.7,
+          "ghi_daily": 4.022,
+          "wind_ms": 4.96,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 8,
+          "mean_temp_c": 24.06,
+          "max_temp_c": 30.4,
+          "min_temp_c": 20.4,
+          "ghi_daily": 5.03,
+          "wind_ms": 4.08,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 9,
+          "mean_temp_c": 23.82,
+          "max_temp_c": 32.1,
+          "min_temp_c": 19.1,
+          "ghi_daily": 4.757,
+          "wind_ms": 3.36,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 10,
+          "mean_temp_c": 24.78,
+          "max_temp_c": 32.4,
+          "min_temp_c": 17.4,
+          "ghi_daily": 5.173,
+          "wind_ms": 1.96,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 11,
+          "mean_temp_c": 23.51,
+          "max_temp_c": 32.7,
+          "min_temp_c": 13.7,
+          "ghi_daily": 5.155,
+          "wind_ms": 1.78,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 12,
+          "mean_temp_c": 22.22,
+          "max_temp_c": 31.8,
+          "min_temp_c": 12.1,
+          "ghi_daily": 4.747,
+          "wind_ms": 1.76,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        }
+      ]
+    },
+    "delhi": {
+      "config": {
+        "name": "Delhi NCR",
+        "state": "Delhi",
+        "discom": "BSES / TPDDL",
+        "climate_zone": "composite_plains",
+        "region_label": "Upper Gangetic Composite Plains",
+        "lat": 28.6139,
+        "lon": 77.209,
+        "altitude_m": 216,
+        "default_tilt": 28,
+        "soiling_by_season": {
+          "summer": 0.09,
+          "monsoon": 0.02,
+          "winter": 0.07
+        },
+        "outage_hours_per_yr": {
+          "summer": 30,
+          "monsoon": 35,
+          "winter": 15
+        }
+      },
+      "hours": 26304,
+      "max_temp_c": 46.0,
+      "min_temp_c": 3.2,
+      "mean_temp_c": 24.73,
+      "ghi_daily": 4.821,
+      "wind_ms": 2.33,
+      "hours_above_40": 501,
+      "hours_above_45": 21,
+      "hours_below_zero": 0,
+      "monthly": [
+        {
+          "month": 1,
+          "mean_temp_c": 12.32,
+          "max_temp_c": 26.3,
+          "min_temp_c": 3.2,
+          "ghi_daily": 3.408,
+          "wind_ms": 2.04,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 2,
+          "mean_temp_c": 17.79,
+          "max_temp_c": 30.7,
+          "min_temp_c": 7.2,
+          "ghi_daily": 4.536,
+          "wind_ms": 2.6,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 3,
+          "mean_temp_c": 22.68,
+          "max_temp_c": 37.9,
+          "min_temp_c": 8.9,
+          "ghi_daily": 5.567,
+          "wind_ms": 2.52,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 4,
+          "mean_temp_c": 29.27,
+          "max_temp_c": 41.6,
+          "min_temp_c": 15.1,
+          "ghi_daily": 6.262,
+          "wind_ms": 2.67,
+          "hot_hours": 33,
+          "freezing_hours": 0
+        },
+        {
+          "month": 5,
+          "mean_temp_c": 31.97,
+          "max_temp_c": 46.0,
+          "min_temp_c": 18.7,
+          "ghi_daily": 6.007,
+          "wind_ms": 2.81,
+          "hot_hours": 250,
+          "freezing_hours": 0
+        },
+        {
+          "month": 6,
+          "mean_temp_c": 32.68,
+          "max_temp_c": 44.9,
+          "min_temp_c": 19.9,
+          "ghi_daily": 5.486,
+          "wind_ms": 2.84,
+          "hot_hours": 218,
+          "freezing_hours": 0
+        },
+        {
+          "month": 7,
+          "mean_temp_c": 29.62,
+          "max_temp_c": 37.1,
+          "min_temp_c": 24.4,
+          "ghi_daily": 5.084,
+          "wind_ms": 2.11,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 8,
+          "mean_temp_c": 29.05,
+          "max_temp_c": 36.4,
+          "min_temp_c": 24.2,
+          "ghi_daily": 4.904,
+          "wind_ms": 2.55,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 9,
+          "mean_temp_c": 28.78,
+          "max_temp_c": 38.7,
+          "min_temp_c": 20.4,
+          "ghi_daily": 4.978,
+          "wind_ms": 2.34,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 10,
+          "mean_temp_c": 25.91,
+          "max_temp_c": 35.3,
+          "min_temp_c": 16.6,
+          "ghi_daily": 4.617,
+          "wind_ms": 2.0,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 11,
+          "mean_temp_c": 20.86,
+          "max_temp_c": 32.0,
+          "min_temp_c": 11.2,
+          "ghi_daily": 3.757,
+          "wind_ms": 1.75,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 12,
+          "mean_temp_c": 15.67,
+          "max_temp_c": 26.5,
+          "min_temp_c": 7.0,
+          "ghi_daily": 3.26,
+          "wind_ms": 1.81,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        }
+      ]
+    },
+    "patna": {
+      "config": {
+        "name": "Patna",
+        "state": "Bihar",
+        "discom": "SBPDCL / NBPDCL",
+        "climate_zone": "lower_gangetic_humid",
+        "region_label": "Middle-Lower Gangetic Humid Plains",
+        "lat": 25.5941,
+        "lon": 85.1376,
+        "altitude_m": 53,
+        "default_tilt": 25,
+        "soiling_by_season": {
+          "summer": 0.06,
+          "monsoon": 0.015,
+          "winter": 0.05
+        },
+        "outage_hours_per_yr": {
+          "summer": 65,
+          "monsoon": 85,
+          "winter": 40
+        }
+      },
+      "hours": 26304,
+      "max_temp_c": 43.6,
+      "min_temp_c": 6.8,
+      "mean_temp_c": 25.69,
+      "ghi_daily": 4.796,
+      "wind_ms": 2.59,
+      "hours_above_40": 301,
+      "hours_above_45": 0,
+      "hours_below_zero": 0,
+      "monthly": [
+        {
+          "month": 1,
+          "mean_temp_c": 15.1,
+          "max_temp_c": 25.8,
+          "min_temp_c": 6.8,
+          "ghi_daily": 3.45,
+          "wind_ms": 2.05,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 2,
+          "mean_temp_c": 19.58,
+          "max_temp_c": 31.7,
+          "min_temp_c": 8.4,
+          "ghi_daily": 4.54,
+          "wind_ms": 2.42,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 3,
+          "mean_temp_c": 24.74,
+          "max_temp_c": 38.6,
+          "min_temp_c": 12.8,
+          "ghi_daily": 5.401,
+          "wind_ms": 2.71,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 4,
+          "mean_temp_c": 30.52,
+          "max_temp_c": 42.8,
+          "min_temp_c": 19.2,
+          "ghi_daily": 6.078,
+          "wind_ms": 3.38,
+          "hot_hours": 114,
+          "freezing_hours": 0
+        },
+        {
+          "month": 5,
+          "mean_temp_c": 31.1,
+          "max_temp_c": 42.6,
+          "min_temp_c": 22.3,
+          "ghi_daily": 6.102,
+          "wind_ms": 3.07,
+          "hot_hours": 57,
+          "freezing_hours": 0
+        },
+        {
+          "month": 6,
+          "mean_temp_c": 32.6,
+          "max_temp_c": 43.6,
+          "min_temp_c": 24.8,
+          "ghi_daily": 5.977,
+          "wind_ms": 3.31,
+          "hot_hours": 130,
+          "freezing_hours": 0
+        },
+        {
+          "month": 7,
+          "mean_temp_c": 30.03,
+          "max_temp_c": 36.2,
+          "min_temp_c": 25.1,
+          "ghi_daily": 5.23,
+          "wind_ms": 3.16,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 8,
+          "mean_temp_c": 28.88,
+          "max_temp_c": 34.9,
+          "min_temp_c": 24.8,
+          "ghi_daily": 4.819,
+          "wind_ms": 2.81,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 9,
+          "mean_temp_c": 28.98,
+          "max_temp_c": 36.1,
+          "min_temp_c": 24.2,
+          "ghi_daily": 4.682,
+          "wind_ms": 2.48,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 10,
+          "mean_temp_c": 26.77,
+          "max_temp_c": 34.5,
+          "min_temp_c": 18.6,
+          "ghi_daily": 4.332,
+          "wind_ms": 2.06,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 11,
+          "mean_temp_c": 22.31,
+          "max_temp_c": 33.0,
+          "min_temp_c": 13.7,
+          "ghi_daily": 3.784,
+          "wind_ms": 1.78,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 12,
+          "mean_temp_c": 17.5,
+          "max_temp_c": 28.9,
+          "min_temp_c": 8.7,
+          "ghi_daily": 3.178,
+          "wind_ms": 1.87,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        }
+      ]
+    },
+    "bhopal": {
+      "config": {
+        "name": "Bhopal",
+        "state": "Madhya Pradesh",
+        "discom": "MPMKVVCL",
+        "climate_zone": "central_plateau",
+        "region_label": "Central Plateau Composite",
+        "lat": 23.2599,
+        "lon": 77.4126,
+        "altitude_m": 527,
+        "default_tilt": 23,
+        "soiling_by_season": {
+          "summer": 0.06,
+          "monsoon": 0.015,
+          "winter": 0.04
+        },
+        "outage_hours_per_yr": {
+          "summer": 35,
+          "monsoon": 50,
+          "winter": 20
+        }
+      },
+      "hours": 26304,
+      "max_temp_c": 45.6,
+      "min_temp_c": 7.1,
+      "mean_temp_c": 25.0,
+      "ghi_daily": 5.16,
+      "wind_ms": 2.61,
+      "hours_above_40": 265,
+      "hours_above_45": 4,
+      "hours_below_zero": 0,
+      "monthly": [
+        {
+          "month": 1,
+          "mean_temp_c": 17.19,
+          "max_temp_c": 29.1,
+          "min_temp_c": 7.1,
+          "ghi_daily": 4.36,
+          "wind_ms": 2.14,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 2,
+          "mean_temp_c": 21.41,
+          "max_temp_c": 33.4,
+          "min_temp_c": 8.4,
+          "ghi_daily": 5.43,
+          "wind_ms": 2.34,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 3,
+          "mean_temp_c": 25.56,
+          "max_temp_c": 39.4,
+          "min_temp_c": 12.0,
+          "ghi_daily": 6.186,
+          "wind_ms": 2.57,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 4,
+          "mean_temp_c": 30.24,
+          "max_temp_c": 42.1,
+          "min_temp_c": 18.5,
+          "ghi_daily": 6.477,
+          "wind_ms": 2.82,
+          "hot_hours": 53,
+          "freezing_hours": 0
+        },
+        {
+          "month": 5,
+          "mean_temp_c": 32.0,
+          "max_temp_c": 45.6,
+          "min_temp_c": 18.2,
+          "ghi_daily": 6.473,
+          "wind_ms": 2.96,
+          "hot_hours": 157,
+          "freezing_hours": 0
+        },
+        {
+          "month": 6,
+          "mean_temp_c": 30.39,
+          "max_temp_c": 43.1,
+          "min_temp_c": 21.7,
+          "ghi_daily": 5.648,
+          "wind_ms": 3.33,
+          "hot_hours": 55,
+          "freezing_hours": 0
+        },
+        {
+          "month": 7,
+          "mean_temp_c": 26.18,
+          "max_temp_c": 33.0,
+          "min_temp_c": 22.8,
+          "ghi_daily": 4.114,
+          "wind_ms": 3.15,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 8,
+          "mean_temp_c": 25.74,
+          "max_temp_c": 31.4,
+          "min_temp_c": 21.8,
+          "ghi_daily": 4.575,
+          "wind_ms": 3.05,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 9,
+          "mean_temp_c": 25.89,
+          "max_temp_c": 32.6,
+          "min_temp_c": 21.3,
+          "ghi_daily": 4.741,
+          "wind_ms": 2.76,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 10,
+          "mean_temp_c": 25.47,
+          "max_temp_c": 33.7,
+          "min_temp_c": 16.3,
+          "ghi_daily": 5.175,
+          "wind_ms": 2.23,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 11,
+          "mean_temp_c": 21.67,
+          "max_temp_c": 33.0,
+          "min_temp_c": 12.1,
+          "ghi_daily": 4.676,
+          "wind_ms": 2.01,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 12,
+          "mean_temp_c": 18.22,
+          "max_temp_c": 28.5,
+          "min_temp_c": 8.8,
+          "ghi_daily": 4.122,
+          "wind_ms": 1.96,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        }
+      ]
+    },
+    "mumbai": {
+      "config": {
+        "name": "Mumbai",
+        "state": "Maharashtra",
+        "discom": "MSEDCL / Adani / Tata",
+        "climate_zone": "west_coast_monsoon",
+        "region_label": "West Coast Konkan Monsoon",
+        "lat": 19.076,
+        "lon": 72.8777,
+        "altitude_m": 14,
+        "default_tilt": 19,
+        "soiling_by_season": {
+          "summer": 0.04,
+          "monsoon": 0.01,
+          "winter": 0.03
+        },
+        "outage_hours_per_yr": {
+          "summer": 15,
+          "monsoon": 35,
+          "winter": 10
+        }
+      },
+      "hours": 26304,
+      "max_temp_c": 41.3,
+      "min_temp_c": 14.6,
+      "mean_temp_c": 27.18,
+      "ghi_daily": 5.191,
+      "wind_ms": 3.11,
+      "hours_above_40": 5,
+      "hours_above_45": 0,
+      "hours_below_zero": 0,
+      "monthly": [
+        {
+          "month": 1,
+          "mean_temp_c": 24.25,
+          "max_temp_c": 34.2,
+          "min_temp_c": 14.6,
+          "ghi_daily": 4.945,
+          "wind_ms": 2.78,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 2,
+          "mean_temp_c": 26.26,
+          "max_temp_c": 37.5,
+          "min_temp_c": 17.6,
+          "ghi_daily": 5.851,
+          "wind_ms": 3.12,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 3,
+          "mean_temp_c": 27.66,
+          "max_temp_c": 39.0,
+          "min_temp_c": 17.5,
+          "ghi_daily": 6.438,
+          "wind_ms": 2.94,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 4,
+          "mean_temp_c": 29.35,
+          "max_temp_c": 41.3,
+          "min_temp_c": 21.3,
+          "ghi_daily": 6.858,
+          "wind_ms": 3.08,
+          "hot_hours": 5,
+          "freezing_hours": 0
+        },
+        {
+          "month": 5,
+          "mean_temp_c": 29.79,
+          "max_temp_c": 38.9,
+          "min_temp_c": 22.7,
+          "ghi_daily": 6.393,
+          "wind_ms": 2.9,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 6,
+          "mean_temp_c": 28.35,
+          "max_temp_c": 34.6,
+          "min_temp_c": 24.3,
+          "ghi_daily": 4.981,
+          "wind_ms": 4.16,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 7,
+          "mean_temp_c": 26.65,
+          "max_temp_c": 30.6,
+          "min_temp_c": 24.5,
+          "ghi_daily": 3.247,
+          "wind_ms": 4.77,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 8,
+          "mean_temp_c": 26.71,
+          "max_temp_c": 30.3,
+          "min_temp_c": 24.1,
+          "ghi_daily": 4.505,
+          "wind_ms": 3.84,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 9,
+          "mean_temp_c": 26.48,
+          "max_temp_c": 32.5,
+          "min_temp_c": 23.1,
+          "ghi_daily": 4.382,
+          "wind_ms": 2.79,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 10,
+          "mean_temp_c": 27.75,
+          "max_temp_c": 36.1,
+          "min_temp_c": 21.2,
+          "ghi_daily": 5.142,
+          "wind_ms": 2.29,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 11,
+          "mean_temp_c": 27.2,
+          "max_temp_c": 35.8,
+          "min_temp_c": 18.7,
+          "ghi_daily": 5.029,
+          "wind_ms": 2.29,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 12,
+          "mean_temp_c": 25.72,
+          "max_temp_c": 34.3,
+          "min_temp_c": 17.8,
+          "ghi_daily": 4.6,
+          "wind_ms": 2.35,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        }
+      ]
+    },
+    "guwahati": {
+      "config": {
+        "name": "Guwahati",
+        "state": "Assam",
+        "discom": "APDCL",
+        "climate_zone": "northeast_humid",
+        "region_label": "North-East Humid Subtropical",
+        "lat": 26.1445,
+        "lon": 91.7362,
+        "altitude_m": 55,
+        "default_tilt": 25,
+        "soiling_by_season": {
+          "summer": 0.03,
+          "monsoon": 0.01,
+          "winter": 0.03
+        },
+        "outage_hours_per_yr": {
+          "summer": 50,
+          "monsoon": 105,
+          "winter": 30
+        }
+      },
+      "hours": 26304,
+      "max_temp_c": 39.5,
+      "min_temp_c": 9.5,
+      "mean_temp_c": 23.96,
+      "ghi_daily": 4.278,
+      "wind_ms": 1.53,
+      "hours_above_40": 0,
+      "hours_above_45": 0,
+      "hours_below_zero": 0,
+      "monthly": [
+        {
+          "month": 1,
+          "mean_temp_c": 17.22,
+          "max_temp_c": 27.5,
+          "min_temp_c": 9.5,
+          "ghi_daily": 3.385,
+          "wind_ms": 1.36,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 2,
+          "mean_temp_c": 18.95,
+          "max_temp_c": 28.8,
+          "min_temp_c": 9.9,
+          "ghi_daily": 3.784,
+          "wind_ms": 1.58,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 3,
+          "mean_temp_c": 21.96,
+          "max_temp_c": 33.8,
+          "min_temp_c": 12.4,
+          "ghi_daily": 3.562,
+          "wind_ms": 1.72,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 4,
+          "mean_temp_c": 25.53,
+          "max_temp_c": 38.8,
+          "min_temp_c": 16.3,
+          "ghi_daily": 4.97,
+          "wind_ms": 1.97,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 5,
+          "mean_temp_c": 26.49,
+          "max_temp_c": 39.5,
+          "min_temp_c": 19.1,
+          "ghi_daily": 5.31,
+          "wind_ms": 1.94,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 6,
+          "mean_temp_c": 27.46,
+          "max_temp_c": 38.1,
+          "min_temp_c": 22.4,
+          "ghi_daily": 4.722,
+          "wind_ms": 1.49,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 7,
+          "mean_temp_c": 28.19,
+          "max_temp_c": 36.7,
+          "min_temp_c": 24.2,
+          "ghi_daily": 4.915,
+          "wind_ms": 1.38,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 8,
+          "mean_temp_c": 27.62,
+          "max_temp_c": 35.6,
+          "min_temp_c": 23.6,
+          "ghi_daily": 4.52,
+          "wind_ms": 1.36,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 9,
+          "mean_temp_c": 28.2,
+          "max_temp_c": 37.5,
+          "min_temp_c": 23.2,
+          "ghi_daily": 4.85,
+          "wind_ms": 1.35,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 10,
+          "mean_temp_c": 25.41,
+          "max_temp_c": 34.3,
+          "min_temp_c": 18.5,
+          "ghi_daily": 4.082,
+          "wind_ms": 1.49,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 11,
+          "mean_temp_c": 22.05,
+          "max_temp_c": 31.4,
+          "min_temp_c": 13.5,
+          "ghi_daily": 3.897,
+          "wind_ms": 1.44,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 12,
+          "mean_temp_c": 18.27,
+          "max_temp_c": 27.8,
+          "min_temp_c": 10.2,
+          "ghi_daily": 3.34,
+          "wind_ms": 1.27,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        }
+      ]
+    },
+    "chennai": {
+      "config": {
+        "name": "Chennai",
+        "state": "Tamil Nadu",
+        "discom": "TANGEDCO",
+        "climate_zone": "warm_humid_coastal",
+        "region_label": "Warm-Humid (East Coast)",
+        "lat": 13.0827,
+        "lon": 80.2707,
+        "altitude_m": 6,
+        "default_tilt": 13,
+        "soiling_by_season": {
+          "summer": 0.04,
+          "monsoon": 0.015,
+          "winter": 0.02
+        },
+        "outage_hours_per_yr": {
+          "summer": 35,
+          "monsoon": 55,
+          "winter": 25
+        }
+      },
+      "hours": 26304,
+      "max_temp_c": 41.0,
+      "min_temp_c": 18.2,
+      "mean_temp_c": 28.32,
+      "ghi_daily": 5.463,
+      "wind_ms": 3.28,
+      "hours_above_40": 9,
+      "hours_above_45": 0,
+      "hours_below_zero": 0,
+      "monthly": [
+        {
+          "month": 1,
+          "mean_temp_c": 25.34,
+          "max_temp_c": 30.8,
+          "min_temp_c": 18.2,
+          "ghi_daily": 5.047,
+          "wind_ms": 3.1,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 2,
+          "mean_temp_c": 26.33,
+          "max_temp_c": 33.4,
+          "min_temp_c": 19.4,
+          "ghi_daily": 6.168,
+          "wind_ms": 2.67,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 3,
+          "mean_temp_c": 28.13,
+          "max_temp_c": 37.1,
+          "min_temp_c": 21.3,
+          "ghi_daily": 6.603,
+          "wind_ms": 3.21,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 4,
+          "mean_temp_c": 30.04,
+          "max_temp_c": 38.8,
+          "min_temp_c": 23.9,
+          "ghi_daily": 6.789,
+          "wind_ms": 3.57,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 5,
+          "mean_temp_c": 30.8,
+          "max_temp_c": 41.0,
+          "min_temp_c": 24.1,
+          "ghi_daily": 5.786,
+          "wind_ms": 3.44,
+          "hot_hours": 8,
+          "freezing_hours": 0
+        },
+        {
+          "month": 6,
+          "mean_temp_c": 31.11,
+          "max_temp_c": 39.8,
+          "min_temp_c": 25.6,
+          "ghi_daily": 5.537,
+          "wind_ms": 3.62,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 7,
+          "mean_temp_c": 29.88,
+          "max_temp_c": 40.0,
+          "min_temp_c": 24.5,
+          "ghi_daily": 4.822,
+          "wind_ms": 3.64,
+          "hot_hours": 1,
+          "freezing_hours": 0
+        },
+        {
+          "month": 8,
+          "mean_temp_c": 29.17,
+          "max_temp_c": 37.0,
+          "min_temp_c": 24.1,
+          "ghi_daily": 5.614,
+          "wind_ms": 3.08,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 9,
+          "mean_temp_c": 29.1,
+          "max_temp_c": 36.8,
+          "min_temp_c": 23.8,
+          "ghi_daily": 5.591,
+          "wind_ms": 2.97,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 10,
+          "mean_temp_c": 27.7,
+          "max_temp_c": 34.5,
+          "min_temp_c": 22.7,
+          "ghi_daily": 5.135,
+          "wind_ms": 2.47,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 11,
+          "mean_temp_c": 26.55,
+          "max_temp_c": 32.5,
+          "min_temp_c": 22.6,
+          "ghi_daily": 4.28,
+          "wind_ms": 3.53,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 12,
+          "mean_temp_c": 25.69,
+          "max_temp_c": 31.0,
+          "min_temp_c": 20.8,
+          "ghi_daily": 4.261,
+          "wind_ms": 3.98,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        }
+      ]
+    },
+    "dehradun": {
+      "config": {
+        "name": "Dehradun",
+        "state": "Uttarakhand",
+        "discom": "UPCL",
+        "climate_zone": "sub_himalayan_cold",
+        "region_label": "Sub-Himalayan Cold Foothills",
+        "lat": 30.3165,
+        "lon": 78.0322,
+        "altitude_m": 640,
+        "default_tilt": 30,
+        "soiling_by_season": {
+          "summer": 0.04,
+          "monsoon": 0.015,
+          "winter": 0.03
+        },
+        "outage_hours_per_yr": {
+          "summer": 30,
+          "monsoon": 65,
+          "winter": 45
+        }
+      },
+      "hours": 26304,
+      "max_temp_c": 40.7,
+      "min_temp_c": 2.5,
+      "mean_temp_c": 20.7,
+      "ghi_daily": 4.706,
+      "wind_ms": 1.29,
+      "hours_above_40": 11,
+      "hours_above_45": 0,
+      "hours_below_zero": 0,
+      "monthly": [
+        {
+          "month": 1,
+          "mean_temp_c": 11.53,
+          "max_temp_c": 23.7,
+          "min_temp_c": 3.1,
+          "ghi_daily": 3.372,
+          "wind_ms": 1.21,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 2,
+          "mean_temp_c": 14.02,
+          "max_temp_c": 26.6,
+          "min_temp_c": 2.9,
+          "ghi_daily": 4.226,
+          "wind_ms": 1.44,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 3,
+          "mean_temp_c": 17.91,
+          "max_temp_c": 31.2,
+          "min_temp_c": 6.5,
+          "ghi_daily": 5.252,
+          "wind_ms": 1.48,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 4,
+          "mean_temp_c": 22.62,
+          "max_temp_c": 34.8,
+          "min_temp_c": 10.5,
+          "ghi_daily": 6.108,
+          "wind_ms": 1.64,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 5,
+          "mean_temp_c": 25.8,
+          "max_temp_c": 39.8,
+          "min_temp_c": 12.4,
+          "ghi_daily": 6.088,
+          "wind_ms": 1.59,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 6,
+          "mean_temp_c": 27.77,
+          "max_temp_c": 40.7,
+          "min_temp_c": 16.0,
+          "ghi_daily": 5.859,
+          "wind_ms": 1.57,
+          "hot_hours": 11,
+          "freezing_hours": 0
+        },
+        {
+          "month": 7,
+          "mean_temp_c": 26.41,
+          "max_temp_c": 33.8,
+          "min_temp_c": 20.9,
+          "ghi_daily": 4.921,
+          "wind_ms": 1.14,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 8,
+          "mean_temp_c": 25.71,
+          "max_temp_c": 32.1,
+          "min_temp_c": 20.3,
+          "ghi_daily": 4.59,
+          "wind_ms": 1.18,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 9,
+          "mean_temp_c": 25.09,
+          "max_temp_c": 33.2,
+          "min_temp_c": 19.0,
+          "ghi_daily": 4.639,
+          "wind_ms": 1.14,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 10,
+          "mean_temp_c": 21.57,
+          "max_temp_c": 30.9,
+          "min_temp_c": 12.7,
+          "ghi_daily": 4.605,
+          "wind_ms": 1.14,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 11,
+          "mean_temp_c": 16.79,
+          "max_temp_c": 26.6,
+          "min_temp_c": 8.2,
+          "ghi_daily": 3.666,
+          "wind_ms": 0.99,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        },
+        {
+          "month": 12,
+          "mean_temp_c": 12.92,
+          "max_temp_c": 22.7,
+          "min_temp_c": 2.5,
+          "ghi_daily": 3.15,
+          "wind_ms": 0.95,
+          "hot_hours": 0,
+          "freezing_hours": 0
+        }
+      ]
+    }
+  },
+  "zones": [
+    {
+      "zone_id": "Z01_HOT_ARID",
+      "climate_zone_key": "hot_arid",
+      "era5_anchor_city": "jaipur",
+      "label": "Hot-Arid Desert (Thar)",
+      "nbc_parent": "Hot-Dry",
+      "representative_cities": [
+        "Jaipur",
+        "Jodhpur",
+        "Bikaner",
+        "Bhuj",
+        "Ahmedabad"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 46.5,
+        "winter_min_c": 7.0,
+        "ambient_derating_pct": 13.5,
+        "arrhenius_aging_factor": 1.38,
+        "dust_ingress_risk": "extreme"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 5.3,
+        "monsoon_cloud_drop_pct": 14,
+        "pv_oversize_ratio": 1.0
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "lfp_tropic_max",
+        "thermal_management": "forced_air_finned_dust_filter",
+        "enclosure_ip": "IP65_SAND_SEALED",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 5000
+      },
+      "ui_badge": {
+        "color": "#D97706",
+        "tag": "46°C Heat + Dust Shield LFP"
+      }
+    },
+    {
+      "zone_id": "Z02_UPPER_GANGETIC",
+      "climate_zone_key": "composite_plains",
+      "era5_anchor_city": "delhi",
+      "label": "Upper Gangetic Composite Plains",
+      "nbc_parent": "Composite",
+      "representative_cities": [
+        "Delhi NCR",
+        "Lucknow",
+        "Chandigarh",
+        "Kanpur",
+        "Gurugram"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 45.5,
+        "winter_min_c": 4.5,
+        "ambient_derating_pct": 11.0,
+        "arrhenius_aging_factor": 1.25,
+        "dust_ingress_risk": "high"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 4.5,
+        "monsoon_cloud_drop_pct": 24,
+        "winter_fog_drop_pct": 28,
+        "pv_oversize_ratio": 1.08
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "lfp_tropic_max",
+        "thermal_management": "dual_season_forced_air_bms_guard",
+        "enclosure_ip": "IP54",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 4000
+      },
+      "ui_badge": {
+        "color": "#EA580C",
+        "tag": "45°C Summer + Winter Smog Guard"
+      }
+    },
+    {
+      "zone_id": "Z03_LOWER_GANGETIC_HUMID",
+      "climate_zone_key": "lower_gangetic_humid",
+      "era5_anchor_city": "patna",
+      "label": "Middle-Lower Gangetic Humid Plains",
+      "nbc_parent": "Composite",
+      "representative_cities": [
+        "Patna",
+        "Varanasi",
+        "Gaya",
+        "Muzaffarpur",
+        "Bhagalpur"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 44.0,
+        "winter_min_c": 6.5,
+        "ambient_derating_pct": 10.0,
+        "arrhenius_aging_factor": 1.22,
+        "dust_ingress_risk": "high"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 4.3,
+        "monsoon_cloud_drop_pct": 32,
+        "winter_fog_drop_pct": 34,
+        "pv_oversize_ratio": 1.12
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "lfp_tropic_max",
+        "thermal_management": "forced_air_humid_conformal_bms",
+        "enclosure_ip": "IP65",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 4500
+      },
+      "ui_badge": {
+        "color": "#CA8A04",
+        "tag": "Gangetic Heat + Fog + Outage LFP"
+      }
+    },
+    {
+      "zone_id": "Z04_CENTRAL_PLATEAU",
+      "climate_zone_key": "central_plateau",
+      "era5_anchor_city": "bhopal",
+      "label": "Central Plateau Composite",
+      "nbc_parent": "Composite",
+      "representative_cities": [
+        "Bhopal",
+        "Indore",
+        "Raipur",
+        "Ranchi",
+        "Nagpur"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 43.0,
+        "winter_min_c": 8.0,
+        "ambient_derating_pct": 8.0,
+        "arrhenius_aging_factor": 1.18,
+        "dust_ingress_risk": "medium"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 4.8,
+        "monsoon_cloud_drop_pct": 26,
+        "pv_oversize_ratio": 1.05
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "lfp_tropic_max",
+        "thermal_management": "thermally_controlled_fan",
+        "enclosure_ip": "IP54",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 3000
+      },
+      "ui_badge": {
+        "color": "#65A30D",
+        "tag": "Balanced Composite LFP"
+      }
+    },
+    {
+      "zone_id": "Z05_WEST_COAST_MONSOON",
+      "climate_zone_key": "west_coast_monsoon",
+      "era5_anchor_city": "mumbai",
+      "label": "West Coast Konkan Monsoon",
+      "nbc_parent": "Warm-Humid",
+      "representative_cities": [
+        "Mumbai",
+        "Panaji",
+        "Mangaluru",
+        "Ratnagiri",
+        "Udupi"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 36.5,
+        "winter_min_c": 18.0,
+        "ambient_derating_pct": 4.0,
+        "arrhenius_aging_factor": 1.08,
+        "dust_ingress_risk": "low",
+        "salt_mist_corrosion": "severe"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 4.2,
+        "monsoon_cloud_drop_pct": 48,
+        "pv_oversize_ratio": 1.15
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "climate_flex_ip65",
+        "thermal_management": "sealed_passive_conduction_anti_condensation",
+        "enclosure_ip": "IP65_C4_MARINE_COAT",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 5200
+      },
+      "ui_badge": {
+        "color": "#0284C7",
+        "tag": "IP65 Marine Salt & Monsoon Sealed"
+      }
+    },
+    {
+      "zone_id": "Z06_TEMPERATE_PLATEAU",
+      "climate_zone_key": "moderate_industrial",
+      "era5_anchor_city": "pune",
+      "label": "Temperate Deccan Plateau",
+      "nbc_parent": "Temperate",
+      "representative_cities": [
+        "Pune",
+        "Bengaluru",
+        "Mysuru",
+        "Nashik",
+        "Coimbatore"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 36.0,
+        "winter_min_c": 12.0,
+        "ambient_derating_pct": 2.0,
+        "arrhenius_aging_factor": 1.0,
+        "dust_ingress_risk": "low"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 4.8,
+        "monsoon_cloud_drop_pct": 22,
+        "pv_oversize_ratio": 1.0
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "lfp_tropic_max",
+        "thermal_management": "passive_natural_convection",
+        "enclosure_ip": "IP54",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 0
+      },
+      "ui_badge": {
+        "color": "#16A34A",
+        "tag": "Temperate Passive LFP (Max Life)"
+      }
+    },
+    {
+      "zone_id": "Z07_EAST_COAST_CYCLONE",
+      "climate_zone_key": "warm_humid_coastal",
+      "era5_anchor_city": "chennai",
+      "label": "East Coast Warm-Humid & Cyclone",
+      "nbc_parent": "Warm-Humid",
+      "representative_cities": [
+        "Chennai",
+        "Visakhapatnam",
+        "Bhubaneswar",
+        "Kolkata",
+        "Puri"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 41.0,
+        "winter_min_c": 17.0,
+        "ambient_derating_pct": 7.5,
+        "arrhenius_aging_factor": 1.16,
+        "dust_ingress_risk": "medium",
+        "salt_mist_corrosion": "severe"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 4.6,
+        "monsoon_cloud_drop_pct": 30,
+        "pv_oversize_ratio": 1.1,
+        "cyclone_reserve_soc_floor_pct": 30
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "climate_flex_ip65",
+        "thermal_management": "closed_loop_finned_heat_exchanger",
+        "enclosure_ip": "IP65_C4_MARINE_COAT",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 6000
+      },
+      "ui_badge": {
+        "color": "#0891B2",
+        "tag": "Cyclone Reserve + Marine IP65"
+      }
+    },
+    {
+      "zone_id": "Z08_TROPICAL_EQUATORIAL",
+      "climate_zone_key": "humid_monsoon",
+      "era5_anchor_city": "kochi",
+      "label": "Tropical Equatorial & Malabar",
+      "nbc_parent": "Warm-Humid",
+      "representative_cities": [
+        "Kochi",
+        "Thiruvananthapuram",
+        "Kozhikode",
+        "Port Blair"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 35.5,
+        "winter_min_c": 21.0,
+        "ambient_derating_pct": 3.5,
+        "arrhenius_aging_factor": 1.07,
+        "dust_ingress_risk": "low",
+        "salt_mist_corrosion": "high"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 4.3,
+        "monsoon_cloud_drop_pct": 40,
+        "pv_oversize_ratio": 1.12
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "climate_flex_ip65",
+        "thermal_management": "passive_conduction_desiccant_breather",
+        "enclosure_ip": "IP65_CONFORMAL_BMS",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 4500
+      },
+      "ui_badge": {
+        "color": "#0D9488",
+        "tag": "Humidity-Proof Peak Shifter"
+      }
+    },
+    {
+      "zone_id": "Z09_NORTHEAST_HUMID",
+      "climate_zone_key": "northeast_humid",
+      "era5_anchor_city": "guwahati",
+      "label": "North-East Extreme Rainfall",
+      "nbc_parent": "Warm-Humid",
+      "representative_cities": [
+        "Guwahati",
+        "Shillong",
+        "Dibrugarh",
+        "Itanagar",
+        "Aizawl"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 35.0,
+        "winter_min_c": 9.0,
+        "ambient_derating_pct": 3.0,
+        "arrhenius_aging_factor": 1.04,
+        "dust_ingress_risk": "low"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 3.6,
+        "monsoon_cloud_drop_pct": 55,
+        "pv_oversize_ratio": 1.28
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "climate_flex_ip65",
+        "thermal_management": "sealed_passive_anti_moisture",
+        "enclosure_ip": "IP66",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 4800
+      },
+      "ui_badge": {
+        "color": "#2563EB",
+        "tag": "1.28x Cloud-Compensated IP66"
+      }
+    },
+    {
+      "zone_id": "Z10_SUB_HIMALAYAN_COLD",
+      "climate_zone_key": "sub_himalayan_cold",
+      "era5_anchor_city": "dehradun",
+      "label": "Sub-Himalayan Cold Foothills",
+      "nbc_parent": "Cold",
+      "representative_cities": [
+        "Dehradun",
+        "Shimla",
+        "Dharamshala",
+        "Nainital",
+        "Srinagar"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 36.0,
+        "winter_min_c": 1.0,
+        "ambient_derating_pct": 5.0,
+        "arrhenius_aging_factor": 1.05,
+        "dust_ingress_risk": "low"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 4.3,
+        "monsoon_cloud_drop_pct": 32,
+        "pv_oversize_ratio": 1.08
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "climate_flex_naion",
+        "thermal_management": "pcm_insulated_preheat_cold_charge_lockout",
+        "enclosure_ip": "IP65_THERMAL_JACKET",
+        "cold_lockout_heater": true,
+        "hardware_bom_adder_inr": 5500
+      },
+      "ui_badge": {
+        "color": "#4F46E5",
+        "tag": "Cold Charge Lockout + PCM"
+      }
+    },
+    {
+      "zone_id": "Z11_COLD_DESERT",
+      "climate_zone_key": "cold_desert",
+      "era5_anchor_city": "leh",
+      "label": "Trans-Himalayan Extreme Cold",
+      "nbc_parent": "Cold",
+      "representative_cities": [
+        "Leh",
+        "Kargil",
+        "Keylong",
+        "Tawang"
+      ],
+      "thermal_profile": {
+        "summer_peak_c": 26.0,
+        "winter_min_c": -22.0,
+        "ambient_derating_pct": 12.0,
+        "arrhenius_aging_factor": 1.1,
+        "dust_ingress_risk": "medium"
+      },
+      "solar_profile": {
+        "specific_yield_kwh_per_kw_day": 5.6,
+        "monsoon_cloud_drop_pct": 10,
+        "pv_oversize_ratio": 1.0
+      },
+      "bess_hardware_spec": {
+        "recommended_catalog_key": "climate_flex_naion",
+        "thermal_management": "aerogel_insulated_no_li_plating_minus20c",
+        "enclosure_ip": "IP65_COLD_RATED",
+        "cold_lockout_heater": false,
+        "hardware_bom_adder_inr": 3500
+      },
+      "ui_badge": {
+        "color": "#7C3AED",
+        "tag": "Sodium-Ion (-20°C Safe)"
+      }
+    }
+  ],
+  "batteries": {
+    "nmc_generic": {
+      "label": "Generic NMC (Passive Box)",
+      "dod": 0.8,
+      "rte": 0.9,
+      "max_c_rate": 0.5,
+      "rated_cycles": 1200,
+      "t_derate_start_c": 50.0,
+      "t_cutoff_c": 60.0,
+      "t_low_charge_c": 0.0,
+      "pcm_offset_c": 0.0,
+      "thermal_rise_per_c_rate_c": 16.5,
+      "arrhenius_ea_over_r": 2600.0,
+      "pack_capex_inr_per_kwh": 11330,
+      "bos_install_inr_fixed_res": 9500,
+      "bos_install_inr_per_kwh_ci": 2200,
+      "rth_k_per_w": 0.341,
+      "start_offset_c": 4.0,
+      "calendar_fade_per_yr": 0.015,
+      "c_j_per_k": 30000.0,
+      "rint_ohm": 0.15,
+      "v_nom": 51.2,
+      "thermal_model_note": "v3.2 dynamic lumped thermal; Rth calibrated so uncurbed peak = 61.4/47.8/43.5 C at 45 C ambient; PCM offset is an ASSUMPTION pending bench test"
+    },
+    "lfp_tropic_max": {
+      "label": "Tropic-Max LFP (Forced-Air + Filter)",
+      "dod": 0.9,
+      "rte": 0.93,
+      "max_c_rate": 0.5,
+      "rated_cycles": 4000,
+      "t_derate_start_c": 50.0,
+      "t_cutoff_c": 60.0,
+      "t_low_charge_c": 0.0,
+      "pcm_offset_c": 0.0,
+      "thermal_rise_per_c_rate_c": 5.6,
+      "arrhenius_ea_over_r": 1450.0,
+      "pack_capex_inr_per_kwh": 10254,
+      "bos_install_inr_fixed_res": 9500,
+      "bos_install_inr_per_kwh_ci": 2000,
+      "rth_k_per_w": 0.028,
+      "start_offset_c": 1.0,
+      "calendar_fade_per_yr": 0.008,
+      "c_j_per_k": 30000.0,
+      "rint_ohm": 0.15,
+      "v_nom": 51.2,
+      "thermal_model_note": "v3.2 dynamic lumped thermal; Rth calibrated so uncurbed peak = 61.4/47.8/43.5 C at 45 C ambient; PCM offset is an ASSUMPTION pending bench test"
+    },
+    "climate_flex_ip65": {
+      "label": "Climate-Flex LFP (IP65 Monsoon)",
+      "dod": 0.88,
+      "rte": 0.92,
+      "max_c_rate": 0.5,
+      "rated_cycles": 3800,
+      "t_derate_start_c": 50.0,
+      "t_cutoff_c": 60.0,
+      "t_low_charge_c": 0.0,
+      "pcm_offset_c": 5.0,
+      "thermal_rise_per_c_rate_c": 6.5,
+      "arrhenius_ea_over_r": 1500.0,
+      "pack_capex_inr_per_kwh": 10742,
+      "bos_install_inr_fixed_res": 9500,
+      "bos_install_inr_per_kwh_ci": 2100,
+      "rth_k_per_w": 0.039,
+      "start_offset_c": 0.0,
+      "calendar_fade_per_yr": 0.008,
+      "c_j_per_k": 30000.0,
+      "rint_ohm": 0.15,
+      "v_nom": 51.2,
+      "thermal_model_note": "v3.2 dynamic lumped thermal; Rth calibrated so uncurbed peak = 61.4/47.8/43.5 C at 45 C ambient; PCM offset is an ASSUMPTION pending bench test"
+    },
+    "climate_flex_naion": {
+      "label": "Climate-Flex Na-Ion (PCM + Cold-Ready)",
+      "dod": 0.85,
+      "rte": 0.9,
+      "max_c_rate": 0.6,
+      "rated_cycles": 3800,
+      "t_derate_start_c": 50.0,
+      "t_cutoff_c": 60.0,
+      "t_low_charge_c": -20.0,
+      "pcm_offset_c": 5.0,
+      "thermal_rise_per_c_rate_c": 6.0,
+      "arrhenius_ea_over_r": 1400.0,
+      "pack_capex_inr_per_kwh": 11800,
+      "bos_install_inr_fixed_res": 9500,
+      "bos_install_inr_per_kwh_ci": 2000,
+      "rth_k_per_w": 0.039,
+      "start_offset_c": 0.0,
+      "calendar_fade_per_yr": 0.01,
+      "c_j_per_k": 30000.0,
+      "rint_ohm": 0.15,
+      "v_nom": 51.2,
+      "thermal_model_note": "v3.2 dynamic lumped thermal; Rth calibrated so uncurbed peak = 61.4/47.8/43.5 C at 45 C ambient; PCM offset is an ASSUMPTION pending bench test"
+    }
+  },
+  "total_hours": 289344
+}

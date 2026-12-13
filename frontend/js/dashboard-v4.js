@@ -19,6 +19,7 @@
         },
         {
             id: "climate",
+            ready: true,
             icon: "◎",
             name: "Climate Intelligence",
             desc: "Explore eleven Indian climate anchor cities, weather and regional risks."
@@ -237,7 +238,11 @@
                 }
             });
 
-            if (!modulePage.hidden) {
+            modulePage._climateToken = null;
+
+            if (id === "climate" && window.GeoSmartClimate) {
+                window.GeoSmartClimate.mount(modulePage);
+            } else if (!modulePage.hidden) {
                 modulePage.innerHTML = `
                     <div class="gs-card">
                         <div class="gs-module-icon">${module.icon}</div>

@@ -336,6 +336,7 @@
   }
 </style>
 <link rel="stylesheet" href="./css/dashboard-v4.css">
+<link rel="stylesheet" href="./css/climate-v4.css">
 </head>
 <body>
 
@@ -528,9 +529,9 @@
           <div>
             <label>BESS Subsidy (%)</label>
             <select id="subsidy_pct">
-              <option value="0">0% (Current Baseline)</option>
+              <option value="0" selected>0% (Current Baseline)</option>
               <option value="0.20">20%</option>
-              <option value="0.33" selected>33% (Team Strategos Ask)</option>
+              <option value="0.33">33% (Team Strategos Ask)</option>
               <option value="0.50">50% (Ember Proposal)</option>
             </select>
           </div>
@@ -1339,6 +1340,7 @@ async function bootApp() {
 
 bootApp();
 </script>
+<script defer src="./js/climate-v4.js"></script>
 <script defer src="./js/dashboard-v4.js"></script>
 </body>
 </html>

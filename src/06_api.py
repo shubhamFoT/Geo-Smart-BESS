@@ -622,3 +622,14 @@ def customer_policy(req: _POLICY_MOD.CustomerPolicyRequest):
     except ValueError as exc:
         from fastapi import HTTPException
         raise HTTPException(status_code=400, detail=str(exc))
+
+
+# === V4 FRONTEND STATIC MOUNTS ===
+for _folder in ("css", "js"):
+    _static_dir = ROOT / "frontend" / _folder
+    if _static_dir.exists():
+        app.mount(
+            "/" + _folder,
+            StaticFiles(directory=str(_static_dir)),
+            name="v4_" + _folder
+        )
