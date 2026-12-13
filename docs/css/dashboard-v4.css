@@ -1,0 +1,353 @@
+
+:root {
+    --gs-navy: #0f2740;
+    --gs-gold: #f5a623;
+    --gs-blue: #2563eb;
+    --gs-muted: #64748b;
+    --gs-border: #e2e8f0;
+    --gs-surface: #f4f7fb;
+    --gs-sidebar-width: 248px;
+}
+
+#gs-v4-root {
+    font-family: Inter, system-ui, sans-serif;
+    color: var(--gs-navy);
+}
+
+.gs-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--gs-sidebar-width);
+    background: var(--gs-navy);
+    color: white;
+    padding: 24px 16px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    z-index: 10000;
+}
+
+.gs-brand {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.gs-brand span {
+    color: var(--gs-gold);
+}
+
+.gs-brand-sub {
+    color: #94b0ca;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 7px;
+}
+
+.gs-version {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 5px 10px;
+    border: 1px solid #456079;
+    border-radius: 6px;
+    font-size: 10px;
+    color: #cbd5e1;
+}
+
+.gs-nav-label {
+    color: #7896b1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 28px 10px 10px;
+}
+
+.gs-nav-button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 12px 11px;
+    border: 0;
+    border-radius: 8px;
+    margin: 3px 0;
+    background: transparent;
+    color: #c5d4e3;
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: background .15s;
+}
+
+.gs-nav-button:hover {
+    background: #203e5b;
+    color: white;
+}
+
+.gs-nav-button.active {
+    background: #294965;
+    color: white;
+    box-shadow: inset 3px 0 var(--gs-gold);
+}
+
+.gs-nav-icon {
+    width: 20px;
+    font-size: 17px;
+    text-align: center;
+}
+
+.gs-sidebar-footer {
+    margin-top: 32px;
+    padding: 16px 10px;
+    border-top: 1px solid #35506a;
+    font-size: 11px;
+    line-height: 1.8;
+    color: #91aac2;
+}
+
+.gs-workspace {
+    min-width: 0;
+    margin-left: var(--gs-sidebar-width);
+    background: var(--gs-surface);
+    min-height: 100vh;
+}
+
+.gs-topbar {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 26px;
+    background: white;
+    border-bottom: 1px solid var(--gs-border);
+    box-sizing: border-box;
+}
+
+.gs-topbar-title {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.gs-model-label {
+    color: #92600b;
+    background: #fff5dc;
+    border: 1px solid #f4dfaa;
+    border-radius: 6px;
+    font-size: 11px;
+    padding: 7px 10px;
+}
+
+.gs-page {
+    padding: 26px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.gs-page[hidden],
+#gs-legacy-workspace[hidden] {
+    display: none !important;
+}
+
+.gs-hero {
+    background: linear-gradient(120deg, #0f2740, #1c4666);
+    color: white;
+    padding: 36px;
+    border-radius: 15px;
+    border-bottom: 4px solid var(--gs-gold);
+}
+
+.gs-eyebrow {
+    color: var(--gs-gold);
+    font-size: 11px;
+    letter-spacing: 1.7px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.gs-hero h1 {
+    color: white;
+    font-size: clamp(26px, 3vw, 42px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin: 16px 0;
+}
+
+.gs-hero p {
+    color: #c4d8e9;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 760px;
+}
+
+.gs-primary {
+    border: 0;
+    border-radius: 8px;
+    background: var(--gs-gold);
+    color: var(--gs-navy);
+    font-weight: 750;
+    padding: 13px 20px;
+    margin-top: 14px;
+    cursor: pointer;
+}
+
+.gs-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 22px 0;
+}
+
+.gs-card {
+    background: white;
+    border: 1px solid var(--gs-border);
+    border-radius: 12px;
+    padding: 22px;
+    min-width: 0;
+    box-shadow: 0 3px 10px #0f274005;
+}
+
+.gs-kpi-label {
+    color: var(--gs-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.gs-kpi-value {
+    color: var(--gs-navy);
+    font-size: clamp(22px, 2.4vw, 34px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 10px 0;
+}
+
+.gs-kpi-note {
+    color: var(--gs-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.gs-section-heading {
+    font-size: 20px;
+    font-weight: 750;
+    margin: 30px 0 14px;
+}
+
+.gs-module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.gs-module-card {
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color .15s, transform .15s;
+}
+
+.gs-module-card:hover {
+    border-color: #7395b6;
+    transform: translateY(-2px);
+}
+
+.gs-module-card h3 {
+    font-size: 16px;
+    color: var(--gs-navy);
+    margin: 14px 0 8px;
+}
+
+.gs-module-card p {
+    font-size: 12px;
+    color: var(--gs-muted);
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.gs-module-icon {
+    font-size: 24px;
+}
+
+.gs-module-status {
+    font-size: 10px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+}
+
+.gs-disclaimer {
+    padding: 15px 18px;
+    background: #fffaf0;
+    border: 1px solid #f2e1b8;
+    border-radius: 8px;
+    color: #846023;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 22px;
+}
+
+.gs-placeholder h2 {
+    font-size: 25px;
+    color: var(--gs-navy);
+}
+
+.gs-placeholder p {
+    color: var(--gs-muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.gs-mobile-toggle {
+    display: none;
+    background: transparent;
+    border: 0;
+    color: var(--gs-navy);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+    .gs-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .gs-module-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .gs-sidebar {
+        transform: translateX(-100%);
+        transition: transform .2s ease;
+    }
+    .gs-sidebar.gs-open {
+        transform: translateX(0);
+    }
+    .gs-workspace {
+        margin-left: 0;
+    }
+    .gs-mobile-toggle {
+        display: inline-block;
+    }
+    .gs-topbar {
+        padding: 12px 16px;
+    }
+    .gs-page {
+        padding: 14px;
+    }
+    .gs-hero {
+        padding: 24px;
+    }
+    .gs-card {
+        padding: 16px;
+    }
+    .gs-module-grid {
+        grid-template-columns: 1fr;
+    }
+    .gs-kpi-grid {
+        gap: 10px;
+    }
+}
