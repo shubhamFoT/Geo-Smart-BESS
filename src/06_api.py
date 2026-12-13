@@ -633,3 +633,7 @@ for _folder in ("css", "js"):
             StaticFiles(directory=str(_static_dir)),
             name="v4_" + _folder
         )
+
+# === V4 DIGITAL TWIN API ===
+from src.twin_api import router as twin_router
+app.include_router(twin_router)

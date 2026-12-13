@@ -178,6 +178,7 @@ def simulate_year(
     profile: SiteProfile,
     spec: DesignSpec,
     rng: np.random.Generator,
+    return_telemetry: bool = False,
 ) -> dict:
     """Runs a full-year hourly electro-thermal + economic simulation and returns KPIs + monthly/seasonal tables."""
     city_cfg = CITIES[spec.city]
@@ -221,6 +222,21 @@ def simulate_year(
     unserved_kwh = np.zeros(n)
     pack_temp = np.zeros(n)
     derate_hours = 0
+
+    # === V4 OPTIONAL HOURLY TELEMETRY ===
+    _trace = None
+    if return_telemetry:
+        _trace = {
+            key: np.zeros(n, dtype=float)
+            for key in (
+                "soc_kwh",
+                "charge_kw",
+                "thermal_derate",
+                "guard_scale",
+                "cold_lockout",
+                "curtailed_pv_kw",
+            )
+        }
 
     # Industry monthly peak kVA tracking (baseline vs with BESS)
     pf = tariff.get("power_factor", 0.92)
@@ -283,6 +299,7 @@ def simulate_year(
 
         # Hourly thermal guard: never let end-of-hour cell temperature exceed cut-off
         chg, dis = chg_req, dis_req
+        s_ = 1.0
         if cap_kwh > 0 and (chg_req > 0 or dis_req > 0):
             s_ = _guard_scale(T, t_eff_amb, max(chg_req, dis_req) / n_mod / rte_sqrt, th, t_hi)
             chg, dis = chg_req * s_, dis_req * s_
@@ -306,6 +323,21 @@ def simulate_year(
                 if hr in peak_set:
                     eve_disch[t] = dis
         batt_disch[t] = dis
+
+        if return_telemetry:
+            _trace["soc_kwh"][t] = soc
+            _trace["charge_kw"][t] = chg
+            _trace["thermal_derate"][t] = (
+                derate if cap_kwh > 0 else 1.0
+            )
+            _trace["guard_scale"][t] = s_
+            _trace["cold_lockout"][t] = (
+                cap_kwh > 0 and not charge_allowed
+            )
+            _trace["curtailed_pv_kw"][t] = (
+                max(0.0, pv - ld * crit - chg)
+                if is_out else 0.0
+            )
         if cap_kwh > 0:
             T = _thermal_step(T, t_eff_amb, max(chg, dis) / n_mod / rte_sqrt, th)
             pack_temp[t] = T
@@ -445,7 +477,8 @@ def simulate_year(
         .to_dict(orient="records")
     )
 
-    return {
+    _result = (
+{
         "city": spec.city,
         "sector": profile.sector,
         "archetype": profile.archetype,
@@ -468,6 +501,42 @@ def simulate_year(
         "seasonal": seasonal,
         "monthly": monthly_rows,
     }
+    )
+
+    if return_telemetry:
+        _result["telemetry"] = {
+            "timestamp": [
+                str(x) for x in weather_year_df["timestamp"]
+            ],
+            "ambient_c": temps.tolist(),
+            "pack_temp_c": pack_temp.tolist(),
+            "pv_kw": pv_kw.tolist(),
+            "load_kw": load_kw.tolist(),
+            "soc_kwh": _trace["soc_kwh"].tolist(),
+            "soc_pct": (
+                (_trace["soc_kwh"] / cap_kwh * 100).tolist()
+                if cap_kwh > 0 else [0.0] * n
+            ),
+            "charge_kw": _trace["charge_kw"].tolist(),
+            "discharge_kw": batt_disch.tolist(),
+            "grid_import_kw": grid_import.tolist(),
+            "grid_export_kw": grid_export.tolist(),
+            "dg_kw": dg_kwh.tolist(),
+            "unserved_kw": unserved_kwh.tolist(),
+            "outage": outage.tolist(),
+            "thermal_derate": _trace["thermal_derate"].tolist(),
+            "thermal_guard_scale": _trace["guard_scale"].tolist(),
+            "cold_charge_lockout": (
+                _trace["cold_lockout"].astype(bool).tolist()
+            ),
+            "shed_noncritical_kw": (
+                np.where(outage, load_kw * (1.0 - crit), 0.0)
+                .tolist()
+            ),
+            "curtailed_pv_kw": _trace["curtailed_pv_kw"].tolist(),
+        }
+
+    return _result
 
 
 if __name__ == "__main__":
