@@ -189,7 +189,7 @@ def simulate_year(
     spec: DesignSpec,
     rng: np.random.Generator,
     return_telemetry: bool = False,
-    *, return_accounting: bool = False,
+    *, return_accounting: bool = False, initial_state=None,
 ) -> dict:
     """Runs a full-year hourly electro-thermal + economic simulation and returns KPIs + monthly/seasonal tables."""
     city_cfg = CITIES[spec.city]
@@ -222,6 +222,10 @@ def simulate_year(
     th = _thermal_params(batt)
     n_mod = cap_kwh / MODULE_KWH if cap_kwh > 0 else 1.0
     T = float(temps[0]) - batt["pcm_offset_c"] + th["sd"]
+    if initial_state is not None:
+        soc, T = initial_state
+        if not (soc_min - 1e-9 <= soc <= soc_max + 1e-9 and math.isfinite(T)):
+            raise ValueError("Invalid initial battery energy or temperature")
     crit = float(np.clip(getattr(spec, "critical_pct", 0.8), 0.1, 1.0))
 
     # Hourly arrays for monthly/seasonal accounting

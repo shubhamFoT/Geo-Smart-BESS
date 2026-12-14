@@ -229,7 +229,7 @@ def load_weather(city, year):
     return weather
 
 
-def run_physics(req, *, return_accounting=False):
+def run_physics(req, *, return_accounting=False, initial_state=None):
 
     weather = load_weather(req.city, req.year)
 
@@ -262,6 +262,7 @@ def run_physics(req, *, return_accounting=False):
         spec,
         np.random.default_rng(req.seed),
         return_telemetry=True,
+        initial_state=initial_state,
         return_accounting=return_accounting
     )
 

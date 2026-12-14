@@ -7,6 +7,7 @@ credit and dispatch payments are hypothetical TwinRequest opt-ins.
 """
 from math import isclose
 
+from src.finance_boundary import periodic_run
 from src.finance_v4 import FinanceAssumptions, evaluate_incremental_finance
 from src.twin_api import TwinRequest, run_physics, twin
 
@@ -33,27 +34,9 @@ def _lost_exports(req, solar, combined):
     return max(0.0, cost)
 
 
-def evaluate_matched_finance(
-    req: TwinRequest, *, assume_standard_pv_subsidy=False,
-    pv_om_inr_yr=0.0, battery_om_inr_yr=0.0, assumptions=None,
-):
-    """Compare one historical weather year of simulated operation per design.
-
-    Subscription escalates with maintenance. Diesel and demand savings follow
-    tariff escalation. Replacements cover the pack only. No grid charging.
-    """
-    req = TwinRequest.model_validate(req.model_dump())
-    if req.batt_kwh and not req.pv_kwp:
-        raise ValueError("Without PV the initial SOC cannot be replenished")
-    if req.sector == "industry" and (
-        assume_standard_pv_subsidy or req.include_backup_credit or req.include_dispatch_pay
-    ):
-        raise ValueError("Residential incentives unavailable for industry")
-    if (not req.batt_kwh and battery_om_inr_yr) or (not req.pv_kwp and pv_om_inr_yr):
-        raise ValueError("Maintenance requires installed equipment")
-    if battery_om_inr_yr < 0:
-        raise ValueError("Negative battery maintenance")
-
+def matched_cases(req, assume_standard_pv_subsidy=False, runner=None):
+    """Validate and collect the common annual basis for both financial engines."""
+    traces = {}
     designs = {
         "grid_only": req.model_copy(update={"pv_kwp": 0, "batt_kwh": 0}),
         "solar_only": req.model_copy(update={"batt_kwh": 0}),
@@ -62,7 +45,8 @@ def evaluate_matched_finance(
     cases = {}
     matched = ["timestamp", "ambient_c", "load_kw", "outage"]
     for name, design in designs.items():
-        annual, trace = run_physics(design, return_accounting=True)
+        annual, trace = (runner or run_physics)(design, return_accounting=True)
+        traces[name] = trace
         if name == "grid_only":
             reference = trace[matched]
         elif not trace[matched].equals(reference):
@@ -96,6 +80,36 @@ def evaluate_matched_finance(
         if not isclose(case["reference_bill_inr"], cases["grid_only"]["bill_inr"], abs_tol=1e-6):
             raise ValueError("Grid reference does not reconcile")
 
+    return cases, traces
+
+
+def evaluate_matched_finance(
+    req: TwinRequest, *, assume_standard_pv_subsidy=False,
+    pv_om_inr_yr=0.0, battery_om_inr_yr=0.0, assumptions=None, cyclic=False,
+):
+    """Compare one historical weather year of simulated operation per design.
+
+    Subscription escalates with maintenance. Diesel and demand savings follow
+    tariff escalation. Replacements cover the pack only. No grid charging.
+    """
+    req = TwinRequest.model_validate(req.model_dump())
+    if req.batt_kwh and not req.pv_kwp:
+        raise ValueError("Without PV the initial SOC cannot be replenished")
+    if req.sector == "industry" and (
+        assume_standard_pv_subsidy or req.include_backup_credit or req.include_dispatch_pay
+    ):
+        raise ValueError("Residential incentives unavailable for industry")
+    if (not req.batt_kwh and battery_om_inr_yr) or (not req.pv_kwp and pv_om_inr_yr):
+        raise ValueError("Maintenance requires installed equipment")
+    if battery_om_inr_yr < 0:
+        raise ValueError("Negative battery maintenance")
+
+    def runner(design, **kwargs):
+        if cyclic and design.batt_kwh:
+            return periodic_run(design)[:2]
+        return run_physics(design, **kwargs)
+
+    cases, _ = matched_cases(req, assume_standard_pv_subsidy, runner)
     solar, combined = cases["solar_only"], cases["solar_plus_battery"]
     pack = combined["pack_inr"]
     battery = pack + combined["installation_inr"]
@@ -123,6 +137,7 @@ def evaluate_matched_finance(
     result["site"] = req.model_dump()
     result["scenarios"] = cases
     result["metadata"].update(
+        cyclic=cyclic,
         tariff_version=twin.TARIFFS["version"],
         tariff_basis=twin.TARIFFS["notes"],
         pv_support="Standard residential grant assumed, eligibility unverified"
