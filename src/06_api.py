@@ -637,3 +637,7 @@ for _folder in ("css", "js"):
 # === V4 DIGITAL TWIN API ===
 from src.twin_api import router as twin_router
 app.include_router(twin_router)
+
+# === V4 GRID INTELLIGENCE API ===
+from src.vpp_api import router as vpp_router
+app.include_router(vpp_router)

@@ -33,6 +33,7 @@
         },
         {
             id: "vpp",
+            ready: true,
             icon: "⌘",
             name: "Grid & VPP",
             desc: "Coordinated battery fleets, evening peak relief and feeder resilience."
@@ -246,7 +247,13 @@
 
 
 
-            if (id === "twin" && window.GeoSmartTwin) {
+            if (window.GeoSmartVPP) {
+                window.GeoSmartVPP.unmount();
+            }
+
+            if (id === "vpp" && window.GeoSmartVPP) {
+                window.GeoSmartVPP.mount(modulePage);
+            } else if (id === "twin" && window.GeoSmartTwin) {
                 window.GeoSmartTwin.mount(modulePage);
             } else if (id === "climate" && window.GeoSmartClimate) {
                 window.GeoSmartClimate.mount(modulePage);

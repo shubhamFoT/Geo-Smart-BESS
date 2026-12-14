@@ -27,3 +27,4 @@ jobs:
 
       - name: Validate Digital Twin API
         run: python scripts/test_twin_api.py
+        run: python -m scripts.test_vpp
