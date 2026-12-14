@@ -26,6 +26,7 @@
         },
         {
             id: "twin",
+            ready: true,
             icon: "ϟ",
             name: "Digital Twin",
             desc: "Hourly solar, load, SOC, battery temperature and energy dispatch."
@@ -239,8 +240,15 @@
             });
 
             modulePage._climateToken = null;
+            if (window.GeoSmartTwin) {
+                window.GeoSmartTwin.unmount();
+            }
 
-            if (id === "climate" && window.GeoSmartClimate) {
+
+
+            if (id === "twin" && window.GeoSmartTwin) {
+                window.GeoSmartTwin.mount(modulePage);
+            } else if (id === "climate" && window.GeoSmartClimate) {
                 window.GeoSmartClimate.mount(modulePage);
             } else if (!modulePage.hidden) {
                 modulePage.innerHTML = `
