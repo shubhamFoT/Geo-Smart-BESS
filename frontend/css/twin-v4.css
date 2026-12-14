@@ -181,3 +181,30 @@
 @media(prefers-reduced-motion:reduce) {
     .tw-wire.active { animation: none; }
 }
+
+#tw-analysis:not([hidden]) {
+    display: grid;
+    gap: 16px;
+}
+.tw-analysis-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.tw-analysis-table th {
+    background: #0f2740;
+    color: white;
+    text-align: left;
+    padding: 13px;
+}
+.tw-analysis-table td {
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+.tw-analysis-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+.tw-analysis-table td:first-child {
+    font-weight: 700;
+}

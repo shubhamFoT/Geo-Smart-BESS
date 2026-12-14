@@ -122,12 +122,21 @@
                 </div>
                 <div class="tw-toolbar">
                     <button class="tw-btn gold" type="submit" id="tw-run">Run simulation</button>
-                    <button class="tw-btn" type="button" id="tw-csv" disabled>Export CSV</button>
+
+<button class="tw-btn" type="button" id="tw-compare">
+    Compare batteries
+</button>
+<button class="tw-btn" type="button" id="tw-annual">
+    Annual analysis
+</button>
+<button class="tw-btn" type="button" id="tw-csv" disabled>Export CSV</button>
                     <span class="tw-status" id="tw-status" role="status" aria-live="polite">Ready to simulate</span>
                 </div>
             </form>
 
-            <div id="tw-results" hidden>
+
+<div id="tw-analysis" hidden></div>
+<div id="tw-results" hidden>
                 <div class="tw-note" id="tw-context"></div>
                 <div class="tw-kpis" id="tw-kpis"></div>
 
@@ -221,6 +230,9 @@
 
         async function simulate(event) {
             event.preventDefault();
+            $("tw-analysis").hidden = true;
+            $("tw-compare").disabled = true;
+            $("tw-annual").disabled = true;
             stop();
             if (controller) controller.abort();
             const request = new AbortController();
@@ -282,6 +294,8 @@
                 clearTimeout(timeout);
                 if (!disposed && controller === request) {
                     $("tw-run").disabled = false;
+                    $("tw-compare").disabled = false;
+                    $("tw-annual").disabled = false;
                 }
             }
         }
@@ -461,6 +475,408 @@
             a.remove();
             setTimeout(()=>URL.revokeObjectURL(url),1000);
         }
+
+
+        let analysisController = null;
+
+        const previousCleanup = currentCleanup;
+
+        currentCleanup = () => {
+            if (analysisController) analysisController.abort();
+            previousCleanup();
+        };
+
+        const batteryColors = {
+            nmc_generic: "#dc2626",
+            lfp_tropic_max: "#16a34a",
+            climate_flex_ip65: "#2563eb",
+            climate_flex_naion: "#0d9488"
+        };
+
+        function analysisChart(title, labels, series, unit, fixed=null) {
+            const values = series.flatMap(s => s.values);
+            const lo = fixed ? fixed[0] : Math.min(0,...values);
+            const hi = fixed ? fixed[1] :
+                Math.max(lo+1,...values)*1.08;
+
+            const x = i => 55+i*650/Math.max(1,labels.length-1);
+            const y = v => 235-(v-lo)/(hi-lo)*195;
+
+            let svg = `<svg viewBox="0 0 750 275"
+                style="width:100%;height:auto"
+                role="img" aria-label="${esc(title)}">`;
+
+            for(let i=0;i<=5;i++) {
+                const v=lo+(hi-lo)*i/5;
+                svg+=`
+                    <line x1="55" x2="705"
+                        y1="${y(v)}" y2="${y(v)}"
+                        stroke="#e2e8f0"/>
+                    <text x="48" y="${y(v)+4}"
+                        text-anchor="end" font-size="11"
+                        fill="#64748b">${fmt(v,1)}</text>`;
+            }
+
+            labels.forEach((label,i)=>{
+                if(labels.length>12 && i%3!==0 &&
+                    i!==labels.length-1) return;
+
+                svg+=`<text x="${x(i)}" y="255"
+                    font-size="11" text-anchor="middle"
+                    fill="#64748b">${esc(label)}</text>`;
+            });
+
+            series.forEach(s=>{
+                const points=s.values.map(
+                    (v,i)=>`${x(i)},${y(v)}`
+                ).join(" ");
+
+                svg+=`<polyline points="${points}"
+                    fill="none" stroke="${s.color}"
+                    stroke-width="3" stroke-linejoin="round"/>`;
+
+                s.values.forEach((v,i)=>{
+                    svg+=`<circle cx="${x(i)}" cy="${y(v)}"
+                        r="3" fill="${s.color}">
+                        <title>${esc(labels[i])}:
+                        ${esc(s.label)} ${fmt(v)} ${esc(unit)}</title>
+                    </circle>`;
+                });
+            });
+
+            svg+="</svg>";
+
+            return `<div class="tw-panel">
+                <h3>${esc(title)} (${esc(unit)})</h3>
+                <div class="tw-legend">
+                    ${series.map(s=>`
+                        <span style="color:${s.color}">
+                            ● ${esc(s.label)}
+                        </span>`).join("")}
+                </div>
+                ${svg}
+            </div>`;
+        }
+
+        function metricBars(title,items,unit) {
+            const max=Math.max(1,...items.map(i=>i.value));
+
+            return `<div class="tw-panel">
+                <h3>${esc(title)}</h3>
+                ${items.map(i=>`
+                    <div style="margin:16px 0">
+                        <div style="display:flex;
+                            justify-content:space-between;gap:12px">
+                            <span>${esc(i.label)}</span>
+                            <strong>${fmt(i.value)} ${esc(unit)}</strong>
+                        </div>
+                        <div style="height:12px;background:#e2e8f0;
+                            border-radius:8px;margin-top:7px;overflow:hidden">
+                            <div style="height:100%;
+                                width:${Math.max(0,i.value/max*100)}%;
+                                background:${i.color}">
+                            </div>
+                        </div>
+                    </div>`).join("")}
+            </div>`;
+        }
+
+        function comparisonView(result) {
+            const rows=result.results;
+
+            const metric=(key,annual=false)=>rows.map(r=>({
+                label:batteries[r.battery_key],
+                color:batteryColors[r.battery_key],
+                value:(annual?r.annual_kpis:r.summary)[key]
+            }));
+
+            const hourlySeries=key=>rows.map(r=>({
+                label:batteries[r.battery_key],
+                color:batteryColors[r.battery_key],
+                values:r.hourly.map(h=>h[key])
+            }));
+
+            const hours=Array.from({length:24},
+                (_,i)=>String(i).padStart(2,"0")+":00");
+
+            return `
+                <div class="tw-hero">
+                    <div class="tw-eyebrow">
+                        CONTROLLED TECHNOLOGY COMPARISON
+                    </div>
+                    <h2>Battery Chemistry Laboratory</h2>
+                    <p>${esc(titleCase(result.configuration.city))}
+                        · ${esc(result.date)}
+                        · ${result.configuration.batt_kwh} kWh per battery</p>
+                    <p>${esc(result.comparison_basis)}</p>
+                </div>
+
+                <div class="tw-charts">
+                    ${metricBars("Daily peak pack temperature",
+                        metric("peak_pack_temp_c"),"°C")}
+                    ${metricBars("Estimated battery lifetime",
+                        metric("est_batt_life_yr",true),"years")}
+                    ${metricBars("Daily discharged energy",
+                        metric("battery_discharge_kwh"),"kWh")}
+                    ${metricBars("Annual shifted energy",
+                        metric("annual_shifted_kwh",true),"kWh")}
+                </div>
+
+                <div class="tw-charts">
+                    ${analysisChart("Hourly thermal comparison",
+                        hours,hourlySeries("pack_temp_c"),"°C")}
+                    ${analysisChart("Hourly SOC comparison",
+                        hours,hourlySeries("soc_pct"),"%",[0,100])}
+                </div>
+
+                <div class="tw-panel">
+                    <h3>Engineering comparison matrix</h3>
+                    <div style="overflow-x:auto">
+                        <table class="tw-analysis-table">
+                            <thead><tr>
+                                <th>Battery</th>
+                                <th>Peak °C</th>
+                                <th>Discharge kWh</th>
+                                <th>Derating hours</th>
+                                <th>Cold lockout hours</th>
+                                <th>Annual shifted kWh</th>
+                                <th>Estimated life</th>
+                            </tr></thead>
+                            <tbody>
+                                ${rows.map(r=>`
+                                    <tr>
+                                        <td>${esc(batteries[r.battery_key])}</td>
+                                        <td>${fmt(r.summary.peak_pack_temp_c)}</td>
+                                        <td>${fmt(r.summary.battery_discharge_kwh)}</td>
+                                        <td>${r.summary.thermal_derate_hours}</td>
+                                        <td>${r.summary.cold_lockout_hours}</td>
+                                        <td>${fmt(r.annual_kpis.annual_shifted_kwh,1)}</td>
+                                        <td>${fmt(r.annual_kpis.est_batt_life_yr,1)} yr</td>
+                                    </tr>`).join("")}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tw-note">
+                    Temperature and protection metrics refer to the
+                    selected day. Lifetime and annual shifted energy
+                    are estimates from the full-year simulation.
+                    No hardware certification is implied.
+                </div>`;
+        }
+
+        function annualView(result) {
+            const a=result.annual_kpis;
+            const s=result.summary;
+            const c=result.configuration;
+            const months=[
+                "Jan","Feb","Mar","Apr","May","Jun",
+                "Jul","Aug","Sep","Oct","Nov","Dec"
+            ];
+
+            const money=v=>Number.isFinite(v)
+                ? "₹"+Math.round(v).toLocaleString("en-IN") : "—";
+
+            const monthly=(key,label,color)=>({
+                label,color,values:a.monthly.map(m=>m[key])
+            });
+
+            return `
+                <div class="tw-hero">
+                    <div class="tw-eyebrow">
+                        FULL-YEAR PHYSICS SIMULATION
+                    </div>
+                    <h2>Annual Performance Laboratory</h2>
+                    <p>${esc(titleCase(c.city))} · ${c.year}
+                        · ${s.hours.toLocaleString("en-IN")}
+                        hourly simulation steps</p>
+                    <p>${esc(batteries[c.battery_key])}
+                        · ${c.pv_kwp} kWp PV
+                        · ${c.batt_kwh} kWh storage</p>
+                </div>
+
+                <div class="tw-kpis">
+                    ${kpi("Annual solar generation",fmt(s.pv_kwh,1)+" kWh")}
+                    ${kpi("Annual demand",fmt(s.load_kwh,1)+" kWh")}
+                    ${kpi("Battery discharge",fmt(s.battery_discharge_kwh,1)+" kWh")}
+                    ${kpi("Annual shifted energy",fmt(a.annual_shifted_kwh,1)+" kWh")}
+                    ${kpi("Grid import",fmt(s.grid_import_kwh,1)+" kWh")}
+                    ${kpi("Grid export",fmt(s.grid_export_kwh,1)+" kWh")}
+                    ${kpi("Peak pack temperature",fmt(s.peak_pack_temp_c,1)+" °C")}
+                    ${kpi("Estimated battery life",fmt(a.est_batt_life_yr,1)+" yr")}
+                    ${kpi("Grid outage duration",s.outage_hours+" h")}
+                    ${kpi("Unserved critical load",fmt(s.unserved_critical_kwh,1)+" kWh")}
+                    ${kpi("Thermal derating",s.thermal_derate_hours+" h")}
+                    ${kpi("Cold charging lockout",s.cold_lockout_hours+" h")}
+                </div>
+
+                <div class="tw-charts">
+                    ${analysisChart("Monthly energy balance",months,[
+                        monthly("pv_kwh","Solar generation","#d97706"),
+                        monthly("load_kwh","Site demand","#2563eb")
+                    ],"kWh")}
+
+                    ${analysisChart("Monthly grid exchange",months,[
+                        monthly("grid_import_kwh","Import","#2563eb"),
+                        monthly("grid_export_kwh","Export","#16a34a")
+                    ],"kWh")}
+
+                    ${analysisChart("Monthly battery utilization",months,[
+                        monthly("batt_cycles","Battery cycles","#7c3aed")
+                    ],"cycles")}
+
+                    ${analysisChart("Monthly estimated savings",months,[
+                        monthly("net_saving_inr","Savings","#16a34a")
+                    ],"INR")}
+                </div>
+
+                <div class="tw-panel">
+                    <h3>Seasonal performance</h3>
+                    <div style="overflow-x:auto">
+                        <table class="tw-analysis-table">
+                            <thead><tr>
+                                <th>Season</th>
+                                <th>Solar kWh</th>
+                                <th>Demand kWh</th>
+                                <th>Shifted kWh</th>
+                                <th>Estimated savings</th>
+                            </tr></thead>
+                            <tbody>
+                                ${a.seasonal.map(r=>`
+                                    <tr>
+                                        <td>${esc(titleCase(r.season))}</td>
+                                        <td>${fmt(r.pv_kwh,1)}</td>
+                                        <td>${fmt(r.load_kwh,1)}</td>
+                                        <td>${fmt(r.evening_shifted_kwh,1)}</td>
+                                        <td>${money(r.net_saving_inr)}</td>
+                                    </tr>`).join("")}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tw-panel">
+                    <h3>Combined system economics</h3>
+                    <div class="tw-summary">
+                        ${kpi("Installed system CAPEX",money(a.total_capex_inr))}
+                        ${kpi("Estimated annual savings",money(a.annual_saving_inr))}
+                        ${kpi("Simple payback",a.annual_saving_inr>0 &&
+                            Number.isFinite(a.simple_payback_yr)
+                            ? fmt(a.simple_payback_yr)+" yr" : "Not achieved")}
+                    </div>
+                    <p class="tw-note">
+                        Combined PV and battery economics under
+                        configured tariffs. Zero assumed battery
+                        subsidy and no hypothetical dispatch payments.
+                        Simple payback excludes discounted cash flow
+                        and future battery replacement costs.
+                    </p>
+                </div>`;
+        }
+
+        async function runAnalysis(mode) {
+            if (!form.reportValidity()) return;
+
+            const body=payload();
+
+            if(mode==="compare" && body.batt_kwh<=0) {
+                $("tw-status").textContent=
+                    "Battery comparison requires positive capacity.";
+                return;
+            }
+
+            stop();
+
+            if(analysisController) analysisController.abort();
+
+            const request=new AbortController();
+            analysisController=request;
+
+            const timeout=setTimeout(()=>request.abort(),240000);
+
+            $("tw-run").disabled=true;
+            $("tw-compare").disabled=true;
+            $("tw-annual").disabled=true;
+            $("tw-status").classList.remove("tw-error");
+
+            $("tw-status").textContent=mode==="compare"
+                ? "Running four independent annual physics simulations..."
+                : "Running full-year physics simulation...";
+
+            const panel=$("tw-analysis");
+            panel.hidden=true;
+
+            if(mode==="compare") {
+                body.batteries=Object.keys(batteries);
+            } else {
+                delete body.day;
+                body.include_hourly=false;
+            }
+
+            try {
+                const response=await fetch(API+"/simulate/"+mode,{
+                    method:"POST",
+                    headers:{"Content-Type":"application/json"},
+                    body:JSON.stringify(body),
+                    signal:request.signal
+                });
+
+                const result=await response.json();
+
+                if(!response.ok) {
+                    throw new Error(JSON.stringify(
+                        result.detail || result));
+                }
+
+                if(disposed || analysisController!==request) return;
+
+                if(mode==="compare") {
+                    if(!Array.isArray(result.results) ||
+                        result.results.length!==4 ||
+                        result.results.some(r=>r.hourly.length!==24)) {
+                        throw new Error("Incomplete comparison response");
+                    }
+                } else if(!result.annual_kpis ||
+                    result.annual_kpis.monthly.length!==12 ||
+                    result.summary.hours!==
+                        (body.year===2024?8784:8760)) {
+                    throw new Error("Incomplete annual response");
+                }
+
+                panel.innerHTML=mode==="compare"
+                    ? comparisonView(result)
+                    : annualView(result);
+
+                panel.hidden=false;
+                $("tw-status").textContent="Analysis complete.";
+                panel.scrollIntoView({behavior:"smooth",block:"start"});
+
+            } catch(error) {
+                if(disposed || analysisController!==request) return;
+
+                $("tw-status").classList.add("tw-error");
+                $("tw-status").textContent=error.name==="AbortError"
+                    ? "Analysis timed out. Please retry."
+                    : "Analysis failed: "+error.message;
+
+            } finally {
+                clearTimeout(timeout);
+
+                if(!disposed && analysisController===request) {
+                    $("tw-run").disabled=false;
+                    $("tw-compare").disabled=false;
+                    $("tw-annual").disabled=false;
+                }
+            }
+        }
+
+        $("tw-compare").addEventListener("click",
+            ()=>runAnalysis("compare"));
+
+        $("tw-annual").addEventListener("click",
+            ()=>runAnalysis("year"));
+
 
         form.addEventListener("submit",simulate);
         $("tw-play").addEventListener("click",play);
