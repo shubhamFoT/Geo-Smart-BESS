@@ -1,0 +1,1059 @@
+{
+  "year": 2025,
+  "simulated": true,
+  "hypothetical": true,
+  "cases": {
+    "jaipur": {
+      "configuration": {
+        "city": "jaipur",
+        "households": 30000,
+        "solar_households": 10000,
+        "battery_households": 10000,
+        "monthly_kwh": 510.0,
+        "pv_kwp": 3.0,
+        "batt_kwh": 5.12,
+        "battery_key": "lfp_tropic_max",
+        "panel_key": "mono_perc",
+        "reserve_pct": 20.0,
+        "initial_soc_pct": 50.0,
+        "independent_start": 18,
+        "coordinated_start": 17,
+        "dispatch_end": 22,
+        "cohorts": 12,
+        "seed": 42
+      },
+      "contract": {
+        "windows": [
+          {
+            "start": 20,
+            "end": 22,
+            "dates": [],
+            "weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "contracted_kw": 10000,
+        "cap_kw": null,
+        "availability": 1.0,
+        "minimum_performance": 0.0,
+        "exports": false,
+        "penalty_inr_kwh": 0.0
+      },
+      "seconds": 11.574297639999713,
+      "closure": {
+        "independent": {
+          "passes": 2,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        },
+        "coordinated": {
+          "passes": 2,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        }
+      },
+      "comparison": {
+        "baseline": {
+          "peak_import_mw": 57.831805336047324,
+          "peak_reduction_pct": 0.0,
+          "maximum_ramp_mw_per_hour": 28.505338187705675,
+          "grid_import_mwh": 136454.12575072085,
+          "grid_export_mwh": 4246.331353237914,
+          "battery_charge_mwh": 0.0,
+          "battery_discharge_mwh": 0.0,
+          "peak_pack_temp_c": 0.0,
+          "final_soc_pct": 0.0
+        },
+        "independent": {
+          "peak_import_mw": 52.0638642060226,
+          "peak_reduction_pct": 9.97364875004083,
+          "maximum_ramp_mw_per_hour": 17.251337910799222,
+          "grid_import_mwh": 134139.20250905905,
+          "grid_export_mwh": 893.0255862439457,
+          "battery_charge_mwh": 14834.03607617345,
+          "battery_discharge_mwh": 13795.653550841313,
+          "peak_pack_temp_c": 49.506213908453475,
+          "final_soc_pct": 20.03540815302947
+        },
+        "coordinated": {
+          "peak_import_mw": 43.66019735277761,
+          "peak_reduction_pct": 24.50486873256293,
+          "maximum_ramp_mw_per_hour": 15.596995936285778,
+          "grid_import_mwh": 134139.13630415342,
+          "grid_export_mwh": 891.535682775665,
+          "battery_charge_mwh": 14854.374627068411,
+          "battery_discharge_mwh": 13814.568403173625,
+          "peak_pack_temp_c": 45.902861776068576,
+          "final_soc_pct": 20.000000000082117
+        }
+      },
+      "service": {
+        "positive_kwh": 2860819.209535909,
+        "negative_kwh": -2862242.908098556,
+        "signed_kwh": -1423.6985626473543,
+        "event_signed_kwh": 2815867.9508145046,
+        "event_positive_kwh": 2838294.4631339423,
+        "additional_discharge_kwh": 2860750.3946105,
+        "reduced_charging_kwh": 68.81492540861177,
+        "additional_export_kwh": 3.7742645515129425,
+        "outside_extra_export_kwh": 3.7742645515129425,
+        "outside_extra_import_kwh": 2838322.718046286,
+        "outside_reduced_import_kwh": 22520.972137415065,
+        "rebound_peak_kw": 10830.954271723313,
+        "eligible_kwh": 2826591.1862983755,
+        "delivered_kwh": 2826591.1862983755,
+        "requested_kwh": 7300000.0,
+        "performance": 0.3872042720956679,
+        "full_delivery_events": 0,
+        "shortfall_kwh": 4473408.813701625,
+        "available_kw_months": 97814.91664678488,
+        "event_count": 365,
+        "passed": 364,
+        "timing": {
+          "independent": {
+            "event": {
+              "peak_kw": 52063.8642060226,
+              "ramp_kw_h": 13130.162343400538
+            },
+            "outside": {
+              "peak_kw": 43660.197352777606,
+              "ramp_kw_h": 17251.337910799222
+            },
+            "reserve_floor_unit_hours": 43280514.0,
+            "thermal_limit_unit_hours": 0.0,
+            "cold_lock_unit_hours": 0.0
+          },
+          "coordinated": {
+            "event": {
+              "peak_kw": 41531.666394997854,
+              "ramp_kw_h": 3577.915939427068
+            },
+            "outside": {
+              "peak_kw": 43660.197352777606,
+              "ramp_kw_h": 15596.995936285777
+            },
+            "reserve_floor_unit_hours": 43283389.0,
+            "thermal_limit_unit_hours": 0.0,
+            "cold_lock_unit_hours": 0.0
+          }
+        }
+      },
+      "initial_inventory_change_kwh": {
+        "independent": -15341.871025648908,
+        "coordinated": -15359.999999957952
+      },
+      "legacy_excess_eligible_kwh": 0.0,
+      "legacy_excess_signed_kwh": 18.79887063348542,
+      "legacy_excess_bill_savings_inr": 52.63683777488768,
+      "four_settlements_with_export_seconds": 0.28140212500056805
+    },
+    "constrained": {
+      "physical_case": "jaipur",
+      "contract": {
+        "windows": [
+          {
+            "start": 20,
+            "end": 22,
+            "dates": [],
+            "weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "contracted_kw": 10000,
+        "cap_kw": 2000,
+        "availability": 0.9,
+        "minimum_performance": 0.15,
+        "exports": false,
+        "penalty_inr_kwh": 0.1
+      },
+      "service": {
+        "positive_kwh": 2860819.209535909,
+        "negative_kwh": -2862242.908098556,
+        "signed_kwh": -1423.6985626473543,
+        "event_signed_kwh": 2815867.9508145046,
+        "event_positive_kwh": 2838294.4631339423,
+        "additional_discharge_kwh": 2860750.3946105,
+        "reduced_charging_kwh": 68.81492540861177,
+        "additional_export_kwh": 3.7742645515129425,
+        "outside_extra_export_kwh": 3.7742645515129425,
+        "outside_extra_import_kwh": 2838322.718046286,
+        "outside_reduced_import_kwh": 22520.972137415065,
+        "rebound_peak_kw": 10830.954271723313,
+        "eligible_kwh": 538198.6818616703,
+        "delivered_kwh": 1050672.4104915662,
+        "requested_kwh": 7300000.0,
+        "performance": 0.14392772746459812,
+        "full_delivery_events": 0,
+        "shortfall_kwh": 6249327.589508434,
+        "available_kw_months": 23743.36595848568,
+        "event_count": 365,
+        "passed": 149,
+        "timing": {
+          "independent": {
+            "event": {
+              "peak_kw": 52063.8642060226,
+              "ramp_kw_h": 13130.162343400538
+            },
+            "outside": {
+              "peak_kw": 43660.197352777606,
+              "ramp_kw_h": 17251.337910799222
+            },
+            "reserve_floor_unit_hours": 43280514.0,
+            "thermal_limit_unit_hours": 0.0,
+            "cold_lock_unit_hours": 0.0
+          },
+          "coordinated": {
+            "event": {
+              "peak_kw": 41531.666394997854,
+              "ramp_kw_h": 3577.915939427068
+            },
+            "outside": {
+              "peak_kw": 43660.197352777606,
+              "ramp_kw_h": 15596.995936285777
+            },
+            "reserve_floor_unit_hours": 43283389.0,
+            "thermal_limit_unit_hours": 0.0,
+            "cold_lock_unit_hours": 0.0
+          }
+        }
+      }
+    },
+    "early": {
+      "physical_case": "jaipur",
+      "contract": {
+        "windows": [
+          {
+            "start": 19,
+            "end": 21,
+            "dates": [],
+            "weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "contracted_kw": 10000,
+        "cap_kw": null,
+        "availability": 1.0,
+        "minimum_performance": 0.0,
+        "exports": false,
+        "penalty_inr_kwh": 0.0
+      },
+      "service": {
+        "positive_kwh": 2860819.209535909,
+        "negative_kwh": -2862242.908098556,
+        "signed_kwh": -1423.6985626473543,
+        "event_signed_kwh": -29252.866624492133,
+        "event_positive_kwh": 469315.8351462646,
+        "additional_discharge_kwh": 2860750.3946105,
+        "reduced_charging_kwh": 68.81492540861177,
+        "additional_export_kwh": 3.7742645515129425,
+        "outside_extra_export_kwh": 3.7742645515129425,
+        "outside_extra_import_kwh": 2362180.528594967,
+        "outside_reduced_import_kwh": 2391499.6001250925,
+        "rebound_peak_kw": 10830.954271723313,
+        "eligible_kwh": 469315.83514626464,
+        "delivered_kwh": 469315.83514626464,
+        "requested_kwh": 7300000.0,
+        "performance": 0.06428984043099516,
+        "full_delivery_events": 0,
+        "shortfall_kwh": 6830684.164853736,
+        "available_kw_months": 116626.82478918532,
+        "event_count": 365,
+        "passed": 316,
+        "timing": {
+          "independent": {
+            "event": {
+              "peak_kw": 45477.375700867335,
+              "ramp_kw_h": 17251.337910799222
+            },
+            "outside": {
+              "peak_kw": 52063.8642060226,
+              "ramp_kw_h": 15596.995936285777
+            },
+            "reserve_floor_unit_hours": 43280514.0,
+            "thermal_limit_unit_hours": 0.0,
+            "cold_lock_unit_hours": 0.0
+          },
+          "coordinated": {
+            "event": {
+              "peak_kw": 41531.666394997854,
+              "ramp_kw_h": 12649.30745422776
+            },
+            "outside": {
+              "peak_kw": 43660.197352777606,
+              "ramp_kw_h": 15596.995936285777
+            },
+            "reserve_floor_unit_hours": 43283389.0,
+            "thermal_limit_unit_hours": 0.0,
+            "cold_lock_unit_hours": 0.0
+          }
+        }
+      }
+    },
+    "zero": {
+      "configuration": {
+        "city": "jaipur",
+        "households": 30000,
+        "solar_households": 10000,
+        "battery_households": 0,
+        "monthly_kwh": 510.0,
+        "pv_kwp": 3.0,
+        "batt_kwh": 5.12,
+        "battery_key": "lfp_tropic_max",
+        "panel_key": "mono_perc",
+        "reserve_pct": 20.0,
+        "initial_soc_pct": 50.0,
+        "independent_start": 18,
+        "coordinated_start": 17,
+        "dispatch_end": 22,
+        "cohorts": 12,
+        "seed": 42
+      },
+      "contract": {
+        "windows": [
+          {
+            "start": 20,
+            "end": 22,
+            "dates": [],
+            "weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "contracted_kw": 0.0,
+        "cap_kw": null,
+        "availability": 1.0,
+        "minimum_performance": 0.0,
+        "exports": false,
+        "penalty_inr_kwh": 0.0
+      },
+      "seconds": 0.31176549900010286,
+      "closure": {
+        "independent": {
+          "passes": 1,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        },
+        "coordinated": {
+          "passes": 1,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        }
+      },
+      "comparison": {
+        "baseline": {
+          "peak_import_mw": 57.831805336047324,
+          "peak_reduction_pct": 0.0,
+          "maximum_ramp_mw_per_hour": 28.505338187705675,
+          "grid_import_mwh": 136454.12575072085,
+          "grid_export_mwh": 4246.331353237914,
+          "battery_charge_mwh": 0.0,
+          "battery_discharge_mwh": 0.0,
+          "peak_pack_temp_c": 0.0,
+          "final_soc_pct": 0.0
+        },
+        "independent": {
+          "peak_import_mw": 57.831805336047324,
+          "peak_reduction_pct": 0.0,
+          "maximum_ramp_mw_per_hour": 28.505338187705675,
+          "grid_import_mwh": 136454.12575072085,
+          "grid_export_mwh": 4246.331353237914,
+          "battery_charge_mwh": 0.0,
+          "battery_discharge_mwh": 0.0,
+          "peak_pack_temp_c": 0.0,
+          "final_soc_pct": 0.0
+        },
+        "coordinated": {
+          "peak_import_mw": 57.831805336047324,
+          "peak_reduction_pct": 0.0,
+          "maximum_ramp_mw_per_hour": 28.505338187705675,
+          "grid_import_mwh": 136454.12575072085,
+          "grid_export_mwh": 4246.331353237914,
+          "battery_charge_mwh": 0.0,
+          "battery_discharge_mwh": 0.0,
+          "peak_pack_temp_c": 0.0,
+          "final_soc_pct": 0.0
+        }
+      },
+      "service": {
+        "positive_kwh": 0.0,
+        "negative_kwh": 0.0,
+        "signed_kwh": 0.0,
+        "event_signed_kwh": 0.0,
+        "event_positive_kwh": 0.0,
+        "additional_discharge_kwh": 0.0,
+        "reduced_charging_kwh": 0.0,
+        "additional_export_kwh": 0.0,
+        "outside_extra_export_kwh": 0.0,
+        "outside_extra_import_kwh": 0.0,
+        "outside_reduced_import_kwh": 0.0,
+        "rebound_peak_kw": -0.0,
+        "eligible_kwh": 0.0,
+        "delivered_kwh": 0.0,
+        "requested_kwh": 0.0,
+        "performance": null,
+        "full_delivery_events": 0,
+        "shortfall_kwh": 0.0,
+        "available_kw_months": 0.0,
+        "event_count": 365,
+        "passed": 0,
+        "timing": {
+          "independent": {
+            "event": {
+              "peak_kw": 57518.900905921415,
+              "ramp_kw_h": 7533.952843264298
+            },
+            "outside": {
+              "peak_kw": 57831.80533604733,
+              "ramp_kw_h": 28505.338187705674
+            },
+            "reserve_floor_unit_hours": 0.0,
+            "thermal_limit_unit_hours": 0.0,
+            "cold_lock_unit_hours": 0.0
+          },
+          "coordinated": {
+            "event": {
+              "peak_kw": 57518.900905921415,
+              "ramp_kw_h": 7533.952843264298
+            },
+            "outside": {
+              "peak_kw": 57831.80533604733,
+              "ramp_kw_h": 28505.338187705674
+            },
+            "reserve_floor_unit_hours": 0.0,
+            "thermal_limit_unit_hours": 0.0,
+            "cold_lock_unit_hours": 0.0
+          }
+        }
+      },
+      "initial_inventory_change_kwh": {
+        "independent": 0.0,
+        "coordinated": 0.0
+      },
+      "legacy_excess_eligible_kwh": 0.0,
+      "legacy_excess_signed_kwh": 0.0
+    },
+    "same_window": {
+      "configuration": {
+        "city": "jaipur",
+        "households": 30000,
+        "solar_households": 10000,
+        "battery_households": 10000,
+        "monthly_kwh": 510.0,
+        "pv_kwp": 3.0,
+        "batt_kwh": 5.12,
+        "battery_key": "lfp_tropic_max",
+        "panel_key": "mono_perc",
+        "reserve_pct": 20.0,
+        "initial_soc_pct": 50.0,
+        "independent_start": 18,
+        "coordinated_start": 18,
+        "dispatch_end": 22,
+        "cohorts": 12,
+        "seed": 42
+      },
+      "contract": {
+        "windows": [
+          {
+            "start": 20,
+            "end": 22,
+            "dates": [],
+            "weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "contracted_kw": 10000,
+        "cap_kw": null,
+        "availability": 1.0,
+        "minimum_performance": 0.0,
+        "exports": false,
+        "penalty_inr_kwh": 0.0
+      },
+      "seconds": 9.91626105100022,
+      "closure": {
+        "independent": {
+          "passes": 2,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        },
+        "coordinated": {
+          "passes": 2,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        }
+      },
+      "comparison": {
+        "baseline": {
+          "peak_import_mw": 57.831805336047324,
+          "peak_reduction_pct": 0.0,
+          "maximum_ramp_mw_per_hour": 28.505338187705675,
+          "grid_import_mwh": 136454.12575072085,
+          "grid_export_mwh": 4246.331353237914,
+          "battery_charge_mwh": 0.0,
+          "battery_discharge_mwh": 0.0,
+          "peak_pack_temp_c": 0.0,
+          "final_soc_pct": 0.0
+        },
+        "independent": {
+          "peak_import_mw": 52.0638642060226,
+          "peak_reduction_pct": 9.97364875004083,
+          "maximum_ramp_mw_per_hour": 17.251337910799222,
+          "grid_import_mwh": 134139.20250905905,
+          "grid_export_mwh": 893.0255862439457,
+          "battery_charge_mwh": 14834.03607617345,
+          "battery_discharge_mwh": 13795.653550841313,
+          "peak_pack_temp_c": 49.506213908453475,
+          "final_soc_pct": 20.03540815302947
+        },
+        "coordinated": {
+          "peak_import_mw": 43.66019735277761,
+          "peak_reduction_pct": 24.50486873256293,
+          "maximum_ramp_mw_per_hour": 15.596995936285778,
+          "grid_import_mwh": 134139.13734693592,
+          "grid_export_mwh": 891.5319085145627,
+          "battery_charge_mwh": 14854.443441977264,
+          "battery_discharge_mwh": 13814.632401038858,
+          "peak_pack_temp_c": 45.902861776068576,
+          "final_soc_pct": 20.000000000082117
+        }
+      },
+      "service": {
+        "positive_kwh": 2860799.224290576,
+        "negative_kwh": -2862227.739896843,
+        "signed_kwh": -1428.5156062669994,
+        "event_signed_kwh": 2815910.616057993,
+        "event_positive_kwh": 2838337.12837743,
+        "additional_discharge_kwh": 2860799.2242740192,
+        "reduced_charging_kwh": 1.655650937659736e-05,
+        "additional_export_kwh": 3.4491988571971888e-06,
+        "outside_extra_export_kwh": 3.4491988571971888e-06,
+        "outside_extra_import_kwh": 2838307.549844573,
+        "outside_reduced_import_kwh": 22462.095909696203,
+        "rebound_peak_kw": 10830.954271723313,
+        "eligible_kwh": 2826633.8515418638,
+        "delivered_kwh": 2826633.8515418638,
+        "requested_kwh": 7300000.0,
+        "performance": 0.3872101166495704,
+        "full_delivery_events": 0,
+        "shortfall_kwh": 4473366.148458136,
+        "available_kw_months": 97814.09711316806,
+        "event_count": 365,
+        "passed": 364,
+        "timing": {
+          "independent": {
+            "event": {
+              "peak_kw": 52063.8642060226,
+              "ramp_kw_h": 13130.162343400538
+            },
+            "outside": {
+              "peak_kw": 43660.197352777606,
+              "ramp_kw_h": 17251.337910799222
+            },
+            "reserve_floor_unit_hours": 43280514.0,
+            "thermal_limit_unit_hours": 0.0,
+            "cold_lock_unit_hours": 0.0
+          },
+          "coordinated": {
+            "event": {
+              "peak_kw": 41531.666394997854,
+              "ramp_kw_h": 3577.915939427068
+            },
+            "outside": {
+              "peak_kw": 43660.197352777606,
+              "ramp_kw_h": 15596.995936285777
+            },
+            "reserve_floor_unit_hours": 43520056.0,
+            "thermal_limit_unit_hours": 0.0,
+            "cold_lock_unit_hours": 0.0
+          }
+        }
+      },
+      "initial_inventory_change_kwh": {
+        "independent": -15341.871025648908,
+        "coordinated": -15359.999999957952
+      },
+      "legacy_excess_eligible_kwh": 0.0,
+      "legacy_excess_signed_kwh": 18.79887063348542
+    },
+    "reserve": {
+      "configuration": {
+        "city": "jaipur",
+        "households": 30000,
+        "solar_households": 10000,
+        "battery_households": 10000,
+        "monthly_kwh": 510.0,
+        "pv_kwp": 3.0,
+        "batt_kwh": 5.12,
+        "battery_key": "lfp_tropic_max",
+        "panel_key": "mono_perc",
+        "reserve_pct": 80,
+        "initial_soc_pct": 50.0,
+        "independent_start": 18,
+        "coordinated_start": 17,
+        "dispatch_end": 22,
+        "cohorts": 12,
+        "seed": 42
+      },
+      "contract": {
+        "windows": [
+          {
+            "start": 20,
+            "end": 22,
+            "dates": [],
+            "weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "contracted_kw": 10000,
+        "cap_kw": null,
+        "availability": 1.0,
+        "minimum_performance": 0.0,
+        "exports": false,
+        "penalty_inr_kwh": 0.0
+      },
+      "seconds": 10.730495755000447,
+      "closure": {
+        "independent": {
+          "passes": 2,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        },
+        "coordinated": {
+          "passes": 2,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        }
+      },
+      "comparison": {
+        "baseline": {
+          "peak_import_mw": 57.831805336047324,
+          "peak_reduction_pct": 0.0,
+          "maximum_ramp_mw_per_hour": 28.505338187705675,
+          "grid_import_mwh": 136454.12575072085,
+          "grid_export_mwh": 4246.331353237914,
+          "battery_charge_mwh": 0.0,
+          "battery_discharge_mwh": 0.0,
+          "peak_pack_temp_c": 0.0,
+          "final_soc_pct": 0.0
+        },
+        "independent": {
+          "peak_import_mw": 57.51890090592141,
+          "peak_reduction_pct": 0.541059419306897,
+          "maximum_ramp_mw_per_hour": 34.54243056075786,
+          "grid_import_mwh": 136337.88722378024,
+          "grid_export_mwh": 3862.036968146867,
+          "battery_charge_mwh": 3829.369402148817,
+          "battery_discharge_mwh": 3561.3135439984,
+          "peak_pack_temp_c": 44.18885347240163,
+          "final_soc_pct": 80.0
+        },
+        "coordinated": {
+          "peak_import_mw": 51.7707805418621,
+          "peak_reduction_pct": 10.480435046020105,
+          "maximum_ramp_mw_per_hour": 22.928374388579805,
+          "grid_import_mwh": 136337.88583181563,
+          "grid_export_mwh": 3862.0369681494994,
+          "battery_charge_mwh": 3829.3495169025127,
+          "battery_discharge_mwh": 3561.295050719338,
+          "peak_pack_temp_c": 44.18885347240163,
+          "final_soc_pct": 80.00000000007553
+        }
+      },
+      "service": {
+        "positive_kwh": 3166241.0804371824,
+        "negative_kwh": -3166239.688469941,
+        "signed_kwh": 1.391967241545899,
+        "event_signed_kwh": 2310286.4554108162,
+        "event_positive_kwh": 2310286.4554108162,
+        "additional_discharge_kwh": 3166221.195190879,
+        "reduced_charging_kwh": 19.88524630343,
+        "additional_export_kwh": 2.632326925322559e-06,
+        "outside_extra_export_kwh": 2.632326925322559e-06,
+        "outside_extra_import_kwh": 3166239.688469941,
+        "outside_reduced_import_kwh": 855954.625023734,
+        "rebound_peak_kw": 9831.961043468196,
+        "eligible_kwh": 2310286.4554108162,
+        "delivered_kwh": 2310286.4554108162,
+        "requested_kwh": 7300000.0,
+        "performance": 0.3164775966316187,
+        "full_delivery_events": 0,
+        "shortfall_kwh": 4989713.544589184,
+        "available_kw_months": 46936.524950882456,
+        "event_count": 365,
+        "passed": 365,
+        "timing": {
+          "independent": {
+            "event": {
+              "peak_kw": 57518.900905921415,
+              "ramp_kw_h": 7533.952843264298
+            },
+            "outside": {
+              "peak_kw": 56279.75538050712,
+              "ramp_kw_h": 34542.43056075786
+            },
+            "reserve_floor_unit_hours": 52100104.0,
+            "thermal_limit_unit_hours": 0.0,
+            "cold_lock_unit_hours": 0.0
+          },
+          "coordinated": {
+            "event": {
+              "peak_kw": 51770.7805418621,
+              "ramp_kw_h": 3577.915939571598
+            },
+            "outside": {
+              "peak_kw": 51770.7805418621,
+              "ramp_kw_h": 22928.374388579803
+            },
+            "reserve_floor_unit_hours": 43700056.0,
+            "thermal_limit_unit_hours": 0.0,
+            "cold_lock_unit_hours": 0.0
+          }
+        }
+      },
+      "initial_inventory_change_kwh": {
+        "independent": 15360.000000000004,
+        "coordinated": 15360.000000038675
+      },
+      "legacy_excess_eligible_kwh": 0.0,
+      "legacy_excess_signed_kwh": -4.010144039057195e-08
+    },
+    "hot": {
+      "configuration": {
+        "city": "jaipur",
+        "households": 30000,
+        "solar_households": 10000,
+        "battery_households": 10000,
+        "monthly_kwh": 510.0,
+        "pv_kwp": 3.0,
+        "batt_kwh": 5.12,
+        "battery_key": "nmc_generic",
+        "panel_key": "mono_perc",
+        "reserve_pct": 20.0,
+        "initial_soc_pct": 50.0,
+        "independent_start": 18,
+        "coordinated_start": 17,
+        "dispatch_end": 22,
+        "cohorts": 12,
+        "seed": 42
+      },
+      "contract": {
+        "windows": [
+          {
+            "start": 20,
+            "end": 22,
+            "dates": [],
+            "weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "contracted_kw": 10000,
+        "cap_kw": null,
+        "availability": 1.0,
+        "minimum_performance": 0.0,
+        "exports": false,
+        "penalty_inr_kwh": 0.0
+      },
+      "seconds": 14.750236034999944,
+      "closure": {
+        "independent": {
+          "passes": 2,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        },
+        "coordinated": {
+          "passes": 2,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        }
+      },
+      "comparison": {
+        "baseline": {
+          "peak_import_mw": 57.831805336047324,
+          "peak_reduction_pct": 0.0,
+          "maximum_ramp_mw_per_hour": 28.505338187705675,
+          "grid_import_mwh": 136454.12575072085,
+          "grid_export_mwh": 4246.331353237914,
+          "battery_charge_mwh": 0.0,
+          "battery_discharge_mwh": 0.0,
+          "peak_pack_temp_c": 0.0,
+          "final_soc_pct": 0.0
+        },
+        "independent": {
+          "peak_import_mw": 57.33520630544416,
+          "peak_reduction_pct": 0.8586953627291148,
+          "maximum_ramp_mw_per_hour": 21.451358217321097,
+          "grid_import_mwh": 134564.71448138714,
+          "grid_export_mwh": 875.4566167630471,
+          "battery_charge_mwh": 14814.634671411419,
+          "battery_discharge_mwh": 13333.171204270277,
+          "peak_pack_temp_c": 59.99988526873081,
+          "final_soc_pct": 20.0
+        },
+        "coordinated": {
+          "peak_import_mw": 52.240608268315036,
+          "peak_reduction_pct": 9.668031345802069,
+          "maximum_ramp_mw_per_hour": 15.596995936285778,
+          "grid_import_mwh": 134622.2733693871,
+          "grid_export_mwh": 987.4141502013559,
+          "battery_charge_mwh": 14270.648217028069,
+          "battery_discharge_mwh": 12843.58339532526,
+          "peak_pack_temp_c": 59.999820179231406,
+          "final_soc_pct": 20.000000000008956
+        }
+      },
+      "service": {
+        "positive_kwh": 3315709.2973118704,
+        "negative_kwh": -3261310.6518735355,
+        "signed_kwh": 54398.645438335276,
+        "event_signed_kwh": 2314121.4623146574,
+        "event_positive_kwh": 2725331.6030351548,
+        "additional_discharge_kwh": 2748731.526300109,
+        "reduced_charging_kwh": 566977.7710117616,
+        "additional_export_kwh": 113645.73711320742,
+        "outside_extra_export_kwh": 113645.73711320742,
+        "outside_extra_import_kwh": 2848412.307478139,
+        "outside_reduced_import_kwh": 476731.9571635083,
+        "rebound_peak_kw": 10345.442569981595,
+        "eligible_kwh": 2669495.264146121,
+        "delivered_kwh": 2669495.264146121,
+        "requested_kwh": 7300000.0,
+        "performance": 0.36568428275974263,
+        "full_delivery_events": 0,
+        "shortfall_kwh": 4630504.73585388,
+        "available_kw_months": 76097.69477513008,
+        "event_count": 365,
+        "passed": 364,
+        "timing": {
+          "independent": {
+            "event": {
+              "peak_kw": 57335.20630544416,
+              "ramp_kw_h": 19395.958268701746
+            },
+            "outside": {
+              "peak_kw": 43660.197352777606,
+              "ramp_kw_h": 21451.358217321096
+            },
+            "reserve_floor_unit_hours": 26958111.0,
+            "thermal_limit_unit_hours": 25817465.0,
+            "cold_lock_unit_hours": 0.0
+          },
+          "coordinated": {
+            "event": {
+              "peak_kw": 52240.60826831504,
+              "ramp_kw_h": 10987.521520030707
+            },
+            "outside": {
+              "peak_kw": 43660.197352777606,
+              "ramp_kw_h": 15596.995936285777
+            },
+            "reserve_floor_unit_hours": 27343362.0,
+            "thermal_limit_unit_hours": 27789929.0,
+            "cold_lock_unit_hours": 0.0
+          }
+        }
+      },
+      "initial_inventory_change_kwh": {
+        "independent": -15359.999999999996,
+        "coordinated": -15359.99999999541
+      },
+      "legacy_excess_eligible_kwh": 0.0,
+      "legacy_excess_signed_kwh": -4.823959898203611e-09
+    },
+    "leh": {
+      "configuration": {
+        "city": "leh",
+        "households": 30000,
+        "solar_households": 10000,
+        "battery_households": 10000,
+        "monthly_kwh": 510.0,
+        "pv_kwp": 3.0,
+        "batt_kwh": 5.12,
+        "battery_key": "climate_flex_naion",
+        "panel_key": "mono_perc",
+        "reserve_pct": 20.0,
+        "initial_soc_pct": 50.0,
+        "independent_start": 18,
+        "coordinated_start": 17,
+        "dispatch_end": 22,
+        "cohorts": 12,
+        "seed": 42
+      },
+      "contract": {
+        "windows": [
+          {
+            "start": 20,
+            "end": 22,
+            "dates": [],
+            "weekdays": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "contracted_kw": 10000,
+        "cap_kw": null,
+        "availability": 1.0,
+        "minimum_performance": 0.0,
+        "exports": false,
+        "penalty_inr_kwh": 0.0
+      },
+      "seconds": 12.63717912499942,
+      "closure": {
+        "independent": {
+          "passes": 2,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        },
+        "coordinated": {
+          "passes": 2,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        }
+      },
+      "comparison": {
+        "baseline": {
+          "peak_import_mw": 55.727745780916,
+          "peak_reduction_pct": 0.0,
+          "maximum_ramp_mw_per_hour": 38.57805526836401,
+          "grid_import_mwh": 141378.5459873471,
+          "grid_export_mwh": 12538.152457607559,
+          "battery_charge_mwh": 0.0,
+          "battery_discharge_mwh": 0.0,
+          "peak_pack_temp_c": 0.0,
+          "final_soc_pct": 0.0
+        },
+        "independent": {
+          "peak_import_mw": 55.727745780916,
+          "peak_reduction_pct": 0.0,
+          "maximum_ramp_mw_per_hour": 38.57805526836401,
+          "grid_import_mwh": 137353.4156187634,
+          "grid_export_mwh": 6984.1020555538935,
+          "battery_charge_mwh": 15289.200334699166,
+          "battery_discharge_mwh": 13760.280301229246,
+          "peak_pack_temp_c": 29.940020245438433,
+          "final_soc_pct": 20.07871669389809
+        },
+        "coordinated": {
+          "peak_import_mw": 55.727745780916,
+          "peak_reduction_pct": 0.0,
+          "maximum_ramp_mw_per_hour": 38.57805526836401,
+          "grid_import_mwh": 137355.76158424816,
+          "grid_export_mwh": 6974.0408984371825,
+          "battery_charge_mwh": 15413.271560713736,
+          "battery_discharge_mwh": 13871.944404642361,
+          "peak_pack_temp_c": 29.940020245438433,
+          "final_soc_pct": 20.000000000255557
+        }
+      },
+      "service": {
+        "positive_kwh": 2361303.1318881665,
+        "negative_kwh": -2373710.254489624,
+        "signed_kwh": -12407.122601457273,
+        "event_signed_kwh": 2318063.2648361996,
+        "event_positive_kwh": 2338942.5794245237,
+        "additional_discharge_kwh": 2360912.760472981,
+        "reduced_charging_kwh": 390.37141518579205,
+        "additional_export_kwh": 344.5647193090707,
+        "outside_extra_export_kwh": 344.5647193090707,
+        "outside_extra_import_kwh": 2342425.2180652805,
+        "outside_reduced_import_kwh": 22015.987744334114,
+        "rebound_peak_kw": 10576.9209962909,
+        "eligible_kwh": 2338942.5794245233,
+        "delivered_kwh": 2338942.5794245233,
+        "requested_kwh": 7300000.0,
+        "performance": 0.3204030930718525,
+        "full_delivery_events": 0,
+        "shortfall_kwh": 4961057.420575476,
+        "available_kw_months": 91812.82229197158,
+        "event_count": 365,
+        "passed": 365,
+        "timing": {
+          "independent": {
+            "event": {
+              "peak_kw": 41426.566247643044,
+              "ramp_kw_h": 10513.466365883902
+            },
+            "outside": {
+              "peak_kw": 55727.745780916004,
+              "ramp_kw_h": 38578.05526836401
+            },
+            "reserve_floor_unit_hours": 38362899.0,
+            "thermal_limit_unit_hours": 0.0,
+            "cold_lock_unit_hours": 50000.0
+          },
+          "coordinated": {
+            "event": {
+              "peak_kw": 41265.004366527384,
+              "ramp_kw_h": 2711.949339552695
+            },
+            "outside": {
+              "peak_kw": 55727.745780916004,
+              "ramp_kw_h": 38578.05526836401
+            },
+            "reserve_floor_unit_hours": 42909210.0,
+            "thermal_limit_unit_hours": 0.0,
+            "cold_lock_unit_hours": 50000.0
+          }
+        }
+      },
+      "initial_inventory_change_kwh": {
+        "independent": -15319.697052724174,
+        "coordinated": -15359.999999869151
+      },
+      "legacy_excess_eligible_kwh": 0.0,
+      "legacy_excess_signed_kwh": 42.48303646516979
+    }
+  }
+}

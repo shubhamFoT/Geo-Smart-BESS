@@ -1,0 +1,434 @@
+[
+  {
+    "cohort": 0,
+    "homes": 834,
+    "mode": "independent",
+    "bill_inr": 20113.111017918716,
+    "solar_bill_inr": 26255.923185001848,
+    "export_credit_inr": 2701.1656137758,
+    "charge_kwh": 1471.3322555887758,
+    "discharge_kwh": 1368.3389976975614,
+    "usable_cycles": 296.94856720867216,
+    "mean_c": 25.69359801937456,
+    "max_c": 46.52053249008063,
+    "derate_hours": 0,
+    "life_yr": 8.655468500656102,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 0,
+    "homes": 834,
+    "mode": "coordinated",
+    "bill_inr": 20152.002558289034,
+    "solar_bill_inr": 26255.923185001848,
+    "export_credit_inr": 2724.336644139523,
+    "charge_kwh": 1471.3271333625482,
+    "discharge_kwh": 1368.3342340271702,
+    "usable_cycles": 296.94753342603514,
+    "mean_c": 25.655528508849013,
+    "max_c": 45.1199336791669,
+    "derate_hours": 0,
+    "life_yr": 8.660840358674696,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 1,
+    "homes": 834,
+    "mode": "independent",
+    "bill_inr": 12890.530049308947,
+    "solar_bill_inr": 19139.009348135973,
+    "export_credit_inr": 3491.4865234958324,
+    "charge_kwh": 1496.6417482220409,
+    "discharge_kwh": 1391.876825846498,
+    "usable_cycles": 302.0566028312712,
+    "mean_c": 25.661564221513316,
+    "max_c": 45.50421671059412,
+    "derate_hours": 0,
+    "life_yr": 8.564235893966972,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 1,
+    "homes": 834,
+    "mode": "coordinated",
+    "bill_inr": 13209.797438186413,
+    "solar_bill_inr": 19139.009348135973,
+    "export_credit_inr": 3681.349787171728,
+    "charge_kwh": 1497.7242989568635,
+    "discharge_kwh": 1392.8835980298834,
+    "usable_cycles": 302.2750863780129,
+    "mean_c": 25.678681021546105,
+    "max_c": 45.4468399541991,
+    "derate_hours": 0,
+    "life_yr": 8.557809210648951,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 2,
+    "homes": 834,
+    "mode": "independent",
+    "bill_inr": 18668.92555605491,
+    "solar_bill_inr": 24834.399812492047,
+    "export_credit_inr": 2868.1113295664763,
+    "charge_kwh": 1476.7603009430275,
+    "discharge_kwh": 1373.3870798770158,
+    "usable_cycles": 298.04407115386624,
+    "mean_c": 25.689430336364307,
+    "max_c": 48.02955345944313,
+    "derate_hours": 0,
+    "life_yr": 8.63535153158617,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 2,
+    "homes": 834,
+    "mode": "coordinated",
+    "bill_inr": 18725.235804514887,
+    "solar_bill_inr": 24834.399812492047,
+    "export_credit_inr": 2901.659715951864,
+    "charge_kwh": 1476.7543687502368,
+    "discharge_kwh": 1373.3815629377204,
+    "usable_cycles": 298.04287390141496,
+    "mean_c": 25.66090643506853,
+    "max_c": 45.455913751823175,
+    "derate_hours": 0,
+    "life_yr": 8.63937469557516,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 3,
+    "homes": 834,
+    "mode": "independent",
+    "bill_inr": 15516.725802040539,
+    "solar_bill_inr": 21727.9796133048,
+    "export_credit_inr": 3159.4047949490305,
+    "charge_kwh": 1487.7254637758706,
+    "discharge_kwh": 1383.58468131156,
+    "usable_cycles": 300.2570922985156,
+    "mean_c": 25.671897608918453,
+    "max_c": 46.90286034245777,
+    "derate_hours": 0,
+    "life_yr": 8.596277688102848,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 3,
+    "homes": 834,
+    "mode": "coordinated",
+    "bill_inr": 15677.567889913245,
+    "solar_bill_inr": 21727.9796133048,
+    "export_credit_inr": 3255.1682508930953,
+    "charge_kwh": 1487.9088672496482,
+    "discharge_kwh": 1383.755246542173,
+    "usable_cycles": 300.2941073225201,
+    "mean_c": 25.670360086058643,
+    "max_c": 45.343289033241064,
+    "derate_hours": 0,
+    "life_yr": 8.59580101858276,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 4,
+    "homes": 833,
+    "mode": "independent",
+    "bill_inr": 21268.676547576983,
+    "solar_bill_inr": 27406.433729244716,
+    "export_credit_inr": 2593.107189827486,
+    "charge_kwh": 1470.1214806389753,
+    "discharge_kwh": 1367.2129769942474,
+    "usable_cycles": 296.7042050768766,
+    "mean_c": 25.696182193657545,
+    "max_c": 48.07940968323669,
+    "derate_hours": 0,
+    "life_yr": 8.659736318432454,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 4,
+    "homes": 833,
+    "mode": "coordinated",
+    "bill_inr": 21292.61851027984,
+    "solar_bill_inr": 27406.433729244716,
+    "export_credit_inr": 2607.372375021736,
+    "charge_kwh": 1470.1154433294546,
+    "discharge_kwh": 1367.207362296393,
+    "usable_cycles": 296.70298660946025,
+    "mean_c": 25.65337927817471,
+    "max_c": 45.175798766974495,
+    "derate_hours": 0,
+    "life_yr": 8.665780370604919,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 5,
+    "homes": 833,
+    "mode": "independent",
+    "bill_inr": 14420.45953942478,
+    "solar_bill_inr": 20645.41108085375,
+    "export_credit_inr": 3283.1927429715906,
+    "charge_kwh": 1491.006357228493,
+    "discharge_kwh": 1386.635912222499,
+    "usable_cycles": 300.91925178439647,
+    "mean_c": 25.668737595393374,
+    "max_c": 48.418131672081984,
+    "derate_hours": 0,
+    "life_yr": 8.584368709533656,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 5,
+    "homes": 833,
+    "mode": "coordinated",
+    "bill_inr": 14622.185464260237,
+    "solar_bill_inr": 20645.41108085375,
+    "export_credit_inr": 3403.3720740414865,
+    "charge_kwh": 1490.9993732222144,
+    "discharge_kwh": 1386.6294170966594,
+    "usable_cycles": 300.91784225187916,
+    "mean_c": 25.673410867877323,
+    "max_c": 45.574195127885474,
+    "derate_hours": 0,
+    "life_yr": 8.583743543207337,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 6,
+    "homes": 833,
+    "mode": "independent",
+    "bill_inr": 9945.543655625452,
+    "solar_bill_inr": 16143.691709734692,
+    "export_credit_inr": 3976.407759448857,
+    "charge_kwh": 1484.586360265685,
+    "discharge_kwh": 1380.6653150470875,
+    "usable_cycles": 299.62354927237135,
+    "mean_c": 25.635127437491324,
+    "max_c": 45.902861776068576,
+    "derate_hours": 0,
+    "life_yr": 8.613268740969025,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 6,
+    "homes": 833,
+    "mode": "coordinated",
+    "bill_inr": 10502.282180666336,
+    "solar_bill_inr": 16143.691709734692,
+    "export_credit_inr": 4301.98039074056,
+    "charge_kwh": 1504.0941854653402,
+    "discharge_kwh": 1398.8075924827667,
+    "usable_cycles": 303.56067545198925,
+    "mean_c": 25.685116408184562,
+    "max_c": 45.902861776068576,
+    "derate_hours": 0,
+    "life_yr": 8.53318419977629,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 7,
+    "homes": 833,
+    "mode": "independent",
+    "bill_inr": 15419.787932207477,
+    "solar_bill_inr": 21634.7039504186,
+    "export_credit_inr": 3185.813220036085,
+    "charge_kwh": 1488.602639092485,
+    "discharge_kwh": 1384.4004543560113,
+    "usable_cycles": 300.4341263793427,
+    "mean_c": 25.67319120023931,
+    "max_c": 46.71083623118673,
+    "derate_hours": 0,
+    "life_yr": 8.592791972356405,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 7,
+    "homes": 833,
+    "mode": "coordinated",
+    "bill_inr": 15578.818426517457,
+    "solar_bill_inr": 21634.7039504186,
+    "export_credit_inr": 3280.501371349368,
+    "charge_kwh": 1488.7734369806053,
+    "discharge_kwh": 1384.559296391963,
+    "usable_cycles": 300.46859730728363,
+    "mean_c": 25.671371918896728,
+    "max_c": 45.486425740453214,
+    "derate_hours": 0,
+    "life_yr": 8.592402545494409,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 8,
+    "homes": 833,
+    "mode": "independent",
+    "bill_inr": 22269.274366650905,
+    "solar_bill_inr": 28384.503415535677,
+    "export_credit_inr": 2468.8725315444062,
+    "charge_kwh": 1464.725520690963,
+    "discharge_kwh": 1362.1947342425958,
+    "usable_cycles": 295.6151767019522,
+    "mean_c": 25.697543211148712,
+    "max_c": 47.07726965133661,
+    "derate_hours": 0,
+    "life_yr": 8.680243333012305,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 8,
+    "homes": 833,
+    "mode": "coordinated",
+    "bill_inr": 22281.120689886568,
+    "solar_bill_inr": 28384.503415535677,
+    "export_credit_inr": 2475.9315304017364,
+    "charge_kwh": 1464.720357718496,
+    "discharge_kwh": 1362.189932678201,
+    "usable_cycles": 295.61413469579014,
+    "mean_c": 25.648410120999863,
+    "max_c": 44.59654521908119,
+    "derate_hours": 0,
+    "life_yr": 8.687191382586574,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 9,
+    "homes": 833,
+    "mode": "independent",
+    "bill_inr": 12405.508881216447,
+    "solar_bill_inr": 18650.529496060688,
+    "export_credit_inr": 3556.2325370474646,
+    "charge_kwh": 1495.813320920775,
+    "discharge_kwh": 1391.106388456321,
+    "usable_cycles": 301.8894072170835,
+    "mean_c": 25.658957126018198,
+    "max_c": 45.43883664426785,
+    "derate_hours": 0,
+    "life_yr": 8.56769872706275,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 9,
+    "homes": 833,
+    "mode": "coordinated",
+    "bill_inr": 12759.689661933007,
+    "solar_bill_inr": 18650.529496060688,
+    "export_credit_inr": 3766.4005101212133,
+    "charge_kwh": 1498.4777512335243,
+    "discharge_kwh": 1393.5843086471777,
+    "usable_cycles": 302.42715031405766,
+    "mean_c": 25.68041798756843,
+    "max_c": 45.43883664426785,
+    "derate_hours": 0,
+    "life_yr": 8.554753789387625,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 10,
+    "homes": 833,
+    "mode": "independent",
+    "bill_inr": 12771.493576359684,
+    "solar_bill_inr": 19020.50387753666,
+    "export_credit_inr": 3572.1803788257494,
+    "charge_kwh": 1496.7689344136456,
+    "discharge_kwh": 1391.9951090046907,
+    "usable_cycles": 302.0822719194207,
+    "mean_c": 25.657530952840357,
+    "max_c": 45.619035299040526,
+    "derate_hours": 0,
+    "life_yr": 8.564321081009485,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 10,
+    "homes": 833,
+    "mode": "coordinated",
+    "bill_inr": 13084.984865850569,
+    "solar_bill_inr": 19020.50387753666,
+    "export_credit_inr": 3758.6781176669756,
+    "charge_kwh": 1497.6099126590568,
+    "discharge_kwh": 1392.7772187729229,
+    "usable_cycles": 302.25200060176275,
+    "mean_c": 25.67810120469367,
+    "max_c": 45.619035299040526,
+    "derate_hours": 0,
+    "life_yr": 8.558317179724769,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 11,
+    "homes": 833,
+    "mode": "independent",
+    "bill_inr": 18682.737430929206,
+    "solar_bill_inr": 24848.211665794814,
+    "export_credit_inr": 2816.0200156114624,
+    "charge_kwh": 1476.7602957761915,
+    "discharge_kwh": 1373.3870750718584,
+    "usable_cycles": 298.0440701110803,
+    "mean_c": 25.69130813377658,
+    "max_c": 49.506213908453475,
+    "derate_hours": 0,
+    "life_yr": 8.635088275038756,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  },
+  {
+    "cohort": 11,
+    "homes": 833,
+    "mode": "coordinated",
+    "bill_inr": 18735.7536627501,
+    "solar_bill_inr": 24848.211665794814,
+    "export_credit_inr": 2847.6061010436206,
+    "charge_kwh": 1476.7540696315482,
+    "discharge_kwh": 1373.38128475734,
+    "usable_cycles": 298.0428135324088,
+    "mean_c": 25.661905776880793,
+    "max_c": 44.92151343418264,
+    "derate_hours": 0,
+    "life_yr": 8.639235628237314,
+    "replacement_costs": {
+      "9": 36358.3671971032
+    }
+  }
+]

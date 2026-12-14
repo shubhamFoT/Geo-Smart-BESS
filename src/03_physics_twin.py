@@ -173,6 +173,24 @@ def evening_stress(battery_key: str, t_amb: float, demand_kwh: float = 4.20, pac
 
 
 
+def estimate_pack_life(city_cfg, battery_key, total_cycles_yr, mean_temp_c):
+    """Shared calendar and cycle fade approximation for an installed pack."""
+    batt = CATALOG["batteries"][battery_key]
+    mean_t_k = float(mean_temp_c) + 273.15
+    ref_t_k = 25.0 + 273.15
+    accel = float(np.exp(batt["arrhenius_ea_over_r"] * (1.0 / ref_t_k - 1.0 / mean_t_k)))
+    if city_cfg["climate_zone"] in ("humid_monsoon", "northeast_humid", "warm_humid_coastal", "west_coast_monsoon") and battery_key != "climate_flex_ip65":
+        accel *= 1.35  # Coastal / NE / Konkan humidity ingress ageing penalty for non-IP65 enclosures
+    if city_cfg["climate_zone"] == "cold_desert" and batt["t_low_charge_c"] >= 0.0:
+        accel *= 1.45  # Sub-zero Li-plating & cold-lockout wear penalty for unheated Li-ion in Ladakh
+    if city_cfg["climate_zone"] == "sub_himalayan_cold" and batt["t_low_charge_c"] >= 0.0:
+        accel *= 1.22  # Winter night cold-charge derating/wear penalty in sub-Himalayan foothills
+    eff_cycles = batt["rated_cycles"] / max(1.0, accel)
+    cycle_fade = 0.2 * total_cycles_yr / max(eff_cycles, 1.0)
+    cal_fade = float(batt.get("calendar_fade_per_yr", 0.01)) * max(1.0, accel)
+    return float(min(15.0, 0.2 / max(cycle_fade + cal_fade, 1e-6)))
+
+
 def settle_bank(month, net_kwh, bank_kwh, base_rate, exp_rate):
     """Forward-only monthly credit bank with December surplus settlement."""
     balance = net_kwh - bank_kwh
@@ -361,22 +379,9 @@ def simulate_year(
 
     # Effective pack life: cycle fade + calendar fade, Arrhenius-accelerated by mean cell temp + 11-zone environmental multipliers
     total_cycles_yr = (batt_disch.sum() / (cap_kwh * dod)) if cap_kwh > 0 else 0.0
-    mean_t_k = float(np.mean(pack_temp)) + 273.15
-    ref_t_k = 25.0 + 273.15
-    accel = float(np.exp(batt["arrhenius_ea_over_r"] * (1.0 / ref_t_k - 1.0 / mean_t_k)))
-    if city_cfg["climate_zone"] in ("humid_monsoon", "northeast_humid", "warm_humid_coastal", "west_coast_monsoon") and spec.battery_key != "climate_flex_ip65":
-        accel *= 1.35  # Coastal / NE / Konkan humidity ingress ageing penalty for non-IP65 enclosures
-    if city_cfg["climate_zone"] == "cold_desert" and batt["t_low_charge_c"] >= 0.0:
-        accel *= 1.45  # Sub-zero Li-plating & cold-lockout wear penalty for unheated Li-ion in Ladakh
-    if city_cfg["climate_zone"] == "sub_himalayan_cold" and batt["t_low_charge_c"] >= 0.0:
-        accel *= 1.22  # Winter night cold-charge derating/wear penalty in sub-Himalayan foothills
-    if cap_kwh > 0:
-        eff_cycles = batt["rated_cycles"] / max(1.0, accel)
-        cycle_fade = 0.2 * total_cycles_yr / max(eff_cycles, 1.0)
-        cal_fade = float(batt.get("calendar_fade_per_yr", 0.01)) * max(1.0, accel)
-        est_life_yr = float(min(15.0, 0.2 / max(cycle_fade + cal_fade, 1e-6)))
-    else:
-        est_life_yr = 25.0
+    est_life_yr = estimate_pack_life(
+        city_cfg, spec.battery_key, total_cycles_yr, np.mean(pack_temp)
+    ) if cap_kwh > 0 else 25.0
 
     # --- Monthly & Seasonal Billing ---
     monthly_rows = []

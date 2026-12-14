@@ -1,0 +1,253 @@
+{
+  "mode": "coordinated_additional_service",
+  "scope": "aggregate enrolled fleet",
+  "hypothetical": true,
+  "terms": {
+    "energy_inr_kwh": 1.6,
+    "availability_inr_kw_month": 0.0,
+    "event_inr": 0.0,
+    "allow_stacking": false,
+    "performance_adjusted": false,
+    "share": 0.75,
+    "fixed_per_home": 0.0,
+    "maintenance_per_home": 50,
+    "administration": 200000,
+    "communication": 200000,
+    "platform": 100000,
+    "infrastructure": 1000000,
+    "procurement_inr_kwh": 0,
+    "rebound_inr_kwh": 0,
+    "capacity_inr_kw_year": 0.0,
+    "demand_inr_kw_year": 0.0,
+    "network_annual": 0.0,
+    "network_basis": "",
+    "programme": 100000
+  },
+  "prices": {
+    "policy": "net_billing",
+    "diesel_inr_kwh": 0.0,
+    "pack_subsidy": 0.0,
+    "backup_inr": 0.0,
+    "dispatch_inr_kwh": 0.0,
+    "eligible_fraction": 1.0,
+    "import_mult": 1.0,
+    "export_mult": 1.0,
+    "demand_mult": 1.0,
+    "pack_mult": 1.0,
+    "replacement_mult": null,
+    "pv_mult": 1.0,
+    "pv_subsidy_inr": 0.0,
+    "battery_om_inr_yr": 0.0,
+    "pv_om_inr_yr": 0.0
+  },
+  "assumptions": {
+    "horizon_yr": 15,
+    "discount_rate": 0.08,
+    "tariff_escalation": 0.03,
+    "maintenance_escalation": 0.03,
+    "pv_degradation": 0.005,
+    "battery_benefit_degradation": 0.0,
+    "replacement_cost_decline": 0.04,
+    "loan_rate": 0.07,
+    "loan_yr": 10,
+    "loan_ltv": 0.9
+  },
+  "annual": {
+    "ordinary_bill_saving": 61932100.6180242,
+    "coordinated_bill_change": -1874227.8817777038,
+    "foregone_export_credit": -1110200.0849281102,
+    "energy_payment": 4522545.898077401,
+    "event_payment": 0.0,
+    "availability_payment": 0.0,
+    "gross_revenue": 4522545.898077401,
+    "participant_payment": 3391909.4235580508,
+    "penalty": 0.0,
+    "operating_margin": 630636.4745193506,
+    "avoided_procurement": 0.0,
+    "rebound_cost": 0.0,
+    "peak_value": 0.0
+  },
+  "npv": {
+    "households": 4869808.953758126,
+    "aggregator": 4397919.463477402,
+    "utility": -20492052.583086062,
+    "independent_investment": -232650848.23119265,
+    "investment": -227781039.2774345,
+    "consolidated": -11224324.165850535
+  },
+  "limits": {
+    "status": "infeasible",
+    "interval": null,
+    "household_minimum": 2822971.8595651328,
+    "investment_minimum": 30003464.58739444,
+    "aggregator_minimum_revenue": 2467318.17974408,
+    "utility_maximum_payment": 2128468.7199904616,
+    "minimum_share": 0.6241997147591621,
+    "required_participant_transfer": 2822971.8595651328,
+    "flexible_share_interval": null,
+    "aggregator_max_operating_cost": 1013806.9295833305,
+    "required_gross_avoided_cost": 2394077.1780869397,
+    "investment_additional_beyond_current": 26611555.16383639
+  },
+  "cashflows": [
+    {
+      "year": 0,
+      "households": 0.0,
+      "aggregator": -1000000,
+      "utility": 0.0,
+      "investment": -620004800.0,
+      "independent_investment": -620004800.0,
+      "consolidated": -1000000
+    },
+    {
+      "year": 1,
+      "households": 1017681.541780347,
+      "aggregator": 630636.4745193506,
+      "utility": -2748318.0162996976,
+      "independent_investment": 55932100.6180242,
+      "investment": 56949782.159804545,
+      "extra_replacement": 0.0,
+      "consolidated": -1100000.0
+    },
+    {
+      "year": 2,
+      "households": 946454.7053270158,
+      "aggregator": 630636.4745193506,
+      "utility": -2692091.1798463664,
+      "independent_investment": 57610063.636564925,
+      "investment": 58556518.341891944,
+      "extra_replacement": 0.0,
+      "consolidated": -1115000.0
+    },
+    {
+      "year": 3,
+      "households": 873091.063780085,
+      "aggregator": 630636.4745193506,
+      "utility": -2634177.5382994357,
+      "independent_investment": 59338365.545661874,
+      "investment": 60211456.60944196,
+      "extra_replacement": 0.0,
+      "consolidated": -1130450.0
+    },
+    {
+      "year": 4,
+      "households": 797526.5129867459,
+      "aggregator": 630636.4745193506,
+      "utility": -2574526.4875060963,
+      "independent_investment": 61118516.512031734,
+      "investment": 61916043.02501848,
+      "extra_replacement": 0.0,
+      "consolidated": -1146363.5
+    },
+    {
+      "year": 5,
+      "households": 719695.0256696066,
+      "aggregator": 630636.4745193506,
+      "utility": -2513085.905188957,
+      "independent_investment": 62952072.00739269,
+      "investment": 63671767.033062294,
+      "extra_replacement": 0.0,
+      "consolidated": -1162754.405
+    },
+    {
+      "year": 6,
+      "households": 639528.5937329533,
+      "aggregator": 630636.4745193506,
+      "utility": -2449802.105402304,
+      "independent_investment": 64840634.16761447,
+      "investment": 65480162.76134742,
+      "extra_replacement": 0.0,
+      "consolidated": -1179637.03715
+    },
+    {
+      "year": 7,
+      "households": 556957.1688381999,
+      "aggregator": 630636.4745193506,
+      "utility": -2384619.7916220506,
+      "independent_investment": 66785853.1926429,
+      "investment": 67342810.3614811,
+      "extra_replacement": 0.0,
+      "consolidated": -1197026.1482645
+    },
+    {
+      "year": 8,
+      "households": 471908.60119660443,
+      "aggregator": 630636.4745193506,
+      "utility": -2317482.00842839,
+      "independent_investment": 68789428.7884222,
+      "investment": 69261337.3896188,
+      "extra_replacement": 0.0,
+      "consolidated": -1214936.9327124353
+    },
+    {
+      "year": 9,
+      "households": 384308.57652576093,
+      "aggregator": 630636.4745193506,
+      "utility": -2248330.0917389197,
+      "independent_investment": -292730560.31895715,
+      "investment": -292346251.7424314,
+      "extra_replacement": 0.0,
+      "consolidated": -1233385.0406938083
+    },
+    {
+      "year": 10,
+      "households": 294080.5511147921,
+      "aggregator": 630636.4745193506,
+      "utility": -2177103.617548765,
+      "independent_investment": 72978705.0016371,
+      "investment": 73272785.5527519,
+      "extra_replacement": 0.0,
+      "consolidated": -1252386.5919146226
+    },
+    {
+      "year": 11,
+      "households": 201145.6849414945,
+      "aggregator": 630636.4745193506,
+      "utility": -2103740.349132906,
+      "independent_investment": 75168066.15168622,
+      "investment": 75369211.83662772,
+      "extra_replacement": 0.0,
+      "consolidated": -1271958.1896720612
+    },
+    {
+      "year": 12,
+      "households": 105422.77278299781,
+      "aggregator": 630636.4745193506,
+      "utility": -2028176.1826645713,
+      "independent_investment": 77423108.1362368,
+      "investment": 77528530.9090198,
+      "extra_replacement": 0.0,
+      "consolidated": -1292116.935362223
+    },
+    {
+      "year": 13,
+      "households": 6828.173259746167,
+      "aggregator": 630636.4745193506,
+      "utility": -1950345.0912021864,
+      "independent_investment": 79745801.38032392,
+      "investment": 79752629.55358367,
+      "extra_replacement": 0.0,
+      "consolidated": -1312880.4434230896
+    },
+    {
+      "year": 14,
+      "households": -94724.2642492035,
+      "aggregator": 630636.4745193506,
+      "utility": -1870179.0669959295,
+      "independent_investment": 82138175.42173365,
+      "investment": 82043451.15748444,
+      "extra_replacement": 0.0,
+      "consolidated": -1334266.8567257824
+    },
+    {
+      "year": 15,
+      "households": -199323.27488342114,
+      "aggregator": 630636.4745193506,
+      "utility": -1787608.0620634854,
+      "independent_investment": 84602320.68438566,
+      "investment": 84402997.40950224,
+      "extra_replacement": 0.0,
+      "consolidated": -1356294.862427556
+    }
+  ]
+}

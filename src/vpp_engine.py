@@ -172,7 +172,7 @@ def peak_target(net_kw, available_kwh, power_kw):
     return hi
 
 
-def simulate_dispatch(weather, cfg, population, mode):
+def simulate_dispatch(weather, cfg, population, mode, *, audit=False, initial_state=None):
     n = len(weather)
 
     load = sum(
@@ -203,6 +203,9 @@ def simulate_dispatch(weather, cfg, population, mode):
 
     result["initial_stored_kwh"] = 0.0
 
+    if audit:
+        result["available_kw"] = np.zeros(n)
+        result["reserve_limited_units"] = np.zeros(n)
     if mode == "baseline" or cfg.battery_households == 0:
         return result
 
@@ -251,6 +254,14 @@ def simulate_dispatch(weather, cfg, population, mode):
         len(groups),
         ambient[0] - batt["pcm_offset_c"] + th["sd"]
     )
+
+    if initial_state is not None:
+        soc, temperature = (v.copy() for v in initial_state)
+        result["initial_stored_kwh"] = float(soc @ counts)
+    if audit:
+        result["initial_state"] = (soc.copy(), temperature.copy())
+        result["cohorts"] = {k: np.empty((n, len(groups))) for k in
+                             ("soc", "temperature", "charge", "discharge")}
 
     target = 0.0
     target_day = None
@@ -311,6 +322,10 @@ def simulate_dispatch(weather, cfg, population, mode):
 
             available[j] *= scale
             limited[j] |= scale < 0.999999
+
+        if audit:
+            result["available_kw"][t] = available @ counts
+            result["reserve_limited_units"][t] = counts[soc <= reserve + 1e-9].sum()
 
         feeder_before = baseline[t] + np.dot(
             chg, counts
@@ -384,6 +399,13 @@ def simulate_dispatch(weather, cfg, population, mode):
                 max(chg[j], dis[j]) / modules / eta,
                 th
             )
+
+        if audit:
+            trace = result["cohorts"]
+            trace["soc"][t] = soc
+            trace["temperature"][t] = temperature
+            trace["charge"][t] = chg
+            trace["discharge"][t] = dis
 
         charge_total = float(np.dot(chg, counts))
         discharge_total = float(np.dot(dis, counts))

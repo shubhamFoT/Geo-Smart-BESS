@@ -206,7 +206,7 @@ class Sensitivity:
         inc = r["incremental_battery"]
         life = r["metadata"]["replacement_interval_yr"] if self.capacity else None
         r["metadata"]["replacement_interval_yr"] = life
-        r["metadata"].update(illustrative=True, cyclic=bool(self.boundary),
+        r["metadata"].update(dispatch_mode="illustrative_peak_discharge", illustrative=True, cyclic=bool(self.boundary),
                              tariff_version=twin.TARIFFS["version"], prices=vars(p).copy())
         inc.update(gross_capex_inr=installed, annual_saving_inr=s - b + dispatch - subscription,
                    eligible_kwh=eligible, discharge_kwh=c["discharge_kwh"],
@@ -223,6 +223,12 @@ class Sensitivity:
                            demand_saving=(solar["demand"] - both["demand"]) * p.demand_mult,
                            subscription=subscription, dispatch=dispatch)
         return r
+
+    @staticmethod
+    def coordinated_service(service, terms, *, prices=None, assumptions=None):
+        """Separate fleet valuation. Never assign fleet receipts to a TwinRequest."""
+        from src.vpp_finance import settle
+        return settle(service, terms, prices=prices, assumptions=assumptions)
 
     def compare_policies(self, **changes):
         return {policy: self.evaluate(policy=policy, **changes) for policy in self.policies}
