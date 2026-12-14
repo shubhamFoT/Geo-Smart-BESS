@@ -1,13 +1,29 @@
 name: tests
+
 on: [push, pull_request]
+
 jobs:
   test:
     runs-on: ubuntu-latest
+
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+
     steps:
       - uses: actions/checkout@v5
+
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt httpx
-      - run: python tests/test_physics.py
-      - run: python tests/test_consistency.py
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt httpx pytest
+
+      - name: Run existing regression tests
+        run: python -m pytest tests/ -v --tb=long
+
+      - name: Validate Digital Twin telemetry
+        run: python scripts/test_twin_telemetry.py
+
+      - name: Validate Digital Twin API
+        run: python scripts/test_twin_api.py
