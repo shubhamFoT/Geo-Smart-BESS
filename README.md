@@ -6,7 +6,7 @@ Faculty of Technology, University of Delhi · **BPCL × IIM Visakhapatnam Ideath
 [![Live Web App](https://img.shields.io/badge/Live%20Web%20App-GitHub%20Pages-0284c7?style=flat-square)](https://shubhamfot.github.io/Geo-Smart-BESS/)
 [![Live ML API](https://img.shields.io/badge/Live%20ML%20API-Render%20Docker-22c55e?style=flat-square)](https://geo-smart-bess.onrender.com/docs)
 [![Model](https://img.shields.io/badge/Surrogate-LightGBM%20%2B%20Split%20CQR%20v3-f59e0b?style=flat-square)](artifacts/eval_report.json)
-[![Tests](https://img.shields.io/badge/Physics%20%26%20Finance%20Tests-7%2F7%20Passing-16a34a?style=flat-square)](tests/test_physics.py)
+[![Tests](https://github.com/shubhamFoT/Geo-Smart-BESS/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/shubhamFoT/Geo-Smart-BESS/actions/workflows/tests.yml)
 
 > *"India put solar panels on rooftops that make cheap power at noon, but the grid runs short after sunset. Geo-Smart BESS pairs climate-tuned home & C&I batteries with a physics-informed ML twin and an open verification rail so homeowners, DISCOMs, lenders, installers, and BPCL outlets can price evening peak relief."*
 
@@ -22,9 +22,32 @@ Faculty of Technology, University of Delhi · **BPCL × IIM Visakhapatnam Ideath
 
 ---
 
-## Pan-India 11-Climate-Zone Coverage (Real 2023–2025 ERA5)
+## V4 release through Step 27.6
 
-All weather series are **real hourly ERA5 observations** (2023–2025, `26,304` hours/city in IST via Open-Meteo Archive, CC BY 4.0) across **11 native anchor cities**, paired with `configs/tariffs_2026_11.json`, `configs/climate_zones_11.json`, and `configs/discom_rules_2026.json`:
+| Surface | Available capabilities |
+| --- | --- |
+| Public dashboard | Overview, Geo-Planner, Climate Intelligence, Digital Twin and Grid & VPP |
+| Public API | Existing recommendation, climate, policy, daily and annual twin, battery comparison and VPP routes |
+| Internal Python modules | Matched project economics, periodic battery operation, tariff and subsidy sensitivity, break-even analysis, coordinated flexibility and stakeholder cash flows |
+| Pending | Financial Lab API and interactive workspace. Geo-Rating, Battery Passport, BPCL Energy Hub and Model Validation remain under development. |
+
+Geo-Planner retains its existing 11-year valuation. The internal Financial Lab
+uses a configurable horizon and separates the investment in solar, the addition
+of storage and the decision to join a VPP with storage already installed.
+
+### Reproducible research
+
+* [Site-level financial scenarios](reports/finance_27_5/README.md) include four decision surfaces with 484 points. In the Jaipur 2025 net-billing case, a 3 kWp installation with a 5.12 kWh battery produced an incremental battery NPV of **−₹20,374.78** over 15 years at 8%, without support.
+* [Fleet service and stakeholder accounts](reports/finance_27_6/README.md) include hourly, daily and event data. The simulated Jaipur peak fell from 52.064 MW with independent batteries to 43.660 MW under coordination. Positive service totaled 2,860.82 MWh, while signed annual service was **−1.42 MWh**. The daily 20:00–22:00 example delivered 38.72% of requested energy. No event met the full two-hour 10 MW commitment.
+
+These are numerical studies of synthetic households using historical weather.
+Payments, support and avoided costs are illustrative. Eligibility, actual utility
+contracts and commercial returns remain unverified. The feeder model omits
+electrical network power flow. Bench, chamber and field validation remain pending.
+
+## Pan-India 11-Climate-Zone Coverage (2023–2025)
+
+The weather series use **hourly historical data** (2023–2025, `26,304` hours/city in IST via Open-Meteo Archive, CC BY 4.0) across **11 native anchor cities**, paired with `configs/tariffs_2026_11.json`, `configs/climate_zones_11.json`, and `configs/discom_rules_2026.json`:
 
 | City | Climatic Zone | DISCOM | Key Climate Stress | Primary Hardware Match |
 | :--- | :--- | :--- | :--- | :--- |
@@ -49,7 +72,7 @@ All weather series are **real hourly ERA5 observations** (2023–2025, `26,304` 
    * *Residential:* Average Home (MIG, `home_a`), Villa / Affluent Home (HIG, `home_b`), optional evening EV charging.
    * *Industry / C&I:* **BPCL Solarised Retail Outlet + EV Charging Hub** (`ci_bpcl_ev_hub`), Cold Storage (`ci_cold_storage`), IT Park / Commercial Complex (`ci_commercial_it`), 1-Shift, 2-Shift, and 24×7 Continuous manufacturing.
 3. **Sector-Specific LightGBM + Split CQR (`src/05_train_surrogate.py`):** Trained on **5,600** 8,760-hour multi-year twin runs (`artifacts/synthetic_grid.parquet`) across all 11 zones to score all feasible roof/budget/backup candidates in milliseconds with calibrated **80% P10–P90** savings intervals.
-4. **Exact 3-Year Verification + Financial Engine (`src/06_api.py`, `src/finance_utils.py`):** Re-simulates the #1 ranked hardware configuration across all 3 real ERA5 years (`2023–2025 × 6 seeds`) for monthly & seasonal P10/P50/P90 returns, and computes **PM Surya Ghar PV CFA**, **BESS subsidy / VGF**, **11-Year NPV (8% discount)**, **bisection IRR (%)**, and **10-Year 7% Loan EMI neutrality (90% LTV)**.
+4. **Exact 3-Year Verification + Financial Engine (`src/06_api.py`, `src/finance_utils.py`):** Re-simulates the #1 ranked hardware configuration across all 3 archived weather years (`2023–2025 × 6 seeds`) for monthly & seasonal P10/P50/P90 returns, and computes **PM Surya Ghar PV CFA**, **BESS subsidy / VGF**, **11-Year NPV (8% discount)**, **bisection IRR (%)**, and **10-Year 7% Loan EMI neutrality (90% LTV)**.
 
 ---
 
@@ -69,14 +92,14 @@ All weather series are **real hourly ERA5 observations** (2023–2025, `26,304` 
 ```text
 Geo-Smart-BESS/
 ├── configs/
-│   ├── cities.json                 # 11 native ERA5 anchor cities
+│   ├── cities.json                 # 11 climate anchor cities
 │   ├── climate_zones_11.json       # 11 climatic zone profiles & hardware specs
 │   ├── discom_rules_2026.json      # State SERC/DISCOM rules, caps & subsidies
 │   ├── hardware_catalog.json       # Mono PERC, TOPCon, Generic NMC, Tropic-Max LFP, IP65, Na-Ion
 │   └── tariffs_2026_11.json        # 2026 residential & C&I tariff templates across 11 cities
-├── data/weather/                   # Real 2023–2025 ERA5 hourly Parquet files (11 cities)
+├── data/weather/                   # Historical 2023–2025 hourly Parquet files (11 cities)
 ├── src/
-│   ├── 01_fetch_weather.py         # Open-Meteo ERA5 historical downloader
+│   ├── 01_fetch_weather.py         # Open-Meteo historical downloader
 │   ├── 02_load_synth.py            # Bottom-up residential & 6 C&I load/outage templates
 │   ├── 03_physics_twin.py          # Coupled pvlib + electro-thermal BESS + tariff simulator
 │   ├── 04_build_dataset.py         # Parallel 5,600-scenario dataset builder
@@ -102,19 +125,24 @@ Geo-Smart-BESS/
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt pytest
 
-# Run the 7 automated physics, climate, CQR & finance invariant tests
-python tests/test_physics.py
+# Run the same five suites as GitHub Actions from the repository root
+export PYTHONPATH="$PWD"
+python -m pytest tests/ -q
+python scripts/test_twin_telemetry.py
+python scripts/test_twin_api.py
+python -m scripts.test_vpp
+python -m scripts.test_finance_v4
 
 # Start the API + Dashboard on http://127.0.0.1:8000
-uvicorn src.06_api:app --host 0.0.0.0 --port 8000
+uvicorn src.server:app --host 0.0.0.0 --port 8000
 ```
 
 ### Rebuild Dataset & Retrain Surrogate (Optional)
 
 ```bash
-python src/01_fetch_weather.py      # Uses cached ERA5 Parquet files if present
+python src/01_fetch_weather.py      # Uses cached weather Parquet files if present
 python src/04_build_dataset.py      # Generates 5,600 8,760-hr scenarios across 11 cities
 python src/05_train_surrogate.py    # Trains sector-cqr-v3-pan-india & updates eval_report.json
 ```
