@@ -173,12 +173,23 @@ def evening_stress(battery_key: str, t_amb: float, demand_kwh: float = 4.20, pac
 
 
 
+def settle_bank(month, net_kwh, bank_kwh, base_rate, exp_rate):
+    """Forward-only monthly credit bank with December surplus settlement."""
+    balance = net_kwh - bank_kwh
+    bank_kwh = max(0.0, -balance)
+    bill = max(0.0, balance) * base_rate
+    if month == 12:
+        bill -= bank_kwh * exp_rate
+    return bill, bank_kwh
+
+
 def simulate_year(
     weather_year_df: pd.DataFrame,
     profile: SiteProfile,
     spec: DesignSpec,
     rng: np.random.Generator,
     return_telemetry: bool = False,
+    *, return_accounting: bool = False,
 ) -> dict:
     """Runs a full-year hourly electro-thermal + economic simulation and returns KPIs + monthly/seasonal tables."""
     city_cfg = CITIES[spec.city]
@@ -365,6 +376,7 @@ def simulate_year(
 
     # --- Monthly & Seasonal Billing ---
     monthly_rows = []
+    billing = []
     total_base_bill = 0.0
     total_new_bill = 0.0
     total_dispatch_inc = 0.0
@@ -397,13 +409,7 @@ def simulate_year(
 
             if spec.policy_regime == "net_metering":
                 net_kwh = float(m_imp.sum() - m_exp.sum())
-                if net_kwh < 0:
-                    bank_kwh += -net_kwh; bill_kwh = 0.0
-                else:
-                    use_kwh = min(bank_kwh, net_kwh); bank_kwh -= use_kwh; bill_kwh = net_kwh - use_kwh
-                new_bill = bill_kwh * base_rate
-                if m == 12 and bank_kwh > 0:
-                    new_bill -= bank_kwh * exp_rate   # year-end settlement of banked surplus
+                new_bill, bank_kwh = settle_bank(m, net_kwh, bank_kwh, base_rate, exp_rate)
             elif spec.policy_regime == "tod_only":
                 new_bill = max(0.0, float(np.sum(m_imp * hr_rates) - np.sum(m_exp * base_rate * (1.0 - tariff["tod_solar_discount"]))))
             else:  # net_billing
@@ -435,6 +441,19 @@ def simulate_year(
 
             disp_pay = 0.0
             saving = base_bill - new_bill
+
+        if return_accounting:
+            industrial = profile.sector == "industry"
+            billing.append({
+                "month": m,
+                "import_kwh": float(m_imp.sum()),
+                "export_kwh": float(m_exp.sum()),
+                "import_charge_inr": float(np.sum(m_imp * hr_rates)),
+                "demand_inr": new_kva * tariff["demand_charge_inr_kva_mo"] if industrial else 0.0,
+                "diesel_inr": new_dg if industrial else 0.0,
+                "subscription_inr": 0.0 if industrial else sub_fee,
+                "bill_inr": new_bill,
+            })
 
         total_base_bill += base_bill
         total_new_bill += new_bill
@@ -502,6 +521,20 @@ def simulate_year(
         "monthly": monthly_rows,
     }
     )
+
+    if return_accounting:
+        _result["accounting"] = {
+            "monthly": billing,
+            "reference_bill_inr": total_base_bill,
+            "bill_inr": total_new_bill,
+            "dispatch_inr": total_dispatch_inc,
+            "pv_gross_inr": spec.pv_kwp * pv_capex_unit,
+            "pv_subsidy_inr": spec.pv_kwp * pv_capex_unit - pv_capex,
+            "pack_inr": pack_raw if cap_kwh else 0.0,
+            "installation_inr": bos if cap_kwh else 0.0,
+            "battery_net_inr": batt_capex,
+            "battery_life_yr": est_life_yr if cap_kwh else None,
+        }
 
     if return_telemetry:
         _result["telemetry"] = {

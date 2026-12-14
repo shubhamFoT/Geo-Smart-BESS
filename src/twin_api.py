@@ -229,7 +229,7 @@ def load_weather(city, year):
     return weather
 
 
-def run_physics(req):
+def run_physics(req, *, return_accounting=False):
 
     weather = load_weather(req.city, req.year)
 
@@ -261,7 +261,8 @@ def run_physics(req):
         profile,
         spec,
         np.random.default_rng(req.seed),
-        return_telemetry=True
+        return_telemetry=True,
+        return_accounting=return_accounting
     )
 
     telemetry = pd.DataFrame(result.pop("telemetry"))

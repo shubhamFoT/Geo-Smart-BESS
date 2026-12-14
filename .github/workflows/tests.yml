@@ -27,4 +27,8 @@ jobs:
 
       - name: Validate Digital Twin API
         run: python scripts/test_twin_api.py
+      - name: Validate VPP
         run: python -m scripts.test_vpp
+
+      - name: Validate lifetime financial mathematics
+        run: python -m scripts.test_finance_v4
