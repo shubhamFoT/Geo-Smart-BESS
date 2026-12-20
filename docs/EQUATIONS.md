@@ -157,3 +157,56 @@ penalties and programme costs. New purchase value adds independent battery
 investment NPV to participation NPV. The purchase deficit is reported separately.
 
 See [Financial Lab operation](FINANCE.md) for request formats and limitations.
+
+## 10. V4.1 service and network studies
+
+The historical reference dispatch remains available as
+`src.vpp_engine.reference_dispatch`. The optimized implementation uses the
+same hourly recurrence. At AC charge c and discharge d, with η = √RTE,
+stored energy changes by ηc − d/η kWh per hour. Usable discharge respects
+the larger of the reserve and the inaccessible energy below the DoD
+floor. The charge and discharge product is zero for each cohort. Two
+different cohorts can legitimately exchange energy in opposite directions.
+Annual cyclic runs require each cohort to close within 1e-7 kWh and 1e-6 °C.
+
+### Optional service dispatch
+
+At dispatch start each day the planner uses an hourly LP with energy and
+power budgets, predicted net demand and independent operation. The
+service target is additional relief on top of forecast autonomous discharge.
+Actual local PV surplus supplies charging. A predicted dispatch request
+is clipped in the hourly simulator to realized demand, headroom, SOC and
+thermal limits. Only replayed injections are used for the service ledger.
+The default combined forecast uses previous-day values and seeded stress
+errors. Perfect and single-input oracle cases are diagnostic. The historical
+controller is also an oracle comparator.
+
+For requested duration H, let mᵢ be the minimum additional available
+power over the first H called hours of event i after nonnegative clipping,
+availability and any cap. For N events and target p, the historical rating
+is the ceil(pN)-th largest mᵢ. A nonpositive rating is undefined. This
+screen uses fixed initialization and the tested schedule. It is distinct
+from delivered energy divided by requested energy and from a guaranteed
+firm commitment. See [LP weights, forecasts and replay](../reports/v4_1/dispatch.md).
+
+### Distribution Grid
+
+On a balanced 100 MVA base, bus load current is conjugate(S/V). Sum
+downstream currents toward the slack and update child voltage by
+V_child = V_parent − Z I_branch. Complex branch loss is |I|² Z. Grid
+power minus loads and losses must have magnitude at most 1e-6 MVA.
+The solver reports failed snapshots explicitly. Transformer and line
+loading use current relative to nominal voltage ratings. The model omits
+unbalance, shunts, protection, islanding and active voltage controls.
+[Topology and numerical checks](../reports/v4_1/grid.md) specify all
+synthetic parameters and comparison modes.
+
+### Uncertainty
+
+Module ohmic heating is I²R. A first-order lumped thermal model approaches
+ambient minus assumed PCM offset plus I²R Rθ exponentially with time
+constant Rθ C. Annual fade combines temperature-adjusted calendar and
+equivalent-cycle losses. [Thermal equations, parameter table and
+scenario results](../reports/v4_1/uncertainty.md) identify the pack
+assumptions and their limitations. Joint stress cases use no calibrated
+probability distribution. No physical validation is implied.

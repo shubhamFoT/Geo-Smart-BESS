@@ -6,6 +6,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
 RUN useradd -m -u 1000 user
 ENV HOME=/tmp \
     PATH="/home/user/.local/bin:$PATH" \
+    OPENBLAS_NUM_THREADS=1 \
+    OMP_NUM_THREADS=2 \
     PYTHONUNBUFFERED=1
 
 WORKDIR /app

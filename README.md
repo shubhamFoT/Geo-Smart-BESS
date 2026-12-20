@@ -22,18 +22,38 @@ Faculty of Technology, University of Delhi · **BPCL × IIM Visakhapatnam Ideath
 
 ---
 
-## V4 release through Step 27.11
+## V4.1 software scope through Step 27.18
 
 | Surface | Available capabilities |
 | --- | --- |
 | Public dashboard | Overview, Geo-Planner, Climate Intelligence, Digital Twin, Grid & VPP and Financial Lab |
-| Public API | Existing recommendation, climate, policy, daily and annual twin, battery comparison, VPP and nine Financial Lab routes |
+| Public API | Recommendation, climate, policy, daily and annual twin, battery comparison, VPP, nine Financial Lab routes and managed simulations |
 | Internal Python modules | Matched project economics, periodic battery operation, tariff and subsidy sensitivity, break-even analysis, coordinated flexibility and stakeholder cash flows |
-| Pending | Geo-Rating, Battery Passport, BPCL Energy Hub and Model Validation remain under development. |
+| Future work | Geo-Rating, Battery Passport, BPCL Energy Hub and a standalone validation workspace |
 
 Geo-Planner retains its existing 11-year valuation. The Financial Lab
 uses a configurable horizon and separates the investment in solar, the addition
 of storage and the decision to join a VPP with storage already installed.
+
+### Distribution Grid and predictive dispatch
+
+Open **Grid & VPP** to inspect a balanced, synthetic six-bus network
+for 1–72 hours or compare the original peak-shaving controller with a
+daily service LP. In **Financial Lab → VPP economics**, apply hypothetical
+payment terms to the comparison or explore joint pack stress scenarios.
+All four managed operations run on the existing single-process backend.
+
+For the Jaipur 2025 example the imperfect demand and solar forecast
+raised energy delivery from 38.72% to 90.80%, but only 74 of 365 calls
+were fully delivered. Peak import rose from 43.66 to 51.96 MW and
+existing-owner NPV fell at the illustrative ₹1.60/kWh. This historical
+simulation establishes neither firm service nor a viable contract.
+The synthetic feeder is independent of any actual utility assets.
+
+* [Reference trace and speed comparison](reports/v4_1/baseline.md)
+* [Job API and operating budget](reports/v4_1/jobs.md) and [request examples](docs/FINANCE.md#v41-managed-studies)
+* [Power flow](reports/v4_1/grid.md), [forecasts and settlement](reports/v4_1/dispatch.md) and [thermal uncertainty](reports/v4_1/uncertainty.md)
+* [Test commands, screenshots and loopback load measurements](reports/v4_1/acceptance.md)
 
 ### Financial Lab
 
@@ -49,7 +69,7 @@ project.
 * [API reference, examples, deployment and operating limits](docs/FINANCE.md)
 * [Equations and conventions](docs/EQUATIONS.md#9-financial-lab-through-step-2711)
 * [Scientific audit and timings](reports/finance_27_8/README.md) and [browser evidence](reports/finance_27_10/README.md)
-* Local verification covered 114 pytest cases and 105 script checks, plus 27 Chromium checks. These are software checks only.
+* Local verification covered 132 pytest cases and 105 script checks, plus 27 Chromium checks and 17 additional checks in each of Chromium, Firefox and WebKit. These are software checks only.
 
 ### Reproducible research
 
@@ -141,10 +161,12 @@ Geo-Smart-BESS/
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-python -m pip install -r requirements.txt pytest
+python -m pip install -r requirements.txt pytest==9.2.0
+python -m pip check
 
 # Run the same five suites as GitHub Actions from the repository root
 export PYTHONPATH="$PWD"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2
 python -m pytest tests/ -q
 python scripts/test_twin_telemetry.py
 python scripts/test_twin_api.py

@@ -83,8 +83,8 @@ All physical fields, year, seed and fleet population mode participate. Site
 policy is normalized within sector for dispatch, then reapplied to billing.
 Full requests distinguish financial results. Contract changes reuse fleet
 dispatch. Restart when changing archives, source or configs. Each worker
-has independent memory. No persistent customer data or job queue is needed
-for the measured defaults. Browser timeout is 150 seconds. Cold hosting,
+has independent memory. No persistent customer database is needed
+for the measured defaults. Browser timeout for synchronous calls is 150 seconds. Cold hosting,
 slow convergence and simultaneous users can exceed interactive limits.
 
 From the repository root with the virtual environment active, run the README
@@ -105,8 +105,66 @@ commit. Refresh refs, verify ancestry and fast-forward main only when safe.
 Check main CI, Render /finance/config and the Pages workflow. From the release
 checkout run `python scripts/finance_smoke.py /tmp/lab-reference.json --live`.
 It compares 23 API responses, omitting timing and checking runtime revision
-separately, and compares five Pages files byte-for-byte with Git. An absent
+separately, and compares eight Pages files byte-for-byte with Git. An absent
 RENDER_GIT_COMMIT leaves backend revision unverified. Set LAB_URL to the
 Pages URL for a live Chromium run. On failure inspect deployment logs and
 the failing comparison before a forward fix or an approved revert commit.
 Keep the pre-release backup and avoid history rewrites.
+
+## V4.1 managed studies
+
+Submit JSON to `POST /jobs`. The example below selects an imperfect forecast
+with no access to later observations in the fixed-initial-state replay.
+
+```json
+{
+  "operation": "predictive",
+  "inputs": {
+    "fleet": {"city":"jaipur","year":2025,"seed":42},
+    "event": {"start":20,"end":22,"contracted_kw":10000},
+    "terms": {"energy_inr_kwh":1.6,"share":0.75},
+    "forecast":"combined",
+    "forecast_seed":23,
+    "reliability":0.95
+  },
+  "timeout_s":220
+}
+```
+
+The 202 response contains a private job_id. Poll `GET /jobs/{job_id}`
+about once a second. Read `GET /jobs/{job_id}/result` after completion.
+Cancel with `DELETE /jobs/{job_id}`. Status includes stage, elapsed_s,
+queue_s and terminal error. Timeouts include the queue. Retry after a
+429 or resubmit an expired handle. Treat handles as private and avoid
+putting them in analytics or published logs.
+
+| Operation | Inputs | Returned evidence |
+|---|---|---|
+| economics | Same inputs as /finance/vpp/economics | Annual accounts, transfers, limits and customer NPVs |
+| distribution | fleet, day, start_hour, hours (1–72), optional voltage and additional load assumptions | Matched grid, solar, autonomous and coordinated power flows |
+| predictive | Commercial inputs plus forecast (combined, demand, solar, perfect), forecast_seed, reliability and optional import_limit_kw | Baseline and LP replay, payments, peak snapshots and historical ratings |
+| uncertainty | Commercial inputs plus severity in (0,1] | Three pack assumption cases with the original dispatch rule |
+
+POST examples for the other operations are
+`{"operation":"economics"}`,
+`{"operation":"distribution","inputs":{"day":"2025-06-17","hours":24}}`
+and `{"operation":"uncertainty","inputs":{"severity":0.5}}`.
+The Grid & VPP form supplies the distribution day. The Financial Lab
+commercial tab uses its own event, customer and hypothetical payment terms.
+Only predicted physical dispatch depends on the service request. Repricing
+reuses an unchanged plan, including forecast seed, year, physical settings,
+availability, window, cap, import target, source and weather identity. A
+single plan is cached for at most ten minutes. Stress perturbations run
+on demand without retaining all perturbed traces.
+
+The default deployment needs one Uvicorn process and no additional
+service. Jobs, handles and caches disappear on restart. Up to four
+different tasks can be in flight, one computing at a time. A thread
+shares the expensive work lock with the original finance and VPP routes.
+Lightweight endpoints remain outside this lock. Max 32 handles, five-minute
+terminal retention, 512,000 bytes per result and a 240 s deadline. Cancellation
+is cooperative. Review [queue semantics](../reports/v4_1/jobs.md) and
+[local acceptance](../reports/v4_1/acceptance.md) before scaling.
+For production verification run `node scripts/v41_browser.cjs` with the same
+LAB_URL and NODE_PATH as the existing live test. Never run the load probe
+against a remote host.
