@@ -240,7 +240,9 @@
         let result = null;
         let resultMode = null;
 
+        let cancelStudies;
         cleanup = () => {
+            cancelStudies?.();
             disposed = true;
             if (controller) controller.abort();
         };
@@ -424,6 +426,7 @@
                     </p>
                 </form>
 
+                <div id="vpp-studies"></div>
                 <div id="vpp-results" hidden></div>
 
                 <div class="vpp-panel vpp-note">
@@ -431,9 +434,8 @@
                     household cohorts, synthetic loads and
                     historical weather. Coordinated dispatch
                     assumes perfect historical demand forecasts
-                    and permitted battery export. No feeder
-                    voltage, transformer loss or outage
-                    islanding model is included. Field and
+                    and permitted battery export. The separate Distribution Grid study adds synthetic
+                    voltages and transformer losses. Islanding is excluded. Field and
                     hardware validation remain pending.
                 </div>
             </div>`;
@@ -479,6 +481,12 @@
 
             return p;
         }
+
+        cancelStudies = window.GeoStudies.grid($("vpp-studies"), () => {
+            if (!form.reportValidity()) throw Error("Check the fleet fields above");
+            return payload();
+        });
+        form.addEventListener("input", cancelStudies);
 
         function seriesFromDay(key,scale=1,selected=modes) {
 

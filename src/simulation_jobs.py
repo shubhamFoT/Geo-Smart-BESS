@@ -11,14 +11,15 @@ from fastapi import APIRouter, HTTPException, Response
 from pydantic import Field, ValidationError
 
 from src.finance_api import Commercial, Model, FinanceRoute, economics
+from src.distribution import Network, distribution
 from src.workload import GATE, probe
 
 router = APIRouter(prefix="/jobs", tags=["Managed simulations"], route_class=FinanceRoute)
-OPERATIONS = {"economics": (Commercial, economics)}
+OPERATIONS = {"distribution": (Network, distribution), "economics": (Commercial, economics)}
 
 
 class Submit(Model):
-    operation: Literal["economics"]
+    operation: Literal["economics", "distribution"]
     inputs: dict = Field(default_factory=dict)
     timeout_s: int = Field(120, ge=1, le=240)
 

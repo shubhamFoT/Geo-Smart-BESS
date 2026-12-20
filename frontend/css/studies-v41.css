@@ -1,0 +1,12 @@
+.study { background: #fff; padding: 18px; border-radius: 12px; border: 1px solid #dae4ee; margin: 16px 0; color: #123653; min-width: 0; }
+.study>summary { cursor: pointer; font-weight: 700; font-size: 17px; color: #14538a; }
+.study-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(165px,100%),1fr)); gap: 12px; align-items: end; margin: 14px 0; }
+.study input,.study select { display: block; width: 100%; background: #f6f9fc; color: #143953; padding: 10px; border: 1px solid #ccd9e4; border-radius: 6px; }
+.study [hidden] { display: none !important; }
+.study [role=status] { display: block; color: #345871; margin-top: 10px; font-size: 13px; overflow-wrap: anywhere; }
+.study-scroll { overflow-x: auto; margin: 12px 0; }
+.study-scroll table { font-size: 13px; min-width: max-content; }
+.study-scroll svg { width: 100%; min-width: 475px; max-width: 850px; display:block; margin:auto; background: #f3f8fb; border-radius: 12px; font: 12px system-ui; }
+.study td { font-variant-numeric: tabular-nums; }
+.study p { font-size: 13px; }
+.study-output h4 { margin: 15px 0; }

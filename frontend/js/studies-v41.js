@@ -1,0 +1,135 @@
+(() => {
+    "use strict";
+    const base = (location.hostname.endsWith("github.io") ? "https://geo-smart-bess.onrender.com" : "") + "/jobs";
+    const fmt = (x, digits=3) => x==null?"—":x.toLocaleString("en-IN",{maximumFractionDigits:digits});
+    const table = (headers,rows) => `<div class="study-scroll" tabindex="0"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const number = (name,label,value,min,max,step=1) => `<label>${label}<input name="${name}" type="number" value="${value}" min="${min}" max="${max}" step="${step}" required></label>`;
+    const select = (name,label,values) => `<label>${label}<select name="${name}">${values.map(([v,k])=>`<option value="${v}">${k}</option>`).join("")}</select></label>`;
+
+    function study(host,title,operation,controls,build,render){
+        host.innerHTML=`<details class="study"><summary>${title}</summary><form>
+            <div class="study-fields">${controls}</div>
+            <button class="vpp-btn primary">Run study</button>
+            <button class="vpp-btn" type="button" data-stop hidden>Cancel</button>
+            <span role="status" aria-live="polite"></span></form><div class="study-output"></div></details>`;
+        const form=host.querySelector("form"), out=host.querySelector(".study-output");
+        const stop=form.querySelector("[data-stop]"), status=form.querySelector("[role=status]");
+        let active;
+        const cancel=()=>{
+            const current=active;
+            active=null;
+            if(current){
+                current.abort();
+                if(current.id) fetch(base+"/"+current.id,{method:"DELETE"}).catch(()=>{});
+            }
+            stop.hidden=true;
+            status.textContent="";
+            out.replaceChildren();
+        };
+        stop.onclick=()=>{cancel();status.textContent="Cancelled";};
+        form.oninput=cancel;
+        form.onsubmit=async e=>{
+            e.preventDefault();
+            cancel();
+            const request=active=new AbortController();
+            const timer=setTimeout(()=>request.abort(),250000);
+            const get=async (path,opts={})=>{
+                const r=await fetch(base+path,{...opts,signal:request.signal,cache:"no-store"});
+                if(!r.ok) throw Error((await r.json().catch(()=>({}))).detail || "Server unavailable");
+                return r.json();
+            };
+            try{
+                stop.hidden=false;
+                status.textContent="Submitting · server startup may take a minute";
+                const inputs=build(Object.fromEntries(new FormData(form)));
+                const job=await get("",{method:"POST",headers:{"Content-Type":"application/json"},
+                    body:JSON.stringify({operation,inputs,timeout_s:220})});
+                if(request!==active) return;
+                request.id=job.job_id;
+                while(true){
+                    const state=await get("/"+request.id);
+                    if(request!==active) return;
+                    status.textContent=state.status+" · "+state.stage+" · "+fmt(state.elapsed_s,1)+" s";
+                    if(state.status==="completed") break;
+                    if(!["running","queued"].includes(state.status)) throw Error(state.error||state.status);
+                    await new Promise(resolve=>setTimeout(resolve,950));
+                }
+                const data=await get("/"+request.id+"/result");
+                if(request===active) render(out,data);
+            }catch(error){
+                if(request===active) status.textContent=(request.signal.aborted?"Timed out":error.message)+" · Check inputs and retry.";
+            }finally{
+                clearTimeout(timer);
+                if(request===active){stop.hidden=true;active=null;}
+            }
+        };
+        return cancel;
+    }
+
+    const modeNames={grid:"Grid only",solar:"Solar",independent:"Independent",coordinated:"Coordinated"};
+    function network(out,data){
+        const coords=[[45,112],[174,112],[330,50],[526,50],[330,174],[526,174]];
+        const options=Object.entries(modeNames);
+        out.innerHTML=`<p>${data.basis}. Fixed power-factor loads. PV and storage operate at unity power factor.
+            Feeder loads add commercial, industrial and evening EV demand to the residential simulation. This synthetic topology is for screening only.</p>
+            <div class="study-fields">${select("snapshot","Inspect hour",data.rows.map((r,i)=>[i,r.time]))}
+            ${select("strategy","Operation",options)}${select("bus","Bus",data.buses.map((k,i)=>[i,k]))}</div>
+            <div class="study-map"></div><div class="study-values"></div>`;
+        const field=k=>out.querySelector("[name="+k+"]");
+        field("strategy").value="coordinated";
+        field("bus").value="3";
+        function draw(){
+            const row=data.rows[+field("snapshot").value], bus=+field("bus").value, mode=field("strategy").value;
+            const v=row.scenarios[mode];
+            const links=data.branches.map(({parent,child})=>{
+                const [x,y]=coords[parent],[a,b]=coords[child];
+                return `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${v.overloads?.includes(child)?"#ba3a27":"#86a3bf"}" stroke-width="4"/>`;
+            }).join("");
+            const nodes=data.buses.map((name,i)=>{
+                const [x,y]=coords[i];
+                return `<g data-node="${i}" style="cursor:pointer" text-anchor="middle" transform="translate(${x} ${y})">
+                    <circle r="15" fill="${v.voltage_violations?.includes(i)?"#ba3a27":i===bus?"#1465bb":"#103a54"}"/>
+                    <text fill="white" y="5">${i}</text><text y="-23">${name}</text><text y="32">${fmt(v.voltage_pu?.[i],4)} pu</text></g>`;
+            }).join("");
+            const map=out.querySelector(".study-map");
+            map.innerHTML=`<div class="study-scroll"><svg viewBox="0 0 610 225" role="img" aria-label="Synthetic radial topology, select a bus using the bus selector">${links+nodes}</svg></div>`;
+            map.onclick=e=>{
+                const node=e.target.closest("[data-node]");
+                if(node){field("bus").value=node.dataset.node;draw();}
+            };
+            const trace=data.rows.map(r=>r.scenarios[mode].voltage_pu?.[bus]);
+            const levels=trace.filter(Number.isFinite).concat([data.inputs.low_pu,data.inputs.high_pu]);
+            const min=Math.min(...levels), max=Math.max(...levels);
+            const y=n=>120-(n-min)*96/(max-min);
+            const chart=trace.map((n,i)=>n==null?"":`<circle cx="${60+520*i/Math.max(1,trace.length-1)}" cy="${y(n)}" r="${i===+field("snapshot").value?6:3}" fill="#1961a5"><title>${data.rows[i].time} · ${fmt(n,5)} pu</title></circle>`).join("");
+            const limits=[data.inputs.low_pu,data.inputs.high_pu].map(n=>`<path d="M55 ${y(n)}H592" stroke="#a53d25" stroke-dasharray="4 3"/><text x="5" y="${y(n)+4}">${n}</text>`).join("");
+            out.querySelector(".study-values").innerHTML=`<h4>${data.buses[bus]} · voltage by hour (pu)</h4>
+                <div class="study-scroll"><svg viewBox="0 0 610 150" role="img" aria-label="Bus voltage with reference limits">${limits+chart}<text x="55" y="144">${data.rows[0].time}</text><text x="590" y="144" text-anchor="end">${data.rows.at(-1).time}</text></svg></div>
+                <details><summary>Hourly voltages</summary>${table(["IST","pu"],trace.map((n,i)=>[data.rows[i].time,fmt(n,6)]))}</details>
+                ${table(["Dispatch","Grid MW","MVAr","Loss kW","Reverse","Voltage violations","Overloads"],options.map(([key,label])=>{
+                    const r=row.scenarios[key];
+                    return r.converged?[label,fmt(r.grid_mw),fmt(r.grid_mvar),fmt(1000*r.loss_mw),r.reverse?"Yes":"No",r.voltage_violations.join(", ")||"None",r.overloads.join(", ")||"None"]:[label,r.reason];
+                }))}
+                ${v.converged?`<p>Converged in ${v.iterations} sweeps · residual ${v.residual_mva.toExponential(2)} MVA. Red indicates a reference limit violation.</p>
+                    ${table(["Branch","MW","MVAr","Loading %","Loss kW"],v.flows.map((f,i)=>[i?"Line "+(i+1):"Transformer 1",fmt(f.mw),fmt(f.mvar),fmt(f.loading_pct,1),fmt(f.loss_mw*1000)]))}`:"Power flow did not converge."}`;
+        }
+        out.onchange=draw;
+        draw();
+    }
+
+    function grid(host,source){
+        host.innerHTML='<div data-grid></div>';
+        const cancel=study(host.querySelector("[data-grid]"),"Distribution Grid · balanced AC","distribution",
+            number("start","Start hour · IST",0,0,23)+number("hours","Hours",24,1,72)+
+            number("low","Minimum pu",.95,.8,.999,.001)+number("high","Maximum pu",1.05,1.001,1.2,.001)+
+            number("commercial","Commercial kW",1500,0,5000)+number("industry","Industry kW",2300,0,10000)+number("ev","EV kW",700,0,5000),
+            p=>{
+                const {day,...fleet}=source();
+                return {fleet,day,start_hour:+p.start,hours:+p.hours,low_pu:+p.low,high_pu:+p.high,
+                    commercial_kw:+p.commercial,industry_kw:+p.industry,ev_kw:+p.ev};
+            },network);
+        return cancel;
+    }
+    window.GeoStudies={grid};
+})();

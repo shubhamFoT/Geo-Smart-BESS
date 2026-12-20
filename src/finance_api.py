@@ -393,12 +393,18 @@ def site_result(req, operation):
     return execute(operation, req, calculate)
 
 
+def cached_fleet(s, fixed):
+    """Call under the shared workload gate. Treat cached arrays as immutable."""
+    identity = MODEL, WEATHER[s.city]
+    return fleets.get((identity, s.model_dump_json(), fixed),
+                      lambda: Fleet(s.engine_config(), s.year, fixed=fixed))
+
+
 def fleet_result(req, operation):
     def calculate(identity):
         s, e = req.fleet, req.event
         terms = Terms(**req.terms.model_dump()) if isinstance(req, Commercial) else None
-        fleet = fleets.get((identity, s.model_dump_json(), req.fixed_population),
-                           lambda: Fleet(s.engine_config(), s.year, fixed=req.fixed_population))
+        fleet = cached_fleet(s, req.fixed_population)
         contract = Contract((Window(e.start, e.end),), **e.model_dump(exclude={"start", "end"}))
         service = Service(fleet, contract)
         meta = dict(boundary=fleet.closure, basis="Independent minus coordinated feeder, recurring daily call",
