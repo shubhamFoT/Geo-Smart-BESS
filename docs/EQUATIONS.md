@@ -81,9 +81,9 @@ Historical split metrics follow. Use the repository’s `artifacts/eval_report.j
 * **PV-only designs** (zero battery) are in the training set and the candidate grid; **PV capex** Rs 55,000/kWp (mono PERC) and Rs 59,400/kWp (TOPCon); **roof area** 8.6 / 8.0 m² per kWp.
 * **Validation:** `src/07_loco_eval.py` reports 11-city leave-one-city-out accuracy next to the in-distribution split; monthly P10/P50/P90 use 3 weather years × 6 load/outage seeds (18 runs/month).
 
-## 9. Internal Financial Lab through Step 27.6
+## 9. Financial Lab through Step 27.11
 
-The public planner keeps the valuation in section 5. Internal studies compare
+The public planner keeps the valuation in section 5. Financial Lab studies compare
 matched grid, solar and solar-plus-storage cases. They use full-precision bills
 and check that incremental battery NPV equals combined NPV minus solar NPV.
 Export opportunity cost enters LCOS only, since the simulated bill already
@@ -101,4 +101,59 @@ different references. Fleet payments cannot be assigned to a single site.
 The research protocols and downloadable results are in the repository under
 [site studies](https://github.com/shubhamFoT/Geo-Smart-BESS/tree/main/reports/finance_27_5)
 and [fleet studies](https://github.com/shubhamFoT/Geo-Smart-BESS/tree/main/reports/finance_27_6).
-The public Financial Lab API and frontend are pending.
+
+### Site ledger
+
+Let G, S and B be the grid, PV and combined annual bills settled on matched
+hourly traces. Industrial bills include diesel and monthly demand. Year-zero
+PV outlay is installed PV less conditional PV support. Incremental storage
+outlay K is pack plus installation less the hypothetical pack subsidy.
+For years t = 1 through H, define q = ceil(modelled battery life),
+age = (t − 1) mod q and f = (1 − battery benefit degradation)^age.
+
+* PV cash flow equals (G − S) times (1 + tariff escalation)^(t−1) times
+  (1 − PV degradation)^(t−1), less escalated PV maintenance.
+* Battery cash flow equals f times [(S − B) times (1 + tariff escalation)^(t−1)
+  plus eligible year-one dispatch receipts], less escalated maintenance
+  including subscription, less pack replacement. Receipts have no price escalation.
+* Replacement occurs at positive multiples of q strictly below H. The initial
+  replacement quote is multiplied by (1 − cost decline)^t. Installation
+  and initial support are excluded. Age resets even for a free replacement.
+* Combined cash flow is the sum at every date. Project NPV sums cash flow
+  divided by (1 + discount rate)^t including the negative initial outlay.
+  IRR requires one sign change and a bracketed root. Sustained payback
+  interpolates across the last negative cumulative balance. Discounted payback
+  uses discounted balances. The API omits payback on zero outlay.
+* LCOS divides K plus discounted storage maintenance, replacement and
+  charging opportunity cost by discounted delivered kWh. The latter cost
+  rebills PV imports using combined exports. Energy and opportunity cost
+  scale with f, and opportunity cost also follows tariff escalation.
+* Minimum extra support is the positive NPV deficit when it fits within K.
+  The peak payment threshold solves the same deficit with existing dispatch
+  income removed, divided by discounted eligible kWh. Zero eligible energy
+  cannot remedy a deficit. Tariff thresholds account for monthly floors and
+  possible disconnected viable regions. See the intervals in the API.
+* For principal P, monthly interest i and n monthly payments, EMI is
+  P i / (1 − (1 + i)^−n), or P/n at zero interest. Equity cash flow starts
+  at minus down payment and deducts 12 EMIs per loan year from project flow.
+  A short horizon can truncate the displayed debt schedule.
+
+### Service settlement
+
+Count only positive import reductions in called hours unless exports are
+opted in. Multiply by availability and cap at the smaller of contracted
+power and the optional cap. A passing event requires positive service
+and the stated minimum fraction of requested energy. Shortfall uses actual
+capped delivery before the eligibility test. Utility procurement savings
+use physical event import reductions and rebound charges cover all extra
+imports. Availability payments use called-hour headroom, not delivered energy.
+
+The feasibility interval tests existing owners, aggregator and utility at a
+fixed revenue share. In annual equivalents, households need their bill and
+wear deficit covered by fixed plus shared revenue. The aggregator must cover
+those transfers, expenses, penalties and annualized infrastructure. The
+utility sets the ceiling after avoided costs, rebound, retail transfers,
+penalties and programme costs. New purchase value adds independent battery
+investment NPV to participation NPV. The purchase deficit is reported separately.
+
+See [Financial Lab operation](FINANCE.md) for request formats and limitations.

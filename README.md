@@ -22,18 +22,34 @@ Faculty of Technology, University of Delhi · **BPCL × IIM Visakhapatnam Ideath
 
 ---
 
-## V4 release through Step 27.6
+## V4 release through Step 27.11
 
 | Surface | Available capabilities |
 | --- | --- |
-| Public dashboard | Overview, Geo-Planner, Climate Intelligence, Digital Twin and Grid & VPP |
-| Public API | Existing recommendation, climate, policy, daily and annual twin, battery comparison and VPP routes |
+| Public dashboard | Overview, Geo-Planner, Climate Intelligence, Digital Twin, Grid & VPP and Financial Lab |
+| Public API | Existing recommendation, climate, policy, daily and annual twin, battery comparison, VPP and nine Financial Lab routes |
 | Internal Python modules | Matched project economics, periodic battery operation, tariff and subsidy sensitivity, break-even analysis, coordinated flexibility and stakeholder cash flows |
-| Pending | Financial Lab API and interactive workspace. Geo-Rating, Battery Passport, BPCL Energy Hub and Model Validation remain under development. |
+| Pending | Geo-Rating, Battery Passport, BPCL Energy Hub and Model Validation remain under development. |
 
-Geo-Planner retains its existing 11-year valuation. The internal Financial Lab
+Geo-Planner retains its existing 11-year valuation. The Financial Lab
 uses a configurable horizon and separates the investment in solar, the addition
 of storage and the decision to join a VPP with storage already installed.
+
+### Financial Lab
+
+Open **Financial Lab** in the V4 sidebar. The default site is Jaipur 2025.
+Use the scenario form to run a matched comparison. Lifetime cash flow,
+sensitivity and financing share that site. VPP economics has its own fleet
+configuration and runs on demand. The assumptions tab includes the actual
+inputs, tariff and convergence record. Export the active annual ledger or
+decision surface as CSV. API rate inputs are fractions, while the dashboard
+shows percentages. A negative battery NPV can coexist with a profitable PV
+project.
+
+* [API reference, examples, deployment and operating limits](docs/FINANCE.md)
+* [Equations and conventions](docs/EQUATIONS.md#9-financial-lab-through-step-2711)
+* [Scientific audit and timings](reports/finance_27_8/README.md) and [browser evidence](reports/finance_27_10/README.md)
+* Local verification covered 114 pytest cases and 105 script checks, plus 27 Chromium checks. These are software checks only.
 
 ### Reproducible research
 

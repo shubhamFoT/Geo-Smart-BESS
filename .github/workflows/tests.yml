@@ -19,7 +19,7 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt httpx pytest
 
-      - name: Run existing regression tests
+      - name: Run regression tests including Financial Lab API and scientific audit
         run: python -m pytest tests/ -v --tb=long
 
       - name: Validate Digital Twin telemetry
@@ -32,3 +32,21 @@ jobs:
 
       - name: Validate lifetime financial mathematics
         run: python -m scripts.test_finance_v4
+
+      - name: Check Python imports, JavaScript, mirror and whitespace
+        run: |
+          python -m compileall -q src scripts tests
+          python -c 'from src.server import app; assert "/finance/evaluate" in app.openapi()["paths"]'
+          for file in docs/js/*.js scripts/finance_browser.cjs; do node --check "$file"; done
+          diff -qr --exclude EQUATIONS.md --exclude FINANCE.md docs frontend
+          git show --check HEAD
+
+      - name: Exercise Financial Lab and existing dashboard modules in Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-save playwright@1.56.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+          python -m uvicorn src.server:app --host 127.0.0.1 --port 8077 &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl --retry 20 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8077/health
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/finance_browser.cjs
