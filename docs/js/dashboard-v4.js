@@ -40,6 +40,7 @@
         },
         {
             id: "finance",
+            ready: true,
             icon: "₹",
             name: "Financial Lab",
             desc: "Battery-only economics, policy sensitivity and investment viability."
@@ -241,6 +242,7 @@
             });
 
             modulePage._climateToken = null;
+            window.GeoSmartFinance?.unmount();
             if (window.GeoSmartTwin) {
                 window.GeoSmartTwin.unmount();
             }
@@ -251,7 +253,9 @@
                 window.GeoSmartVPP.unmount();
             }
 
-            if (id === "vpp" && window.GeoSmartVPP) {
+            if (id === "finance" && window.GeoSmartFinance) {
+                window.GeoSmartFinance.mount(modulePage);
+            } else if (id === "vpp" && window.GeoSmartVPP) {
                 window.GeoSmartVPP.mount(modulePage);
             } else if (id === "twin" && window.GeoSmartTwin) {
                 window.GeoSmartTwin.mount(modulePage);
