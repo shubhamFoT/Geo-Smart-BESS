@@ -399,9 +399,11 @@ def evaluate_incremental_finance(
         if discounted_delivered_energy > 0 else None
     )
 
-    battery["replacement_count"] = sum(
-        r["replacement_cost_inr"] > 0 for r in rows
-    )
+    # An installed battery still resets age when a future pack is free.
+    installed = battery_capex_inr or annual_battery_discharge_kwh or replacement_pack_cost_inr
+    events = list(range(interval, a.horizon_yr, interval)) if installed else []
+    battery["replacement_years"] = events
+    battery["replacement_count"] = len(events)
 
     battery["additional_support_required_inr"] = max(
         0.0, -battery["npv_inr"]
