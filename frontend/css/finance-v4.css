@@ -94,3 +94,12 @@
     .fl th:first-child { position: sticky; left: 0; }
     .fl th, .fl td { padding: 9px 6px; }
 }
+.gs-topbar-title { color: var(--gs-navy); }
+.fl-editor { min-width: 0; }
+.fl [data-edit] { display: none; }
+@media (max-width: 1100px) {
+    .fl [data-edit] { display: block; width: 100%; text-align: left; }
+    .fl [data-edit]::after { content: "−"; float: right; }
+    .fl [data-edit][aria-expanded=false]::after { content: "+"; }
+    .fl [data-edit][aria-expanded=false]+form { display: none; }
+}

@@ -174,7 +174,7 @@
         const labels=curve.points.map(p=>axisValue(axis,p.coordinates[0]));
         return panel("Break-even for storage",table(["Change one assumption","Threshold","Outcome"],
             Object.entries(thresholds).map(([k,name])=>[name,t[k].value!=null?fmt(axisValue(k,t[k].value),4):"—", text(t[k].status)]))+
-            `<p>Each threshold targets zero battery NPV with other assumptions fixed. Support is hypothetical. No finite threshold is shown as a dash.</p>`)+
+            `<p>Each threshold targets zero battery NPV with other assumptions fixed. Support is hypothetical. A dash indicates no finite threshold.</p>`)+
             panel("Tariffs on identical dispatch",table(["Policy","Battery NPV","Year 1 before extra O&M"],Object.entries(byPolicy).map(([k,v])=>[policies[k]||"Industrial ToD",signed(v.npv_inr),money(v.annual_saving_inr)])))+
             panel("Sensitivity · NPV", dropdown("axis","Horizontal axis",Object.fromEntries(axes.map(k=>[k,fields[k]])),axis)+
             plot(labels,[{name:"Battery delta",values:curve.points.map(p=>p.npv_inr),color:colors[2]},
@@ -306,11 +306,12 @@
             if(!config) return;
             const commercial=tab===4;
             const s=commercial?fleet.fleet:site.site;
+            const expanded=commercial?!settlement:tab===3;
             root.innerHTML=`<div class="fl-heading"><div><h2>${esc(config.cities[s.city].name)} · ${s.year}</h2>
                 <small>${commercial?"Residential fleet · daily service":"Matched site · "+text(s.policy_regime)} &nbsp; / &nbsp; Historical simulation</small></div>
                 ${(commercial?settlement:valuation)?'<button data-export="flows">Cash flow CSV ↓</button>':""}</div>
                 <nav aria-label="Financial views">${tabs.map((t,i)=>`<button data-tab="${i}" aria-pressed="${tab===i}">${t}</button>`).join("")}</nav>
-                <div class="fl-layout">${controls()}<div class="fl-results"><div class="fl-status" role="status"></div><div id="fl-output"></div></div></div>
+                <div class="fl-layout"><div class="fl-editor"><button data-edit aria-expanded="${expanded}" aria-controls="fl-input">Configure ${commercial?"fleet":"site"} scenario</button>${controls()}</div><div class="fl-results"><div class="fl-status" role="status"></div><div id="fl-output"></div></div></div>
                 <p>Illustrative tariffs and support · Synthetic loads · Hardware calibration pending · Returns are uncertain</p>`;
             display();
         }
@@ -360,6 +361,7 @@
             const btn=event.target.closest("button");
             if(!btn) return;
             const d=btn.dataset;
+            if("edit" in d) btn.setAttribute("aria-expanded", String(btn.getAttribute("aria-expanded")!=="true"));
             if("retry" in d) retry();
             if("tab" in d){
                 cancel();
@@ -406,6 +408,7 @@
                     Object.assign(site.economics,{assume_standard_pv_subsidy:false,diesel_inr_kwh:null,demand_mult:1});
                     axis="pack_mult";
                     render();
+                    $("[data-edit]").setAttribute("aria-expanded","true");
                 }
             }
             $('[data-export="flows"]')?.remove();
