@@ -104,7 +104,8 @@ class Sensitivity:
 
     def __init__(self, req: TwinRequest, *, cyclic=True, assumptions=None):
         start = perf_counter()
-        req = TwinRequest.model_validate(req.model_dump())
+        self._request_type = type(req)
+        req = self._request_type.model_validate(req.model_dump())
         if req.batt_kwh and not req.pv_kwp:
             raise ValueError("PV required for battery recharge")
         self._site = req.model_dump()
@@ -154,7 +155,7 @@ class Sensitivity:
         unknown = site_changes.keys() - self._site.keys()
         if unknown:
             raise ValueError(f"Unknown site fields {unknown}")
-        req = TwinRequest(**{**self._site, **site_changes})
+        req = self._request_type(**{**self._site, **site_changes})
         return Sensitivity(req, cyclic=self._cyclic, assumptions=self._assumptions_override)
 
     def parameters(self, changes):

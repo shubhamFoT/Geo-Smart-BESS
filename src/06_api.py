@@ -641,3 +641,6 @@ app.include_router(twin_router)
 # === V4 GRID INTELLIGENCE API ===
 from src.vpp_api import router as vpp_router
 app.include_router(vpp_router)
+
+from src.finance_api import router as finance_router
+app.include_router(finance_router)

@@ -253,6 +253,7 @@ def run_physics(req, *, return_accounting=False, initial_state=None):
         include_dispatch_pay=req.include_dispatch_pay,
         include_backup_credit=req.include_backup_credit,
         subsidy_pct=req.subsidy_pct,
+        reserve_pct=getattr(req, "reserve_pct", 0.0),
         critical_pct=req.critical_load_pct / 100.0
     )
 

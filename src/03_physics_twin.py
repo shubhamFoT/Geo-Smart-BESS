@@ -37,6 +37,7 @@ class DesignSpec:
     subsidy_pct: float = 0.0     # Battery subsidy fraction (0.0 to 0.50)
     dg_cost_override: float | None = None
     critical_pct: float = 0.8   # share of load kept alive in outages; the rest is shed
+    reserve_pct: float = 0.0  # additional minimum SOC outside outages, percent of nameplate
 
 
 def compute_hourly_pv_kw(weather_df: pd.DataFrame, city_cfg: dict, panel_key: str, pv_kwp: float) -> np.ndarray:
@@ -298,6 +299,7 @@ def simulate_year(
         p_avail_chg = max_p_kw if charge_allowed else 0.0
         reserve_kwh = soc_min + (0.15 * cap_kwh * dod if SEASON_MAP[int(months[t])] == "monsoon" else 0.0)
 
+        reserve_kwh = max(reserve_kwh, cap_kwh * spec.reserve_pct / 100)
         chg_req = dis_req = 0.0
         need = 0.0
         deficit = 0.0
