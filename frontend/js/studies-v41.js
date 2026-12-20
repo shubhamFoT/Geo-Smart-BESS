@@ -118,8 +118,45 @@
         draw();
     }
 
+    function strategy(host,source,financial=false){
+        const terms=financial?"":number("start","Call from · IST",20,0,23)+number("end","Until · IST",22,1,24)+
+            number("power","Call · kW",10000,1,1000000)+number("fee","Hypothetical ₹/kWh",1.6,0,1000,.01);
+        return study(host,"Predictive dispatch & contract sizing","predictive",
+            select("forecast","Imperfect inputs",[["combined","Demand + solar"],["demand","Demand"],["solar","Solar"],["perfect","None · oracle"]])+
+            number("seed","Forecast seed",23,0,2147483647)+number("target","Target · %",95,50,100,.1)+terms,
+            p=>{
+                const input=source();
+                return {...input,forecast:p.forecast,forecast_seed:+p.seed,reliability:+p.target/100,
+                    ...(financial?{}:{event:{start:+p.start,end:+p.end,contracted_kw:+p.power},terms:{energy_inr_kwh:+p.fee}})};
+            },
+            (out,r)=>{
+                const pair=[r.original,r.optimized], labels=["Peak shaving","Service LP"];
+                const metric=(label,fn)=>[label,...pair.map(fn)];
+                out.innerHTML=`<p>Annual comparison · ${r.inputs.fleet.year} · ${r.inputs.forecast} forecast · ${fmt(r.inputs.event.contracted_kw)} kW request.
+                    Forecast net demand error (MAE) ${fmt(r.forecast_mae_kw,1)} kW. Mean energy available at planning ${fmt(r.opening_mean_kwh,1)} kWh.</p>
+                    ${table(["Cyclic year",...labels],[
+                        metric("Peak MW",a=>fmt(a.comparison.coordinated.peak_import_mw)),
+                        metric("Eligible MWh",a=>fmt(a.service.eligible_kwh/1000)),
+                        metric("Delivery %",a=>fmt(a.service.performance*100,2)),
+                        metric("Full calls",a=>a.service.full_delivery_events+" / "+a.service.event_count),
+                        metric("Shortfall MWh",a=>fmt(a.service.shortfall_kwh/1000)),
+                        metric("Shortfall charge ₹",a=>fmt(a.annual.penalty,0)),
+                        metric("Rebound cost ₹",a=>fmt(a.annual.rebound_cost,0)),
+                        ...[["Existing homes","households"],["Buy & join","investment"],["Aggregator","aggregator"],["Utility","utility"],["Consolidated","consolidated"]]
+                            .map(([label,k])=>metric(label+" NPV ₹",a=>fmt(a.npv[k],0))),
+                        metric("Join feasibility",a=>a.limits.status),
+                        metric("Gross interval ₹/yr",a=>a.limits.interval?.map(x=>fmt(x,0)).join(" – ")||"—")
+                    ])}
+                    <h4>Historical delivery screen · ${fmt(100*r.inputs.reliability)}% target</h4>
+                    ${table(["Duration","Screened kW","Mean minimum kW","Full delivery by tested request"],r.optimized.ratings.map(a=>[
+                        a.hours+" h",fmt(a.reliable_kw,1),fmt(a.nonfirm_mean_kw,1),a.tested.map(p=>fmt(p.kw,0)+" kW · "+fmt(p.fraction*100,1)+"%").join(" / ")]))}
+                    <p>Screening uses the initial-state replay. A dash means no positive rating. This is a historical capacity estimate, never a guaranteed firm offer. Daily optimization prioritizes contracted hours and may increase peak demand. Only combined forecasts with both inputs lagged avoid oracle weather or demand. Financial terms are hypothetical. Network checks are separate from dispatch.</p>`;
+            });
+    }
+
+
     function grid(host,source){
-        host.innerHTML='<div data-grid></div>';
+        host.innerHTML='<div data-grid></div><div data-plan></div>';
         const cancel=study(host.querySelector("[data-grid]"),"Distribution Grid · balanced AC","distribution",
             number("start","Start hour · IST",0,0,23)+number("hours","Hours",24,1,72)+
             number("low","Minimum pu",.95,.8,.999,.001)+number("high","Maximum pu",1.05,1.001,1.2,.001)+
@@ -129,7 +166,11 @@
                 return {fleet,day,start_hour:+p.start,hours:+p.hours,low_pu:+p.low,high_pu:+p.high,
                     commercial_kw:+p.commercial,industry_kw:+p.industry,ev_kw:+p.ev};
             },network);
-        return cancel;
+        const cancelPlan=strategy(host.querySelector("[data-plan]"),()=>{
+            const {day,...fleet}=source();
+            return {fleet};
+        });
+        return ()=>{cancel(); cancelPlan();};
     }
-    window.GeoStudies={grid};
+    window.GeoStudies={grid,strategy};
 })();

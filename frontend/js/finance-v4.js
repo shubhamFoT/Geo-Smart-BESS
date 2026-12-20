@@ -223,7 +223,9 @@
         const root=page.firstElementChild, $=q=>root.querySelector(q);
         let config, site, fleet, valuation, analysis, settlement, tab=0, mode=3, year=1, project=1;
         let axis="pack_mult", kind="A", request, revision=0, retry, disposed=false;
+        let stopStudy;
         function cancel(){
+            stopStudy?.();
             revision++;
             request?.abort();
             request=null;
@@ -304,6 +306,7 @@
 
         function render(){
             if(!config) return;
+            stopStudy?.();
             const commercial=tab===4;
             const s=commercial?fleet.fleet:site.site;
             const expanded=commercial?!settlement:tab===3;
@@ -311,8 +314,12 @@
                 <small>${commercial?"Residential fleet · daily service":"Matched site · "+text(s.policy_regime)} &nbsp; / &nbsp; Historical simulation</small></div>
                 ${(commercial?settlement:valuation)?'<button data-export="flows">Cash flow CSV ↓</button>':""}</div>
                 <nav aria-label="Financial views">${tabs.map((t,i)=>`<button data-tab="${i}" aria-pressed="${tab===i}">${t}</button>`).join("")}</nav>
-                <div class="fl-layout"><div class="fl-editor"><button data-edit aria-expanded="${expanded}" aria-controls="fl-input">Configure ${commercial?"fleet":"site"} scenario</button>${controls()}</div><div class="fl-results"><div class="fl-status" role="status"></div><div id="fl-output"></div></div></div>
+                <div class="fl-layout"><div class="fl-editor"><button data-edit aria-expanded="${expanded}" aria-controls="fl-input">Configure ${commercial?"fleet":"site"} scenario</button>${controls()}</div><div class="fl-results"><div class="fl-status" role="status"></div><div id="fl-study"></div><div id="fl-output"></div></div></div>
                 <p>Illustrative tariffs and support · Synthetic loads · Hardware calibration pending · Returns are uncertain</p>`;
+            if(commercial) stopStudy=window.GeoStudies.strategy($("#fl-study"),()=>{
+                if(!$("#fl-input").reportValidity()) throw Error("Check fleet inputs");
+                return fleet;
+            },true);
             display();
         }
 
@@ -422,6 +429,7 @@
             if(el.name==="surface"){kind=el.value;loadAnalysis();}
         });
         root.addEventListener("submit",event=>{
+            if(event.target.id!=="fl-input") return;
             event.preventDefault();
             if(tab===4) settlement=null;
             else valuation=analysis=null;

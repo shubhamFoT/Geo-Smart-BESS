@@ -27,10 +27,10 @@ def fixed_population(weather, cfg):
     return groups
 
 
-def _periodic(weather, cfg, population, mode):
+def _periodic(weather, cfg, population, mode, **options):
     state = None
     for passes in range(1, 41):
-        r = simulate_dispatch(weather, cfg, population, mode, audit=True, initial_state=state)
+        r = simulate_dispatch(weather, cfg, population, mode, audit=True, initial_state=state, **options)
         if passes == 1:
             first = r
         if not cfg.battery_households:
@@ -52,6 +52,7 @@ class Fleet:
         weather = load_weather(cfg.city, year)
         self.index = pd.DatetimeIndex(weather.timestamp)
         pop = (fixed_population if fixed else build_population)(weather, cfg)
+        self.population = pop
         self.groups = [g for g in pop if g["kind"] == "battery"]
         self.baseline = simulate_dispatch(weather, cfg, pop, "baseline")
         self.legacy, self.runs, self.closure = {}, {}, {}

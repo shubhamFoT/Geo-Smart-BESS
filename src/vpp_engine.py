@@ -444,7 +444,7 @@ def reference_dispatch(weather, cfg, population, mode, *, audit=False, initial_s
 
 
 
-def simulate_dispatch(weather, cfg, population, mode, *, audit=False, initial_state=None):
+def simulate_dispatch(weather, cfg, population, mode, *, audit=False, initial_state=None, plan=None, battery=None):
     """Full resolution. Use contiguous hourly net-demand rows and scalar cohort states.
 
     Small NumPy operations inside the state recurrence cost more than the arithmetic.
@@ -462,7 +462,7 @@ def simulate_dispatch(weather, cfg, population, mode, *, audit=False, initial_st
     ambient = weather.temp_air.to_numpy(dtype=float).tolist()
     hours = weather.hour.to_numpy(dtype=int).tolist()
     baseline = result["feeder_kw"]
-    b = twin.CATALOG["batteries"][cfg.battery_key]
+    b = battery or twin.CATALOG["batteries"][cfg.battery_key]
     th = twin._thermal_params(b)
     cap = cfg.batt_kwh
     modules = cap/twin.MODULE_KWH
@@ -518,7 +518,13 @@ def simulate_dispatch(weather, cfg, population, mode, *, audit=False, initial_st
         if mode == "coordinated" and cfg.coordinated_start <= hour < cfg.dispatch_end:
             if hour == cfg.coordinated_start or not t:
                 energy = float(np.dot(np.maximum(np.asarray(soc)-reserve, 0)*eta, counts))
-                target = peak_target(baseline[t:t+cfg.dispatch_end-hour], energy, pmax*units)
+                if plan is None:
+                    target = peak_target(baseline[t:t+cfg.dispatch_end-hour], energy, pmax*units)
+                else:
+                    schedule = plan(t, energy, pmax*units)
+            if plan is not None:
+                requested = schedule[hour-cfg.coordinated_start]
+                target = max(0., baseline[t]+charging-requested)
             result["target_kw"][t] = target
             if possible:
                 fraction = min(1., max(0., baseline[t]+charging-target)/possible)

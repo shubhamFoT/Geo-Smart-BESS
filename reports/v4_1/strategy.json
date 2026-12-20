@@ -1,0 +1,1546 @@
+{
+  "combined": {
+    "forecast": "combined",
+    "fleet_overrides": {},
+    "event_overrides": {},
+    "opening_mean_kwh": 37848.13261149568,
+    "net_mae_kw": 2786.76634982926,
+    "original": {
+      "eligible_mwh": 2826.5911862983753,
+      "delivery": 0.3872042720956679,
+      "full": 0,
+      "first_pass": 0.3872042720956679,
+      "peak_mw": 43.66019735277761,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9674149548863414,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 1224.2737086841278,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.10410958904109589
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.03287671232876712
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.0027397260273972603
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 1140.4523880897789,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.0821917808219178
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.021917808219178082
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.0
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": 9958445.90685284,
+        "aggregator": 9677658.807440586,
+        "utility": -19636104.714293428,
+        "independent_investment": -232650848.23119265,
+        "investment": -222692402.3243398,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    },
+    "optimized": {
+      "eligible_mwh": 6628.077729509843,
+      "delivery": 0.9079558533575128,
+      "full": 74,
+      "first_pass": 0.9079558533575128,
+      "peak_mw": 51.95774724921308,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9577793220520447,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": 4542.292876652136,
+          "nonfirm_mean_kw": 9351.776617019503,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.958904109589041
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.9342465753424658
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.8931506849315068
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.4438356164383562
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": 3300.50797724913,
+          "nonfirm_mean_kw": 8694.322074284511,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9506849315068493
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.9205479452054794
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.8602739726027397
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.20273972602739726
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": -94046675.09701046,
+        "aggregator": 22693156.027063567,
+        "utility": 71353519.06994689,
+        "independent_investment": -232650848.23119265,
+        "investment": -326697523.3282031,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    }
+  },
+  "oracle": {
+    "forecast": "perfect",
+    "fleet_overrides": {},
+    "event_overrides": {},
+    "opening_mean_kwh": 37848.13261149568,
+    "net_mae_kw": 0.0,
+    "original": {
+      "eligible_mwh": 2826.5911862983753,
+      "delivery": 0.3872042720956679,
+      "full": 0,
+      "first_pass": 0.3872042720956679,
+      "peak_mw": 43.66019735277761,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9674149548863414,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 1224.2737086841278,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.10410958904109589
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.03287671232876712
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.0027397260273972603
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 1140.4523880897789,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.0821917808219178
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.021917808219178082
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.0
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": 9958445.90685284,
+        "aggregator": 9677658.807440586,
+        "utility": -19636104.714293428,
+        "independent_investment": -232650848.23119265,
+        "investment": -222692402.3243398,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    },
+    "optimized": {
+      "eligible_mwh": 7146.69451903714,
+      "delivery": 0.9789992491831698,
+      "full": 348,
+      "first_pass": 0.9789992491831698,
+      "peak_mw": 49.8951643143529,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9586030924280632,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": 9999.999999999993,
+          "nonfirm_mean_kw": 9827.465531202526,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9917808219178083
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.9835616438356164
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.9753424657534246
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.9534246575342465
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": 9999.999999999982,
+          "nonfirm_mean_kw": 9746.026572900382,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9835616438356164
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.9698630136986301
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.9671232876712329
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.9534246575342465
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": -98334306.81854226,
+        "aggregator": 24468791.76992743,
+        "utility": 73865515.04861483,
+        "independent_investment": -232650848.23119265,
+        "investment": -330985155.0497349,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    }
+  },
+  "demand": {
+    "forecast": "demand",
+    "fleet_overrides": {},
+    "event_overrides": {},
+    "opening_mean_kwh": 37848.13261149568,
+    "net_mae_kw": 2713.9869228817793,
+    "original": {
+      "eligible_mwh": 2826.5911862983753,
+      "delivery": 0.3872042720956679,
+      "full": 0,
+      "first_pass": 0.3872042720956679,
+      "peak_mw": 43.66019735277761,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9674149548863414,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 1224.2737086841278,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.10410958904109589
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.03287671232876712
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.0027397260273972603
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 1140.4523880897789,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.0821917808219178
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.021917808219178082
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.0
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": 9958445.90685284,
+        "aggregator": 9677658.807440586,
+        "utility": -19636104.714293428,
+        "independent_investment": -232650848.23119265,
+        "investment": -222692402.3243398,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    },
+    "optimized": {
+      "eligible_mwh": 6630.335181920887,
+      "delivery": 0.9082650934138201,
+      "full": 74,
+      "first_pass": 0.9082650934138201,
+      "peak_mw": 51.95774724921308,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9577793220520447,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": 4543.950013215683,
+          "nonfirm_mean_kw": 9357.920785854996,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9643835616438357
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.9342465753424658
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.8931506849315068
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.4438356164383562
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": 3300.50797724913,
+          "nonfirm_mean_kw": 8700.15969124952,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9561643835616438
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.9205479452054794
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.8602739726027397
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.20273972602739726
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": -94011493.29700856,
+        "aggregator": 22700885.073384095,
+        "utility": 71310608.22362445,
+        "independent_investment": -232650848.23119265,
+        "investment": -326662341.5282012,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    }
+  },
+  "solar": {
+    "forecast": "solar",
+    "fleet_overrides": {},
+    "event_overrides": {},
+    "opening_mean_kwh": 37848.13261149568,
+    "net_mae_kw": 274.27805345503066,
+    "original": {
+      "eligible_mwh": 2826.5911862983753,
+      "delivery": 0.3872042720956679,
+      "full": 0,
+      "first_pass": 0.3872042720956679,
+      "peak_mw": 43.66019735277761,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9674149548863414,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 1224.2737086841278,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.10410958904109589
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.03287671232876712
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.0027397260273972603
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 1140.4523880897789,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.0821917808219178
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.021917808219178082
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.0
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": 9958445.90685284,
+        "aggregator": 9677658.807440586,
+        "utility": -19636104.714293428,
+        "independent_investment": -232650848.23119265,
+        "investment": -222692402.3243398,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    },
+    "optimized": {
+      "eligible_mwh": 6628.151539723296,
+      "delivery": 0.9079659643456569,
+      "full": 74,
+      "first_pass": 0.9079659643456569,
+      "peak_mw": 51.95774724921308,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9577793220520447,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": 4154.597199960448,
+          "nonfirm_mean_kw": 9341.461221181211,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9561643835616438
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.9342465753424658
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.9013698630136986
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.4328767123287671
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": 2281.9942146626818,
+          "nonfirm_mean_kw": 8709.772035081985,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.947945205479452
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.9205479452054794
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.8657534246575342
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.20273972602739726
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": -93765003.79740578,
+        "aggregator": 22693408.73784316,
+        "utility": 71071595.05956261,
+        "independent_investment": -232650848.23119265,
+        "investment": -326415852.0285984,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    }
+  },
+  "2024": {
+    "forecast": "combined",
+    "fleet_overrides": {
+      "year": 2024
+    },
+    "event_overrides": {},
+    "opening_mean_kwh": 37975.33364117692,
+    "net_mae_kw": 2841.0163946977445,
+    "original": {
+      "eligible_mwh": 3228.582492748333,
+      "delivery": 0.4410631820694444,
+      "full": 0,
+      "first_pass": 0.4410631820694444,
+      "peak_mw": 45.32813535374108,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9600275761898808,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 1541.9697917615442,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.17486338797814208
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.08743169398907104
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.01092896174863388
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 1441.4706948908404,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.16393442622950818
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.06830601092896176
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.00273224043715847
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": 17551179.790405013,
+        "aggregator": 11053993.215556622,
+        "utility": -28605173.005961634,
+        "independent_investment": -230550272.43210843,
+        "investment": -212999092.64170343,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    },
+    "optimized": {
+      "eligible_mwh": 6794.622254656982,
+      "delivery": 0.928227083969533,
+      "full": 89,
+      "first_pass": 0.928227083969533,
+      "peak_mw": 54.61307028371568,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9559645980076679,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": 4284.64324153394,
+          "nonfirm_mean_kw": 9553.99021825339,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9644808743169399
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.9371584699453552
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.9098360655737705
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.4781420765027322
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": 3766.7547717230627,
+          "nonfirm_mean_kw": 8908.33153149539,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9617486338797814
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.9262295081967213
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.8934426229508197
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.24316939890710382
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": -70144835.71080941,
+        "aggregator": 23263369.75249866,
+        "utility": 46881465.958310746,
+        "independent_investment": -230550272.43210843,
+        "investment": -300695108.1429178,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    }
+  },
+  "2023": {
+    "forecast": "combined",
+    "fleet_overrides": {
+      "year": 2023
+    },
+    "event_overrides": {},
+    "opening_mean_kwh": 38786.14166219476,
+    "net_mae_kw": 2818.800943752329,
+    "original": {
+      "eligible_mwh": 2767.5631598576315,
+      "delivery": 0.3791182410763879,
+      "full": 0,
+      "first_pass": 0.3791182410763879,
+      "peak_mw": 43.16688423745283,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9677972465546542,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 990.0051133839021,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.06027397260273973
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.024657534246575342
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.0
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 937.161852917479,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.0547945205479452
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.010958904109589041
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.0
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": 8179023.374368764,
+        "aggregator": 9475559.153716624,
+        "utility": -17654582.52808539,
+        "independent_investment": -217027724.29358783,
+        "investment": -208848700.91921908,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    },
+    "optimized": {
+      "eligible_mwh": 6844.754700142794,
+      "delivery": 0.937637630156547,
+      "full": 66,
+      "first_pass": 0.937637630156547,
+      "peak_mw": 49.72390532435145,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9598810931217435,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": 7844.864076589667,
+          "nonfirm_mean_kw": 9724.544551735098,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9780821917808219
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.9698630136986301
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.9534246575342465
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.4575342465753425
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": 6426.487585310624,
+          "nonfirm_mean_kw": 9039.222074238822,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9726027397260274
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.9616438356164384
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.9123287671232877
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.18082191780821918
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": -105808667.34473932,
+        "aggregator": 23435012.79198243,
+        "utility": 82373654.55275688,
+        "independent_investment": -217027724.29358783,
+        "investment": -322836391.6383271,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    }
+  },
+  "more_storage": {
+    "forecast": "combined",
+    "fleet_overrides": {
+      "batt_kwh": 7.68
+    },
+    "event_overrides": {},
+    "opening_mean_kwh": 53953.62624049305,
+    "net_mae_kw": 2786.76634982926,
+    "original": {
+      "eligible_mwh": 2725.361286086601,
+      "delivery": 0.3733371624776166,
+      "full": 0,
+      "first_pass": 0.3733371624776166,
+      "peak_mw": 43.66019735277761,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9674149548863414,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": 773.5241599471374,
+          "nonfirm_mean_kw": 4212.802219530517,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.852054794520548
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.36164383561643837
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.0
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": 613.204948338418,
+          "nonfirm_mean_kw": 2664.044381849191,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.6273972602739726
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.0027397260273972603
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.0
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": -48291791.467658676,
+        "aggregator": 9331068.738063144,
+        "utility": 9769614.989846673,
+        "independent_investment": -401337168.49910235,
+        "investment": -449628959.966761,
+        "consolidated": -29191107.739748806
+      },
+      "feasibility": "infeasible"
+    },
+    "optimized": {
+      "eligible_mwh": 6489.694943496078,
+      "delivery": 0.8889993073282298,
+      "full": 84,
+      "first_pass": 0.8889993073282298,
+      "peak_mw": 53.727627984626956,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9580115322567503,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": 4309.334733763622,
+          "nonfirm_mean_kw": 9251.070104330664,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9616438356164384
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.9342465753424658
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.8931506849315068
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.3863013698630137
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": 1863.421965435271,
+          "nonfirm_mean_kw": 8518.213123894848,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9397260273972603
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.8821917808219178
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.8301369863013699
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.23013698630136986
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": -133459474.81340268,
+        "aggregator": 22219362.223999277,
+        "utility": 82049004.84965459,
+        "independent_investment": -401337168.49910235,
+        "investment": -534796643.31250507,
+        "consolidated": -29191107.739748806
+      },
+      "feasibility": "infeasible"
+    }
+  },
+  "more_reserve": {
+    "forecast": "combined",
+    "fleet_overrides": {
+      "reserve_pct": 50.0
+    },
+    "event_overrides": {},
+    "opening_mean_kwh": 24095.39729209437,
+    "net_mae_kw": 2786.76634982926,
+    "original": {
+      "eligible_mwh": 4761.320117729135,
+      "delivery": 0.6522356325656349,
+      "full": 0,
+      "first_pass": 0.6522356325656349,
+      "peak_mw": 46.46921558462973,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9596409856002817,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": 5001.051694692098,
+          "nonfirm_mean_kw": 7037.716923966944,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9917808219178083
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.9506849315068493
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.35342465753424657
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.01643835616438356
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": 4002.7862169336295,
+          "nonfirm_mean_kw": 5679.976036079278,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9698630136986301
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.8465753424657534
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.00821917808219178
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": 48748435.3567522,
+        "aggregator": 16301767.229639037,
+        "utility": -65050202.58639123,
+        "independent_investment": -406988141.8009366,
+        "investment": -358239706.44418436,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    },
+    "optimized": {
+      "eligible_mwh": 6988.903552595401,
+      "delivery": 0.9573840483007399,
+      "full": 179,
+      "first_pass": 0.9573840483007399,
+      "peak_mw": 53.26401702506246,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9572509988583169,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": 7297.037710349927,
+          "nonfirm_mean_kw": 9790.160216298571,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9917808219178083
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.9835616438356164
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.9452054794520548
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.5041095890410959
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": 7146.572682614125,
+          "nonfirm_mean_kw": 9311.34066848056,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9835616438356164
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.9698630136986301
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.9397260273972603
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.4904109589041096
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": 63374748.22364678,
+        "aggregator": 23928548.404165287,
+        "utility": -87303296.62781207,
+        "independent_investment": -406988141.8009366,
+        "investment": -343613393.57728976,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    }
+  },
+  "less_pv": {
+    "forecast": "combined",
+    "fleet_overrides": {
+      "pv_kwp": 2.0
+    },
+    "event_overrides": {},
+    "opening_mean_kwh": 29833.14872487666,
+    "net_mae_kw": 2748.330942442944,
+    "original": {
+      "eligible_mwh": 3359.617914953756,
+      "delivery": 0.46022163218544604,
+      "full": 0,
+      "first_pass": 0.45977404274784767,
+      "peak_mw": 48.40068929804205,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9591920327732404,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": 176.54418876431737,
+          "nonfirm_mean_kw": 3643.2235711767044,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.5808219178082191
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.3424657534246575
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.0821917808219178
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0027397260273972603
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 2857.0619943053134,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.5205479452054794
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.20273972602739726
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.0
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": 21545501.42401145,
+        "aggregator": 11502631.177048918,
+        "utility": -33048132.601060364,
+        "independent_investment": -338152039.0417315,
+        "investment": -316606537.61772007,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    },
+    "optimized": {
+      "eligible_mwh": 6231.066451579323,
+      "delivery": 0.8535707467916881,
+      "full": 83,
+      "first_pass": 0.8530024967257184,
+      "peak_mw": 57.206556147459104,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9556249850689053,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": 2738.3328170597233,
+          "nonfirm_mean_kw": 8801.598659434661,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9506849315068493
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.8958904109589041
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.7616438356164383
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.4
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": 1269.5416654751934,
+          "nonfirm_mean_kw": 8014.799475654153,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9260273972602739
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.8547945205479452
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.7013698630136986
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.2273972602739726
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": -29924464.997225814,
+        "aggregator": 21333872.19813848,
+        "utility": 8590592.799087334,
+        "independent_investment": -338152039.0417315,
+        "investment": -368076504.0389573,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    }
+  },
+  "earlier": {
+    "forecast": "combined",
+    "fleet_overrides": {},
+    "event_overrides": {
+      "start": 19,
+      "end": 21
+    },
+    "opening_mean_kwh": 37848.13261149568,
+    "net_mae_kw": 2786.76634982926,
+    "original": {
+      "eligible_mwh": 469.31583514626465,
+      "delivery": 0.06428984043099516,
+      "full": 0,
+      "first_pass": 0.06428984043099516,
+      "peak_mw": 43.66019735277761,
+      "thermal_unit_hours": 0.0,
+      "peak_min_pu": 0.9674149548863414,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 61.52309993577526,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.0
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.0
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.0
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 47.69635875288753,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.0
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.0
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.0
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": -14254011.848859929,
+        "aggregator": 1606839.5555363267,
+        "utility": 12647172.293323603,
+        "independent_investment": -232650848.23119265,
+        "investment": -246904860.08005258,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    },
+    "optimized": {
+      "eligible_mwh": 4431.399900985205,
+      "delivery": 0.6070410823267404,
+      "full": 0,
+      "first_pass": 0.6070410823267404,
+      "peak_mw": 52.256069038103334,
+      "thermal_unit_hours": 10000.0,
+      "peak_min_pu": 0.9606063375532726,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 5446.452456441086,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.8328767123287671
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.5917808219178082
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.27123287671232876
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.03561643835616438
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 4101.983937718328,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.7561643835616438
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.4273972602739726
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.01643835616438356
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": -144013689.27082026,
+        "aggregator": 15172189.204064751,
+        "utility": 128841500.06675552,
+        "independent_investment": -232650848.23119265,
+        "investment": -376664537.5020129,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    }
+  },
+  "hot_pack": {
+    "forecast": "combined",
+    "fleet_overrides": {
+      "battery_key": "nmc_generic"
+    },
+    "event_overrides": {},
+    "opening_mean_kwh": 37787.68965646111,
+    "net_mae_kw": 2786.76634982926,
+    "original": {
+      "eligible_mwh": 2669.4952641461214,
+      "delivery": 0.36568428275974263,
+      "full": 0,
+      "first_pass": 0.36568428275974263,
+      "peak_mw": 52.240608268315036,
+      "thermal_unit_hours": 27789929.0,
+      "peak_min_pu": 0.9606125022048461,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 3010.7096727708035,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.3452054794520548
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.1917808219178082
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.14520547945205478
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.09863013698630137
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 1090.4186152092468,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.11506849315068493
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.01643835616438356
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.0
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.0
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": -11651468.320750877,
+        "aggregator": 9139795.128391637,
+        "utility": 2511673.1923592403,
+        "independent_investment": -1176286369.2408826,
+        "investment": -1187937837.5616333,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    },
+    "optimized": {
+      "eligible_mwh": 4411.948016011448,
+      "delivery": 0.6043764405495133,
+      "full": 8,
+      "first_pass": 0.6043764724754928,
+      "peak_mw": 51.93544249547752,
+      "thermal_unit_hours": 33204947.0,
+      "peak_min_pu": 0.9608451791818295,
+      "ratings": [
+        {
+          "hours": 1,
+          "reliable_kw": 4332.667463232694,
+          "nonfirm_mean_kw": 9512.254519828679,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.9616438356164384
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.9397260273972603
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.8794520547945206
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.4246575342465753
+            }
+          ]
+        },
+        {
+          "hours": 2,
+          "reliable_kw": null,
+          "nonfirm_mean_kw": 2847.43093238507,
+          "tested": [
+            {
+              "kw": 2500.0,
+              "fraction": 0.4410958904109589
+            },
+            {
+              "kw": 5000.0,
+              "fraction": 0.25753424657534246
+            },
+            {
+              "kw": 7500.0,
+              "fraction": 0.12054794520547946
+            },
+            {
+              "kw": 10000.0,
+              "fraction": 0.021917808219178082
+            }
+          ]
+        }
+      ],
+      "npv": {
+        "households": -181482267.14578092,
+        "aggregator": 15105590.006115604,
+        "utility": 166376677.13966534,
+        "independent_investment": -1176286369.2408826,
+        "investment": -1357768636.3866634,
+        "consolidated": 0.0
+      },
+      "feasibility": "infeasible"
+    }
+  }
+}
