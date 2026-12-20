@@ -172,7 +172,7 @@ def peak_target(net_kw, available_kwh, power_kw):
     return hi
 
 
-def simulate_dispatch(weather, cfg, population, mode, *, audit=False, initial_state=None):
+def reference_dispatch(weather, cfg, population, mode, *, audit=False, initial_state=None):
     n = len(weather)
 
     load = sum(
@@ -438,6 +438,109 @@ def simulate_dispatch(weather, cfg, population, mode, *, audit=False, initial_st
             float(counts.sum()) if cold else 0.0
         )
 
+    return result
+
+
+
+def simulate_dispatch(weather, cfg, population, mode, *, audit=False, initial_state=None):
+    """Full resolution. Use contiguous hourly net-demand rows and scalar cohort states.
+
+    Small NumPy operations inside the state recurrence cost more than the arithmetic.
+    Keep the original thermal and guard routines, daily solver and float64 records.
+    """
+    result = reference_dispatch(weather, cfg, population, "baseline", audit=audit)
+    if mode == "baseline" or not cfg.battery_households:
+        return result
+    if mode not in ("independent", "coordinated"):
+        raise ValueError("Unknown dispatch mode")
+    groups = [g for g in population if g["kind"] == "battery"]
+    counts = [float(g["count"]) for g in groups]
+    units = sum(counts)
+    net = np.column_stack([g["load"]-g["pv"] for g in groups])
+    ambient = weather.temp_air.to_numpy(dtype=float).tolist()
+    hours = weather.hour.to_numpy(dtype=int).tolist()
+    baseline = result["feeder_kw"]
+    b = twin.CATALOG["batteries"][cfg.battery_key]
+    th = twin._thermal_params(b)
+    cap = cfg.batt_kwh
+    modules = cap/twin.MODULE_KWH
+    eta = math.sqrt(b["rte"])
+    pmax = cap*b["max_c_rate"]
+    floor = cap*(1-b["dod"])
+    reserve = max(floor, cap*cfg.reserve_pct/100)
+    hi, lo = b["t_cutoff_c"], b["t_derate_start_c"]
+    m = len(groups)
+    soc = [max(floor, cap*cfg.initial_soc_pct/100)]*m
+    temp = [ambient[0]-b["pcm_offset_c"]+th["sd"]]*m
+    if initial_state is not None:
+        soc, temp = (a.tolist() for a in initial_state)
+    result["initial_stored_kwh"] = float(np.dot(soc, counts))
+    if audit:
+        result["initial_state"] = np.array(soc), np.array(temp)
+        trace = result["cohorts"] = {k: np.empty(net.shape) for k in
+                                     ("soc", "temperature", "charge", "discharge")}
+    available, charge, discharge = [0.]*m, [0.]*m, [0.]*m
+    guard, thermal = twin._guard_scale, twin._thermal_step
+    for t, hour in enumerate(hours):
+        local = net[t].tolist()
+        cold = ambient[t] < b["t_low_charge_c"]
+        air = ambient[t]-b["pcm_offset_c"]
+        charging = possible = limited = depleted = 0.
+        for j, count in enumerate(counts):
+            T = temp[j]
+            derate = 1. if T <= lo else max(0., (hi-T)/(hi-lo))
+            scale = 1.
+            c = 0.
+            if not cold and local[j] < 0 and soc[j] < cap:
+                request = min(-local[j], pmax, (cap-soc[j])/eta)
+                scale = guard(T, air, request/modules/eta, th, hi)
+                c = request*scale*derate
+            charge[j] = c
+            charging += c*count
+            a = min(pmax, (soc[j]-reserve)*eta)*derate if soc[j] > reserve and not c else 0.
+            guard_d = guard(T, air, a/modules/eta, th, hi) if a else 1.
+            available[j] = a*guard_d
+            possible += count*available[j]
+            if derate < 1 or min(scale, guard_d) < .999999:
+                limited += count
+            if soc[j] <= reserve+1e-9:
+                depleted += count
+        if audit:
+            result["available_kw"][t] = possible
+            result["reserve_limited_units"][t] = depleted
+
+        fraction = 0.
+        independent = mode == "independent" and cfg.independent_start <= hour < cfg.dispatch_end
+        if mode == "coordinated" and cfg.coordinated_start <= hour < cfg.dispatch_end:
+            if hour == cfg.coordinated_start or not t:
+                energy = float(np.dot(np.maximum(np.asarray(soc)-reserve, 0)*eta, counts))
+                target = peak_target(baseline[t:t+cfg.dispatch_end-hour], energy, pmax*units)
+            result["target_kw"][t] = target
+            if possible:
+                fraction = min(1., max(0., baseline[t]+charging-target)/possible)
+
+        stored = discharging = 0.
+        for j, count in enumerate(counts):
+            d = min(max(0., local[j]), available[j]) if independent else available[j]*fraction
+            discharge[j] = d
+            discharging += d*count
+            c = charge[j]
+            soc[j] += eta*c-d/eta
+            if not floor-1e-8 <= soc[j] <= cap+1e-8:
+                raise ArithmeticError("SOC out of bounds")
+            stored += soc[j]*count
+            temp[j] = thermal(temp[j], air, max(c, d)/modules/eta, th)
+        if audit:
+            trace["soc"][t], trace["temperature"][t] = soc, temp
+            trace["charge"][t], trace["discharge"][t] = charge, discharge
+        result["charge_kw"][t] = charging
+        result["discharge_kw"][t] = discharging
+        baseline[t] += charging-discharging
+        result["stored_kwh"][t] = stored
+        result["soc_pct"][t] = 100*stored/(cap*units)
+        result["peak_pack_temp_c"][t] = max(temp)
+        result["thermal_limited_units"][t] = limited
+        result["cold_locked_units"][t] = units if cold else 0.
     return result
 
 
