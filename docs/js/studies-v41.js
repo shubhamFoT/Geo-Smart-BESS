@@ -172,5 +172,25 @@
         });
         return ()=>{cancel(); cancelPlan();};
     }
-    window.GeoStudies={grid,strategy};
+    function commercial(host,source){
+        host.innerHTML='<div data-plan></div><div data-stress></div>';
+        const cancelPlan=strategy(host.querySelector("[data-plan]"),source,true);
+        const cancelStress=study(host.querySelector("[data-stress]"),"Battery uncertainty · scenario ranges","uncertainty",
+            number("scale","Stress intensity · %",100,1,100)+
+            "<p>At 100%, ambient shifts ±2 °C, internal and thermal resistance ±20%, calendar fade ±25%, rated cycles ∓20%, depth of discharge ∓6% and round-trip efficiency ∓3 percentage points.</p>",
+            p=>({...source(),severity:+p.scale/100}),
+            (out,r)=>{
+                const cases=["milder","nominal","harsher"].map(k=>r.cases[k]);
+                const row=(name,read,digits=2)=>[name,...cases.map(c=>fmt(read(c),digits))];
+                out.innerHTML=`<p>${r.basis}</p>${table(["Metric","Milder","Catalogue","Harsher"],[
+                    row("Peak module heat W",c=>c.max_heat_w_per_module),
+                    row("Peak pack °C",c=>c.peak_c),row("Mean pack life yr",c=>c.life_yr),
+                    row("Eligible MWh",c=>c.eligible_kwh/1000),row("Delivery %",c=>100*c.delivered_fraction),
+                    row("Existing owners NPV ₹",c=>c.npv.households,0),row("Buy & join NPV ₹",c=>c.npv.investment,0)
+                ])}<p>Each case changes both independent and coordinated operation. Higher additional delivery can coincide with a shorter modelled lifetime. Fleet NPVs use the selected hypothetical terms.</p>`;
+            });
+        return ()=>{cancelPlan(); cancelStress();};
+    }
+
+    window.GeoStudies={grid,commercial};
 })();

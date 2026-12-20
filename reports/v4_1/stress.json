@@ -1,0 +1,182 @@
+{
+  "inputs": {
+    "fleet": {
+      "city": "jaipur",
+      "year": 2025,
+      "households": 30000,
+      "solar_households": 10000,
+      "battery_households": 10000,
+      "monthly_kwh": 510,
+      "pv_kwp": 3,
+      "batt_kwh": 5.12,
+      "battery_key": "lfp_tropic_max",
+      "panel_key": "mono_perc",
+      "reserve_pct": 20,
+      "initial_soc_pct": 50,
+      "independent_start": 18,
+      "coordinated_start": 17,
+      "dispatch_end": 22,
+      "cohorts": 12,
+      "seed": 42,
+      "include_hourly": false
+    },
+    "fixed_population": false,
+    "event": {
+      "start": 20,
+      "end": 22,
+      "contracted_kw": 10000.0,
+      "cap_kw": null,
+      "availability": 1.0,
+      "minimum_performance": 0.0,
+      "exports": false,
+      "penalty_inr_kwh": 0.0
+    },
+    "terms": {
+      "energy_inr_kwh": 1.6,
+      "availability_inr_kw_month": 0.0,
+      "event_inr": 0.0,
+      "performance_adjusted": false,
+      "allow_stacking": false,
+      "share": 0.75,
+      "fixed_per_home": 0.0,
+      "maintenance_per_home": 0.0,
+      "administration": 0.0,
+      "communication": 0.0,
+      "platform": 0.0,
+      "infrastructure": 0.0,
+      "procurement_inr_kwh": 0.0,
+      "rebound_inr_kwh": null,
+      "capacity_inr_kw_year": 0.0,
+      "programme": 0.0
+    },
+    "policy": "net_billing",
+    "horizon_yr": 15,
+    "discount_rate": 0.08,
+    "tariff_escalation": 0.03,
+    "maintenance_escalation": 0.03,
+    "replacement_cost_decline": 0.04,
+    "pack_subsidy": 0.0,
+    "pack_mult": 1.0,
+    "battery_om_inr_yr": 0.0,
+    "severity": 1.0
+  },
+  "model": "1f529f8036d98da0ebb555e5ef7bf55ce945dd0d13615d27f734d90ca864ecf8",
+  "weather": "c984550203a4cb94349bbe87f3e97f67909a49aa6e13e3b652750970b2957b37",
+  "cases": {
+    "nominal": {
+      "scale": 0.0,
+      "battery_ambient_delta_c": 0.0,
+      "parameters": {
+        "rth_k_per_w": 0.028,
+        "rint_ohm": 0.15,
+        "calendar_fade_per_yr": 0.008,
+        "rated_cycles": 4000,
+        "dod": 0.9,
+        "rte": 0.93
+      },
+      "max_heat_w_per_module": 191.16698350739813,
+      "peak_c": 45.902861776068576,
+      "life_yr": 8.605705928272664,
+      "eligible_kwh": 2826591.1862983755,
+      "available_kw_months": 97814.91664678488,
+      "delivered_fraction": 0.3872042720956679,
+      "npv": {
+        "households": 9958445.90685284,
+        "aggregator": 9677658.807440586,
+        "utility": -19636104.714293428,
+        "independent_investment": -232650848.23119265,
+        "investment": -222692402.3243398,
+        "consolidated": 0.0
+      },
+      "closure": {
+        "independent": {
+          "passes": 2,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        },
+        "coordinated": {
+          "passes": 2,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        }
+      }
+    },
+    "milder": {
+      "scale": -1.0,
+      "battery_ambient_delta_c": -2.0,
+      "parameters": {
+        "rth_k_per_w": 0.022400000000000003,
+        "rint_ohm": 0.12,
+        "calendar_fade_per_yr": 0.006,
+        "rated_cycles": 4800.0,
+        "dod": 0.9540000000000001,
+        "rte": 0.9600000000000001
+      },
+      "max_heat_w_per_module": 148.15441221823355,
+      "peak_c": 42.579909528191415,
+      "life_yr": 11.120535055025623,
+      "eligible_kwh": 2733182.7914834074,
+      "available_kw_months": 96577.39238795041,
+      "delivered_fraction": 0.3744086015730695,
+      "npv": {
+        "households": 6907969.803402338,
+        "aggregator": 9357847.941563733,
+        "utility": -16265817.744966071,
+        "independent_investment": -154805275.13971475,
+        "investment": -147897305.33631244,
+        "consolidated": 0.0
+      },
+      "closure": {
+        "independent": {
+          "passes": 2,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        },
+        "coordinated": {
+          "passes": 2,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        }
+      }
+    },
+    "harsher": {
+      "scale": 1.0,
+      "battery_ambient_delta_c": 2.0,
+      "parameters": {
+        "rth_k_per_w": 0.0336,
+        "rint_ohm": 0.18,
+        "calendar_fade_per_yr": 0.01,
+        "rated_cycles": 3200.0,
+        "dod": 0.846,
+        "rte": 0.9
+      },
+      "max_heat_w_per_module": 237.04705954917372,
+      "peak_c": 49.44303529083828,
+      "life_yr": 6.442890880472736,
+      "eligible_kwh": 2924212.134797932,
+      "available_kw_months": 98885.38715595781,
+      "delivered_fraction": 0.40057700476684,
+      "npv": {
+        "households": 13026286.874808514,
+        "aggregator": 10011892.578711426,
+        "utility": -23038179.45351994,
+        "independent_investment": -406349024.37042034,
+        "investment": -393322737.49561185,
+        "consolidated": 0.0
+      },
+      "closure": {
+        "independent": {
+          "passes": 2,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        },
+        "coordinated": {
+          "passes": 2,
+          "residual_kwh": 0.0,
+          "residual_c": 0.0
+        }
+      }
+    }
+  },
+  "basis": "Hypothetical joint stress scenarios with original peak shaving. Loads and PV held fixed. No fitted distributions, confidence bounds or hardware validation."
+}

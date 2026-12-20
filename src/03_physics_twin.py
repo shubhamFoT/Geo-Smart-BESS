@@ -174,9 +174,9 @@ def evening_stress(battery_key: str, t_amb: float, demand_kwh: float = 4.20, pac
 
 
 
-def estimate_pack_life(city_cfg, battery_key, total_cycles_yr, mean_temp_c):
+def estimate_pack_life(city_cfg, battery_key, total_cycles_yr, mean_temp_c, *, battery=None):
     """Shared calendar and cycle fade approximation for an installed pack."""
-    batt = CATALOG["batteries"][battery_key]
+    batt = battery if battery is not None else CATALOG["batteries"][battery_key]
     mean_t_k = float(mean_temp_c) + 273.15
     ref_t_k = 25.0 + 273.15
     accel = float(np.exp(batt["arrhenius_ea_over_r"] * (1.0 / ref_t_k - 1.0 / mean_t_k)))

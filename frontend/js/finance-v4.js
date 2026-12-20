@@ -316,10 +316,10 @@
                 <nav aria-label="Financial views">${tabs.map((t,i)=>`<button data-tab="${i}" aria-pressed="${tab===i}">${t}</button>`).join("")}</nav>
                 <div class="fl-layout"><div class="fl-editor"><button data-edit aria-expanded="${expanded}" aria-controls="fl-input">Configure ${commercial?"fleet":"site"} scenario</button>${controls()}</div><div class="fl-results"><div class="fl-status" role="status"></div><div id="fl-study"></div><div id="fl-output"></div></div></div>
                 <p>Illustrative tariffs and support · Synthetic loads · Hardware calibration pending · Returns are uncertain</p>`;
-            if(commercial) stopStudy=window.GeoStudies.strategy($("#fl-study"),()=>{
+            if(commercial) stopStudy=window.GeoStudies.commercial($("#fl-study"),()=>{
                 if(!$("#fl-input").reportValidity()) throw Error("Check fleet inputs");
                 return fleet;
-            },true);
+            });
             display();
         }
 

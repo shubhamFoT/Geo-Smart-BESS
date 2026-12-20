@@ -149,9 +149,11 @@ def settlement(fleet, req):
                     battery_om_inr_yr=req.battery_om_inr_yr)
     ledger = settle(s, Terms(**req.terms.model_dump()), prices=prices, assumptions=a)
     causal = Service(fleet, rule, diagnostic=True)
-    return dict(service=s.summary, comparison=fleet.comparison(), closure=fleet.closure,
+    life = sum(row["life_yr"]*row["homes"] for row in ledger["cohorts"]
+               if row["mode"] == "coordinated")/fleet.cfg.battery_households
+    return dict(mean_life_yr=life, service=s.summary, comparison=fleet.comparison(), closure=fleet.closure,
                 annual=ledger["annual"], npv=ledger["npv"], limits=ledger["limits"],
-                initial_state_replay=causal.summary, ratings=sizing(causal, req))
+                initial_state_replay=causal.summary, ratings=sizing(causal, req) if isinstance(req, Strategy) else None)
 
 
 plans = Cache(1)

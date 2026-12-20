@@ -52,7 +52,7 @@ def cohort_accounts(fleet, prices, assumptions, *, diagnostic=False):
     """Settle each representative home separately before applying cohort weights."""
     cfg = fleet.cfg
     t = twin.TARIFFS["residential"][cfg.city]
-    batt = twin.CATALOG["batteries"][cfg.battery_key]
+    batt = getattr(fleet, "battery", twin.CATALOG["batteries"][cfg.battery_key])
     idx = fleet.index
     hours = idx.hour
     base = t["base_import_inr_kwh"]
@@ -80,7 +80,7 @@ def cohort_accounts(fleet, prices, assumptions, *, diagnostic=False):
             charge, discharge, temp = (tr[k][:, j] for k in ("charge", "discharge", "temperature"))
             cost, export_value = bill(net+charge-discharge)
             cycles = float(discharge.sum()/(cfg.batt_kwh*batt["dod"]))
-            life = twin.estimate_pack_life(twin.CITIES[cfg.city], cfg.battery_key, cycles, temp.mean())
+            life = twin.estimate_pack_life(twin.CITIES[cfg.city], cfg.battery_key, cycles, temp.mean(), battery=batt)
             interval = ceil(life)
             replacements = {y: replacement*(1-assumptions.replacement_cost_decline)**y
                             for y in range(interval, assumptions.horizon_yr, interval)}
