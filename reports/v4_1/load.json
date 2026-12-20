@@ -1,0 +1,114 @@
+[
+  {
+    "clients": 1,
+    "identical": false,
+    "completed": 1,
+    "rejected": 0,
+    "failures": 0,
+    "shared": 0,
+    "wall_s": 3.689,
+    "cpu_pct_one_core": 92.7,
+    "peak_sampled_rss_mib": 347.71,
+    "health_ms": {
+      "p50": 34.7396,
+      "p95": 874.4078
+    },
+    "health_samples": 15,
+    "submit_ms": {
+      "p50": 53.3823,
+      "p95": 53.3823
+    },
+    "queue_s": {
+      "p50": 0.0012,
+      "p95": 0.0012
+    },
+    "total_s": {
+      "p50": 3.6837,
+      "p95": 3.6837
+    }
+  },
+  {
+    "clients": 3,
+    "identical": false,
+    "completed": 3,
+    "rejected": 0,
+    "failures": 0,
+    "shared": 0,
+    "wall_s": 11.382,
+    "cpu_pct_one_core": 95.85,
+    "peak_sampled_rss_mib": 369.84,
+    "health_ms": {
+      "p50": 31.4903,
+      "p95": 886.5556
+    },
+    "health_samples": 46,
+    "submit_ms": {
+      "p50": 18.9814,
+      "p95": 19.2344
+    },
+    "queue_s": {
+      "p50": 3.8069,
+      "p95": 7.1432
+    },
+    "total_s": {
+      "p50": 7.6492,
+      "p95": 10.9988
+    }
+  },
+  {
+    "clients": 6,
+    "identical": false,
+    "completed": 4,
+    "rejected": 2,
+    "failures": 0,
+    "shared": 0,
+    "wall_s": 14.951,
+    "cpu_pct_one_core": 95.71,
+    "peak_sampled_rss_mib": 371.92,
+    "health_ms": {
+      "p50": 34.0899,
+      "p95": 940.7324
+    },
+    "health_samples": 57,
+    "submit_ms": {
+      "p50": 27.2477,
+      "p95": 31.8938
+    },
+    "queue_s": {
+      "p50": 5.5729,
+      "p95": 10.6059
+    },
+    "total_s": {
+      "p50": 9.3975,
+      "p95": 14.319
+    }
+  },
+  {
+    "clients": 3,
+    "identical": true,
+    "completed": 3,
+    "rejected": 0,
+    "failures": 0,
+    "shared": 2,
+    "wall_s": 3.701,
+    "cpu_pct_one_core": 90.78,
+    "peak_sampled_rss_mib": 371.92,
+    "health_ms": {
+      "p50": 32.1681,
+      "p95": 883.2794
+    },
+    "health_samples": 15,
+    "submit_ms": {
+      "p50": 19.3566,
+      "p95": 20.8967
+    },
+    "queue_s": {
+      "p50": 0.002,
+      "p95": 0.002
+    },
+    "total_s": {
+      "p50": 3.5905,
+      "p95": 3.6006
+    }
+  }
+]

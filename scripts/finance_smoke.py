@@ -80,7 +80,8 @@ def main():
     if args.live:
         pages = "https://shubhamfot.github.io/Geo-Smart-BESS/"
         for asset in ["index.html", "js/dashboard-v4.js", "css/dashboard-v4.css",
-                      "js/finance-v4.js", "css/finance-v4.css"]:
+                      "js/finance-v4.js", "css/finance-v4.css", "js/vpp-v4.js",
+                      "js/studies-v41.js", "css/studies-v41.css"]:
             expected = subprocess.check_output(["git", "show", f"{sha}:docs/{asset}"])
             actual = fetch(pages+asset+"?verify="+sha).content
             assert expected == actual, asset

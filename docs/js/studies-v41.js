@@ -50,7 +50,7 @@
                 while(true){
                     const state=await get("/"+request.id);
                     if(request!==active) return;
-                    status.textContent=state.status+" · "+state.stage+" · "+fmt(state.elapsed_s,1)+" s";
+                    status.textContent=[...new Set([state.status,state.stage]),fmt(state.elapsed_s,2)+" s"].join(" · ");
                     if(state.status==="completed") break;
                     if(!["running","queued"].includes(state.status)) throw Error(state.error||state.status);
                     await new Promise(resolve=>setTimeout(resolve,950));

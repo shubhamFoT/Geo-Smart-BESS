@@ -10,3 +10,13 @@
 .study td { font-variant-numeric: tabular-nums; }
 .study p { font-size: 13px; }
 .study-output h4 { margin: 15px 0; }
+.fl details.study { margin-bottom: 14px; padding: 16px; }
+.fl .study td:first-child { text-align: left; }
+.study-fields p { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 600px) {
+    .fl details.study { padding: 12px; }
+    .study-scroll { scrollbar-width: thin; }
+    .fl .study-scroll td:first-child, .fl .study-scroll th:first-child {
+        position: sticky; left: 0; background: #f4f8fb; max-width: 105px; white-space: normal;
+    }
+}
