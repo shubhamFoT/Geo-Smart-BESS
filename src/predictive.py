@@ -42,14 +42,14 @@ def forecast(series, imperfect, initial, sigma, rng):
     return lag*np.clip(1+rng.normal(0, sigma, len(lag)), 0, 2)
 
 
-def predictions(fleet, req):
+def predictions(fleet, req, error_scale=1.):
     s = req.fleet
     demand = req.forecast in ("combined", "demand")
     solar = req.forecast in ("combined", "solar")
     rng = np.random.default_rng(req.forecast_seed)
     average = s.households*s.monthly_kwh/730
-    load = forecast(fleet.baseline["load_kw"], demand, average, .08, rng)
-    pv = forecast(fleet.baseline["pv_kw"], solar, 0, .15, rng)
+    load = forecast(fleet.baseline["load_kw"], demand, average, .08*error_scale, rng)
+    pv = forecast(fleet.baseline["pv_kw"], solar, 0, .15*error_scale, rng)
     # Autonomous offset is a separate forecast. Use yesterday's realized
     # autonomous trace from a causal, fixed-initial-state replay.
     ind = fleet.legacy["independent"]
@@ -90,12 +90,12 @@ def optimize(net, offset, call, energy, power, limit):
     return np.maximum(schedule, 0).tolist()
 
 
-def replay(fleet, req, battery=None):
+def replay(fleet, req, battery=None, *, error_scale=1.):
     f = copy(fleet)
     f.legacy, f.runs, f.closure = fleet.legacy.copy(), fleet.runs.copy(), fleet.closure.copy()
     cfg, event = f.cfg, req.event
     weather = load_weather(cfg.city, req.fleet.year)
-    net, offset = predictions(fleet, req)
+    net, offset = predictions(fleet, req, error_scale)
     n = cfg.dispatch_end-cfg.coordinated_start
     hours = np.arange(cfg.coordinated_start, cfg.dispatch_end)
     contract = event.contracted_kw
@@ -109,7 +109,7 @@ def replay(fleet, req, battery=None):
         starting[t] = energy
         key = (t, energy, power)
         if key not in cache:
-            cache[key] = optimize(net[t:t+n], offset[t:t+n], call, energy, power, req.import_limit_kw)
+            cache[key] = optimize(net[t:t+n], offset[t:t+n], call, energy, power, getattr(req, "import_limit_kw", None))
         return cache[key]
 
     mode = "coordinated"
@@ -139,7 +139,7 @@ def sizing(service, req):
     return rows
 
 
-def settlement(fleet, req):
+def settlement(fleet, req, *, details=False):
     e = req.event
     rule = Contract((Window(e.start, e.end),), **e.model_dump(exclude={"start", "end"}))
     s = Service(fleet, rule)
@@ -151,6 +151,8 @@ def settlement(fleet, req):
     causal = Service(fleet, rule, diagnostic=True)
     life = sum(row["life_yr"]*row["homes"] for row in ledger["cohorts"]
                if row["mode"] == "coordinated")/fleet.cfg.battery_households
+    if details:
+        return s, causal, ledger
     return dict(mean_life_yr=life, service=s.summary, comparison=fleet.comparison(), closure=fleet.closure,
                 annual=ledger["annual"], npv=ledger["npv"], limits=ledger["limits"],
                 initial_state_replay=causal.summary, ratings=sizing(causal, req) if isinstance(req, Strategy) else None)

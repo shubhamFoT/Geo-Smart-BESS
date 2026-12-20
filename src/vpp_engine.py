@@ -444,7 +444,8 @@ def reference_dispatch(weather, cfg, population, mode, *, audit=False, initial_s
 
 
 
-def simulate_dispatch(weather, cfg, population, mode, *, audit=False, initial_state=None, plan=None, battery=None):
+def simulate_dispatch(weather, cfg, population, mode, *, audit=False, initial_state=None, plan=None,
+                      battery=None, correction=None):
     """Full resolution. Use contiguous hourly net-demand rows and scalar cohort states.
 
     Small NumPy operations inside the state recurrence cost more than the arithmetic.
@@ -524,14 +525,26 @@ def simulate_dispatch(weather, cfg, population, mode, *, audit=False, initial_st
                     schedule = plan(t, energy, pmax*units)
             if plan is not None:
                 requested = schedule[hour-cfg.coordinated_start]
+                if correction is not None:
+                    requested = correction(t, requested, possible, baseline[t]+charging,
+                                           sum(max(x-reserve, 0.)*eta*k for x, k in zip(soc, counts)))
                 target = max(0., baseline[t]+charging-requested)
             result["target_kw"][t] = target
             if possible:
                 fraction = min(1., max(0., baseline[t]+charging-target)/possible)
 
+        # V4.2 only. Meet the aggregate setpoint from self-use first, then exports.
+        if correction is not None and fraction:
+            own = [min(max(x, 0.), a) for x, a in zip(local, available)]
+            total = sum(x*k for x, k in zip(own, counts))
+            due = fraction*possible
+            self_share = min(1., due/total) if total else 0.
+            spill = min(1., max(0., due-total)/(possible-total)) if possible > total else 0.
         stored = discharging = 0.
         for j, count in enumerate(counts):
             d = min(max(0., local[j]), available[j]) if independent else available[j]*fraction
+            if correction is not None and fraction:
+                d = own[j]*self_share+(available[j]-own[j])*spill
             discharge[j] = d
             discharging += d*count
             c = charge[j]

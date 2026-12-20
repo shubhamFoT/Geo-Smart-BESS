@@ -1,0 +1,4898 @@
+{
+  "matched": {
+    "inputs": {
+      "fleet": {
+        "city": "jaipur",
+        "year": 2025,
+        "households": 30000,
+        "solar_households": 10000,
+        "battery_households": 10000,
+        "monthly_kwh": 510,
+        "pv_kwp": 3,
+        "batt_kwh": 5.12,
+        "battery_key": "lfp_tropic_max",
+        "panel_key": "mono_perc",
+        "reserve_pct": 20,
+        "initial_soc_pct": 50,
+        "independent_start": 18,
+        "coordinated_start": 17,
+        "dispatch_end": 22,
+        "cohorts": 12,
+        "seed": 42,
+        "include_hourly": false
+      },
+      "fixed_population": false,
+      "event": {
+        "start": 20,
+        "end": 22,
+        "contracted_kw": 10000.0,
+        "cap_kw": null,
+        "availability": 1.0,
+        "minimum_performance": 0.0,
+        "exports": false,
+        "penalty_inr_kwh": 0.0
+      },
+      "terms": {
+        "energy_inr_kwh": 1.6,
+        "availability_inr_kw_month": 0.0,
+        "event_inr": 0.0,
+        "performance_adjusted": false,
+        "allow_stacking": false,
+        "share": 0.75,
+        "fixed_per_home": 0.0,
+        "maintenance_per_home": 0.0,
+        "administration": 0.0,
+        "communication": 0.0,
+        "platform": 0.0,
+        "infrastructure": 0.0,
+        "procurement_inr_kwh": 0.0,
+        "rebound_inr_kwh": null,
+        "capacity_inr_kw_year": 0.0,
+        "programme": 0.0
+      },
+      "policy": "net_billing",
+      "horizon_yr": 15,
+      "discount_rate": 0.08,
+      "tariff_escalation": 0.03,
+      "maintenance_escalation": 0.03,
+      "replacement_cost_decline": 0.04,
+      "pack_subsidy": 0.0,
+      "pack_mult": 1.0,
+      "battery_om_inr_yr": 0.0,
+      "weights": {
+        "service": 35,
+        "peak": 30,
+        "customer": 20,
+        "wear": 5,
+        "rebound": 10
+      },
+      "limits": {
+        "low_pu": 0.95,
+        "high_pu": 1.05,
+        "line_pct": 100.0,
+        "transformer_pct": 100.0,
+        "import_mw": 63.0,
+        "export_mw": 63.0,
+        "margin_pct": 5.0
+      },
+      "forecast": "combined",
+      "forecast_seed": 23,
+      "error_scale": 1.0,
+      "reliability": 0.95,
+      "inspect_day": 168,
+      "max_iterations": 200
+    },
+    "model": "520f65683993c785119f80f6a107c7d1e8ac8fe5b40ad7286763348157c142c8",
+    "weather": "c984550203a4cb94349bbe87f3e97f67909a49aa6e13e3b652750970b2957b37",
+    "basis": "Hourly Open-Meteo archive in IST, synthetic residential cohorts. Daily forecast LP, local PV charging and corrected thermal replay. Linear network bounds then annual balanced synthetic AC checks. No field calibration, firm capacity guarantee or approved payments.",
+    "references": {
+      "baseline": {
+        "peak_mw": 57.831805336047324,
+        "ramp_mw_h": 28.505338187705675,
+        "throughput_mwh": 0.0,
+        "peak_c": null,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 12,
+          "feasible": false,
+          "violation_hours": 115,
+          "first_failure": "2025-04-05 19:00:00",
+          "min_pu": 0.9550577498705599,
+          "max_pu": 0.9945156845491977,
+          "voltage_hours": 0,
+          "max_line_pct": 124.66571142233032,
+          "max_transformer_pct": 106.71321109528192,
+          "line_hours": 115,
+          "transformer_hours": 8,
+          "reverse_hours": 555,
+          "import_limit_hours": 1,
+          "export_limit_hours": 0,
+          "max_grid_mw": 63.30026491071044,
+          "max_abs_mvar": 22.646375690854732,
+          "losses_mwh": 1079.033710534938,
+          "residual_mva": 9.867519565686979e-11,
+          "linear_voltage_error_pu": 0.006023642710098698,
+          "linear_loading_error_pp": 5.389990125426976
+        }
+      },
+      "independent": {
+        "peak_mw": 52.0638642060226,
+        "ramp_mw_h": 17.251337910799222,
+        "throughput_mwh": 28629.689627014763,
+        "peak_c": 49.506213908453475,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 16,
+          "first_failure": "2025-04-17 21:00:00",
+          "min_pu": 0.9606829246090812,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 111.5886012986559,
+          "max_transformer_pct": 94.35687311127724,
+          "line_hours": 16,
+          "transformer_hours": 0,
+          "reverse_hours": 91,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 56.201806023800785,
+          "max_abs_mvar": 19.64598088377536,
+          "losses_mwh": 892.5379250713345,
+          "residual_mva": 2.1164971726449245e-10,
+          "linear_voltage_error_pu": 0.004708262031401289,
+          "linear_loading_error_pp": 4.216965761026643
+        }
+      }
+    },
+    "strategies": {
+      "original": {
+        "peak_mw": 43.66019735277761,
+        "ramp_mw_h": 15.596995936285778,
+        "throughput_mwh": 28668.94303024204,
+        "peak_c": 45.902861776068576,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 10,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9615130641466589,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 92.9311797678604,
+          "max_transformer_pct": 80.29480548788042,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 90,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 47.57343926886039,
+          "max_abs_mvar": 19.746544004544354,
+          "losses_mwh": 882.5615949934702,
+          "residual_mva": 3.672090250762625e-10,
+          "linear_voltage_error_pu": 0.0035583663802148946,
+          "linear_loading_error_pp": 3.3942658115451536
+        },
+        "coordinated": {
+          "life_yr": 8.605705928272664,
+          "usable_cycles": 299.7953212494276,
+          "bill_inr": 16385.393821217964
+        },
+        "independent": {
+          "life_yr": 8.612404402646284,
+          "usable_cycles": 299.38484268318814,
+          "bill_inr": 16197.971033040192
+        },
+        "service": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 2826.5911862983753,
+          "delivered_mwh": 2826.5911862983753,
+          "energy_fraction": 0.3872042720956679,
+          "events": 365,
+          "full": 0,
+          "full_fraction": 0.0,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 4473.408813701624,
+          "mean_shortfall_kwh": 12255.91455808664,
+          "p95_shortfall_kwh": 15119.30012719973,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 91,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 92,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 92,
+              "full": 0,
+              "fraction": 0.0
+            }
+          ]
+        },
+        "initialized": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 2826.5911862983753,
+          "delivered_mwh": 2826.5911862983753,
+          "energy_fraction": 0.3872042720956679,
+          "events": 365,
+          "full": 0,
+          "full_fraction": 0.0,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 4473.408813701624,
+          "mean_shortfall_kwh": 12255.91455808664,
+          "p95_shortfall_kwh": 15119.30012719973,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 91,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 92,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 92,
+              "full": 0,
+              "fraction": 0.0
+            }
+          ]
+        },
+        "initialized_ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 10,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9615130641466589,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 92.9311797678604,
+          "max_transformer_pct": 80.29480548788042,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 91,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 47.57343926886039,
+          "max_abs_mvar": 19.746544004544354,
+          "losses_mwh": 882.5230037161634,
+          "residual_mva": 3.672090250762625e-10,
+          "linear_voltage_error_pu": 0.0035583663802148946,
+          "linear_loading_error_pp": 3.3942658115451536
+        },
+        "annual": {
+          "ordinary_bill_saving": 61932100.6180242,
+          "coordinated_bill_change": -1874227.8817777038,
+          "foregone_export_credit": -1110200.0849281102,
+          "energy_payment": 4522545.898077401,
+          "event_payment": 0.0,
+          "availability_payment": 0.0,
+          "gross_revenue": 4522545.898077401,
+          "participant_payment": 3391909.4235580508,
+          "penalty": 0.0,
+          "operating_margin": 1130636.4745193506,
+          "avoided_procurement": 0.0,
+          "rebound_cost": 0.0,
+          "peak_value": 0.0
+        },
+        "npv": {
+          "households": 9958445.90685284,
+          "aggregator": 9677658.807440586,
+          "utility": -19636104.714293428,
+          "independent_investment": -232650848.23119265,
+          "investment": -222692402.3243398,
+          "consolidated": 0.0
+        },
+        "limits": {
+          "status": "infeasible",
+          "interval": null,
+          "household_minimum": 2228468.7199904616,
+          "investment_minimum": 29408961.447819777,
+          "aggregator_minimum_revenue": 0.0,
+          "utility_maximum_payment": 2228468.719990461,
+          "minimum_share": 0.4927465127413777,
+          "required_participant_transfer": 2228468.7199904616,
+          "flexible_share_interval": [
+            2228468.719990461,
+            2228468.719990461
+          ],
+          "aggregator_max_operating_cost": 1130636.4745193506,
+          "required_gross_avoided_cost": 2294077.17808694,
+          "investment_additional_beyond_current": 26017052.024261724
+        },
+        "closure": {
+          "independent": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          },
+          "coordinated": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          }
+        },
+        "agreement_at_terms": false,
+        "rebound_mwh": 2862.242908098556,
+        "thermal_unit_hours": 0.0,
+        "solver": null
+      },
+      "predictive": {
+        "peak_mw": 51.95774724921308,
+        "ramp_mw_h": 24.0424865075687,
+        "throughput_mwh": 28668.94303028831,
+        "peak_c": 48.57496506436314,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 10,
+          "first_failure": "2025-04-17 19:00:00",
+          "min_pu": 0.9577793220520447,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 112.39091884301602,
+          "max_transformer_pct": 96.9618057767711,
+          "line_hours": 10,
+          "transformer_hours": 0,
+          "reverse_hours": 90,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 57.25381272418485,
+          "max_abs_mvar": 21.295368177715414,
+          "losses_mwh": 900.5428691864055,
+          "residual_mva": 2.897305004034388e-10,
+          "linear_voltage_error_pu": 0.005021026414554375,
+          "linear_loading_error_pp": 4.568389905157076
+        },
+        "coordinated": {
+          "life_yr": 8.583040379986748,
+          "usable_cycles": 299.79532124991147,
+          "bill_inr": 17790.99235360819
+        },
+        "independent": {
+          "life_yr": 8.612404402646284,
+          "usable_cycles": 299.38484268318814,
+          "bill_inr": 16197.971033040192
+        },
+        "service": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6628.077729509843,
+          "delivered_mwh": 6628.077729509843,
+          "energy_fraction": 0.9079558533575128,
+          "events": 365,
+          "full": 74,
+          "full_fraction": 0.20273972602739726,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 671.922270490156,
+          "mean_shortfall_kwh": 1840.8829328497425,
+          "p95_shortfall_kwh": 10820.653605084954,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 17,
+              "fraction": 0.18888888888888888
+            },
+            {
+              "events": 91,
+              "full": 25,
+              "fraction": 0.27472527472527475
+            },
+            {
+              "events": 92,
+              "full": 16,
+              "fraction": 0.17391304347826086
+            },
+            {
+              "events": 92,
+              "full": 16,
+              "fraction": 0.17391304347826086
+            }
+          ]
+        },
+        "initialized": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6628.077729509843,
+          "delivered_mwh": 6628.077729509843,
+          "energy_fraction": 0.9079558533575128,
+          "events": 365,
+          "full": 74,
+          "full_fraction": 0.20273972602739726,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 671.922270490156,
+          "mean_shortfall_kwh": 1840.8829328497425,
+          "p95_shortfall_kwh": 10820.653605084954,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 17,
+              "fraction": 0.18888888888888888
+            },
+            {
+              "events": 91,
+              "full": 25,
+              "fraction": 0.27472527472527475
+            },
+            {
+              "events": 92,
+              "full": 16,
+              "fraction": 0.17391304347826086
+            },
+            {
+              "events": 92,
+              "full": 16,
+              "fraction": 0.17391304347826086
+            }
+          ]
+        },
+        "initialized_ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 10,
+          "first_failure": "2025-04-17 19:00:00",
+          "min_pu": 0.9577793220520447,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 112.39091884301602,
+          "max_transformer_pct": 96.9618057767711,
+          "line_hours": 10,
+          "transformer_hours": 0,
+          "reverse_hours": 91,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 57.25381272418485,
+          "max_abs_mvar": 21.295368177715414,
+          "losses_mwh": 900.5042779090986,
+          "residual_mva": 2.897305004034388e-10,
+          "linear_voltage_error_pu": 0.005021026414554375,
+          "linear_loading_error_pp": 4.568389905157076
+        },
+        "annual": {
+          "ordinary_bill_saving": 61932100.6180242,
+          "coordinated_bill_change": -15930213.205679983,
+          "foregone_export_credit": -9483978.575755987,
+          "energy_payment": 10604924.36721575,
+          "event_payment": 0.0,
+          "availability_payment": 0.0,
+          "gross_revenue": 10604924.36721575,
+          "participant_payment": 7953693.275411813,
+          "penalty": 0.0,
+          "operating_margin": 2651231.091803938,
+          "avoided_procurement": 0.0,
+          "rebound_cost": 0.0,
+          "peak_value": 0.0
+        },
+        "npv": {
+          "households": -94046675.09701046,
+          "aggregator": 22693156.027063567,
+          "utility": 71353519.06994689,
+          "independent_investment": -232650848.23119265,
+          "investment": -326697523.3282031,
+          "consolidated": 0.0
+        },
+        "limits": {
+          "status": "infeasible",
+          "interval": null,
+          "household_minimum": 18941123.52974128,
+          "investment_minimum": 46121616.25757059,
+          "aggregator_minimum_revenue": 0.0,
+          "utility_maximum_payment": 18941123.529741276,
+          "minimum_share": null,
+          "required_participant_transfer": 18941123.52974128,
+          "flexible_share_interval": [
+            18941123.529741276,
+            18941123.529741276
+          ],
+          "aggregator_max_operating_cost": 2651231.091803938,
+          "required_gross_avoided_cost": 0.0,
+          "investment_additional_beyond_current": 38167922.98215877
+        },
+        "closure": {
+          "independent": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          },
+          "coordinated": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          }
+        },
+        "agreement_at_terms": false,
+        "rebound_mwh": 6930.20406595086,
+        "thermal_unit_hours": 0.0,
+        "solver": null
+      },
+      "multi": {
+        "peak_mw": 45.89518147710399,
+        "ramp_mw_h": 23.533048119471086,
+        "throughput_mwh": 28414.01027551482,
+        "peak_c": 48.040825055039846,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 92,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.01564972646003,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 900.9774543150804,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "coordinated": {
+          "life_yr": 8.634845755870183,
+          "usable_cycles": 297.129452228033,
+          "bill_inr": 17789.16990598901
+        },
+        "independent": {
+          "life_yr": 8.612404402646284,
+          "usable_cycles": 299.38484268318814,
+          "bill_inr": 16197.971033040192
+        },
+        "service": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6639.391226404223,
+          "delivered_mwh": 6639.391226404223,
+          "energy_fraction": 0.9095056474526333,
+          "events": 365,
+          "full": 92,
+          "full_fraction": 0.25205479452054796,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 660.608773595778,
+          "mean_shortfall_kwh": 1809.8870509473368,
+          "p95_shortfall_kwh": 10820.653605084952,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 27,
+              "fraction": 0.3
+            },
+            {
+              "events": 91,
+              "full": 23,
+              "fraction": 0.25274725274725274
+            },
+            {
+              "events": 92,
+              "full": 19,
+              "fraction": 0.20652173913043478
+            },
+            {
+              "events": 92,
+              "full": 23,
+              "fraction": 0.25
+            }
+          ]
+        },
+        "initialized": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6639.391226404223,
+          "delivered_mwh": 6639.391226404223,
+          "energy_fraction": 0.9095056474526333,
+          "events": 365,
+          "full": 92,
+          "full_fraction": 0.25205479452054796,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 660.608773595778,
+          "mean_shortfall_kwh": 1809.8870509473368,
+          "p95_shortfall_kwh": 10820.653605084952,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 27,
+              "fraction": 0.3
+            },
+            {
+              "events": 91,
+              "full": 23,
+              "fraction": 0.25274725274725274
+            },
+            {
+              "events": 92,
+              "full": 19,
+              "fraction": 0.20652173913043478
+            },
+            {
+              "events": 92,
+              "full": 23,
+              "fraction": 0.25
+            }
+          ]
+        },
+        "initialized_ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 93,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.01564972646003,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 900.9388630377736,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "annual": {
+          "ordinary_bill_saving": 61932100.6180242,
+          "coordinated_bill_change": -15911988.729488164,
+          "foregone_export_credit": -9514434.543143984,
+          "energy_payment": 10623025.962246755,
+          "event_payment": 0.0,
+          "availability_payment": 0.0,
+          "gross_revenue": 10623025.962246755,
+          "participant_payment": 7967269.471685067,
+          "penalty": 0.0,
+          "operating_margin": 2655756.4905616883,
+          "avoided_procurement": 0.0,
+          "rebound_cost": 0.0,
+          "peak_value": 0.0
+        },
+        "npv": {
+          "households": -93744994.44834547,
+          "aggregator": 22731891.081284896,
+          "utility": 71013103.36706057,
+          "independent_investment": -232650848.23119265,
+          "investment": -326395842.67953813,
+          "consolidated": 0.0
+        },
+        "limits": {
+          "status": "infeasible",
+          "interval": null,
+          "household_minimum": 18919454.513114996,
+          "investment_minimum": 46099947.24094431,
+          "aggregator_minimum_revenue": 0.0,
+          "utility_maximum_payment": 18919454.513114996,
+          "minimum_share": null,
+          "required_participant_transfer": 18919454.513114996,
+          "flexible_share_interval": [
+            18919454.513114996,
+            18919454.513114996
+          ],
+          "aggregator_max_operating_cost": 2655756.4905616883,
+          "required_gross_avoided_cost": 0.0,
+          "investment_additional_beyond_current": 38132677.769259244
+        },
+        "closure": {
+          "independent": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          },
+          "coordinated": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          }
+        },
+        "agreement_at_terms": false,
+        "rebound_mwh": 6876.369144935742,
+        "thermal_unit_hours": 0.0,
+        "solver": {
+          "status": "optimal daily LPs",
+          "solver": "SciPy HiGHS",
+          "days": 365,
+          "solves": 365,
+          "max_iterations": 29,
+          "relaxed_days": 1,
+          "relaxation_mwh": 6.473850309077518,
+          "empty_envelope_hours": 0,
+          "corrected_hours": 832,
+          "absolute_revision_mwh": 3976.259378231806,
+          "residual_kw": 1.0913936421275139e-11,
+          "forecast_delivery_mwh": 4966.683107546652,
+          "net_mae_kw": 2786.76634982926
+        }
+      }
+    },
+    "status": "evaluated"
+  },
+  "frontier": {
+    "inputs": {
+      "fleet": {
+        "city": "jaipur",
+        "year": 2025,
+        "households": 30000,
+        "solar_households": 10000,
+        "battery_households": 10000,
+        "monthly_kwh": 510,
+        "pv_kwp": 3,
+        "batt_kwh": 5.12,
+        "battery_key": "lfp_tropic_max",
+        "panel_key": "mono_perc",
+        "reserve_pct": 20,
+        "initial_soc_pct": 50,
+        "independent_start": 18,
+        "coordinated_start": 17,
+        "dispatch_end": 22,
+        "cohorts": 12,
+        "seed": 42,
+        "include_hourly": false
+      },
+      "fixed_population": false,
+      "event": {
+        "start": 20,
+        "end": 22,
+        "contracted_kw": 10000.0,
+        "cap_kw": null,
+        "availability": 1.0,
+        "minimum_performance": 0.0,
+        "exports": false,
+        "penalty_inr_kwh": 0.0
+      },
+      "terms": {
+        "energy_inr_kwh": 1.6,
+        "availability_inr_kw_month": 0.0,
+        "event_inr": 0.0,
+        "performance_adjusted": false,
+        "allow_stacking": false,
+        "share": 0.75,
+        "fixed_per_home": 0.0,
+        "maintenance_per_home": 0.0,
+        "administration": 0.0,
+        "communication": 0.0,
+        "platform": 0.0,
+        "infrastructure": 0.0,
+        "procurement_inr_kwh": 0.0,
+        "rebound_inr_kwh": null,
+        "capacity_inr_kw_year": 0.0,
+        "programme": 0.0
+      },
+      "policy": "net_billing",
+      "horizon_yr": 15,
+      "discount_rate": 0.08,
+      "tariff_escalation": 0.03,
+      "maintenance_escalation": 0.03,
+      "replacement_cost_decline": 0.04,
+      "pack_subsidy": 0.0,
+      "pack_mult": 1.0,
+      "battery_om_inr_yr": 0.0,
+      "weights": {
+        "service": 35,
+        "peak": 30,
+        "customer": 20,
+        "wear": 5,
+        "rebound": 10
+      },
+      "limits": {
+        "low_pu": 0.95,
+        "high_pu": 1.05,
+        "line_pct": 100.0,
+        "transformer_pct": 100.0,
+        "import_mw": 63.0,
+        "export_mw": 63.0,
+        "margin_pct": 5.0
+      },
+      "forecast": "combined",
+      "forecast_seed": 23,
+      "error_scale": 1.0,
+      "reliability": 0.95,
+      "inspect_day": 168,
+      "max_iterations": 200
+    },
+    "model": "520f65683993c785119f80f6a107c7d1e8ac8fe5b40ad7286763348157c142c8",
+    "weather": "c984550203a4cb94349bbe87f3e97f67909a49aa6e13e3b652750970b2957b37",
+    "basis": "Hourly Open-Meteo archive in IST, synthetic residential cohorts. Daily forecast LP, local PV charging and corrected thermal replay. Linear network bounds then annual balanced synthetic AC checks. No field calibration, firm capacity guarantee or approved payments.",
+    "points": {
+      "balanced": {
+        "peak_mw": 45.89518147710399,
+        "ramp_mw_h": 23.533048119471086,
+        "throughput_mwh": 28414.01027551482,
+        "peak_c": 48.040825055039846,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 92,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.01564972646003,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 900.9774543150804,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "coordinated": {
+          "life_yr": 8.634845755870183,
+          "usable_cycles": 297.129452228033,
+          "bill_inr": 17789.16990598901
+        },
+        "independent": {
+          "life_yr": 8.612404402646284,
+          "usable_cycles": 299.38484268318814,
+          "bill_inr": 16197.971033040192
+        },
+        "service": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6639.391226404223,
+          "delivered_mwh": 6639.391226404223,
+          "energy_fraction": 0.9095056474526333,
+          "events": 365,
+          "full": 92,
+          "full_fraction": 0.25205479452054796,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 660.608773595778,
+          "mean_shortfall_kwh": 1809.8870509473368,
+          "p95_shortfall_kwh": 10820.653605084952,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 27,
+              "fraction": 0.3
+            },
+            {
+              "events": 91,
+              "full": 23,
+              "fraction": 0.25274725274725274
+            },
+            {
+              "events": 92,
+              "full": 19,
+              "fraction": 0.20652173913043478
+            },
+            {
+              "events": 92,
+              "full": 23,
+              "fraction": 0.25
+            }
+          ]
+        },
+        "initialized": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6639.391226404223,
+          "delivered_mwh": 6639.391226404223,
+          "energy_fraction": 0.9095056474526333,
+          "events": 365,
+          "full": 92,
+          "full_fraction": 0.25205479452054796,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 660.608773595778,
+          "mean_shortfall_kwh": 1809.8870509473368,
+          "p95_shortfall_kwh": 10820.653605084952,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 27,
+              "fraction": 0.3
+            },
+            {
+              "events": 91,
+              "full": 23,
+              "fraction": 0.25274725274725274
+            },
+            {
+              "events": 92,
+              "full": 19,
+              "fraction": 0.20652173913043478
+            },
+            {
+              "events": 92,
+              "full": 23,
+              "fraction": 0.25
+            }
+          ]
+        },
+        "initialized_ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 93,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.01564972646003,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 900.9388630377736,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "annual": {
+          "ordinary_bill_saving": 61932100.6180242,
+          "coordinated_bill_change": -15911988.729488164,
+          "foregone_export_credit": -9514434.543143984,
+          "energy_payment": 10623025.962246755,
+          "event_payment": 0.0,
+          "availability_payment": 0.0,
+          "gross_revenue": 10623025.962246755,
+          "participant_payment": 7967269.471685067,
+          "penalty": 0.0,
+          "operating_margin": 2655756.4905616883,
+          "avoided_procurement": 0.0,
+          "rebound_cost": 0.0,
+          "peak_value": 0.0
+        },
+        "npv": {
+          "households": -93744994.44834547,
+          "aggregator": 22731891.081284896,
+          "utility": 71013103.36706057,
+          "independent_investment": -232650848.23119265,
+          "investment": -326395842.67953813,
+          "consolidated": 0.0
+        },
+        "limits": {
+          "status": "infeasible",
+          "interval": null,
+          "household_minimum": 18919454.513114996,
+          "investment_minimum": 46099947.24094431,
+          "aggregator_minimum_revenue": 0.0,
+          "utility_maximum_payment": 18919454.513114996,
+          "minimum_share": null,
+          "required_participant_transfer": 18919454.513114996,
+          "flexible_share_interval": [
+            18919454.513114996,
+            18919454.513114996
+          ],
+          "aggregator_max_operating_cost": 2655756.4905616883,
+          "required_gross_avoided_cost": 0.0,
+          "investment_additional_beyond_current": 38132677.769259244
+        },
+        "closure": {
+          "independent": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          },
+          "coordinated": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          }
+        },
+        "agreement_at_terms": false,
+        "rebound_mwh": 6876.369144935742,
+        "thermal_unit_hours": 0.0,
+        "solver": {
+          "status": "optimal daily LPs",
+          "solver": "SciPy HiGHS",
+          "days": 365,
+          "solves": 365,
+          "max_iterations": 29,
+          "relaxed_days": 1,
+          "relaxation_mwh": 6.473850309077518,
+          "empty_envelope_hours": 0,
+          "corrected_hours": 832,
+          "absolute_revision_mwh": 3976.259378231806,
+          "residual_kw": 1.0913936421275139e-11,
+          "forecast_delivery_mwh": 4966.683107546652,
+          "net_mae_kw": 2786.76634982926
+        },
+        "weights": {
+          "service": 35,
+          "peak": 30,
+          "customer": 20,
+          "wear": 5,
+          "rebound": 10
+        }
+      },
+      "delivery": {
+        "peak_mw": 45.89518147710399,
+        "ramp_mw_h": 24.042486507568704,
+        "throughput_mwh": 28647.095061429834,
+        "peak_c": 48.040825055039846,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 90,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.01564972646003,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 900.225535438119,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "coordinated": {
+          "life_yr": 8.587521542294862,
+          "usable_cycles": 299.5668538510379,
+          "bill_inr": 17797.769299391584
+        },
+        "independent": {
+          "life_yr": 8.612404402646284,
+          "usable_cycles": 299.38484268318814,
+          "bill_inr": 16197.971033040192
+        },
+        "service": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6601.64699616571,
+          "delivered_mwh": 6601.64699616571,
+          "energy_fraction": 0.9043352049542069,
+          "events": 365,
+          "full": 67,
+          "full_fraction": 0.18356164383561643,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 698.3530038342892,
+          "mean_shortfall_kwh": 1913.295900915861,
+          "p95_shortfall_kwh": 10820.653605084948,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 17,
+              "fraction": 0.18888888888888888
+            },
+            {
+              "events": 91,
+              "full": 17,
+              "fraction": 0.18681318681318682
+            },
+            {
+              "events": 92,
+              "full": 17,
+              "fraction": 0.18478260869565216
+            },
+            {
+              "events": 92,
+              "full": 16,
+              "fraction": 0.17391304347826086
+            }
+          ]
+        },
+        "initialized": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6601.64699616571,
+          "delivered_mwh": 6601.64699616571,
+          "energy_fraction": 0.9043352049542069,
+          "events": 365,
+          "full": 67,
+          "full_fraction": 0.18356164383561643,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 698.3530038342892,
+          "mean_shortfall_kwh": 1913.295900915861,
+          "p95_shortfall_kwh": 10820.653605084948,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 17,
+              "fraction": 0.18888888888888888
+            },
+            {
+              "events": 91,
+              "full": 17,
+              "fraction": 0.18681318681318682
+            },
+            {
+              "events": 92,
+              "full": 17,
+              "fraction": 0.18478260869565216
+            },
+            {
+              "events": 92,
+              "full": 16,
+              "fraction": 0.17391304347826086
+            }
+          ]
+        },
+        "initialized_ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 91,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.01564972646003,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 900.1869441608121,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "annual": {
+          "ordinary_bill_saving": 61932100.6180242,
+          "coordinated_bill_change": -15997982.663513899,
+          "foregone_export_credit": -9527892.44019835,
+          "energy_payment": 10562635.193865137,
+          "event_payment": 0.0,
+          "availability_payment": 0.0,
+          "gross_revenue": 10562635.193865137,
+          "participant_payment": 7921976.395398853,
+          "penalty": 0.0,
+          "operating_margin": 2640658.798466284,
+          "avoided_procurement": 0.0,
+          "rebound_cost": 0.0,
+          "peak_value": 0.0
+        },
+        "npv": {
+          "households": -95007863.39037862,
+          "aggregator": 22602662.70755741,
+          "utility": 72405200.68282121,
+          "independent_investment": -232650848.23119265,
+          "investment": -327658711.6215713,
+          "consolidated": 0.0
+        },
+        "limits": {
+          "status": "infeasible",
+          "interval": null,
+          "household_minimum": 19021701.84064035,
+          "investment_minimum": 46202194.568469666,
+          "aggregator_minimum_revenue": 0.0,
+          "utility_maximum_payment": 19021701.84064035,
+          "minimum_share": null,
+          "required_participant_transfer": 19021701.84064035,
+          "flexible_share_interval": [
+            19021701.84064035,
+            19021701.84064035
+          ],
+          "aggregator_max_operating_cost": 2640658.798466284,
+          "required_gross_avoided_cost": 0.0,
+          "investment_additional_beyond_current": 38280218.17307081
+        },
+        "closure": {
+          "independent": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          },
+          "coordinated": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          }
+        },
+        "agreement_at_terms": false,
+        "rebound_mwh": 6881.9129148373495,
+        "thermal_unit_hours": 0.0,
+        "solver": {
+          "status": "optimal daily LPs",
+          "solver": "SciPy HiGHS",
+          "days": 365,
+          "solves": 365,
+          "max_iterations": 30,
+          "relaxed_days": 1,
+          "relaxation_mwh": 6.473850309077518,
+          "empty_envelope_hours": 0,
+          "corrected_hours": 123,
+          "absolute_revision_mwh": 327.3460299978006,
+          "residual_kw": 7.275957614183426e-12,
+          "forecast_delivery_mwh": 6881.172081781861,
+          "net_mae_kw": 2786.76634982926
+        },
+        "weights": {
+          "service": 90.0,
+          "peak": 4.0,
+          "customer": 3.0,
+          "wear": 1.0,
+          "rebound": 2.0
+        }
+      },
+      "peak": {
+        "peak_mw": 51.29348235177101,
+        "ramp_mw_h": 17.70303769413098,
+        "throughput_mwh": 26847.43399557408,
+        "peak_c": 49.51134453011868,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 6,
+          "first_failure": "2025-04-20 21:00:00",
+          "min_pu": 0.9609887942786477,
+          "max_pu": 0.9943463824948453,
+          "voltage_hours": 0,
+          "max_line_pct": 110.00330848358486,
+          "max_transformer_pct": 93.09831092714306,
+          "line_hours": 6,
+          "transformer_hours": 0,
+          "reverse_hours": 116,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 55.41083142585226,
+          "max_abs_mvar": 19.44205645706228,
+          "losses_mwh": 897.987605783821,
+          "residual_mva": 1.7952673513754014e-10,
+          "linear_voltage_error_pu": 0.004590970682710194,
+          "linear_loading_error_pp": 4.125220000374014
+        },
+        "coordinated": {
+          "life_yr": 8.984309340867087,
+          "usable_cycles": 280.74753544054823,
+          "bill_inr": 16880.23139989507
+        },
+        "independent": {
+          "life_yr": 8.612404402646284,
+          "usable_cycles": 299.38484268318814,
+          "bill_inr": 16197.971033040192
+        },
+        "service": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 1746.8589063199731,
+          "delivered_mwh": 1746.8589063199731,
+          "energy_fraction": 0.23929574059177713,
+          "events": 365,
+          "full": 0,
+          "full_fraction": 0.0,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 5553.141093680027,
+          "mean_shortfall_kwh": 15214.085188164458,
+          "p95_shortfall_kwh": 19885.946202487416,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 91,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 92,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 92,
+              "full": 0,
+              "fraction": 0.0
+            }
+          ]
+        },
+        "initialized": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 1746.8589063199731,
+          "delivered_mwh": 1746.8589063199731,
+          "energy_fraction": 0.23929574059177713,
+          "events": 365,
+          "full": 0,
+          "full_fraction": 0.0,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 5553.141093680027,
+          "mean_shortfall_kwh": 15214.085188164458,
+          "p95_shortfall_kwh": 19885.946202487416,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 91,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 92,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 92,
+              "full": 0,
+              "fraction": 0.0
+            }
+          ]
+        },
+        "initialized_ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 6,
+          "first_failure": "2025-04-20 21:00:00",
+          "min_pu": 0.9609887942786477,
+          "max_pu": 0.9943463824948453,
+          "voltage_hours": 0,
+          "max_line_pct": 110.00330848358486,
+          "max_transformer_pct": 93.09831092714306,
+          "line_hours": 6,
+          "transformer_hours": 0,
+          "reverse_hours": 117,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 55.41083142585226,
+          "max_abs_mvar": 19.44205645706228,
+          "losses_mwh": 897.9490145065141,
+          "residual_mva": 1.7952673513754014e-10,
+          "linear_voltage_error_pu": 0.004590970682710194,
+          "linear_loading_error_pp": 4.125220000374014
+        },
+        "annual": {
+          "ordinary_bill_saving": 61932100.6180242,
+          "coordinated_bill_change": -6822603.668548763,
+          "foregone_export_credit": -4353353.10363305,
+          "energy_payment": 2794974.250111957,
+          "event_payment": 0.0,
+          "availability_payment": 0.0,
+          "gross_revenue": 2794974.250111957,
+          "participant_payment": 2096230.6875839678,
+          "penalty": 0.0,
+          "operating_margin": 698743.5625279893,
+          "avoided_procurement": 0.0,
+          "rebound_cost": 0.0,
+          "peak_value": 0.0
+        },
+        "npv": {
+          "households": -43073732.208010204,
+          "aggregator": 5980880.63178407,
+          "utility": 45511983.76105732,
+          "independent_investment": -232650848.23119265,
+          "investment": -275724580.43920285,
+          "consolidated": 8419132.184831172
+        },
+        "limits": {
+          "status": "infeasible",
+          "interval": null,
+          "household_minimum": 7128515.220141792,
+          "investment_minimum": 34309007.947971106,
+          "aggregator_minimum_revenue": 0.0,
+          "utility_maximum_payment": 8112118.60205182,
+          "minimum_share": null,
+          "required_participant_transfer": 7128515.220141792,
+          "flexible_share_interval": [
+            7128515.220141792,
+            8112118.60205182
+          ],
+          "aggregator_max_operating_cost": 698743.5625279893,
+          "required_gross_avoided_cost": 0.0,
+          "investment_additional_beyond_current": 32212777.260387138
+        },
+        "closure": {
+          "independent": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          },
+          "coordinated": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          }
+        },
+        "agreement_at_terms": false,
+        "rebound_mwh": 3164.212156799533,
+        "thermal_unit_hours": 0.0,
+        "solver": {
+          "status": "optimal daily LPs",
+          "solver": "SciPy HiGHS",
+          "days": 365,
+          "solves": 365,
+          "max_iterations": 26,
+          "relaxed_days": 1,
+          "relaxation_mwh": 6.473850309077518,
+          "empty_envelope_hours": 0,
+          "corrected_hours": 1594,
+          "absolute_revision_mwh": 4960.189595921764,
+          "residual_kw": 7.275957614183426e-12,
+          "forecast_delivery_mwh": 3030.7785954793126,
+          "net_mae_kw": 2786.76634982926
+        },
+        "weights": {
+          "service": 4.0,
+          "peak": 88.0,
+          "customer": 3.0,
+          "wear": 2.0,
+          "rebound": 3.0
+        }
+      },
+      "customer": {
+        "peak_mw": 45.211649889186,
+        "ramp_mw_h": 17.402755190907616,
+        "throughput_mwh": 28501.46777928684,
+        "peak_c": 48.011644698454006,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 91,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 50.33662530204391,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 885.0554399771511,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "coordinated": {
+          "life_yr": 8.63696626097031,
+          "usable_cycles": 298.04400810863694,
+          "bill_inr": 16481.290582817644
+        },
+        "independent": {
+          "life_yr": 8.612404402646284,
+          "usable_cycles": 299.38484268318814,
+          "bill_inr": 16197.971033040192
+        },
+        "service": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 3270.1076305140473,
+          "delivered_mwh": 3270.1076305140473,
+          "energy_fraction": 0.4479599493854859,
+          "events": 365,
+          "full": 0,
+          "full_fraction": 0.0,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 4029.8923694859523,
+          "mean_shortfall_kwh": 11040.801012290282,
+          "p95_shortfall_kwh": 15195.71025113837,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 91,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 92,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 92,
+              "full": 0,
+              "fraction": 0.0
+            }
+          ]
+        },
+        "initialized": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 3270.1076305140473,
+          "delivered_mwh": 3270.1076305140473,
+          "energy_fraction": 0.4479599493854859,
+          "events": 365,
+          "full": 0,
+          "full_fraction": 0.0,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 4029.8923694859523,
+          "mean_shortfall_kwh": 11040.801012290282,
+          "p95_shortfall_kwh": 15195.71025113837,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 91,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 92,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 92,
+              "full": 0,
+              "fraction": 0.0
+            }
+          ]
+        },
+        "initialized_ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 92,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 50.33662530204391,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 885.0168486998441,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "annual": {
+          "ordinary_bill_saving": 61932100.6180242,
+          "coordinated_bill_change": -2833195.4977745116,
+          "foregone_export_credit": -1708640.1263514198,
+          "energy_payment": 5232172.208822477,
+          "event_payment": 0.0,
+          "availability_payment": 0.0,
+          "gross_revenue": 5232172.208822477,
+          "participant_payment": 3924129.1566168573,
+          "penalty": 0.0,
+          "operating_margin": 1308043.0522056194,
+          "avoided_procurement": 0.0,
+          "rebound_cost": 0.0,
+          "peak_value": 0.0
+        },
+        "npv": {
+          "households": 4754293.274098559,
+          "aggregator": 11196166.628244158,
+          "utility": -15950459.902342716,
+          "independent_investment": -232650848.23119265,
+          "investment": -227896554.95709407,
+          "consolidated": 0.0
+        },
+        "limits": {
+          "status": "infeasible",
+          "interval": null,
+          "household_minimum": 3368687.236911542,
+          "investment_minimum": 30549179.96474085,
+          "aggregator_minimum_revenue": 0.0,
+          "utility_maximum_payment": 3368687.236911542,
+          "minimum_share": 0.6438410477451926,
+          "required_participant_transfer": 3368687.236911542,
+          "flexible_share_interval": [
+            3368687.236911542,
+            3368687.236911542
+          ],
+          "aggregator_max_operating_cost": 1308043.0522056194,
+          "required_gross_avoided_cost": 1863484.9719109351,
+          "investment_additional_beyond_current": 26625050.808123995
+        },
+        "closure": {
+          "independent": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          },
+          "coordinated": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          }
+        },
+        "agreement_at_terms": false,
+        "rebound_mwh": 3385.405603362096,
+        "thermal_unit_hours": 0.0,
+        "solver": {
+          "status": "optimal daily LPs",
+          "solver": "SciPy HiGHS",
+          "days": 365,
+          "solves": 365,
+          "max_iterations": 33,
+          "relaxed_days": 1,
+          "relaxation_mwh": 6.473850309077518,
+          "empty_envelope_hours": 0,
+          "corrected_hours": 772,
+          "absolute_revision_mwh": 563.1421331091464,
+          "residual_kw": 7.275957614183426e-12,
+          "forecast_delivery_mwh": 3460.5571399530527,
+          "net_mae_kw": 2786.76634982926
+        },
+        "weights": {
+          "service": 3.0,
+          "peak": 4.0,
+          "customer": 85.0,
+          "wear": 3.0,
+          "rebound": 5.0
+        }
+      },
+      "longevity": {
+        "peak_mw": 46.04702345086722,
+        "ramp_mw_h": 19.93083460573504,
+        "throughput_mwh": 5737.564273240455,
+        "peak_c": 48.17722979207129,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9945156845491977,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 547,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.166335173336506,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 1033.5188705525684,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "coordinated": {
+          "life_yr": 15.0,
+          "usable_cycles": 59.99854695273846,
+          "bill_inr": 21151.58530104563
+        },
+        "independent": {
+          "life_yr": 8.612404402646284,
+          "usable_cycles": 299.38484268318814,
+          "bill_inr": 16197.971033040192
+        },
+        "service": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 194.86080494174814,
+          "delivered_mwh": 194.86080494174814,
+          "energy_fraction": 0.026693260950924405,
+          "events": 365,
+          "full": 0,
+          "full_fraction": 0.0,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 7105.139195058253,
+          "mean_shortfall_kwh": 19466.134780981512,
+          "p95_shortfall_kwh": 20000.0,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 91,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 92,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 92,
+              "full": 0,
+              "fraction": 0.0
+            }
+          ]
+        },
+        "initialized": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 194.86080494174814,
+          "delivered_mwh": 194.86080494174814,
+          "energy_fraction": 0.026693260950924405,
+          "events": 365,
+          "full": 0,
+          "full_fraction": 0.0,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 7105.139195058253,
+          "mean_shortfall_kwh": 19466.134780981512,
+          "p95_shortfall_kwh": 20000.0,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 91,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 92,
+              "full": 0,
+              "fraction": 0.0
+            },
+            {
+              "events": 92,
+              "full": 0,
+              "fraction": 0.0
+            }
+          ]
+        },
+        "initialized_ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9945156845491977,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 546,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.166335173336506,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 1033.5591361938195,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "annual": {
+          "ordinary_bill_saving": 61932100.6180242,
+          "coordinated_bill_change": -49536142.68005437,
+          "foregone_export_credit": -33220674.601814818,
+          "energy_payment": 311777.2879067971,
+          "event_payment": 0.0,
+          "availability_payment": 0.0,
+          "gross_revenue": 311777.2879067971,
+          "participant_payment": 233832.9659300978,
+          "penalty": 0.0,
+          "operating_margin": 77944.32197669928,
+          "avoided_procurement": 0.0,
+          "rebound_cost": 0.0,
+          "peak_value": 0.0
+        },
+        "npv": {
+          "households": -320259047.65320855,
+          "aggregator": 667162.7628044285,
+          "utility": 501474241.25977606,
+          "independent_investment": -232650848.23119265,
+          "investment": -552909895.8844012,
+          "consolidated": 181882356.36937195
+        },
+        "limits": {
+          "status": "feasible",
+          "interval": [
+            50199402.35319684,
+            58898784.69142238
+          ],
+          "household_minimum": 37649551.76489763,
+          "investment_minimum": 64830044.49272694,
+          "aggregator_minimum_revenue": 0.0,
+          "utility_maximum_payment": 58898784.69142238,
+          "minimum_share": null,
+          "required_participant_transfer": 37649551.76489763,
+          "flexible_share_interval": [
+            37649551.76489763,
+            58898784.69142238
+          ],
+          "aggregator_max_operating_cost": 77944.32197669928,
+          "required_gross_avoided_cost": 0.0,
+          "investment_additional_beyond_current": 64596211.52679684
+        },
+        "closure": {
+          "independent": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          },
+          "coordinated": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          }
+        },
+        "agreement_at_terms": false,
+        "rebound_mwh": 11227.986311303828,
+        "thermal_unit_hours": 0.0,
+        "solver": {
+          "status": "optimal daily LPs",
+          "solver": "SciPy HiGHS",
+          "days": 365,
+          "solves": 365,
+          "max_iterations": 0,
+          "relaxed_days": 1,
+          "relaxation_mwh": 6.473850309077518,
+          "empty_envelope_hours": 0,
+          "corrected_hours": 755,
+          "absolute_revision_mwh": 2010.0133652435031,
+          "residual_kw": 7.275957614183426e-12,
+          "forecast_delivery_mwh": 76.99233749502835,
+          "net_mae_kw": 2786.76634982926
+        },
+        "weights": {
+          "service": 5.0,
+          "peak": 3.0,
+          "customer": 5.0,
+          "wear": 85.0,
+          "rebound": 2.0
+        }
+      }
+    },
+    "nondominated": [
+      "balanced",
+      "delivery",
+      "customer",
+      "longevity",
+      "selected"
+    ],
+    "status": "sampled"
+  },
+  "scenarios": {
+    "oracle": {
+      "overrides": {
+        "forecast": "perfect"
+      },
+      "result": {
+        "peak_mw": 45.82036797317347,
+        "ramp_mw_h": 23.183113831186095,
+        "throughput_mwh": 28669.07584306226,
+        "peak_c": 48.04730975199859,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 90,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 50.94138169698912,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 901.1746331152708,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "coordinated": {
+          "life_yr": 8.581475022476116,
+          "usable_cycles": 299.7967100924715,
+          "bill_inr": 17899.32567764735
+        },
+        "independent": {
+          "life_yr": 8.612404402646284,
+          "usable_cycles": 299.38484268318814,
+          "bill_inr": 16197.971033040192
+        },
+        "service": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 7123.571655159734,
+          "delivered_mwh": 7123.571655159734,
+          "energy_fraction": 0.9758317335835253,
+          "events": 365,
+          "full": 332,
+          "full_fraction": 0.9095890410958904,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 176.42834484026517,
+          "mean_shortfall_kwh": 483.3653283294936,
+          "p95_shortfall_kwh": 1267.634216849689,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 89,
+              "fraction": 0.9888888888888889
+            },
+            {
+              "events": 91,
+              "full": 72,
+              "fraction": 0.7912087912087912
+            },
+            {
+              "events": 92,
+              "full": 83,
+              "fraction": 0.9021739130434783
+            },
+            {
+              "events": 92,
+              "full": 88,
+              "fraction": 0.9565217391304348
+            }
+          ]
+        },
+        "initialized": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 7123.571655159734,
+          "delivered_mwh": 7123.571655159734,
+          "energy_fraction": 0.9758317335835253,
+          "events": 365,
+          "full": 332,
+          "full_fraction": 0.9095890410958904,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 176.42834484026517,
+          "mean_shortfall_kwh": 483.3653283294936,
+          "p95_shortfall_kwh": 1267.634216849689,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 89,
+              "fraction": 0.9888888888888889
+            },
+            {
+              "events": 91,
+              "full": 72,
+              "fraction": 0.7912087912087912
+            },
+            {
+              "events": 92,
+              "full": 83,
+              "fraction": 0.9021739130434783
+            },
+            {
+              "events": 92,
+              "full": 88,
+              "fraction": 0.9565217391304348
+            }
+          ]
+        },
+        "initialized_ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 91,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 50.94138169698912,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 901.1360418379638,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "annual": {
+          "ordinary_bill_saving": 61932100.6180242,
+          "coordinated_bill_change": -17013546.446071565,
+          "foregone_export_credit": -10129347.068347592,
+          "energy_payment": 11397714.648255577,
+          "event_payment": 0.0,
+          "availability_payment": 0.0,
+          "gross_revenue": 11397714.648255577,
+          "participant_payment": 8548285.986191683,
+          "penalty": 0.0,
+          "operating_margin": 2849428.662063895,
+          "avoided_procurement": 0.0,
+          "rebound_cost": 0.0,
+          "peak_value": 0.0
+        },
+        "npv": {
+          "households": -99982650.58023869,
+          "aggregator": 24389623.905702453,
+          "utility": 75593026.67453623,
+          "independent_investment": -232650848.23119265,
+          "investment": -332633498.8114313,
+          "consolidated": 0.0
+        },
+        "limits": {
+          "status": "infeasible",
+          "interval": null,
+          "household_minimum": 20229213.554978073,
+          "investment_minimum": 47409706.28280738,
+          "aggregator_minimum_revenue": 0.0,
+          "utility_maximum_payment": 20229213.554978073,
+          "minimum_share": null,
+          "required_participant_transfer": 20229213.554978073,
+          "flexible_share_interval": [
+            20229213.554978073,
+            20229213.554978073
+          ],
+          "aggregator_max_operating_cost": 2849428.662063895,
+          "required_gross_avoided_cost": 0.0,
+          "investment_additional_beyond_current": 38861420.2966157
+        },
+        "closure": {
+          "independent": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          },
+          "coordinated": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          }
+        },
+        "agreement_at_terms": false,
+        "rebound_mwh": 7125.0001707676765,
+        "thermal_unit_hours": 0.0,
+        "solver": {
+          "status": "optimal daily LPs",
+          "solver": "SciPy HiGHS",
+          "days": 365,
+          "solves": 365,
+          "max_iterations": 35,
+          "relaxed_days": 0,
+          "relaxation_mwh": 0.0,
+          "empty_envelope_hours": 0,
+          "corrected_hours": 934,
+          "absolute_revision_mwh": 4591.255858581297,
+          "residual_kw": 1.0913936421275139e-11,
+          "forecast_delivery_mwh": 4835.240650613586,
+          "net_mae_kw": 2.5914369584762886e-14
+        }
+      }
+    },
+    "solar": {
+      "overrides": {
+        "forecast": "solar"
+      },
+      "result": {
+        "peak_mw": 45.89518147710399,
+        "ramp_mw_h": 23.533048119471086,
+        "throughput_mwh": 28343.12934804687,
+        "peak_c": 48.040825055039846,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 91,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.01564972646003,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 901.0498876447075,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "coordinated": {
+          "life_yr": 8.64919706633239,
+          "usable_cycles": 296.38824002504754,
+          "bill_inr": 17787.81894944219
+        },
+        "independent": {
+          "life_yr": 8.612404402646284,
+          "usable_cycles": 299.38484268318814,
+          "bill_inr": 16197.971033040192
+        },
+        "service": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6645.575295341248,
+          "delivered_mwh": 6645.575295341248,
+          "energy_fraction": 0.9103527801837327,
+          "events": 365,
+          "full": 95,
+          "full_fraction": 0.2602739726027397,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 654.4247046587518,
+          "mean_shortfall_kwh": 1792.9443963253475,
+          "p95_shortfall_kwh": 10862.669308507053,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 27,
+              "fraction": 0.3
+            },
+            {
+              "events": 91,
+              "full": 23,
+              "fraction": 0.25274725274725274
+            },
+            {
+              "events": 92,
+              "full": 20,
+              "fraction": 0.21739130434782608
+            },
+            {
+              "events": 92,
+              "full": 25,
+              "fraction": 0.2717391304347826
+            }
+          ]
+        },
+        "initialized": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6645.575295341248,
+          "delivered_mwh": 6645.575295341248,
+          "energy_fraction": 0.9103527801837327,
+          "events": 365,
+          "full": 95,
+          "full_fraction": 0.2602739726027397,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 654.4247046587518,
+          "mean_shortfall_kwh": 1792.9443963253475,
+          "p95_shortfall_kwh": 10862.669308507053,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 27,
+              "fraction": 0.3
+            },
+            {
+              "events": 91,
+              "full": 23,
+              "fraction": 0.25274725274725274
+            },
+            {
+              "events": 92,
+              "full": 20,
+              "fraction": 0.21739130434782608
+            },
+            {
+              "events": 92,
+              "full": 25,
+              "fraction": 0.2717391304347826
+            }
+          ]
+        },
+        "initialized_ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 92,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.01564972646003,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 901.0112963674005,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "annual": {
+          "ordinary_bill_saving": 61932100.6180242,
+          "coordinated_bill_change": -15898479.164019972,
+          "foregone_export_credit": -9517872.893004809,
+          "energy_payment": 10632920.472545996,
+          "event_payment": 0.0,
+          "availability_payment": 0.0,
+          "gross_revenue": 10632920.472545996,
+          "participant_payment": 7974690.354409497,
+          "penalty": 0.0,
+          "operating_margin": 2658230.118136499,
+          "avoided_procurement": 0.0,
+          "rebound_cost": 0.0,
+          "peak_value": 0.0
+        },
+        "npv": {
+          "households": -93543985.01269671,
+          "aggregator": 22753064.043793358,
+          "utility": 70790920.96890336,
+          "independent_investment": -232650848.23119265,
+          "investment": -326194833.24388933,
+          "consolidated": 0.0
+        },
+        "limits": {
+          "status": "infeasible",
+          "interval": null,
+          "household_minimum": 18903391.55494474,
+          "investment_minimum": 46083884.282774046,
+          "aggregator_minimum_revenue": 0.0,
+          "utility_maximum_payment": 18903391.55494474,
+          "minimum_share": null,
+          "required_participant_transfer": 18903391.55494474,
+          "flexible_share_interval": [
+            18903391.55494474,
+            18903391.55494474
+          ],
+          "aggregator_max_operating_cost": 2658230.118136499,
+          "required_gross_avoided_cost": 0.0,
+          "investment_additional_beyond_current": 38109193.92836455
+        },
+        "closure": {
+          "independent": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          },
+          "coordinated": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          }
+        },
+        "agreement_at_terms": false,
+        "rebound_mwh": 6866.529813684523,
+        "thermal_unit_hours": 0.0,
+        "solver": {
+          "status": "optimal daily LPs",
+          "solver": "SciPy HiGHS",
+          "days": 365,
+          "solves": 365,
+          "max_iterations": 31,
+          "relaxed_days": 0,
+          "relaxation_mwh": 0.0,
+          "empty_envelope_hours": 0,
+          "corrected_hours": 888,
+          "absolute_revision_mwh": 3962.0928461733993,
+          "residual_kw": 1.0913936421275139e-11,
+          "forecast_delivery_mwh": 4898.564159326543,
+          "net_mae_kw": 274.27805345503066
+        }
+      }
+    },
+    "demand": {
+      "overrides": {
+        "forecast": "demand"
+      },
+      "result": {
+        "peak_mw": 45.89518147710399,
+        "ramp_mw_h": 23.533048119471086,
+        "throughput_mwh": 28415.39248533714,
+        "peak_c": 48.040825055039846,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 92,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.01564972646003,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 900.9531622572026,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "coordinated": {
+          "life_yr": 8.634528999480757,
+          "usable_cycles": 297.1439061978665,
+          "bill_inr": 17789.15392739691
+        },
+        "independent": {
+          "life_yr": 8.612404402646284,
+          "usable_cycles": 299.38484268318814,
+          "bill_inr": 16197.971033040192
+        },
+        "service": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6642.091181462524,
+          "delivered_mwh": 6642.091181462524,
+          "energy_fraction": 0.9098755043099349,
+          "events": 365,
+          "full": 92,
+          "full_fraction": 0.25205479452054796,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 657.9088185374763,
+          "mean_shortfall_kwh": 1802.4899138013052,
+          "p95_shortfall_kwh": 10743.136517771023,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 27,
+              "fraction": 0.3
+            },
+            {
+              "events": 91,
+              "full": 23,
+              "fraction": 0.25274725274725274
+            },
+            {
+              "events": 92,
+              "full": 19,
+              "fraction": 0.20652173913043478
+            },
+            {
+              "events": 92,
+              "full": 23,
+              "fraction": 0.25
+            }
+          ]
+        },
+        "initialized": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6642.091181462524,
+          "delivered_mwh": 6642.091181462524,
+          "energy_fraction": 0.9098755043099349,
+          "events": 365,
+          "full": 92,
+          "full_fraction": 0.25205479452054796,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 657.9088185374763,
+          "mean_shortfall_kwh": 1802.4899138013052,
+          "p95_shortfall_kwh": 10743.136517771023,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 27,
+              "fraction": 0.3
+            },
+            {
+              "events": 91,
+              "full": 23,
+              "fraction": 0.25274725274725274
+            },
+            {
+              "events": 92,
+              "full": 19,
+              "fraction": 0.20652173913043478
+            },
+            {
+              "events": 92,
+              "full": 23,
+              "fraction": 0.25
+            }
+          ]
+        },
+        "initialized_ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 93,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.01564972646003,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 900.9145709798956,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "annual": {
+          "ordinary_bill_saving": 61932100.6180242,
+          "coordinated_bill_change": -15911828.943567187,
+          "foregone_export_credit": -9514115.357656624,
+          "energy_payment": 10627345.890340038,
+          "event_payment": 0.0,
+          "availability_payment": 0.0,
+          "gross_revenue": 10627345.890340038,
+          "participant_payment": 7970509.417755028,
+          "penalty": 0.0,
+          "operating_margin": 2656836.4725850094,
+          "avoided_procurement": 0.0,
+          "rebound_cost": 0.0,
+          "peak_value": 0.0
+        },
+        "npv": {
+          "households": -93715636.01392546,
+          "aggregator": 22741135.164396856,
+          "utility": 70974500.84952861,
+          "independent_investment": -232650848.23119265,
+          "investment": -326366484.2451181,
+          "consolidated": 0.0
+        },
+        "limits": {
+          "status": "infeasible",
+          "interval": null,
+          "household_minimum": 18919264.526651636,
+          "investment_minimum": 46099757.25448095,
+          "aggregator_minimum_revenue": 0.0,
+          "utility_maximum_payment": 18919264.526651636,
+          "minimum_share": null,
+          "required_participant_transfer": 18919264.526651636,
+          "flexible_share_interval": [
+            18919264.526651636,
+            18919264.526651636
+          ],
+          "aggregator_max_operating_cost": 2656836.4725850094,
+          "required_gross_avoided_cost": 0.0,
+          "investment_additional_beyond_current": 38129247.83672592
+        },
+        "closure": {
+          "independent": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          },
+          "coordinated": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          }
+        },
+        "agreement_at_terms": false,
+        "rebound_mwh": 6877.225116635223,
+        "thermal_unit_hours": 0.0,
+        "solver": {
+          "status": "optimal daily LPs",
+          "solver": "SciPy HiGHS",
+          "days": 365,
+          "solves": 365,
+          "max_iterations": 30,
+          "relaxed_days": 1,
+          "relaxation_mwh": 6.453945001509583,
+          "empty_envelope_hours": 0,
+          "corrected_hours": 833,
+          "absolute_revision_mwh": 3980.3442453462426,
+          "residual_kw": 1.0913936421275139e-11,
+          "forecast_delivery_mwh": 4965.624466337036,
+          "net_mae_kw": 2713.9869228817793
+        }
+      }
+    },
+    "double_error": {
+      "overrides": {
+        "error_scale": 2.0
+      },
+      "result": {
+        "peak_mw": 45.932608791644775,
+        "ramp_mw_h": 24.493090951097866,
+        "throughput_mwh": 28442.56964141553,
+        "peak_c": 48.040825055039846,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 91,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.05279833435954,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 901.4075828762374,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "coordinated": {
+          "life_yr": 8.628773851876076,
+          "usable_cycles": 297.42810168524716,
+          "bill_inr": 17806.284815841373
+        },
+        "independent": {
+          "life_yr": 8.612404402646284,
+          "usable_cycles": 299.38484268318814,
+          "bill_inr": 16197.971033040192
+        },
+        "service": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6665.190227214752,
+          "delivered_mwh": 6665.190227214752,
+          "energy_fraction": 0.9130397571527057,
+          "events": 365,
+          "full": 97,
+          "full_fraction": 0.26575342465753427,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 634.8097727852482,
+          "mean_shortfall_kwh": 1739.2048569458855,
+          "p95_shortfall_kwh": 9620.680527146962,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 26,
+              "fraction": 0.28888888888888886
+            },
+            {
+              "events": 91,
+              "full": 27,
+              "fraction": 0.2967032967032967
+            },
+            {
+              "events": 92,
+              "full": 21,
+              "fraction": 0.22826086956521738
+            },
+            {
+              "events": 92,
+              "full": 23,
+              "fraction": 0.25
+            }
+          ]
+        },
+        "initialized": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6665.190227214752,
+          "delivered_mwh": 6665.190227214752,
+          "energy_fraction": 0.9130397571527057,
+          "events": 365,
+          "full": 97,
+          "full_fraction": 0.26575342465753427,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 634.8097727852482,
+          "mean_shortfall_kwh": 1739.2048569458855,
+          "p95_shortfall_kwh": 9620.680527146962,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 26,
+              "fraction": 0.28888888888888886
+            },
+            {
+              "events": 91,
+              "full": 27,
+              "fraction": 0.2967032967032967
+            },
+            {
+              "events": 92,
+              "full": 21,
+              "fraction": 0.22826086956521738
+            },
+            {
+              "events": 92,
+              "full": 23,
+              "fraction": 0.25
+            }
+          ]
+        },
+        "initialized_ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 92,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.05279833435954,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 901.3689915989305,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "annual": {
+          "ordinary_bill_saving": 61932100.6180242,
+          "coordinated_bill_change": -16083137.828011781,
+          "foregone_export_credit": -9611767.523030166,
+          "energy_payment": 10664304.363543604,
+          "event_payment": 0.0,
+          "availability_payment": 0.0,
+          "gross_revenue": 10664304.363543604,
+          "participant_payment": 7998228.272657703,
+          "penalty": 0.0,
+          "operating_margin": 2666076.090885901,
+          "avoided_procurement": 0.0,
+          "rebound_cost": 0.0,
+          "peak_value": 0.0
+        },
+        "npv": {
+          "households": -95221834.50568868,
+          "aggregator": 22820221.48032791,
+          "utility": 72401613.02536076,
+          "independent_investment": -232650848.23119265,
+          "investment": -327872682.7368813,
+          "consolidated": 0.0
+        },
+        "limits": {
+          "status": "infeasible",
+          "interval": null,
+          "household_minimum": 19122951.865930326,
+          "investment_minimum": 46303444.59375963,
+          "aggregator_minimum_revenue": 0.0,
+          "utility_maximum_payment": 19122951.865930326,
+          "minimum_share": null,
+          "required_participant_transfer": 19122951.865930326,
+          "flexible_share_interval": [
+            19122951.865930326,
+            19122951.865930326
+          ],
+          "aggregator_max_operating_cost": 2666076.090885901,
+          "required_gross_avoided_cost": 0.0,
+          "investment_additional_beyond_current": 38305216.32110193
+        },
+        "closure": {
+          "independent": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          },
+          "coordinated": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          }
+        },
+        "agreement_at_terms": false,
+        "rebound_mwh": 6924.410930980006,
+        "thermal_unit_hours": 0.0,
+        "solver": {
+          "status": "optimal daily LPs",
+          "solver": "SciPy HiGHS",
+          "days": 365,
+          "solves": 365,
+          "max_iterations": 30,
+          "relaxed_days": 4,
+          "relaxation_mwh": 39.96120383941574,
+          "empty_envelope_hours": 0,
+          "corrected_hours": 765,
+          "absolute_revision_mwh": 3957.919832508717,
+          "residual_kw": 1.0913936421275139e-11,
+          "forecast_delivery_mwh": 5082.507565341708,
+          "net_mae_kw": 4706.459291650981
+        }
+      }
+    },
+    "alternate_seed": {
+      "overrides": {
+        "forecast_seed": 137
+      },
+      "result": {
+        "peak_mw": 45.89518147710399,
+        "ramp_mw_h": 23.533048119471086,
+        "throughput_mwh": 28419.025409874906,
+        "peak_c": 48.06575309589778,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 91,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.01564972646003,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 901.0355004717626,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "coordinated": {
+          "life_yr": 8.633704540783233,
+          "usable_cycles": 297.18189621995157,
+          "bill_inr": 17794.056509013462
+        },
+        "independent": {
+          "life_yr": 8.612404402646284,
+          "usable_cycles": 299.38484268318814,
+          "bill_inr": 16197.971033040192
+        },
+        "service": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6648.567709660469,
+          "delivered_mwh": 6648.567709660469,
+          "energy_fraction": 0.9107626999534889,
+          "events": 365,
+          "full": 91,
+          "full_fraction": 0.2493150684931507,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 651.4322903395322,
+          "mean_shortfall_kwh": 1784.7460009302251,
+          "p95_shortfall_kwh": 10202.905525790859,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 25,
+              "fraction": 0.2777777777777778
+            },
+            {
+              "events": 91,
+              "full": 23,
+              "fraction": 0.25274725274725274
+            },
+            {
+              "events": 92,
+              "full": 20,
+              "fraction": 0.21739130434782608
+            },
+            {
+              "events": 92,
+              "full": 23,
+              "fraction": 0.25
+            }
+          ]
+        },
+        "initialized": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6648.567709660469,
+          "delivered_mwh": 6648.567709660469,
+          "energy_fraction": 0.9107626999534889,
+          "events": 365,
+          "full": 91,
+          "full_fraction": 0.2493150684931507,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 651.4322903395322,
+          "mean_shortfall_kwh": 1784.7460009302251,
+          "p95_shortfall_kwh": 10202.905525790859,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 25,
+              "fraction": 0.2777777777777778
+            },
+            {
+              "events": 91,
+              "full": 23,
+              "fraction": 0.25274725274725274
+            },
+            {
+              "events": 92,
+              "full": 20,
+              "fraction": 0.21739130434782608
+            },
+            {
+              "events": 92,
+              "full": 23,
+              "fraction": 0.25
+            }
+          ]
+        },
+        "initialized_ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 92,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.01564972646003,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 900.9969091944558,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "annual": {
+          "ordinary_bill_saving": 61932100.6180242,
+          "coordinated_bill_change": -15960854.759732693,
+          "foregone_export_credit": -9542733.493638124,
+          "energy_payment": 10637708.33545675,
+          "event_payment": 0.0,
+          "availability_payment": 0.0,
+          "gross_revenue": 10637708.33545675,
+          "participant_payment": 7978281.251592562,
+          "penalty": 0.0,
+          "operating_margin": 2659427.083864188,
+          "avoided_procurement": 0.0,
+          "rebound_cost": 0.0,
+          "peak_value": 0.0
+        },
+        "npv": {
+          "households": -94148062.32741784,
+          "aggregator": 22763309.44642969,
+          "utility": 71384752.88098815,
+          "independent_investment": -232650848.23119265,
+          "investment": -326798910.55861044,
+          "consolidated": 0.0
+        },
+        "limits": {
+          "status": "infeasible",
+          "interval": null,
+          "household_minimum": 18977556.529912844,
+          "investment_minimum": 46158049.25774215,
+          "aggregator_minimum_revenue": 0.0,
+          "utility_maximum_payment": 18977556.529912844,
+          "minimum_share": null,
+          "required_participant_transfer": 18977556.529912844,
+          "flexible_share_interval": [
+            18977556.529912844,
+            18977556.529912844
+          ],
+          "aggregator_max_operating_cost": 2659427.083864188,
+          "required_gross_avoided_cost": 0.0,
+          "investment_additional_beyond_current": 38179768.00614959
+        },
+        "closure": {
+          "independent": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          },
+          "coordinated": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          }
+        },
+        "agreement_at_terms": false,
+        "rebound_mwh": 6891.918575533917,
+        "thermal_unit_hours": 0.0,
+        "solver": {
+          "status": "optimal daily LPs",
+          "solver": "SciPy HiGHS",
+          "days": 365,
+          "solves": 365,
+          "max_iterations": 28,
+          "relaxed_days": 0,
+          "relaxation_mwh": 0.0,
+          "empty_envelope_hours": 0,
+          "corrected_hours": 814,
+          "absolute_revision_mwh": 3788.020848271207,
+          "residual_kw": 1.0913936421275139e-11,
+          "forecast_delivery_mwh": 5062.620052751394,
+          "net_mae_kw": 2811.935057515424
+        }
+      }
+    },
+    "tight": {
+      "overrides": {
+        "limits": {
+          "import_mw": 45.0,
+          "low_pu": 0.97,
+          "export_mw": 0.0
+        }
+      },
+      "result": {
+        "peak_mw": 52.256069038103334,
+        "ramp_mw_h": 22.92879419995852,
+        "throughput_mwh": 28456.38941945914,
+        "peak_c": 51.1598150484477,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 276,
+          "first_failure": "2025-01-08 13:00:00",
+          "min_pu": 0.9606063375532727,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 184,
+          "max_line_pct": 111.9845164491917,
+          "max_transformer_pct": 94.67118536406646,
+          "line_hours": 12,
+          "transformer_hours": 0,
+          "reverse_hours": 92,
+          "import_limit_hours": 30,
+          "export_limit_hours": 92,
+          "max_grid_mw": 56.39919784672423,
+          "max_abs_mvar": 19.401021988351395,
+          "losses_mwh": 898.8150260917146,
+          "residual_mva": 2.204501152728949e-10,
+          "linear_voltage_error_pu": 0.004737800127920466,
+          "linear_loading_error_pp": 4.2400442056796805
+        },
+        "coordinated": {
+          "life_yr": 8.627449192815408,
+          "usable_cycles": 297.57261712112523,
+          "bill_inr": 17688.97578655583
+        },
+        "independent": {
+          "life_yr": 8.612404402646284,
+          "usable_cycles": 299.38484268318814,
+          "bill_inr": 16197.971033040192
+        },
+        "service": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6046.933506284925,
+          "delivered_mwh": 6046.933506284925,
+          "energy_fraction": 0.8283470556554692,
+          "events": 365,
+          "full": 58,
+          "full_fraction": 0.1589041095890411,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 1253.0664937150743,
+          "mean_shortfall_kwh": 3433.0588868906148,
+          "p95_shortfall_kwh": 14573.676409460595,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 24,
+              "fraction": 0.26666666666666666
+            },
+            {
+              "events": 91,
+              "full": 5,
+              "fraction": 0.054945054945054944
+            },
+            {
+              "events": 92,
+              "full": 6,
+              "fraction": 0.06521739130434782
+            },
+            {
+              "events": 92,
+              "full": 23,
+              "fraction": 0.25
+            }
+          ]
+        },
+        "initialized": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6046.933506284925,
+          "delivered_mwh": 6046.933506284925,
+          "energy_fraction": 0.8283470556554692,
+          "events": 365,
+          "full": 58,
+          "full_fraction": 0.1589041095890411,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 1253.0664937150743,
+          "mean_shortfall_kwh": 3433.0588868906148,
+          "p95_shortfall_kwh": 14573.676409460595,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 24,
+              "fraction": 0.26666666666666666
+            },
+            {
+              "events": 91,
+              "full": 5,
+              "fraction": 0.054945054945054944
+            },
+            {
+              "events": 92,
+              "full": 6,
+              "fraction": 0.06521739130434782
+            },
+            {
+              "events": 92,
+              "full": 23,
+              "fraction": 0.25
+            }
+          ]
+        },
+        "initialized_ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 277,
+          "first_failure": "2025-01-01 13:00:00",
+          "min_pu": 0.9606063375532727,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 184,
+          "max_line_pct": 111.9845164491917,
+          "max_transformer_pct": 94.67118536406646,
+          "line_hours": 12,
+          "transformer_hours": 0,
+          "reverse_hours": 93,
+          "import_limit_hours": 30,
+          "export_limit_hours": 93,
+          "max_grid_mw": 56.39919784672423,
+          "max_abs_mvar": 19.401021988351395,
+          "losses_mwh": 898.7764348144077,
+          "residual_mva": 2.204501152728949e-10,
+          "linear_voltage_error_pu": 0.004737800127920466,
+          "linear_loading_error_pp": 4.2400442056796805
+        },
+        "annual": {
+          "ordinary_bill_saving": 61932100.6180242,
+          "coordinated_bill_change": -14910047.53515637,
+          "foregone_export_credit": -8910665.658151444,
+          "energy_payment": 9675093.61005588,
+          "event_payment": 0.0,
+          "availability_payment": 0.0,
+          "gross_revenue": 9675093.61005588,
+          "participant_payment": 7256320.207541911,
+          "penalty": 0.0,
+          "operating_margin": 2418773.4025139697,
+          "avoided_procurement": 0.0,
+          "rebound_cost": 0.0,
+          "peak_value": -0.0
+        },
+        "npv": {
+          "households": -89633319.55036649,
+          "aggregator": 20703439.389741473,
+          "utility": 68929880.16062503,
+          "independent_investment": -232650848.23119265,
+          "investment": -322284167.7815591,
+          "consolidated": 0.0
+        },
+        "limits": {
+          "status": "infeasible",
+          "interval": null,
+          "household_minimum": 17728140.1417161,
+          "investment_minimum": 44908632.869545415,
+          "aggregator_minimum_revenue": 0.0,
+          "utility_maximum_payment": 17728140.1417161,
+          "minimum_share": null,
+          "required_participant_transfer": 17728140.1417161,
+          "flexible_share_interval": [
+            17728140.1417161,
+            17728140.1417161
+          ],
+          "aggregator_max_operating_cost": 2418773.4025139697,
+          "required_gross_avoided_cost": 0.0,
+          "investment_additional_beyond_current": 37652312.6620035
+        },
+        "closure": {
+          "independent": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          },
+          "coordinated": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          }
+        },
+        "agreement_at_terms": false,
+        "rebound_mwh": 6343.341560569094,
+        "thermal_unit_hours": 10000.0,
+        "solver": {
+          "status": "optimal daily LPs",
+          "solver": "SciPy HiGHS",
+          "days": 365,
+          "solves": 365,
+          "max_iterations": 33,
+          "relaxed_days": 34,
+          "relaxation_mwh": 566.2241510632675,
+          "empty_envelope_hours": 0,
+          "corrected_hours": 867,
+          "absolute_revision_mwh": 3926.8648025732964,
+          "residual_kw": 1.0913936421275139e-11,
+          "forecast_delivery_mwh": 4847.843065284341,
+          "net_mae_kw": 2786.76634982926
+        }
+      }
+    },
+    "hypothetical": {
+      "overrides": {
+        "terms": {
+          "energy_inr_kwh": 3,
+          "procurement_inr_kwh": 6,
+          "rebound_inr_kwh": 2
+        }
+      },
+      "result": {
+        "peak_mw": 45.89518147710399,
+        "ramp_mw_h": 23.533048119471086,
+        "throughput_mwh": 28420.621438339367,
+        "peak_c": 48.040825055039846,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 92,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.01564972646003,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 900.9392200687494,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "coordinated": {
+          "life_yr": 8.633506272397113,
+          "usable_cycles": 297.1985861225309,
+          "bill_inr": 17788.10046152716
+        },
+        "independent": {
+          "life_yr": 8.612404402646284,
+          "usable_cycles": 299.38484268318814,
+          "bill_inr": 16197.971033040192
+        },
+        "service": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6639.203779017773,
+          "delivered_mwh": 6639.203779017773,
+          "energy_fraction": 0.909479969728462,
+          "events": 365,
+          "full": 92,
+          "full_fraction": 0.25205479452054796,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 660.7962209822282,
+          "mean_shortfall_kwh": 1810.4006054307622,
+          "p95_shortfall_kwh": 10820.653605084952,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 27,
+              "fraction": 0.3
+            },
+            {
+              "events": 91,
+              "full": 23,
+              "fraction": 0.25274725274725274
+            },
+            {
+              "events": 92,
+              "full": 19,
+              "fraction": 0.20652173913043478
+            },
+            {
+              "events": 92,
+              "full": 23,
+              "fraction": 0.25
+            }
+          ]
+        },
+        "initialized": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6639.203779017773,
+          "delivered_mwh": 6639.203779017773,
+          "energy_fraction": 0.909479969728462,
+          "events": 365,
+          "full": 92,
+          "full_fraction": 0.25205479452054796,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 660.7962209822282,
+          "mean_shortfall_kwh": 1810.4006054307622,
+          "p95_shortfall_kwh": 10820.653605084952,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 27,
+              "fraction": 0.3
+            },
+            {
+              "events": 91,
+              "full": 23,
+              "fraction": 0.25274725274725274
+            },
+            {
+              "events": 92,
+              "full": 19,
+              "fraction": 0.20652173913043478
+            },
+            {
+              "events": 92,
+              "full": 23,
+              "fraction": 0.25
+            }
+          ]
+        },
+        "initialized_ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 93,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.01564972646003,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 900.9006287914424,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "annual": {
+          "ordinary_bill_saving": 61932100.6180242,
+          "coordinated_bill_change": -15901294.28486967,
+          "foregone_export_credit": -9506992.013315905,
+          "energy_payment": 19917611.337053314,
+          "event_payment": 0.0,
+          "availability_payment": 0.0,
+          "gross_revenue": 19917611.337053314,
+          "participant_payment": 14938208.502789985,
+          "penalty": 0.0,
+          "operating_margin": 4979402.834263328,
+          "avoided_procurement": 40524488.400792405,
+          "rebound_cost": 13751151.864400119,
+          "peak_value": 0.0
+        },
+        "npv": {
+          "households": -33968550.08461185,
+          "aggregator": 42621092.438477114,
+          "utility": 220513261.13406488,
+          "independent_investment": -232650848.23119265,
+          "investment": -266619398.31580448,
+          "consolidated": 229165803.48793015
+        },
+        "limits": {
+          "status": "feasible",
+          "interval": [
+            25208985.00174879,
+            45680075.28770388
+          ],
+          "household_minimum": 18906738.751311593,
+          "investment_minimum": 46087231.47914091,
+          "aggregator_minimum_revenue": 0.0,
+          "utility_maximum_payment": 45680075.28770388,
+          "minimum_share": 0.9492472983514261,
+          "required_participant_transfer": 18906738.751311593,
+          "flexible_share_interval": [
+            18906738.751311593,
+            45680075.28770388
+          ],
+          "aggregator_max_operating_cost": 4979402.834263328,
+          "required_gross_avoided_cost": 14762024.45014184,
+          "investment_additional_beyond_current": 31149022.97635092
+        },
+        "closure": {
+          "independent": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          },
+          "coordinated": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          }
+        },
+        "agreement_at_terms": false,
+        "rebound_mwh": 6876.556592322192,
+        "thermal_unit_hours": 0.0,
+        "solver": {
+          "status": "optimal daily LPs",
+          "solver": "SciPy HiGHS",
+          "days": 365,
+          "solves": 365,
+          "max_iterations": 29,
+          "relaxed_days": 1,
+          "relaxation_mwh": 6.473850309077518,
+          "empty_envelope_hours": 0,
+          "corrected_hours": 826,
+          "absolute_revision_mwh": 3815.305603415687,
+          "residual_kw": 1.0913936421275139e-11,
+          "forecast_delivery_mwh": 5024.99715791193,
+          "net_mae_kw": 2786.76634982926
+        }
+      }
+    },
+    "reprice": {
+      "overrides": {
+        "terms": {
+          "energy_inr_kwh": 4.5,
+          "procurement_inr_kwh": 6,
+          "rebound_inr_kwh": 2
+        }
+      },
+      "result": {
+        "peak_mw": 45.89518147710399,
+        "ramp_mw_h": 23.533048119471086,
+        "throughput_mwh": 28440.368091878325,
+        "peak_c": 48.040825055039846,
+        "day": "2025-06-17",
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 92,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.01564972646003,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 900.8358445398121,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "coordinated": {
+          "life_yr": 8.629499747993211,
+          "usable_cycles": 297.4050797604396,
+          "bill_inr": 17786.460924246847
+        },
+        "independent": {
+          "life_yr": 8.612404402646284,
+          "usable_cycles": 299.38484268318814,
+          "bill_inr": 16197.971033040192
+        },
+        "service": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6638.041418803928,
+          "delivered_mwh": 6638.041418803928,
+          "energy_fraction": 0.9093207423019078,
+          "events": 365,
+          "full": 92,
+          "full_fraction": 0.25205479452054796,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 661.9585811960726,
+          "mean_shortfall_kwh": 1813.5851539618427,
+          "p95_shortfall_kwh": 10820.653605084952,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 27,
+              "fraction": 0.3
+            },
+            {
+              "events": 91,
+              "full": 23,
+              "fraction": 0.25274725274725274
+            },
+            {
+              "events": 92,
+              "full": 19,
+              "fraction": 0.20652173913043478
+            },
+            {
+              "events": 92,
+              "full": 23,
+              "fraction": 0.25
+            }
+          ]
+        },
+        "initialized": {
+          "requested_mwh": 7300.0,
+          "eligible_mwh": 6638.041418803928,
+          "delivered_mwh": 6638.041418803928,
+          "energy_fraction": 0.9093207423019078,
+          "events": 365,
+          "full": 92,
+          "full_fraction": 0.25205479452054796,
+          "minimum_hour_kw": 0.0,
+          "minimum_event_kwh": 0.0,
+          "shortfall_mwh": 661.9585811960726,
+          "mean_shortfall_kwh": 1813.5851539618427,
+          "p95_shortfall_kwh": 10820.653605084952,
+          "worst_shortfall_kwh": 20000.0,
+          "quarters": [
+            {
+              "events": 90,
+              "full": 27,
+              "fraction": 0.3
+            },
+            {
+              "events": 91,
+              "full": 23,
+              "fraction": 0.25274725274725274
+            },
+            {
+              "events": 92,
+              "full": 19,
+              "fraction": 0.20652173913043478
+            },
+            {
+              "events": 92,
+              "full": 23,
+              "fraction": 0.25
+            }
+          ]
+        },
+        "initialized_ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": true,
+          "violation_hours": 0,
+          "first_failure": null,
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 98.79773212527925,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 0,
+          "transformer_hours": 0,
+          "reverse_hours": 93,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.01564972646003,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 900.7972532625051,
+          "residual_mva": 6.804337878358497e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "annual": {
+          "ordinary_bill_saving": 61932100.6180242,
+          "coordinated_bill_change": -15884898.912066549,
+          "foregone_export_credit": -9494024.515208717,
+          "energy_payment": 29871186.384617675,
+          "event_payment": 0.0,
+          "availability_payment": 0.0,
+          "gross_revenue": 29871186.384617675,
+          "participant_payment": 22403389.788463257,
+          "penalty": 0.0,
+          "operating_margin": 7467796.596154418,
+          "avoided_procurement": 40583694.87314601,
+          "rebound_cost": 13751856.901514987,
+          "peak_value": 0.0
+        },
+        "npv": {
+          "households": 30096370.231426753,
+          "aggregator": 63920445.81055282,
+          "utility": 135649729.2340897,
+          "independent_investment": -232650848.23119265,
+          "investment": -202554477.99976587,
+          "consolidated": 229666545.27606928
+        },
+        "limits": {
+          "status": "feasible",
+          "interval": [
+            25182992.733466253,
+            45719082.52173072
+          ],
+          "household_minimum": 18887244.55009969,
+          "investment_minimum": 46067737.27792899,
+          "aggregator_minimum_revenue": 0.0,
+          "utility_maximum_payment": 45719082.52173072,
+          "minimum_share": 0.6322897358983296,
+          "required_participant_transfer": 18887244.55009969,
+          "flexible_share_interval": [
+            18887244.55009969,
+            45719082.52173072
+          ],
+          "aggregator_max_operating_cost": 7467796.596154418,
+          "required_gross_avoided_cost": 24735798.73603297,
+          "investment_additional_beyond_current": 23664347.48946574
+        },
+        "closure": {
+          "independent": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          },
+          "coordinated": {
+            "passes": 2,
+            "residual_kwh": 0.0,
+            "residual_c": 0.0
+          }
+        },
+        "agreement_at_terms": true,
+        "rebound_mwh": 6876.9091108796265,
+        "thermal_unit_hours": 0.0,
+        "solver": {
+          "status": "optimal daily LPs",
+          "solver": "SciPy HiGHS",
+          "days": 365,
+          "solves": 365,
+          "max_iterations": 29,
+          "relaxed_days": 1,
+          "relaxation_mwh": 6.473850309077518,
+          "empty_envelope_hours": 0,
+          "corrected_hours": 801,
+          "absolute_revision_mwh": 3652.2077361676966,
+          "residual_kw": 1.0913936421275139e-11,
+          "forecast_delivery_mwh": 5111.902593200534,
+          "net_mae_kw": 2786.76634982926
+        }
+      }
+    }
+  },
+  "sizing_2h": {
+    "inputs": {
+      "fleet": {
+        "city": "jaipur",
+        "year": 2025,
+        "households": 30000,
+        "solar_households": 10000,
+        "battery_households": 10000,
+        "monthly_kwh": 510,
+        "pv_kwp": 3,
+        "batt_kwh": 5.12,
+        "battery_key": "lfp_tropic_max",
+        "panel_key": "mono_perc",
+        "reserve_pct": 20,
+        "initial_soc_pct": 50,
+        "independent_start": 18,
+        "coordinated_start": 17,
+        "dispatch_end": 22,
+        "cohorts": 12,
+        "seed": 42,
+        "include_hourly": false
+      },
+      "fixed_population": false,
+      "event": {
+        "start": 20,
+        "end": 22,
+        "contracted_kw": 10000.0,
+        "cap_kw": null,
+        "availability": 1.0,
+        "minimum_performance": 0.0,
+        "exports": false,
+        "penalty_inr_kwh": 0.0
+      },
+      "terms": {
+        "energy_inr_kwh": 1.6,
+        "availability_inr_kw_month": 0.0,
+        "event_inr": 0.0,
+        "performance_adjusted": false,
+        "allow_stacking": false,
+        "share": 0.75,
+        "fixed_per_home": 0.0,
+        "maintenance_per_home": 0.0,
+        "administration": 0.0,
+        "communication": 0.0,
+        "platform": 0.0,
+        "infrastructure": 0.0,
+        "procurement_inr_kwh": 0.0,
+        "rebound_inr_kwh": null,
+        "capacity_inr_kw_year": 0.0,
+        "programme": 0.0
+      },
+      "policy": "net_billing",
+      "horizon_yr": 15,
+      "discount_rate": 0.08,
+      "tariff_escalation": 0.03,
+      "maintenance_escalation": 0.03,
+      "replacement_cost_decline": 0.04,
+      "pack_subsidy": 0.0,
+      "pack_mult": 1.0,
+      "battery_om_inr_yr": 0.0,
+      "weights": {
+        "service": 35,
+        "peak": 30,
+        "customer": 20,
+        "wear": 5,
+        "rebound": 10
+      },
+      "limits": {
+        "low_pu": 0.95,
+        "high_pu": 1.05,
+        "line_pct": 100.0,
+        "transformer_pct": 100.0,
+        "import_mw": 63.0,
+        "export_mw": 63.0,
+        "margin_pct": 5.0
+      },
+      "forecast": "combined",
+      "forecast_seed": 23,
+      "error_scale": 1.0,
+      "reliability": 0.95,
+      "inspect_day": 168,
+      "max_iterations": 200,
+      "capacities_kw": [
+        1000.0,
+        3000.0
+      ]
+    },
+    "model": "520f65683993c785119f80f6a107c7d1e8ac8fe5b40ad7286763348157c142c8",
+    "weather": "c984550203a4cb94349bbe87f3e97f67909a49aa6e13e3b652750970b2957b37",
+    "basis": "Hourly Open-Meteo archive in IST, synthetic residential cohorts. Daily forecast LP, local PV charging and corrected thermal replay. Linear network bounds then annual balanced synthetic AC checks. No field calibration, firm capacity guarantee or approved payments.",
+    "development": [
+      {
+        "year": 2024,
+        "kw": 1000.0,
+        "hours": 2,
+        "requested_mwh": 732.0,
+        "eligible_mwh": 727.4791042118217,
+        "delivered_mwh": 727.4791042118217,
+        "energy_fraction": 0.9938239128576799,
+        "events": 366,
+        "full": 357,
+        "full_fraction": 0.9754098360655737,
+        "minimum_hour_kw": 0.0,
+        "minimum_event_kwh": 1000.0,
+        "shortfall_mwh": 4.520895788178401,
+        "mean_shortfall_kwh": 12.352174284640439,
+        "p95_shortfall_kwh": 0.0,
+        "worst_shortfall_kwh": 1000.0,
+        "quarters": [
+          {
+            "events": 91,
+            "full": 87,
+            "fraction": 0.9560439560439561
+          },
+          {
+            "events": 91,
+            "full": 89,
+            "fraction": 0.978021978021978
+          },
+          {
+            "events": 92,
+            "full": 90,
+            "fraction": 0.9782608695652174
+          },
+          {
+            "events": 92,
+            "full": 91,
+            "fraction": 0.9891304347826086
+          }
+        ],
+        "ac": {
+          "hours": 8784,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 2,
+          "first_failure": "2024-05-19 21:00:00",
+          "min_pu": 0.9595144841554364,
+          "max_pu": 0.9942325326860698,
+          "voltage_hours": 0,
+          "max_line_pct": 104.12435698151144,
+          "max_transformer_pct": 88.42339235241845,
+          "line_hours": 2,
+          "transformer_hours": 0,
+          "reverse_hours": 79,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 52.668194170946514,
+          "max_abs_mvar": 20.727483642356383,
+          "losses_mwh": 928.4087125976862,
+          "residual_mva": 9.483384738128469e-11,
+          "linear_voltage_error_pu": 0.004136621816895003,
+          "linear_loading_error_pp": 3.859218704257316
+        },
+        "thermal_unit_hours": 0.0,
+        "passes": false
+      },
+      {
+        "year": 2024,
+        "kw": 3000.0,
+        "hours": 2,
+        "requested_mwh": 2196.0,
+        "eligible_mwh": 2148.8597124348794,
+        "delivered_mwh": 2148.8597124348794,
+        "energy_fraction": 0.9785335666825499,
+        "events": 366,
+        "full": 320,
+        "full_fraction": 0.8743169398907104,
+        "minimum_hour_kw": 0.0,
+        "minimum_event_kwh": 0.0,
+        "shortfall_mwh": 47.140287565120495,
+        "mean_shortfall_kwh": 128.7985999047008,
+        "p95_shortfall_kwh": 815.819314136902,
+        "worst_shortfall_kwh": 6000.0,
+        "quarters": [
+          {
+            "events": 91,
+            "full": 75,
+            "fraction": 0.8241758241758241
+          },
+          {
+            "events": 91,
+            "full": 85,
+            "fraction": 0.9340659340659341
+          },
+          {
+            "events": 92,
+            "full": 80,
+            "fraction": 0.8695652173913043
+          },
+          {
+            "events": 92,
+            "full": 80,
+            "fraction": 0.8695652173913043
+          }
+        ],
+        "ac": {
+          "hours": 8784,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 3,
+          "first_failure": "2024-05-19 21:00:00",
+          "min_pu": 0.9595144841554364,
+          "max_pu": 0.9942325326860698,
+          "voltage_hours": 0,
+          "max_line_pct": 102.79758247012201,
+          "max_transformer_pct": 87.37813176706437,
+          "line_hours": 3,
+          "transformer_hours": 0,
+          "reverse_hours": 79,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.77469461827806,
+          "max_abs_mvar": 20.727483642356383,
+          "losses_mwh": 928.835019843486,
+          "residual_mva": 8.261592130198637e-11,
+          "linear_voltage_error_pu": 0.00408216860001176,
+          "linear_loading_error_pp": 3.859218704257316
+        },
+        "thermal_unit_hours": 0.0,
+        "passes": false
+      },
+      {
+        "year": 2025,
+        "kw": 1000.0,
+        "hours": 2,
+        "requested_mwh": 730.0,
+        "eligible_mwh": 715.4608257301471,
+        "delivered_mwh": 715.4608257301471,
+        "energy_fraction": 0.9800833229180097,
+        "events": 365,
+        "full": 343,
+        "full_fraction": 0.9397260273972603,
+        "minimum_hour_kw": 0.0,
+        "minimum_event_kwh": 0.0,
+        "shortfall_mwh": 14.539174269852957,
+        "mean_shortfall_kwh": 39.8333541639807,
+        "p95_shortfall_kwh": 217.70820566030744,
+        "worst_shortfall_kwh": 2000.0,
+        "quarters": [
+          {
+            "events": 90,
+            "full": 84,
+            "fraction": 0.9333333333333333
+          },
+          {
+            "events": 91,
+            "full": 87,
+            "fraction": 0.9560439560439561
+          },
+          {
+            "events": 92,
+            "full": 89,
+            "fraction": 0.967391304347826
+          },
+          {
+            "events": 92,
+            "full": 83,
+            "fraction": 0.9021739130434783
+          }
+        ],
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 1,
+          "first_failure": "2025-06-07 21:00:00",
+          "min_pu": 0.9603962652249862,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 101.99000339469966,
+          "max_transformer_pct": 86.73518769503038,
+          "line_hours": 1,
+          "transformer_hours": 0,
+          "reverse_hours": 91,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.4210775182993,
+          "max_abs_mvar": 20.20485267759976,
+          "losses_mwh": 884.8388551558627,
+          "residual_mva": 7.533716664763036e-11,
+          "linear_voltage_error_pu": 0.004018247998248903,
+          "linear_loading_error_pp": 3.7176116189774717
+        },
+        "thermal_unit_hours": 0.0,
+        "passes": false
+      },
+      {
+        "year": 2025,
+        "kw": 3000.0,
+        "hours": 2,
+        "requested_mwh": 2190.0,
+        "eligible_mwh": 2092.6625857143217,
+        "delivered_mwh": 2092.6625857143217,
+        "energy_fraction": 0.9555536921069961,
+        "events": 365,
+        "full": 285,
+        "full_fraction": 0.7808219178082192,
+        "minimum_hour_kw": 0.0,
+        "minimum_event_kwh": 0.0,
+        "shortfall_mwh": 97.33741428567839,
+        "mean_shortfall_kwh": 266.677847358023,
+        "p95_shortfall_kwh": 1653.8881030820348,
+        "worst_shortfall_kwh": 6000.0,
+        "quarters": [
+          {
+            "events": 90,
+            "full": 66,
+            "fraction": 0.7333333333333333
+          },
+          {
+            "events": 91,
+            "full": 79,
+            "fraction": 0.8681318681318682
+          },
+          {
+            "events": 92,
+            "full": 72,
+            "fraction": 0.782608695652174
+          },
+          {
+            "events": 92,
+            "full": 68,
+            "fraction": 0.7391304347826086
+          }
+        ],
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 1,
+          "first_failure": "2025-06-07 21:00:00",
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 101.22681325335479,
+          "max_transformer_pct": 86.16360525682295,
+          "line_hours": 1,
+          "transformer_hours": 0,
+          "reverse_hours": 91,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.0374597788373,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 885.3136612286854,
+          "residual_mva": 6.913738665070661e-11,
+          "linear_voltage_error_pu": 0.004046078512449536,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "thermal_unit_hours": 0.0,
+        "passes": false
+      }
+    ],
+    "selected_kw": null,
+    "held_out": {
+      "year": 2023,
+      "kw": 1000.0,
+      "hours": 2,
+      "requested_mwh": 730.0,
+      "eligible_mwh": 723.662102276387,
+      "delivered_mwh": 723.662102276387,
+      "energy_fraction": 0.9913179483238179,
+      "events": 365,
+      "full": 353,
+      "full_fraction": 0.9671232876712329,
+      "minimum_hour_kw": 0.0,
+      "minimum_event_kwh": 1000.0,
+      "shortfall_mwh": 6.337897723613027,
+      "mean_shortfall_kwh": 17.364103352364456,
+      "p95_shortfall_kwh": 3.637978807091713e-12,
+      "worst_shortfall_kwh": 1000.0,
+      "quarters": [
+        {
+          "events": 90,
+          "full": 86,
+          "fraction": 0.9555555555555556
+        },
+        {
+          "events": 91,
+          "full": 89,
+          "fraction": 0.978021978021978
+        },
+        {
+          "events": 92,
+          "full": 89,
+          "fraction": 0.967391304347826
+        },
+        {
+          "events": 92,
+          "full": 89,
+          "fraction": 0.967391304347826
+        }
+      ],
+      "ac": {
+        "hours": 8760,
+        "failed_solves": 0,
+        "max_sweeps": 11,
+        "feasible": true,
+        "violation_hours": 0,
+        "first_failure": null,
+        "min_pu": 0.9620703998853566,
+        "max_pu": 0.9942026357222503,
+        "voltage_hours": 0,
+        "max_line_pct": 97.02943211939599,
+        "max_transformer_pct": 83.73115866809226,
+        "line_hours": 0,
+        "transformer_hours": 0,
+        "reverse_hours": 74,
+        "import_limit_hours": 0,
+        "export_limit_hours": 0,
+        "max_grid_mw": 49.21659576414591,
+        "max_abs_mvar": 19.15485974307534,
+        "losses_mwh": 867.7024207361218,
+        "residual_mva": 4.73522904247315e-11,
+        "linear_voltage_error_pu": 0.00378709357213447,
+        "linear_loading_error_pp": 3.499809614217398
+      },
+      "thermal_unit_hours": 0.0,
+      "passes": true
+    },
+    "supported_kw": null,
+    "status": "no_validated_candidate"
+  },
+  "sizing_1h": {
+    "inputs": {
+      "fleet": {
+        "city": "jaipur",
+        "year": 2025,
+        "households": 30000,
+        "solar_households": 10000,
+        "battery_households": 10000,
+        "monthly_kwh": 510,
+        "pv_kwp": 3,
+        "batt_kwh": 5.12,
+        "battery_key": "lfp_tropic_max",
+        "panel_key": "mono_perc",
+        "reserve_pct": 20,
+        "initial_soc_pct": 50,
+        "independent_start": 18,
+        "coordinated_start": 17,
+        "dispatch_end": 22,
+        "cohorts": 12,
+        "seed": 42,
+        "include_hourly": false
+      },
+      "fixed_population": false,
+      "event": {
+        "start": 20,
+        "end": 21,
+        "contracted_kw": 10000.0,
+        "cap_kw": null,
+        "availability": 1.0,
+        "minimum_performance": 0.0,
+        "exports": false,
+        "penalty_inr_kwh": 0.0
+      },
+      "terms": {
+        "energy_inr_kwh": 1.6,
+        "availability_inr_kw_month": 0.0,
+        "event_inr": 0.0,
+        "performance_adjusted": false,
+        "allow_stacking": false,
+        "share": 0.75,
+        "fixed_per_home": 0.0,
+        "maintenance_per_home": 0.0,
+        "administration": 0.0,
+        "communication": 0.0,
+        "platform": 0.0,
+        "infrastructure": 0.0,
+        "procurement_inr_kwh": 0.0,
+        "rebound_inr_kwh": null,
+        "capacity_inr_kw_year": 0.0,
+        "programme": 0.0
+      },
+      "policy": "net_billing",
+      "horizon_yr": 15,
+      "discount_rate": 0.08,
+      "tariff_escalation": 0.03,
+      "maintenance_escalation": 0.03,
+      "replacement_cost_decline": 0.04,
+      "pack_subsidy": 0.0,
+      "pack_mult": 1.0,
+      "battery_om_inr_yr": 0.0,
+      "weights": {
+        "service": 35,
+        "peak": 30,
+        "customer": 20,
+        "wear": 5,
+        "rebound": 10
+      },
+      "limits": {
+        "low_pu": 0.95,
+        "high_pu": 1.05,
+        "line_pct": 100.0,
+        "transformer_pct": 100.0,
+        "import_mw": 63.0,
+        "export_mw": 63.0,
+        "margin_pct": 5.0
+      },
+      "forecast": "combined",
+      "forecast_seed": 23,
+      "error_scale": 1.0,
+      "reliability": 0.95,
+      "inspect_day": 168,
+      "max_iterations": 200,
+      "capacities_kw": [
+        1000.0,
+        3000.0
+      ]
+    },
+    "model": "520f65683993c785119f80f6a107c7d1e8ac8fe5b40ad7286763348157c142c8",
+    "weather": "c984550203a4cb94349bbe87f3e97f67909a49aa6e13e3b652750970b2957b37",
+    "basis": "Hourly Open-Meteo archive in IST, synthetic residential cohorts. Daily forecast LP, local PV charging and corrected thermal replay. Linear network bounds then annual balanced synthetic AC checks. No field calibration, firm capacity guarantee or approved payments.",
+    "development": [
+      {
+        "year": 2024,
+        "kw": 1000.0,
+        "hours": 1,
+        "requested_mwh": 366.0,
+        "eligible_mwh": 366.0,
+        "delivered_mwh": 366.0,
+        "energy_fraction": 1.0,
+        "events": 366,
+        "full": 366,
+        "full_fraction": 1.0,
+        "minimum_hour_kw": 999.9999999999964,
+        "minimum_event_kwh": 999.9999999999964,
+        "shortfall_mwh": 3.637978807091713e-14,
+        "mean_shortfall_kwh": 9.93983280626151e-14,
+        "p95_shortfall_kwh": 0.0,
+        "worst_shortfall_kwh": 3.637978807091713e-12,
+        "quarters": [
+          {
+            "events": 91,
+            "full": 91,
+            "fraction": 1.0
+          },
+          {
+            "events": 91,
+            "full": 91,
+            "fraction": 1.0
+          },
+          {
+            "events": 92,
+            "full": 92,
+            "fraction": 1.0
+          },
+          {
+            "events": 92,
+            "full": 92,
+            "fraction": 1.0
+          }
+        ],
+        "ac": {
+          "hours": 8784,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 2,
+          "first_failure": "2024-05-19 21:00:00",
+          "min_pu": 0.9595144841554364,
+          "max_pu": 0.9942325326860698,
+          "voltage_hours": 0,
+          "max_line_pct": 105.61612272089296,
+          "max_transformer_pct": 89.60764244200976,
+          "line_hours": 2,
+          "transformer_hours": 0,
+          "reverse_hours": 79,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 53.4144521119862,
+          "max_abs_mvar": 20.727483642356383,
+          "losses_mwh": 928.4334573235833,
+          "residual_mva": 1.1162385855674673e-10,
+          "linear_voltage_error_pu": 0.004241182506403263,
+          "linear_loading_error_pp": 3.859218704257316
+        },
+        "thermal_unit_hours": 0.0,
+        "passes": false
+      },
+      {
+        "year": 2024,
+        "kw": 3000.0,
+        "hours": 1,
+        "requested_mwh": 1098.0,
+        "eligible_mwh": 1097.9448576675052,
+        "delivered_mwh": 1097.9448576675052,
+        "energy_fraction": 0.9999497792964529,
+        "events": 366,
+        "full": 365,
+        "full_fraction": 0.9972677595628415,
+        "minimum_hour_kw": 2944.8576675053155,
+        "minimum_event_kwh": 2944.8576675053155,
+        "shortfall_mwh": 0.055142332494720905,
+        "mean_shortfall_kwh": 0.15066211064131393,
+        "p95_shortfall_kwh": 0.0,
+        "worst_shortfall_kwh": 55.142332494684524,
+        "quarters": [
+          {
+            "events": 91,
+            "full": 90,
+            "fraction": 0.989010989010989
+          },
+          {
+            "events": 91,
+            "full": 91,
+            "fraction": 1.0
+          },
+          {
+            "events": 92,
+            "full": 92,
+            "fraction": 1.0
+          },
+          {
+            "events": 92,
+            "full": 92,
+            "fraction": 1.0
+          }
+        ],
+        "ac": {
+          "hours": 8784,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 3,
+          "first_failure": "2024-05-19 21:00:00",
+          "min_pu": 0.9595144841554364,
+          "max_pu": 0.9942325326860698,
+          "voltage_hours": 0,
+          "max_line_pct": 105.61612272089296,
+          "max_transformer_pct": 89.60764244200976,
+          "line_hours": 3,
+          "transformer_hours": 0,
+          "reverse_hours": 79,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 53.4144521119862,
+          "max_abs_mvar": 20.727483642356383,
+          "losses_mwh": 929.0656827490097,
+          "residual_mva": 1.1162385855674673e-10,
+          "linear_voltage_error_pu": 0.004241182506403263,
+          "linear_loading_error_pp": 3.859218704257316
+        },
+        "thermal_unit_hours": 0.0,
+        "passes": false
+      },
+      {
+        "year": 2025,
+        "kw": 1000.0,
+        "hours": 1,
+        "requested_mwh": 365.0,
+        "eligible_mwh": 363.0,
+        "delivered_mwh": 363.0,
+        "energy_fraction": 0.9945205479452055,
+        "events": 365,
+        "full": 363,
+        "full_fraction": 0.9945205479452055,
+        "minimum_hour_kw": 0.0,
+        "minimum_event_kwh": 0.0,
+        "shortfall_mwh": 2.0000000000000364,
+        "mean_shortfall_kwh": 5.479452054794621,
+        "p95_shortfall_kwh": 0.0,
+        "worst_shortfall_kwh": 1000.0,
+        "quarters": [
+          {
+            "events": 90,
+            "full": 90,
+            "fraction": 1.0
+          },
+          {
+            "events": 91,
+            "full": 91,
+            "fraction": 1.0
+          },
+          {
+            "events": 92,
+            "full": 92,
+            "fraction": 1.0
+          },
+          {
+            "events": 92,
+            "full": 90,
+            "fraction": 0.9782608695652174
+          }
+        ],
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 1,
+          "first_failure": "2025-06-07 21:00:00",
+          "min_pu": 0.9603962652249862,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 101.99000339469966,
+          "max_transformer_pct": 86.73518769503038,
+          "line_hours": 1,
+          "transformer_hours": 0,
+          "reverse_hours": 91,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.4210775182993,
+          "max_abs_mvar": 20.20485267759976,
+          "losses_mwh": 884.8606638633242,
+          "residual_mva": 7.533716664763036e-11,
+          "linear_voltage_error_pu": 0.004018247998248903,
+          "linear_loading_error_pp": 3.7176116189774717
+        },
+        "thermal_unit_hours": 0.0,
+        "passes": false
+      },
+      {
+        "year": 2025,
+        "kw": 3000.0,
+        "hours": 1,
+        "requested_mwh": 1095.0,
+        "eligible_mwh": 1087.5662571023124,
+        "delivered_mwh": 1087.5662571023124,
+        "energy_fraction": 0.9932111937007421,
+        "events": 365,
+        "full": 362,
+        "full_fraction": 0.9917808219178083,
+        "minimum_hour_kw": 0.0,
+        "minimum_event_kwh": 0.0,
+        "shortfall_mwh": 7.433742897687538,
+        "mean_shortfall_kwh": 20.36641889777408,
+        "p95_shortfall_kwh": 0.0,
+        "worst_shortfall_kwh": 3000.0,
+        "quarters": [
+          {
+            "events": 90,
+            "full": 90,
+            "fraction": 1.0
+          },
+          {
+            "events": 91,
+            "full": 91,
+            "fraction": 1.0
+          },
+          {
+            "events": 92,
+            "full": 92,
+            "fraction": 1.0
+          },
+          {
+            "events": 92,
+            "full": 89,
+            "fraction": 0.967391304347826
+          }
+        ],
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 1,
+          "first_failure": "2025-06-07 21:00:00",
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 102.81531241141049,
+          "max_transformer_pct": 87.3905044366336,
+          "line_hours": 1,
+          "transformer_hours": 0,
+          "reverse_hours": 91,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 51.83562142411171,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 885.5225878699218,
+          "residual_mva": 8.261767899646126e-11,
+          "linear_voltage_error_pu": 0.004074970339482342,
+          "linear_loading_error_pp": 3.7977321252792535
+        },
+        "thermal_unit_hours": 0.0,
+        "passes": false
+      }
+    ],
+    "selected_kw": null,
+    "held_out": {
+      "year": 2023,
+      "kw": 1000.0,
+      "hours": 1,
+      "requested_mwh": 365.0,
+      "eligible_mwh": 365.0,
+      "delivered_mwh": 365.0,
+      "energy_fraction": 1.0,
+      "events": 365,
+      "full": 365,
+      "full_fraction": 1.0,
+      "minimum_hour_kw": 999.9999999999964,
+      "minimum_event_kwh": 999.9999999999964,
+      "shortfall_mwh": 5.093170329928398e-14,
+      "mean_shortfall_kwh": 1.3953891314872324e-13,
+      "p95_shortfall_kwh": 0.0,
+      "worst_shortfall_kwh": 3.637978807091713e-12,
+      "quarters": [
+        {
+          "events": 90,
+          "full": 90,
+          "fraction": 1.0
+        },
+        {
+          "events": 91,
+          "full": 91,
+          "fraction": 1.0
+        },
+        {
+          "events": 92,
+          "full": 92,
+          "fraction": 1.0
+        },
+        {
+          "events": 92,
+          "full": 92,
+          "fraction": 1.0
+        }
+      ],
+      "ac": {
+        "hours": 8760,
+        "failed_solves": 0,
+        "max_sweeps": 11,
+        "feasible": true,
+        "violation_hours": 0,
+        "first_failure": null,
+        "min_pu": 0.9620703998853566,
+        "max_pu": 0.9942026357222503,
+        "voltage_hours": 0,
+        "max_line_pct": 97.02943211939599,
+        "max_transformer_pct": 83.73115866809226,
+        "line_hours": 0,
+        "transformer_hours": 0,
+        "reverse_hours": 74,
+        "import_limit_hours": 0,
+        "export_limit_hours": 0,
+        "max_grid_mw": 49.21659576414591,
+        "max_abs_mvar": 19.15485974307534,
+        "losses_mwh": 867.7092430488224,
+        "residual_mva": 4.73522904247315e-11,
+        "linear_voltage_error_pu": 0.00378709357213447,
+        "linear_loading_error_pp": 3.499809614217398
+      },
+      "thermal_unit_hours": 0.0,
+      "passes": true
+    },
+    "supported_kw": null,
+    "status": "no_validated_candidate"
+  },
+  "sensitivity": {
+    "fixed": {
+      "overrides": {
+        "fixed_population": true
+      },
+      "result": {
+        "year": 2025,
+        "kw": 1000.0,
+        "hours": 2,
+        "requested_mwh": 730.0,
+        "eligible_mwh": 713.9674389932063,
+        "delivered_mwh": 713.9674389932063,
+        "energy_fraction": 0.9780375876619265,
+        "events": 365,
+        "full": 342,
+        "full_fraction": 0.936986301369863,
+        "minimum_hour_kw": 0.0,
+        "minimum_event_kwh": 0.0,
+        "shortfall_mwh": 16.032561006793635,
+        "mean_shortfall_kwh": 43.92482467614695,
+        "p95_shortfall_kwh": 240.43830185058022,
+        "worst_shortfall_kwh": 2000.0,
+        "quarters": [
+          {
+            "events": 90,
+            "full": 83,
+            "fraction": 0.9222222222222223
+          },
+          {
+            "events": 91,
+            "full": 89,
+            "fraction": 0.978021978021978
+          },
+          {
+            "events": 92,
+            "full": 87,
+            "fraction": 0.9456521739130435
+          },
+          {
+            "events": 92,
+            "full": 83,
+            "fraction": 0.9021739130434783
+          }
+        ],
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 5,
+          "first_failure": "2025-04-19 21:00:00",
+          "min_pu": 0.9597438991367254,
+          "max_pu": 0.9942439393509096,
+          "voltage_hours": 0,
+          "max_line_pct": 106.42394295456151,
+          "max_transformer_pct": 90.25923743555774,
+          "line_hours": 5,
+          "transformer_hours": 0,
+          "reverse_hours": 78,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 53.54428083450327,
+          "max_abs_mvar": 20.63151349479991,
+          "losses_mwh": 937.0571415230817,
+          "residual_mva": 1.2314893335762258e-10,
+          "linear_voltage_error_pu": 0.004344876894714966,
+          "linear_loading_error_pp": 3.9565687878702533
+        },
+        "thermal_unit_hours": 0.0,
+        "passes": false
+      }
+    },
+    "half_adoption": {
+      "overrides": {
+        "fixed_population": true,
+        "fleet": {
+          "battery_households": 5000
+        }
+      },
+      "result": {
+        "year": 2025,
+        "kw": 1000.0,
+        "hours": 2,
+        "requested_mwh": 730.0,
+        "eligible_mwh": 667.4591888211252,
+        "delivered_mwh": 667.4591888211252,
+        "energy_fraction": 0.9143276559193496,
+        "events": 365,
+        "full": 253,
+        "full_fraction": 0.6931506849315069,
+        "minimum_hour_kw": 0.0,
+        "minimum_event_kwh": 0.0,
+        "shortfall_mwh": 62.54081117887479,
+        "mean_shortfall_kwh": 171.3446881613008,
+        "p95_shortfall_kwh": 1000.0,
+        "worst_shortfall_kwh": 2000.0,
+        "quarters": [
+          {
+            "events": 90,
+            "full": 66,
+            "fraction": 0.7333333333333333
+          },
+          {
+            "events": 91,
+            "full": 57,
+            "fraction": 0.6263736263736264
+          },
+          {
+            "events": 92,
+            "full": 65,
+            "fraction": 0.7065217391304348
+          },
+          {
+            "events": 92,
+            "full": 65,
+            "fraction": 0.7065217391304348
+          }
+        ],
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 12,
+          "feasible": false,
+          "violation_hours": 23,
+          "first_failure": "2025-04-19 21:00:00",
+          "min_pu": 0.9560678629526292,
+          "max_pu": 0.9942439393509096,
+          "voltage_hours": 0,
+          "max_line_pct": 124.41491198132536,
+          "max_transformer_pct": 104.55873766360685,
+          "line_hours": 23,
+          "transformer_hours": 1,
+          "reverse_hours": 97,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 62.10817034060977,
+          "max_abs_mvar": 21.947578085906912,
+          "losses_mwh": 1016.7346287740988,
+          "residual_mva": 7.781142568404776e-11,
+          "linear_voltage_error_pu": 0.005806545748951231,
+          "linear_loading_error_pp": 5.254147075811574
+        },
+        "thermal_unit_hours": 2917.0,
+        "passes": false
+      }
+    },
+    "reserve": {
+      "overrides": {
+        "fleet": {
+          "reserve_pct": 45
+        }
+      },
+      "result": {
+        "year": 2025,
+        "kw": 1000.0,
+        "hours": 2,
+        "requested_mwh": 730.0,
+        "eligible_mwh": 725.5662571023125,
+        "delivered_mwh": 725.5662571023125,
+        "energy_fraction": 0.993926379592209,
+        "events": 365,
+        "full": 362,
+        "full_fraction": 0.9917808219178083,
+        "minimum_hour_kw": 0.0,
+        "minimum_event_kwh": 0.0,
+        "shortfall_mwh": 4.433742897687495,
+        "mean_shortfall_kwh": 12.147240815582176,
+        "p95_shortfall_kwh": 0.0,
+        "worst_shortfall_kwh": 2000.0,
+        "quarters": [
+          {
+            "events": 90,
+            "full": 90,
+            "fraction": 1.0
+          },
+          {
+            "events": 91,
+            "full": 91,
+            "fraction": 1.0
+          },
+          {
+            "events": 92,
+            "full": 92,
+            "fraction": 1.0
+          },
+          {
+            "events": 92,
+            "full": 89,
+            "fraction": 0.967391304347826
+          }
+        ],
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 7,
+          "first_failure": "2025-04-19 21:00:00",
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9945156845491977,
+          "voltage_hours": 0,
+          "max_line_pct": 109.32146627011787,
+          "max_transformer_pct": 92.55609515528496,
+          "line_hours": 7,
+          "transformer_hours": 0,
+          "reverse_hours": 288,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 55.093383626814216,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 936.4186932862586,
+          "residual_mva": 1.669922609304235e-10,
+          "linear_voltage_error_pu": 0.004536985681055983,
+          "linear_loading_error_pp": 4.075158261753842
+        },
+        "thermal_unit_hours": 0.0,
+        "passes": false
+      }
+    },
+    "nmc": {
+      "overrides": {
+        "fleet": {
+          "battery_key": "nmc_generic"
+        }
+      },
+      "result": {
+        "year": 2025,
+        "kw": 1000.0,
+        "hours": 2,
+        "requested_mwh": 730.0,
+        "eligible_mwh": 624.8903508538115,
+        "delivered_mwh": 624.8903508538115,
+        "energy_fraction": 0.8560141792517966,
+        "events": 365,
+        "full": 253,
+        "full_fraction": 0.6931506849315069,
+        "minimum_hour_kw": 0.0,
+        "minimum_event_kwh": 0.0,
+        "shortfall_mwh": 105.1096491461886,
+        "mean_shortfall_kwh": 287.97164149640713,
+        "p95_shortfall_kwh": 1000.0,
+        "worst_shortfall_kwh": 2000.0,
+        "quarters": [
+          {
+            "events": 90,
+            "full": 78,
+            "fraction": 0.8666666666666667
+          },
+          {
+            "events": 91,
+            "full": 23,
+            "fraction": 0.25274725274725274
+          },
+          {
+            "events": 92,
+            "full": 69,
+            "fraction": 0.75
+          },
+          {
+            "events": 92,
+            "full": 83,
+            "fraction": 0.9021739130434783
+          }
+        ],
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 20,
+          "first_failure": "2025-04-06 20:00:00",
+          "min_pu": 0.9588444338696881,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 116.78687440701685,
+          "max_transformer_pct": 98.49122263550471,
+          "line_hours": 20,
+          "transformer_hours": 0,
+          "reverse_hours": 102,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 58.605525931554205,
+          "max_abs_mvar": 20.384530651408607,
+          "losses_mwh": 902.3880448608497,
+          "residual_mva": 3.603792918691917e-10,
+          "linear_voltage_error_pu": 0.005138150119934792,
+          "linear_loading_error_pp": 4.619914414945185
+        },
+        "thermal_unit_hours": 28681588.0,
+        "passes": false
+      }
+    },
+    "double_error": {
+      "overrides": {
+        "error_scale": 2.0
+      },
+      "result": {
+        "year": 2025,
+        "kw": 1000.0,
+        "hours": 2,
+        "requested_mwh": 730.0,
+        "eligible_mwh": 680.0359413139491,
+        "delivered_mwh": 680.0359413139491,
+        "energy_fraction": 0.9315560839917112,
+        "events": 365,
+        "full": 297,
+        "full_fraction": 0.8136986301369863,
+        "minimum_hour_kw": 0.0,
+        "minimum_event_kwh": 0.0,
+        "shortfall_mwh": 49.96405868605087,
+        "mean_shortfall_kwh": 136.88783201657773,
+        "p95_shortfall_kwh": 1000.0,
+        "worst_shortfall_kwh": 2000.0,
+        "quarters": [
+          {
+            "events": 90,
+            "full": 71,
+            "fraction": 0.7888888888888889
+          },
+          {
+            "events": 91,
+            "full": 81,
+            "fraction": 0.8901098901098901
+          },
+          {
+            "events": 92,
+            "full": 74,
+            "fraction": 0.8043478260869565
+          },
+          {
+            "events": 92,
+            "full": 71,
+            "fraction": 0.7717391304347826
+          }
+        ],
+        "ac": {
+          "hours": 8760,
+          "failed_solves": 0,
+          "max_sweeps": 11,
+          "feasible": false,
+          "violation_hours": 5,
+          "first_failure": "2025-04-19 21:00:00",
+          "min_pu": 0.9601245453503608,
+          "max_pu": 0.9942477269667103,
+          "voltage_hours": 0,
+          "max_line_pct": 105.31039224592335,
+          "max_transformer_pct": 89.37157286104043,
+          "line_hours": 5,
+          "transformer_hours": 0,
+          "reverse_hours": 91,
+          "import_limit_hours": 0,
+          "export_limit_hours": 0,
+          "max_grid_mw": 53.08704848149357,
+          "max_abs_mvar": 20.31934999559359,
+          "losses_mwh": 888.3295397449092,
+          "residual_mva": 1.0873438990921855e-10,
+          "linear_voltage_error_pu": 0.004249031490345723,
+          "linear_loading_error_pp": 3.8492849385191477
+        },
+        "thermal_unit_hours": 0.0,
+        "passes": false
+      }
+    }
+  },
+  "seconds": {
+    "matched": 10.77060247999907,
+    "sample": 13.570640200996422,
+    "oracle": 3.302339686000778,
+    "solar": 3.5351459269950283,
+    "demand": 3.498263430999941,
+    "double_error": 3.5354597300029127,
+    "alternate_seed": 3.4000528340038727,
+    "tight": 3.295175371997175,
+    "hypothetical": 3.332879335001053,
+    "reprice": 3.4214327780064195,
+    "sizing_2h": 26.861384571006056,
+    "sizing_1h": 25.804541222998523
+  },
+  "peak_mib_linux": 344.31640625
+}

@@ -14,6 +14,7 @@ from src.finance_api import Commercial, Model, FinanceRoute, economics
 from src.distribution import Network, distribution
 from src.predictive import Strategy, predictive
 from src.uncertainty import Stress, uncertainty
+from src.multi_studies import Multi, Trials, comparison, frontier, contracts
 from src.workload import GATE, probe
 
 router = APIRouter(prefix="/jobs", tags=["Managed simulations"], route_class=FinanceRoute)
@@ -22,11 +23,14 @@ OPERATIONS = {
     "distribution": (Network, distribution),
     "predictive": (Strategy, predictive),
     "uncertainty": (Stress, uncertainty),
+    "multi": (Multi, comparison),
+    "frontier": (Multi, frontier),
+    "contracts": (Trials, contracts),
 }
 
 
 class Submit(Model):
-    operation: Literal["economics", "distribution", "predictive", "uncertainty"]
+    operation: Literal["economics", "distribution", "predictive", "uncertainty", "multi", "frontier", "contracts"]
     inputs: dict = Field(default_factory=dict)
     timeout_s: int = Field(120, ge=1, le=240)
 
