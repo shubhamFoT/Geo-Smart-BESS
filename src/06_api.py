@@ -644,3 +644,6 @@ app.include_router(vpp_router)
 
 from src.finance_api import router as finance_router
 app.include_router(finance_router)
+
+from src.simulation_jobs import router as job_router
+app.include_router(job_router)

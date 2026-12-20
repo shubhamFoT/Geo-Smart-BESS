@@ -7,6 +7,8 @@ from dataclasses import dataclass, asdict
 import numpy as np
 import pandas as pd
 
+from src.workload import checkpoint
+
 twin = importlib.import_module("src.03_physics_twin")
 
 
@@ -482,6 +484,8 @@ def simulate_dispatch(weather, cfg, population, mode, *, audit=False, initial_st
     available, charge, discharge = [0.]*m, [0.]*m, [0.]*m
     guard, thermal = twin._guard_scale, twin._thermal_step
     for t, hour in enumerate(hours):
+        if t % 168 == 0:
+            checkpoint(f"{mode} · hour {t+1}/{len(hours)}")
         local = net[t].tolist()
         cold = ambient[t] < b["t_low_charge_c"]
         air = ambient[t]-b["pcm_offset_c"]

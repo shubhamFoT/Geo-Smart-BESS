@@ -17,6 +17,7 @@ from src.vpp_engine import (
 )
 
 from src.twin_api import load_weather
+from src.workload import capacity
 
 router = APIRouter(tags=["Grid Intelligence & VPP"])
 
@@ -135,10 +136,8 @@ def execute(req):
         req.year
     )
 
-    result = simulate_vpp(
-        weather,
-        req.engine_config()
-    )
+    with capacity():
+        result = simulate_vpp(weather, req.engine_config())
 
     result["metadata"]["year"] = req.year
 

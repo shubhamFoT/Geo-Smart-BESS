@@ -4,7 +4,7 @@ from dataclasses import asdict
 from hashlib import sha256
 import json
 import os
-from threading import Lock
+from src.workload import GATE
 from time import monotonic
 from typing import Annotated, Literal
 
@@ -267,7 +267,7 @@ MODEL = sha256(b"".join(p.read_bytes() for d, ext in [("configs", "*.json"), ("s
                        for p in sorted((ROOT/d).glob(ext)))).hexdigest()
 WEATHER = {c: sha256((ROOT/"data"/"weather"/f"{c}_hourly.parquet").read_bytes()).hexdigest()
            for c in twin.CITIES}
-GATE = Lock()
+
 
 
 class Cache:
