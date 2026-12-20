@@ -11,6 +11,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v6
         with:
@@ -34,12 +36,17 @@ jobs:
         run: python -m scripts.test_finance_v4
 
       - name: Check Python imports, JavaScript, mirror and whitespace
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           python -m compileall -q src scripts tests
           python -c 'from src.server import app; assert "/finance/evaluate" in app.openapi()["paths"]'
           for file in docs/js/*.js scripts/finance_browser.cjs; do node --check "$file"; done
           diff -qr --exclude EQUATIONS.md --exclude FINANCE.md docs frontend
-          git show --check HEAD
+          if [[ "$BASE" == 0000000000000000000000000000000000000000 ]]; then
+            BASE=HEAD^
+          fi
+          git diff --check "$BASE" HEAD
 
       - name: Exercise Financial Lab and existing dashboard modules in Chromium
         run: |
