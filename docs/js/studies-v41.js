@@ -44,7 +44,7 @@
                 status.textContent="Submitting · server startup may take a minute";
                 const inputs=build(Object.fromEntries(new FormData(form)));
                 const job=await get("",{method:"POST",headers:{"Content-Type":"application/json"},
-                    body:JSON.stringify({operation,inputs,timeout_s:220})});
+                    body:JSON.stringify({operation:typeof operation==="function"?operation(form):operation,inputs,timeout_s:220})});
                 if(request!==active) return;
                 request.id=job.job_id;
                 while(true){
@@ -156,7 +156,7 @@
 
 
     function grid(host,source){
-        host.innerHTML='<div data-grid></div><div data-plan></div>';
+        host.innerHTML='<div data-grid></div><div data-plan></div><div data-multi></div>';
         const cancel=study(host.querySelector("[data-grid]"),"Distribution Grid · balanced AC","distribution",
             number("start","Start hour · IST",0,0,23)+number("hours","Hours",24,1,72)+
             number("low","Minimum pu",.95,.8,.999,.001)+number("high","Maximum pu",1.05,1.001,1.2,.001)+
@@ -170,10 +170,11 @@
             const {day,...fleet}=source();
             return {fleet};
         });
-        return ()=>{cancel(); cancelPlan();};
+        const stopMulti=window.GeoMulti(host.querySelector("[data-multi]"),source,false,{study,number,select,table,fmt});
+        return ()=>{cancel(); cancelPlan();stopMulti();};
     }
     function commercial(host,source){
-        host.innerHTML='<div data-plan></div><div data-stress></div>';
+        host.innerHTML='<div data-plan></div><div data-stress></div><div data-multi></div>';
         const cancelPlan=strategy(host.querySelector("[data-plan]"),source,true);
         const cancelStress=study(host.querySelector("[data-stress]"),"Battery uncertainty · scenario ranges","uncertainty",
             number("scale","Stress intensity · %",100,1,100)+
@@ -189,7 +190,8 @@
                     row("Existing owners NPV ₹",c=>c.npv.households,0),row("Buy & join NPV ₹",c=>c.npv.investment,0)
                 ])}<p>Each case changes both independent and coordinated operation. Higher additional delivery can coincide with a shorter modelled lifetime. Fleet NPVs use the selected hypothetical terms.</p>`;
             });
-        return ()=>{cancelPlan(); cancelStress();};
+        const stopMulti=window.GeoMulti(host.querySelector("[data-multi]"),source,true,{study,number,select,table,fmt});
+        return ()=>{cancelPlan(); cancelStress();stopMulti();};
     }
 
     window.GeoStudies={grid,commercial};

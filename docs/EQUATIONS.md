@@ -210,3 +210,81 @@ equivalent-cycle losses. [Thermal equations, parameter table and
 scenario results](../reports/v4_1/uncertainty.md) identify the pack
 assumptions and their limitations. Joint stress cases use no calibrated
 probability distribution. No physical validation is implied.
+
+## Multi-objective dispatch
+
+Step 27.19 uses a daily HiGHS LP in MW, MWh and one-hour steps. The
+decision is discharge only. Local PV charging remains in the cohort
+simulator. For each dispatch hour let N be forecast residential net demand,
+A forecast independent discharge less charging, O estimated demand behind
+participating meters and T the lesser of contract and service cap divided
+by availability. Zero availability disables the delivery target.
+
+For nonnegative discharge D, the LP bounds total energy by the presently
+available AC inventory above reserve. Individual hours are bounded by
+nameplate power and positive net demand after respecting the forecast lower
+network limit. A lower bound on D covers forecast net demand above the
+upper network limit. Clip this lower bound to the attainable hourly maximum
+and scale it down proportionally if it exceeds the available inventory.
+Count these relaxations separately. Reducing the forecast requirement can
+leave actual network violations. Physical battery limits always apply.
+
+The following slacks enter with nonnegative coefficients.
+
+* U covers max(0, A + T − D) in active calls. Set its coefficient to zero without a target.
+* X covers max(0, D − O), a proxy for exported discharge.
+* B covers max(0, A − D). R covers each absolute change in N − D over adjacent hours within the window.
+* P covers the maximum positive N − D.
+
+Normalize the five nonnegative priorities by their sum. Let C be nameplate
+fleet MWh, H the nominal average residential MW and K the base tariff times C.
+K and price times MWh are in thousands of rupees. For n hours, m called
+hours, availability a, participant payment per kWh p, shortfall charge f,
+import tariff b and export credit s, minimize
+
+```
+w_service  × [Σcall U / max(mT, 0.001) + af Σcall U / K]
++ w_peak   × P / H
++ w_owner  × [Σ(−b D + max(b−s, 0) X) + ap Σcall U] / K
++ w_wear   × ΣD / C
++ w_return × [ΣB / C + ΣR / (nH)]
+```
+
+H has a 0.001 MW floor. Throughput and opportunity cost are proxies. Wear
+and ramp have no separate cash charge. An annual peak cap alone could
+obscure single-hour network overloads. The LP therefore bounds forecast
+network flows before trading economic objectives. A lexicographic dispatch
+would require successive solves and a fixed ordering. The bounded sample
+instead exposes the effect of user preferences, with final AC compliance
+as a separate acceptance criterion.
+
+At replay the peak-majority mode targets forecast residual demand and
+customer-majority mode limits discharge to aggregate local use before
+service and network corrections. Service tracking scales by
+min(1, 3 w_service), preserves forecast energy for later calls and
+apportions scarce energy across remaining event hours. The controller
+clips the current command to observed network headroom and available
+cohort power. It serves local demand first. Each cohort applies thermal
+guard, cold lock, reserve and charge exclusion. The replay accounts for
+energy as ΔSOC_kWh = η charge_kWh − discharge_kWh / η, η = √RTE.
+No future recharge is promised. Repeating-year economics close the initial
+and terminal pack states numerically. Contract tests use the initial
+forward pass to avoid a future-dependent starting inventory.
+
+### Radial network check
+
+Use the V4.1 six-bus topology, unity-PF storage and PV, and constant
+load power factors. Nominal downstream branch power is P₀ + αp + jQ₀
+where p is residential import and α is 1, 1, 0.4, 0 or 0 along the five
+branches. Intersect the limits on |P₀ + αp + jQ₀|, grid import/export and
+the LinDistFlow voltage 1 − Σpath(rP + xQ) / Sbase. The default 5% planning
+margin reduces import and apparent-power limits to allow for loss and
+current error. Reactive demand is fixed. Losses enter final comparison
+through AC verification. For every hour compute branch currents from
+conjugate constant-power injections, sweep back to the source, then
+propagate Vchild = Vparent − ZI. Stop within 80 sweeps at voltage change
+below 1e−11 pu, with complex balance error at most 1e−6 MVA. Failed solves
+invalidate a schedule and suppress annual loss totals. This procedure
+does not solve AC optimal power flow.
+
+See the [experiment and assumptions](../reports/v4_2/README.md).

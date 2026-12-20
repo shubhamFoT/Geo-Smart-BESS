@@ -168,3 +168,47 @@ is cooperative. Review [queue semantics](../reports/v4_1/jobs.md) and
 For production verification run `node scripts/v41_browser.cjs` with the same
 LAB_URL and NODE_PATH as the existing live test. Never run the load probe
 against a remote host.
+
+## V4.2 dispatch jobs
+
+Open **VPP economics → Multi-objective optimization**. This study inherits
+the fleet, tariff policy, project assumptions and payment form. Grid & VPP
+also offers a compact form. Example JSON bodies for `POST /jobs` follow.
+
+```json
+{"operation":"multi","inputs":{"forecast":"combined","forecast_seed":23,"limits":{"low_pu":0.95,"import_mw":63},"terms":{"energy_inr_kwh":1.6,"share":0.75}}}
+```
+```json
+{"operation":"frontier","timeout_s":220,"inputs":{"weights":{"service":20,"peak":25,"customer":40,"wear":5,"rebound":10}}}
+```
+```json
+{"operation":"contracts","timeout_s":220,"inputs":{"event":{"start":20,"end":22},"capacities_kw":[1000,3000],"reliability":0.95}}
+```
+
+Poll `GET /jobs/{job_id}`, then read `GET /jobs/{job_id}/result` on completion.
+Cancel via `DELETE /jobs/{job_id}`. Keep handles private. The existing
+single-process queue allows four active computations including waiting work,
+one expensive execution at a time and 32 handles. Identical in-flight requests
+share computation. The 1–240 second deadline includes waiting. Cancellation is
+cooperative. Retry after overload or expiration. Results expire after 300 s,
+are limited to 512 kB and disappear on restart. No external worker is required.
+
+Job inputs extend the existing commercial model. Use 2–3 distinct positive
+candidate sizes, a fractional reliability target of 0.5–1 and a call inside
+the dispatch window. Sizing uses combined forecasts. Other studies accept
+`perfect`, `demand`, `solar` and `combined`. Error scale is 0–3. Priorities
+are 0–100 with a positive sum. HiGHS permits 50–500 iterations per solve.
+No-storage references require zero commitment. Zero commitment has no
+delivery fraction. Annual AC failure excludes a sample from dominance and
+contract acceptance. See [method](EQUATIONS.md#multi-objective-dispatch).
+
+The cache holds one optimized trace and one underlying fleet. Study summaries
+(18) and contract studies (2) expire after five minutes. Model/configuration
+and weather digests, population and physical settings distinguish scenarios.
+Changes to revenue share, service price, penalty or tariff policy can affect
+dispatch. Pure valuation changes can reuse a resident plan. Final settlement
+uses simulated imports, exports, eligible service and replacement schedules
+once. The gross payment interval holds that dispatch fixed. Re-run after
+changing an incentive to measure any dispatch response. Independent purchase
+NPV plus participation NPV gives the purchase-and-join result. The consolidated
+account cancels internal transfers. No terms represent approved payments.

@@ -22,7 +22,7 @@ Faculty of Technology, University of Delhi · **BPCL × IIM Visakhapatnam Ideath
 
 ---
 
-## V4.1 software scope through Step 27.18
+## V4.2 software scope through Step 27.19
 
 | Surface | Available capabilities |
 | --- | --- |
@@ -35,13 +35,27 @@ Geo-Planner retains its existing 11-year valuation. The Financial Lab
 uses a configurable horizon and separates the investment in solar, the addition
 of storage and the decision to join a VPP with storage already installed.
 
+### Multi-objective dispatch and historical contract trials
+
+In **Grid & VPP** or **Financial Lab → VPP economics**, open **Multi-objective optimization**.
+Compare five matched feeder profiles, change dispatch preferences or re-optimize separate commitments.
+Use the CSV to inspect unrounded values, assumptions and diagnostics. See the
+[study and limitations](reports/v4_2/README.md), [equations](docs/EQUATIONS.md#multi-objective-dispatch)
+and [job examples](docs/FINANCE.md#v42-dispatch-jobs).
+
+In a Jaipur replay, the balanced setting served 90.95% of requested energy
+and completed only 92 of 365 calls. Residential peak was 45.90 MW.
+All 8,760 synthetic AC snapshots passed, while existing participants lost
+₹93.74 million in aggregate NPV under the illustrative terms. Neither
+smaller commitment passed every development-year test.
+
 ### Distribution Grid and predictive dispatch
 
 Open **Grid & VPP** to inspect a balanced, synthetic six-bus network
 for 1–72 hours or compare the original peak-shaving controller with a
 daily service LP. In **Financial Lab → VPP economics**, apply hypothetical
 payment terms to the comparison or explore joint pack stress scenarios.
-All four managed operations run on the existing single-process backend.
+All seven managed operations run on the existing single-process backend.
 
 For the Jaipur 2025 example the imperfect demand and solar forecast
 raised energy delivery from 38.72% to 90.80%, but only 74 of 365 calls
@@ -69,7 +83,7 @@ project.
 * [API reference, examples, deployment and operating limits](docs/FINANCE.md)
 * [Equations and conventions](docs/EQUATIONS.md#9-financial-lab-through-step-2711)
 * [Scientific audit and timings](reports/finance_27_8/README.md) and [browser evidence](reports/finance_27_10/README.md)
-* Local verification covered 132 pytest cases and 105 script checks, plus 27 Chromium checks and 17 additional checks in each of Chromium, Firefox and WebKit. These are software checks only.
+* Local verification covered 146 pytest cases and 105 script checks, plus 27 Chromium checks and 38 additional checks in each of Chromium, Firefox and WebKit. These are software checks only.
 
 ### Reproducible research
 
@@ -78,8 +92,7 @@ project.
 
 These are numerical studies of synthetic households using historical weather.
 Payments, support and avoided costs are illustrative. Eligibility, actual utility
-contracts and commercial returns remain unverified. The feeder model omits
-electrical network power flow. Bench, chamber and field validation remain pending.
+contracts and commercial returns remain unverified. Step 27.6 uses aggregate demand. Step 27.19 separately verifies the synthetic AC network. Bench, chamber and field validation remain pending.
 
 ## Pan-India 11-Climate-Zone Coverage (2023–2025)
 

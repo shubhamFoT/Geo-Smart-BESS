@@ -52,7 +52,7 @@ jobs:
           fi
           git diff --check "$BASE" HEAD
 
-      - name: Exercise existing dashboard and V4.1 studies in desktop browser engines
+      - name: Exercise existing dashboard, V4.1 and V4.2 studies in desktop browser engines
         run: |
           npm install --prefix "$RUNNER_TEMP/browser" --no-save playwright@1.56.1
           "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
@@ -64,4 +64,5 @@ jobs:
           node scripts/finance_browser.cjs
           for browser in chromium firefox webkit; do
             BROWSER="$browser" node scripts/v41_browser.cjs
+            BROWSER="$browser" node scripts/v42_browser.cjs
           done
