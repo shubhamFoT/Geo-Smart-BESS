@@ -10,19 +10,19 @@
 
 ## 2. Solar PV Generation (`src/03_physics_twin.py`, `pvlib`)
 
-* Plane-of-array irradiance ($G_{\text{POA}}$) via `pvlib` solar position + isotropic transposition at south-facing city latitude tilt.
+* Plane-of-array irradiance ($G_{\text{POA}}$) via `pvlib` solar position + isotropic transposition at south-facing configured city tilt.
 * SAPM cell temperature accounts for ambient temperature, irradiance, and wind cooling; DC-to-AC conversion uses `pvwatts` with seasonal dust/soiling losses and rear-side bifacial gain (`+8%`) for **N-Type Bifacial TOPCon** vs **Mono PERC**.
 
 ## 3. Electro-Thermal BESS & Climate Ageing (`src/03_physics_twin.py`)
 
-* **Energy balance:** $E_{t+1} = E_t + \eta_c P_{c,t}\Delta t - \frac{P_{d,t}\Delta t}{\eta_d}$, bounded by $E_{\min} \le E_t \le E_{\max}$ with `15%` monsoon SoC backup reserve and linear BMS thermal derating between $T_{\text{derate}}$ and $T_{\text{cutoff}}$.
+* **Energy balance:** $E_{t+1} = E_t + \eta_c P_{c,t}\Delta t - \frac{P_{d,t}\Delta t}{\eta_d}$, bounded by $E_{\min} \le E_t \le E_{\max}$ with an additional monsoon reserve of 15% of usable capacity above the depth-of-discharge floor and linear BMS thermal derating between $T_{\text{derate}}$ and $T_{\text{cutoff}}$.
 * **Cold-charge lockout:** Charging halts when $T_{\text{amb}} < T_{\text{low,charge}}$ (`0°C` for Li-ion; `−20°C` for `Climate-Flex Na-Ion`).
 * **Arrhenius ageing & regional stress multipliers:**
 
 $$\text{AF} = \exp\!\left[\frac{E_a}{R}\left(\frac{1}{T_{\text{ref}}} - \frac{1}{T_{\text{mean}}}\right)\right]$$
 
 
-* `1.35×` moisture-ingress ageing penalty for non-IP65 enclosures in `humid_monsoon`, `northeast_humid`, and `warm_humid_coastal`.
+* `1.35×` moisture-ingress ageing penalty for non-IP65 enclosures in `humid_monsoon`, `northeast_humid`, `warm_humid_coastal`, and `west_coast_monsoon`.
 * `1.45×` sub-zero Li-plating / cold-lockout wear penalty for unheated Li-ion packs in `cold_desert` (Leh).
 
 
@@ -41,13 +41,14 @@ $$\text{AF} = \exp\!\left[\frac{E_a}{R}\left(\frac{1}{T_{\text{ref}}} - \frac{1}
 
 ## 6. LightGBM + Split CQR Surrogate (`src/05_train_surrogate.py`, `sector-cqr-v3-pan-india`)
 
-* Sector-specific 500-tree LightGBM quantile models (`P10`, `P50`, `P90`) trained on **5,600** multi-year twin runs (70/15/15 city-stratified split) with Split Conformalized Quantile Regression ($\hat{q}$) calibrated to 80% coverage.
+The city-stratified split uses 3,919 training, 840 calibration and 841 held-out simulated cases. For nominal 80% coverage the trainer estimates the quantile of $\max(\hat y_{10}-y,y-\hat y_{90})$ at $\min(1,\lceil0.8(n+1)\rceil/n)$ using the higher sample quantile on each sector's calibration set. It expands the lower and upper endpoints by that margin and includes the median prediction.
 
-Historical split metrics follow. Use the repository’s `artifacts/eval_report.json` for the current 11-zone model.
+| Sector | Test cases | Annual savings R² | MAE (INR/year) | Empirical coverage |
+| --- | ---: | ---: | ---: | ---: |
+| Residential | 472 | 0.9921 | 2,165.1 | 85.17% |
+| Industry | 369 | 0.9887 | 35,157.5 | 84.55% |
 
-* **Residential (`n_test=461`):** $R^2 = 0.9916$, MAE `₹2,186/yr`, CQR coverage **83.1%**, **4.44 ms** / 24 designs.
-* **Industry / C&I (`n_test=380`):** $R^2 = 0.9899$, MAE `₹32,943/yr`, CQR coverage **77.6%**, **5.49 ms** / 24 designs.
-
+These values refer to the [saved surrogate](../artifacts/eval_report.json). Its historical 24-design timer covers two model calls. The planner scores six outputs and calculates discounted value. The full request additionally performs annual simulations. Neither timing establishes hosted response latency.
 
 * Top-ranked design is re-verified on the exact 3-year (`2023–2025 × 6 seeds`) historical weather physics twin before returning monthly and seasonal tables.
 
@@ -71,15 +72,17 @@ Historical split metrics follow. Use the repository’s `artifacts/eval_report.j
 * **Surrogate coverage** — Split CQR targets 80% marginal coverage for exchangeable simulated inputs. Field performance remains unverified.
 
 
-## 8. v3.2 changes (11-zone edition, applied by `geosmart_fixes_11zone.py`)
+## 8. Dynamic thermal model and site assumptions
 
-* **Dynamic thermal state (replaces the static ambient + rise proxy).** Per 5.12 kWh module: $Q=(P_m\,1000/V)^2R_{int}$, $T_\infty=T_{eff}+Q\,R_{th}$, $T_{t+1}=T_\infty+(T_t-T_\infty)e^{-3600/(R_{th}C)}$ with $C=30{,}000$ J/K, $R_{int}=0.15\,\Omega$, $V=51.2$ V. $R_{th}$ is calibrated per cooling design so the uncurbed peak is 61.4 / 47.8 / 43.5 °C at 45 °C ambient. BMS derate $f=\mathrm{clip}\big((60-T)/(60-50),0,1\big)$ multiplies discharge power (the same rule as the pitch-deck twin); an hourly guard scales power so the end-of-hour temperature never exceeds 60 °C.
+* **Dynamic thermal state (replaces the static ambient + rise proxy).** Per 5.12 kWh module: $Q=(P_m\,1000/V)^2R_{int}$, $T_\infty=T_{eff}+Q\,R_{th}$, $T_{t+1}=T_\infty+(T_t-T_\infty)e^{-3600/(R_{th}C)}$ with $C=30{,}000$ J/K, $R_{int}=0.15\,\Omega$, $V=51.2$ V. $R_{th}$ is set per cooling scenario so the uncurbed peak is 61.4 / 47.8 / 43.5 °C at 45 °C ambient. BMS derate $f=\mathrm{clip}\big((60-T)/(60-50),0,1\big)$ multiplies discharge power (the same rule as the pitch-deck twin); an hourly guard reduces power to target 60 °C. Passive heating alone can exceed that threshold. These parameters describe a lumped model with no measured calibration.
 * **Battery life (11 zones preserved):** $\text{life}=\min\!\big(15,\;0.2/(\text{cycle fade}+\text{calendar fade})\big)$, both Arrhenius-accelerated by mean cell temperature (calendar fade 0.8–1.5 %/yr at 25 °C), retaining coastal/Konkan (`1.35×`), sub-Himalayan (`1.22×`), and cold-desert (`1.45×`) environmental ageing multipliers.
 * **Critical load:** in an outage the system serves $c\cdot\text{load}$ from PV then battery; the remainder is shed. Industry baseline and new-case diesel both cover only the critical share.
 * **Net metering:** surplus kWh are banked month to month; leftover credit at year end is paid at the export rate.
 * **Supports:** DISCOM dispatch pay and the Rs 16,000 backup credit are opt-in (default off). ToD peak surcharge is +10 %, solar-hour discount −20 % across all 11 residential cities.
 * **PV-only designs** (zero battery) are in the training set and the candidate grid; **PV capex** Rs 55,000/kWp (mono PERC) and Rs 59,400/kWp (TOPCon); **roof area** 8.6 / 8.0 m² per kWp.
 * **Validation:** `src/07_loco_eval.py` reports 11-city leave-one-city-out accuracy next to the in-distribution split; monthly P10/P50/P90 use 3 weather years × 6 load/outage seeds (18 runs/month).
+
+The site twin splits round-trip efficiency equally between the two directions using its square root. Hourly kW multiplied by one hour gives kWh. Charging is limited by surplus, available capacity, power and temperature. A grid-connected discharge respects the larger of the seasonal floor and any configured reserve. During outages the critical load may draw down to the depth-of-discharge floor. A reserve restricts discharging and does not add energy. The planner stress illustration uses a separate piecewise curve. Agreement with a presentation target is not a measurement.
 
 ## 9. Financial Lab through Step 27.11
 

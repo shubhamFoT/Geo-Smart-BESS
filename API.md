@@ -1,0 +1,42 @@
+# HTTP API · 4.2.1
+
+Start the [local server](README.md#run-locally). Inspect `/docs` or `/openapi.json` on that server for current field names, types and bounds. The public service can lag this branch. Times use IST. Incoming JSON is limited to 65,536 bytes, including streamed requests. Use the documented keys. Legacy endpoints now reject unknown fields. Send finite numbers. Power is in kW unless labeled MW, energy in kWh unless labeled MWh, currency in INR. Use percentages for fields ending in `_pct`. Planner and twin subsidy inputs are fractions.
+
+| Method and path | Purpose |
+| --- | --- |
+| GET /health, /version, /metrics | Readiness, software and surrogate versions, simulated holdout report |
+| GET /cities, /zones, /discom-rules | Locations, climate templates and illustrative policy snapshots |
+| POST /customer-policy | City or PIN prefix, bill and site screen. Confirm resolved location before use |
+| POST /recommend | Rank candidate systems, replay the winner and compare against PV-only |
+| POST /simulate/day, /simulate/year, /simulate/compare | Hourly selected day, annual totals with optional hourly rows, or battery comparison |
+| GET /vpp/config | Fleet settings and available hardware |
+| POST /vpp/day, /vpp/simulate | Day or year of baseline, independent and coordinated fleet operation |
+| GET /finance/config | Default cases, version and deployment identity |
+| POST /finance/evaluate, /finance/compare, /finance/break-even | Matched site cash flows, policy comparison and thresholds |
+| POST /finance/sensitivity, /finance/surface | One- and two-dimensional scenarios |
+| POST /finance/vpp/services, /finance/vpp/economics, /finance/vpp/feasibility | Delivery, participant settlement and support interval |
+| POST /jobs | Queue a validated study. Returns HTTP 202 and a private handle |
+| GET /jobs/{id}, /jobs/{id}/result | Poll status, then retrieve completed JSON |
+| DELETE /jobs/{id} | Cancel one subscription. Other subscribers retain access |
+
+```sh
+base=http://127.0.0.1:8000
+curl -fsS "$base/version"
+curl -fsS "$base/simulate/day" -H 'Content-Type: application/json' \
+  -d '{"year":2024,"day":"2024-02-29","city":"leh","seed":42}'
+curl -fsS "$base/jobs" -H 'Content-Type: application/json' \
+  -d '{"operation":"multi","inputs":{},"timeout_s":240}'
+```
+
+Use the returned `job_id` for status, result or cancellation. Poll every 1–2 seconds while queued or running. Only fetch the result after completion. Terminal states also include failed, cancelled and timeout. The 1–240 s deadline includes queue time and defaults to 120 s. Identical active requests including deadline share work but have separate handles. Maximum encoded result size is 512,000 bytes. Operations are economics, distribution, predictive, uncertainty, multi, frontier and contracts. See [input examples and financial conventions](docs/FINANCE.md).
+
+| HTTP | Client action |
+| --- | --- |
+| 400, 422 | Correct malformed or incompatible inputs, unsupported locations or infeasible design constraints. Inspect detail or error |
+| 404 | Check resource or expired handle. Submit again if needed |
+| 409 | Inspect job state before requesting a result |
+| 413 | Reduce the JSON body |
+| 429, 503 | Wait for Retry-After when present. Avoid repeated parallel submissions |
+| 5xx or interrupted connection | Check health and state before retrying. An accepted request can continue running |
+
+Public, credential-free simulation endpoints allow cross-origin browser access. Do not submit personal records. Handles are bearer capabilities and must stay out of shared logs and analytics. The container disables Uvicorn access logs. Hosting proxies can still log paths. Restarting discards jobs. There is no durable queue, identity layer, per-client quota or availability guarantee.

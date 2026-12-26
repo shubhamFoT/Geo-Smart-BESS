@@ -8,9 +8,11 @@ Faculty of Technology, University of Delhi · **BPCL × IIM Visakhapatnam Ideath
 [![Model](https://img.shields.io/badge/Surrogate-LightGBM%20%2B%20Split%20CQR%20v3-f59e0b?style=flat-square)](artifacts/eval_report.json)
 [![Tests](https://github.com/shubhamFoT/Geo-Smart-BESS/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/shubhamFoT/Geo-Smart-BESS/actions/workflows/tests.yml)
 
-> *"India put solar panels on rooftops that make cheap power at noon, but the grid runs short after sunset. Geo-Smart BESS pairs climate-tuned home & C&I batteries with a physics-informed ML twin and an open verification rail so homeowners, DISCOMs, lenders, installers, and BPCL outlets can price evening peak relief."*
+**Step 28 · V4.2.1 research release candidate** — Compare solar and storage designs, inspect simulated hourly behavior and test fleet contracts against a synthetic network. Software validation cannot establish hardware performance, investment returns or approval for grid operation.
 
----
+[Validation report and benchmarks](reports/step28/README.md) · [Architecture](ARCHITECTURE.md) · [HTTP API](API.md) · [Release notes and rollback](RELEASE.md)
+
+The public links below describe the existing deployment. Check its `/version` and `/finance/config` before comparing it with this branch.
 
 ## Live Links
 
@@ -22,7 +24,7 @@ Faculty of Technology, University of Delhi · **BPCL × IIM Visakhapatnam Ideath
 
 ---
 
-## V4.2 software scope through Step 27.19
+## Software scope
 
 | Surface | Available capabilities |
 | --- | --- |
@@ -83,7 +85,7 @@ project.
 * [API reference, examples, deployment and operating limits](docs/FINANCE.md)
 * [Equations and conventions](docs/EQUATIONS.md#9-financial-lab-through-step-2711)
 * [Scientific audit and timings](reports/finance_27_8/README.md) and [browser evidence](reports/finance_27_10/README.md)
-* Local verification covered 146 pytest cases and 105 script checks, plus 27 Chromium checks and 38 additional checks in each of Chromium, Firefox and WebKit. These are software checks only.
+* Step 28 passed 156 pytest cases and 105 standalone engineering checks. The 141 existing browser checks and added navigation and recovery suite passed. See the [validation record](reports/step28/README.md) for scope and limitations.
 
 ### Reproducible research
 
@@ -120,16 +122,16 @@ The weather series use **hourly historical data** (2023–2025, `26,304` hours/c
 2. **8 Load Archetypes (`src/02_load_synth.py`):**
    * *Residential:* Average Home (MIG, `home_a`), Villa / Affluent Home (HIG, `home_b`), optional evening EV charging.
    * *Industry / C&I:* **BPCL Solarised Retail Outlet + EV Charging Hub** (`ci_bpcl_ev_hub`), Cold Storage (`ci_cold_storage`), IT Park / Commercial Complex (`ci_commercial_it`), 1-Shift, 2-Shift, and 24×7 Continuous manufacturing.
-3. **Sector-Specific LightGBM + Split CQR (`src/05_train_surrogate.py`):** Trained on **5,600** 8,760-hour multi-year twin runs (`artifacts/synthetic_grid.parquet`) across all 11 zones to score all feasible roof/budget/backup candidates in milliseconds with calibrated **80% P10–P90** savings intervals.
+3. **Sector-Specific LightGBM + Split CQR (`src/05_train_surrogate.py`):** Uses **5,600** simulated annual cases, including leap years, split into 3,919 training, 840 calibration and 841 test cases (`artifacts/synthetic_grid.parquet`) across all 11 zones to score all feasible roof/budget/backup candidates in milliseconds with **80% target marginal coverage** for savings intervals.
 4. **Exact 3-Year Verification + Financial Engine (`src/06_api.py`, `src/finance_utils.py`):** Re-simulates the #1 ranked hardware configuration across all 3 archived weather years (`2023–2025 × 6 seeds`) for monthly & seasonal P10/P50/P90 returns, and computes **PM Surya Ghar PV CFA**, **BESS subsidy / VGF**, **11-Year NPV (8% discount)**, **bisection IRR (%)**, and **10-Year 7% Loan EMI neutrality (90% LTV)**.
 
 ---
 
 ## Holdout Validation (`sector-cqr-v3-pan-india`)
 
-*Note: $R^2$ and coverage measure how accurately the ML surrogate replicates the physics digital twin on held-out simulated scenarios, not field-metered homes (Gate G1 bench validation pending).*
+*Note: $R^2$ and coverage measure how accurately the ML surrogate replicates the physics digital twin on held-out simulated scenarios. Gate G1 bench validation is pending.*
 
-| Sector | Holdout Samples | Annual Saving $R^2$ (P50) | MAE (₹/yr) | CQR P10–P90 Coverage *(Target 80%)* | 11-Yr Profit $R^2$ | Derate Hours $R^2$ | 24-Design Latency |
+| Sector | Holdout Samples | Annual Saving $R^2$ (P50) | MAE (₹/yr) | CQR P10–P90 Coverage *(Target 80%)* | 11-Yr Profit $R^2$ | Derate Hours $R^2$ | Archived two-model timer (24 designs) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Residential (11 Zones)** | 472 | **0.9921** | ₹2,165 | **85.2%** | 0.9627 | 0.9543 | **4.85 ms** |
 | **Industry / C&I (11 Zones)** | 369 | **0.9887** | ₹35,158 | **84.6%** | 0.9737 | 0.7711 | **6.26 ms** |
@@ -154,14 +156,14 @@ Geo-Smart-BESS/
 │   ├── 04_build_dataset.py         # Parallel 5,600-scenario dataset builder
 │   ├── 05_train_surrogate.py       # Sector LightGBM + Split CQR trainer & evaluator
 │   ├── finance_utils.py            # Pure-Python 11-yr NPV, bisection IRR, 10-yr EMI neutrality
-│   └── 06_api.py                   # FastAPI production server
+│   └── 06_api.py                   # Planner and HTTP routes
 ├── frontend/                       # Local FastAPI dashboard & preset cache
 ├── docs/
 │   ├── index.html                  # GitHub Pages frontend wired to Render API
 │   ├── assets/                     # IIMV, BPCL, and FoT-DU logos & preset cache
 │   └── EQUATIONS.md                # Full physics, tariff, finance, and ML equations
 ├── artifacts/                      # Trained surrogate_bundle.joblib & eval_report.json
-├── tests/test_physics.py           # 7 automated physics, climate, CQR, and finance invariants
+├── tests/                          # Physics, finance, network, dispatch, jobs and API checks
 ├── Dockerfile                      # Production container for Render deployment
 └── requirements.txt
 ```
@@ -172,9 +174,11 @@ Geo-Smart-BESS/
 
 ### Run Locally
 
+Use Python 3.12 on Linux with libgomp1. Run from the repository root. The committed bundle and weather files support offline simulations. Load only trusted joblib files. The combined dashboard uses a single server process.
+
 ```bash
 python -m venv .venv && source .venv/bin/activate
-python -m pip install -r requirements.txt pytest==9.2.0
+python -m pip install -r requirements-test.txt
 python -m pip check
 
 # Run the same five suites as GitHub Actions from the repository root
@@ -187,15 +191,27 @@ python -m scripts.test_vpp
 python -m scripts.test_finance_v4
 
 # Start the API + Dashboard on http://127.0.0.1:8000
-uvicorn src.server:app --host 0.0.0.0 --port 8000
+python -m uvicorn src.server:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
+
+### Run the container locally
+
+```bash
+docker build -t geosmart:review .
+docker run --rm -p 127.0.0.1:8000:7860 geosmart:review
+```
+
+Open <http://127.0.0.1:8000/> and <http://127.0.0.1:8000/docs>. For Playwright and the offline engineering study, see the [validation procedure](reports/step28/README.md).
 
 ### Rebuild Dataset & Retrain Surrogate (Optional)
 
+Use a separate checkout. These commands write training data, weights and reports. The generated training Parquet is ignored by Git. Eight deterministic seed streams preserve sample counts independently of CPU count. This does not establish byte-identical retraining of historical artifacts. The weather acquisition query did not pin a particular reanalysis model, so use the committed files to reproduce published studies.
+
 ```bash
 python src/01_fetch_weather.py      # Uses cached weather Parquet files if present
-python src/04_build_dataset.py      # Generates 5,600 8,760-hr scenarios across 11 cities
-python src/05_train_surrogate.py    # Trains sector-cqr-v3-pan-india & updates eval_report.json
+python src/04_build_dataset.py      # Generates 5,600 annual scenarios across 11 cities
+python src/05_train_surrogate.py    # Replaces the model and evaluation report
+python src/07_loco_eval.py          # Replaces the leave-one-city-out report
 ```
 
 ### Example API Call (`POST /recommend`)
@@ -222,5 +238,5 @@ curl -s -X POST "https://geo-smart-bess.onrender.com/recommend" \
 ## Valuation Basis & Honest Limits
 
 * **System vs. Battery-Only Economics:** The web app sizes a **combined Solar PV + BESS system** (net of PM Surya Ghar PV CFA, selectable BESS subsidy/VGF, and optional ₹16,000 avoided lead-acid inverter credit), so payback differs from **battery-only arbitrage** on an existing solar rooftop.
-* **Validation Roadmap:** Current thermal and ageing curves are **L0 calibrated simulation outputs** (`[MODEL]`); `Climate-Flex` PCM offset is an explicit `[ASSUMPTION]`. Low-voltage `4S1P` bench testing (**Gate G1**) and 45°C/50°C chamber testing (**L2**) are gated ahead of any field pilot.
+* **Validation Roadmap:** Current thermal and ageing curves are **uncalibrated engineering scenarios** (`[MODEL]`); `Climate-Flex` PCM offset is an explicit `[ASSUMPTION]`. Low-voltage `4S1P` bench testing (**Gate G1**) and 45°C/50°C chamber testing (**L2**) are gated ahead of any field pilot.
 * **Tariff & Policy Note:** `configs/tariffs_2026_11.json` and `configs/discom_rules_2026.json` capture dated 2026 illustrative and regulatory parameters across Indian DISCOMs; commercial quotes require live SERC tariff orders and site-specific meter data.

@@ -1,0 +1,640 @@
+{
+  "before": {
+    "commit": "a69d278",
+    "health_ready_ms": 26147,
+    "load": [
+      {
+        "clients": 1,
+        "identical": false,
+        "completed": 1,
+        "rejected": 0,
+        "failures": 0,
+        "shared": 0,
+        "wall_s": 2.086,
+        "cpu_pct_one_core": 88.22,
+        "peak_sampled_rss_mib": 338.36,
+        "health_ms": {
+          "p50": 27.9554,
+          "p95": 404.2734
+        },
+        "health_samples": 11,
+        "submit_ms": {
+          "p50": 27.4081,
+          "p95": 27.4081
+        },
+        "queue_s": {
+          "p50": 0.0008,
+          "p95": 0.0008
+        },
+        "total_s": {
+          "p50": 1.9844,
+          "p95": 1.9844
+        }
+      },
+      {
+        "clients": 3,
+        "identical": false,
+        "completed": 3,
+        "rejected": 0,
+        "failures": 0,
+        "shared": 0,
+        "wall_s": 5.165,
+        "cpu_pct_one_core": 96.62,
+        "peak_sampled_rss_mib": 360.48,
+        "health_ms": {
+          "p50": 44.4761,
+          "p95": 438.298
+        },
+        "health_samples": 22,
+        "submit_ms": {
+          "p50": 11.2853,
+          "p95": 11.8188
+        },
+        "queue_s": {
+          "p50": 1.6142,
+          "p95": 3.1047
+        },
+        "total_s": {
+          "p50": 3.589,
+          "p95": 4.9128
+        }
+      },
+      {
+        "clients": 6,
+        "identical": false,
+        "completed": 4,
+        "rejected": 2,
+        "failures": 0,
+        "shared": 0,
+        "wall_s": 6.423,
+        "cpu_pct_one_core": 97.14,
+        "peak_sampled_rss_mib": 360.98,
+        "health_ms": {
+          "p50": 43.9588,
+          "p95": 375.0059
+        },
+        "health_samples": 29,
+        "submit_ms": {
+          "p50": 13.1562,
+          "p95": 16.9726
+        },
+        "queue_s": {
+          "p50": 2.3009,
+          "p95": 4.3991
+        },
+        "total_s": {
+          "p50": 4.0348,
+          "p95": 6.0956
+        }
+      },
+      {
+        "clients": 3,
+        "identical": true,
+        "completed": 3,
+        "rejected": 0,
+        "failures": 0,
+        "shared": 2,
+        "wall_s": 1.864,
+        "cpu_pct_one_core": 87.44,
+        "peak_sampled_rss_mib": 360.98,
+        "health_ms": {
+          "p50": 25.3158,
+          "p95": 389.8768
+        },
+        "health_samples": 9,
+        "submit_ms": {
+          "p50": 13.2859,
+          "p95": 15.5963
+        },
+        "queue_s": {
+          "p50": 0.0007,
+          "p95": 0.0007
+        },
+        "total_s": {
+          "p50": 1.7619,
+          "p95": 1.7621
+        }
+      }
+    ],
+    "repeat": {
+      "clients": 1,
+      "identical": false,
+      "completed": 1,
+      "rejected": 0,
+      "failures": 0,
+      "shared": 0,
+      "wall_s": 0.108,
+      "cpu_pct_one_core": 0.0,
+      "peak_sampled_rss_mib": 360.98,
+      "health_ms": {
+        "p50": 6.4841,
+        "p95": 6.4841
+      },
+      "health_samples": 1,
+      "submit_ms": {
+        "p50": 5.728,
+        "p95": 5.728
+      },
+      "queue_s": {
+        "p50": 0.0002,
+        "p95": 0.0002
+      },
+      "total_s": {
+        "p50": 0.0104,
+        "p95": 0.0104
+      }
+    },
+    "api_s": {
+      "finance/config": 0.048,
+      "health": 0.003,
+      "cities": 0.006,
+      "metrics": 0.004,
+      "version": 0.004,
+      "zones": 0.008,
+      "discom-rules": 0.008,
+      "vpp/config": 0.009,
+      "customer-policy": 0.01,
+      "recommend": 1.127,
+      "simulate/day": 0.222,
+      "simulate/year": 0.223,
+      "simulate/compare": 0.569,
+      "vpp/day": 0.714,
+      "vpp/simulate": 0.753,
+      "finance/evaluate": 0.384,
+      "finance/compare": 0.007,
+      "finance/break-even": 0.01,
+      "finance/vpp/services": 1.582,
+      "finance/sensitivity": 0.008,
+      "finance/surface": 0.018,
+      "finance/vpp/economics": 0.051,
+      "finance/vpp/feasibility": 0.052
+    },
+    "paired": [
+      {
+        "import": {
+          "wall_s": 41.29036,
+          "cpu_s": 16.56784,
+          "peak_mib": 290.03
+        },
+        "economics": {
+          "wall_s": 3.94186,
+          "cpu_s": 3.9333,
+          "peak_mib": 312.73
+        },
+        "repeat": {
+          "wall_s": 0.00023,
+          "cpu_s": 0.00023,
+          "peak_mib": 312.73
+        },
+        "planner": {
+          "wall_s": 2.21384,
+          "cpu_s": 2.24149,
+          "peak_mib": 371.5
+        },
+        "planner_repeat": {
+          "wall_s": 2.15704,
+          "cpu_s": 2.22024,
+          "peak_mib": 371.5
+        }
+      },
+      {
+        "import": {
+          "wall_s": 43.73239,
+          "cpu_s": 17.59603,
+          "peak_mib": 306.82
+        },
+        "economics": {
+          "wall_s": 3.74039,
+          "cpu_s": 3.73983,
+          "peak_mib": 329.82
+        },
+        "repeat": {
+          "wall_s": 0.00026,
+          "cpu_s": 0.00026,
+          "peak_mib": 329.82
+        },
+        "planner": {
+          "wall_s": 2.59058,
+          "cpu_s": 2.61233,
+          "peak_mib": 387.05
+        },
+        "planner_repeat": {
+          "wall_s": 2.69997,
+          "cpu_s": 2.74686,
+          "peak_mib": 387.05
+        }
+      }
+    ]
+  },
+  "intermediate": {
+    "commit": "7916684",
+    "health_ready_ms": 41540,
+    "load": [
+      {
+        "clients": 1,
+        "identical": false,
+        "completed": 1,
+        "rejected": 0,
+        "failures": 0,
+        "shared": 0,
+        "wall_s": 4.436,
+        "cpu_pct_one_core": 92.65,
+        "peak_sampled_rss_mib": 312.82,
+        "health_ms": {
+          "p50": 26.0217,
+          "p95": 949.3019
+        },
+        "health_samples": 20,
+        "submit_ms": {
+          "p50": 69.2539,
+          "p95": 69.2539
+        },
+        "queue_s": {
+          "p50": 0.0021,
+          "p95": 0.0021
+        },
+        "total_s": {
+          "p50": 4.3324,
+          "p95": 4.3324
+        }
+      },
+      {
+        "clients": 3,
+        "identical": false,
+        "completed": 3,
+        "rejected": 0,
+        "failures": 0,
+        "shared": 0,
+        "wall_s": 10.663,
+        "cpu_pct_one_core": 99.6,
+        "peak_sampled_rss_mib": 335.07,
+        "health_ms": {
+          "p50": 34.4722,
+          "p95": 886.9184
+        },
+        "health_samples": 42,
+        "submit_ms": {
+          "p50": 21.9297,
+          "p95": 26.0252
+        },
+        "queue_s": {
+          "p50": 3.4435,
+          "p95": 6.5621
+        },
+        "total_s": {
+          "p50": 7.0758,
+          "p95": 10.2097
+        }
+      },
+      {
+        "clients": 6,
+        "identical": false,
+        "completed": 4,
+        "rejected": 2,
+        "failures": 0,
+        "shared": 0,
+        "wall_s": 13.86,
+        "cpu_pct_one_core": 100.22,
+        "peak_sampled_rss_mib": 335.32,
+        "health_ms": {
+          "p50": 36.3247,
+          "p95": 872.6645
+        },
+        "health_samples": 53,
+        "submit_ms": {
+          "p50": 28.2055,
+          "p95": 37.5385
+        },
+        "queue_s": {
+          "p50": 5.2063,
+          "p95": 9.7672
+        },
+        "total_s": {
+          "p50": 8.7713,
+          "p95": 13.2495
+        }
+      },
+      {
+        "clients": 3,
+        "identical": true,
+        "completed": 3,
+        "rejected": 0,
+        "failures": 0,
+        "shared": 2,
+        "wall_s": 3.61,
+        "cpu_pct_one_core": 95.84,
+        "peak_sampled_rss_mib": 335.32,
+        "health_ms": {
+          "p50": 42.0624,
+          "p95": 874.546
+        },
+        "health_samples": 14,
+        "submit_ms": {
+          "p50": 18.5238,
+          "p95": 21.5493
+        },
+        "queue_s": {
+          "p50": 0.0009,
+          "p95": 0.0009
+        },
+        "total_s": {
+          "p50": 3.5145,
+          "p95": 3.515
+        }
+      }
+    ],
+    "repeat": {
+      "clients": 1,
+      "identical": false,
+      "completed": 1,
+      "rejected": 0,
+      "failures": 0,
+      "shared": 0,
+      "wall_s": 0.117,
+      "cpu_pct_one_core": 8.55,
+      "peak_sampled_rss_mib": 335.32,
+      "health_ms": {
+        "p50": 14.8741,
+        "p95": 14.8741
+      },
+      "health_samples": 1,
+      "submit_ms": {
+        "p50": 14.0284,
+        "p95": 14.0284
+      },
+      "queue_s": {
+        "p50": 0.0009,
+        "p95": 0.0009
+      },
+      "total_s": {
+        "p50": 0.0251,
+        "p95": 0.0251
+      }
+    },
+    "api_s": {
+      "finance/config": 0.089,
+      "health": 0.006,
+      "cities": 0.009,
+      "metrics": 0.01,
+      "version": 0.008,
+      "zones": 0.019,
+      "discom-rules": 0.019,
+      "vpp/config": 0.017,
+      "customer-policy": 0.013,
+      "recommend": 3.288,
+      "simulate/day": 0.307,
+      "simulate/year": 0.279,
+      "simulate/compare": 1.101,
+      "vpp/day": 1.674,
+      "vpp/simulate": 1.775,
+      "finance/evaluate": 0.943,
+      "finance/compare": 0.015,
+      "finance/break-even": 0.022,
+      "finance/vpp/services": 3.28,
+      "finance/sensitivity": 0.015,
+      "finance/surface": 0.021,
+      "finance/vpp/economics": 0.09,
+      "finance/vpp/feasibility": 0.085
+    },
+    "paired": [
+      {
+        "import": {
+          "wall_s": 34.09498,
+          "cpu_s": 8.90024,
+          "peak_mib": 251.69
+        },
+        "economics": {
+          "wall_s": 4.46392,
+          "cpu_s": 4.33241,
+          "peak_mib": 295.81
+        },
+        "repeat": {
+          "wall_s": 0.00018,
+          "cpu_s": 0.00019,
+          "peak_mib": 295.81
+        },
+        "planner": {
+          "wall_s": 3.30439,
+          "cpu_s": 3.33423,
+          "peak_mib": 299.86
+        },
+        "planner_repeat": {
+          "wall_s": 2.71744,
+          "cpu_s": 2.7658,
+          "peak_mib": 299.86
+        }
+      },
+      {
+        "import": {
+          "wall_s": 37.46832,
+          "cpu_s": 9.79241,
+          "peak_mib": 250.55
+        },
+        "economics": {
+          "wall_s": 4.86978,
+          "cpu_s": 4.6312,
+          "peak_mib": 300.61
+        },
+        "repeat": {
+          "wall_s": 0.00023,
+          "cpu_s": 0.00024,
+          "peak_mib": 300.61
+        },
+        "planner": {
+          "wall_s": 3.28159,
+          "cpu_s": 3.29132,
+          "peak_mib": 307.62
+        },
+        "planner_repeat": {
+          "wall_s": 2.84961,
+          "cpu_s": 2.90105,
+          "peak_mib": 307.62
+        }
+      }
+    ]
+  },
+  "final": {
+    "health_ready_ms": 36553,
+    "load": [
+      {
+        "clients": 1,
+        "identical": false,
+        "completed": 1,
+        "rejected": 0,
+        "failures": 0,
+        "shared": 0,
+        "wall_s": 4.878,
+        "cpu_pct_one_core": 92.45,
+        "peak_sampled_rss_mib": 315.0,
+        "health_ms": {
+          "p50": 41.7318,
+          "p95": 478.7107
+        },
+        "health_samples": 23,
+        "submit_ms": {
+          "p50": 61.7197,
+          "p95": 61.7197
+        },
+        "queue_s": {
+          "p50": 0.0026,
+          "p95": 0.0026
+        },
+        "total_s": {
+          "p50": 4.7756,
+          "p95": 4.7756
+        }
+      },
+      {
+        "clients": 3,
+        "identical": false,
+        "completed": 3,
+        "rejected": 0,
+        "failures": 0,
+        "shared": 0,
+        "wall_s": 11.843,
+        "cpu_pct_one_core": 99.55,
+        "peak_sampled_rss_mib": 336.88,
+        "health_ms": {
+          "p50": 38.1059,
+          "p95": 988.4185
+        },
+        "health_samples": 45,
+        "submit_ms": {
+          "p50": 21.0995,
+          "p95": 22.151
+        },
+        "queue_s": {
+          "p50": 4.1684,
+          "p95": 7.5773
+        },
+        "total_s": {
+          "p50": 8.1121,
+          "p95": 11.3763
+        }
+      },
+      {
+        "clients": 6,
+        "identical": false,
+        "completed": 4,
+        "rejected": 2,
+        "failures": 0,
+        "shared": 0,
+        "wall_s": 15.767,
+        "cpu_pct_one_core": 101.6,
+        "peak_sampled_rss_mib": 337.0,
+        "health_ms": {
+          "p50": 37.7232,
+          "p95": 989.4497
+        },
+        "health_samples": 59,
+        "submit_ms": {
+          "p50": 24.7764,
+          "p95": 34.6767
+        },
+        "queue_s": {
+          "p50": 5.7312,
+          "p95": 11.2871
+        },
+        "total_s": {
+          "p50": 10.0004,
+          "p95": 15.1731
+        }
+      },
+      {
+        "clients": 3,
+        "identical": true,
+        "completed": 3,
+        "rejected": 0,
+        "failures": 0,
+        "shared": 2,
+        "wall_s": 4.213,
+        "cpu_pct_one_core": 98.99,
+        "peak_sampled_rss_mib": 337.0,
+        "health_ms": {
+          "p50": 26.1065,
+          "p95": 951.6696
+        },
+        "health_samples": 17,
+        "submit_ms": {
+          "p50": 22.0199,
+          "p95": 22.6095
+        },
+        "queue_s": {
+          "p50": 0.001,
+          "p95": 0.001
+        },
+        "total_s": {
+          "p50": 4.186,
+          "p95": 4.1892
+        }
+      }
+    ],
+    "repeat": {
+      "clients": 1,
+      "identical": false,
+      "completed": 1,
+      "rejected": 0,
+      "failures": 0,
+      "shared": 0,
+      "wall_s": 0.118,
+      "cpu_pct_one_core": 16.97,
+      "peak_sampled_rss_mib": 337.0,
+      "health_ms": {
+        "p50": 15.4532,
+        "p95": 15.4532
+      },
+      "health_samples": 1,
+      "submit_ms": {
+        "p50": 13.4667,
+        "p95": 13.4667
+      },
+      "queue_s": {
+        "p50": 0.0005,
+        "p95": 0.0005
+      },
+      "total_s": {
+        "p50": 0.0246,
+        "p95": 0.0246
+      }
+    },
+    "api_s": {
+      "finance/config": 0.09,
+      "health": 0.005,
+      "cities": 0.01,
+      "metrics": 0.009,
+      "version": 0.009,
+      "zones": 0.019,
+      "discom-rules": 0.02,
+      "vpp/config": 0.025,
+      "customer-policy": 0.024,
+      "recommend": 2.773,
+      "simulate/day": 0.33,
+      "simulate/year": 0.301,
+      "simulate/compare": 1.256,
+      "vpp/day": 1.806,
+      "vpp/simulate": 1.855,
+      "finance/evaluate": 0.968,
+      "finance/compare": 0.018,
+      "finance/break-even": 0.02,
+      "finance/vpp/services": 3.929,
+      "finance/sensitivity": 0.02,
+      "finance/surface": 0.031,
+      "finance/vpp/economics": 0.132,
+      "finance/vpp/feasibility": 0.089
+    },
+    "planner_checks": [
+      {
+        "wall_s": 3.72287975800009,
+        "score_ms": 48.12
+      },
+      {
+        "wall_s": 2.4999263919999066,
+        "score_ms": 79.68
+      },
+      {
+        "wall_s": 2.3792378299999655,
+        "score_ms": 45.72
+      }
+    ]
+  }
+}

@@ -92,7 +92,7 @@ test commands, then the following in separate terminals as appropriate.
 
 ```bash
 python -m scripts.benchmark_finance
-python -m uvicorn src.server:app --port 8077
+python -m uvicorn src.server:app --port 8077 --no-access-log
 # With the server running
 npm install --prefix /tmp/lab-browser --no-save playwright@1.56.1
 /tmp/lab-browser/node_modules/.bin/playwright install chromium
@@ -100,12 +100,12 @@ NODE_PATH=/tmp/lab-browser/node_modules LAB_SHOTS=/tmp/lab node scripts/finance_
 python scripts/finance_smoke.py /tmp/lab-reference.json
 ```
 
-Push feature/geosmart-v4 and require a passing tests workflow for the exact
-commit. Refresh refs, verify ancestry and fast-forward main only when safe.
+Follow the [approval and deployment plan](../RELEASE.md). Require green CI for the exact
+commit. Refresh refs and verify ancestry before any authorized release.
 Check main CI, Render /finance/config and the Pages workflow. From the release
 checkout run `python scripts/finance_smoke.py /tmp/lab-reference.json --live`.
 It compares 23 API responses, omitting timing and checking runtime revision
-separately, and compares eight Pages files byte-for-byte with Git. An absent
+separately, and compares nine Pages files byte-for-byte with Git. An absent
 RENDER_GIT_COMMIT leaves backend revision unverified. Set LAB_URL to the
 Pages URL for a live Chromium run. On failure inspect deployment logs and
 the failing comparison before a forward fix or an approved revert commit.
