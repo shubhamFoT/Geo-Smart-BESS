@@ -10,14 +10,14 @@ import numpy as np
 import pandas as pd
 import pvlib
 
-from importlib.machinery import SourceFileLoader
+from importlib import import_module
 
 ROOT = Path(__file__).resolve().parents[1]
 CITIES = json.loads((ROOT / "configs" / "cities.json").read_text())
 TARIFFS = json.loads((ROOT / "configs" / "tariffs_2026_11.json").read_text())
 CATALOG = json.loads((ROOT / "configs" / "hardware_catalog.json").read_text())
 
-load_mod = SourceFileLoader("load_synth", str(ROOT / "src" / "02_load_synth.py")).load_module()
+load_mod = import_module("src.02_load_synth" if __package__ else "02_load_synth")
 SiteProfile = load_mod.SiteProfile
 SEASON_MAP = load_mod.SEASON_MAP
 generate_hourly_load_and_outages = load_mod.generate_hourly_load_and_outages
@@ -208,7 +208,7 @@ def simulate_year(
     spec: DesignSpec,
     rng: np.random.Generator,
     return_telemetry: bool = False,
-    *, return_accounting: bool = False, initial_state=None,
+    *, return_accounting: bool = False, initial_state=None, pv_per_kwp=None,
 ) -> dict:
     """Runs a full-year hourly electro-thermal + economic simulation and returns KPIs + monthly/seasonal tables."""
     city_cfg = CITIES[spec.city]
@@ -216,7 +216,12 @@ def simulate_year(
     batt = CATALOG["batteries"][spec.battery_key]
     tariff = TARIFFS[profile.sector][spec.city]
 
-    pv_kw = compute_hourly_pv_kw(weather_year_df, city_cfg, spec.panel_key, spec.pv_kwp)
+    if pv_per_kwp is None:
+        pv_kw = compute_hourly_pv_kw(weather_year_df, city_cfg, spec.panel_key, spec.pv_kwp)
+    else:
+        if pv_per_kwp.shape != (len(weather_year_df),):
+            raise ValueError("PV profile must match weather hours")
+        pv_kw = pv_per_kwp * spec.pv_kwp
     load_kw, outage = generate_hourly_load_and_outages(weather_year_df, profile, city_cfg, rng)
 
     n = len(weather_year_df)

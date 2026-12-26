@@ -1,16 +1,16 @@
 """
 6 automated Pan-India physics, climate-differentiation, finance, ML-surrogate,
-PV-only kill-criterion, and input-validation tests across all 7 Indian climatic zones.
+PV-only kill-criterion, and input-validation tests across all 11 Indian climatic zones.
 """
 import json
-from importlib.machinery import SourceFileLoader
+from importlib import import_module
 from pathlib import Path
 import numpy as np
 from pydantic import ValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
-api = SourceFileLoader("api_mod", str(ROOT / "src" / "06_api.py")).load_module()
-fin = SourceFileLoader("fin_mod", str(ROOT / "src" / "finance_utils.py")).load_module()
+api = import_module("src.06_api")
+fin = import_module("src.finance_utils")
 
 ALL_CITIES = ("jaipur", "leh", "kochi", "pune", "delhi", "guwahati", "chennai", "patna", "bhopal", "mumbai", "dehradun")
 
@@ -18,9 +18,9 @@ ALL_CITIES = ("jaipur", "leh", "kochi", "pune", "delhi", "guwahati", "chennai", 
 def test_1_all_7_cities_era5_weather_and_pv_yield():
     for city in ALL_CITIES:
         for yr in (2023, 2024, 2025):
-            wdf = api.WEATHER_3YR[(city, yr)]
+            wdf = api.load_weather(city, yr)
             assert len(wdf) >= 8760, f"{city} {yr} rows too short: {len(wdf)}"
-            pv_1kw = np.asarray(api.PV_1KWP[(city, yr, "mono_perc")])
+            pv_1kw = np.asarray(api.unit_pv(city, yr, "mono_perc"))
             yld = float(pv_1kw.sum())
             assert 950.0 <= yld <= 2400.0, f"{city} {yr} unrealistic yield: {yld:.1f}"
 
@@ -127,3 +127,14 @@ if __name__ == "__main__":
             fn()
             print(f"PASS  {name}")
     print("\nAll 7 Pan-India Geo-Smart BESS invariant tests passed.")
+
+
+def test_cached_unit_profile_matches_direct_pv():
+    for city, year, panel in [("leh", 2024, "topcon_bifacial"), ("kochi", 2025, "mono_perc")]:
+        weather = api.load_weather(city, year)
+        unit = api.unit_pv(city, year, panel)
+        assert unit is api.unit_pv(city, year, panel)
+        assert not unit.flags.writeable
+        for size in (0, 3.7):
+            direct = api.TWIN.compute_hourly_pv_kw(weather, api.CITIES[city], panel, size)
+            np.testing.assert_allclose(unit * size, direct, atol=1e-12)

@@ -1,11 +1,11 @@
 """Consistency & 11-zone invariant tests added by geosmart_fixes_11zone.py."""
-from importlib.machinery import SourceFileLoader
+from importlib import import_module
 from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-twin = SourceFileLoader("physics_twin_t", str(ROOT / "src" / "03_physics_twin.py")).load_module()
-api = SourceFileLoader("api_mod_t", str(ROOT / "src" / "06_api.py")).load_module()
+twin = import_module("src.03_physics_twin")
+api = import_module("src.06_api")
 
 EXPECTED_11_CITIES = {
     "jaipur", "delhi", "patna", "bhopal", "mumbai",
@@ -53,7 +53,7 @@ def test_tod_peak_surcharge_is_10_percent_across_all_11_cities():
 
 
 def test_critical_load_changes_physics():
-    wx = api.WEATHER_3YR[("jaipur", 2024)]
+    wx = api.load_weather("jaipur", 2024)
     prof = twin.SiteProfile("industry", "ci_2shift", 20000.0, 80.0)
     def run_case(c):
         spec = twin.DesignSpec("jaipur", "topcon_bifacial", 40.0, "lfp_tropic_max", 40.0, "ci_tod_kva", 18, False, False, 0.0, None, c)

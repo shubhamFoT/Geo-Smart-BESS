@@ -1,14 +1,14 @@
 """Leave-one-city-out generalisation test across all 11 Indian climate zones.
 Run: python src/07_loco_eval.py   -> artifacts/loco_report.json"""
 import json
-from importlib.machinery import SourceFileLoader
+from importlib import import_module
 from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.metrics import r2_score, mean_absolute_error
 
 ROOT = Path(__file__).resolve().parents[1]
-tr = SourceFileLoader("train_mod", str(ROOT / "src" / "05_train_surrogate.py")).load_module()
+tr = import_module("src.05_train_surrogate" if __package__ else "05_train_surrogate")
 df = pd.read_parquet(ROOT / "artifacts" / "synthetic_grid.parquet")
 out = {}
 for sector in ("residential", "industry"):

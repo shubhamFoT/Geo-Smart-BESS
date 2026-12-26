@@ -1,4 +1,4 @@
-from importlib.machinery import SourceFileLoader
-from pathlib import Path
+"""ASGI entry point shared by Uvicorn, CI and Docker."""
+from importlib import import_module
 
-app = SourceFileLoader("api_mod", str(Path(__file__).with_name("06_api.py"))).load_module().app
+app = import_module("src.06_api").app

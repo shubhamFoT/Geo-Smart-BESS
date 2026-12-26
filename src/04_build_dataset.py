@@ -6,7 +6,7 @@ import json
 import os
 import time
 from concurrent.futures import ProcessPoolExecutor
-from importlib.machinery import SourceFileLoader
+from importlib import import_module
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -20,13 +20,12 @@ OUT_PATH = ROOT / "artifacts" / "synthetic_grid.parquet"
 _WEATHER_CACHE = {}
 _PV_1KWP_CACHE = {}
 _TWIN = None
-_ORIG_PV_FN = None
+
 
 
 def _init_worker():
-    global _TWIN, _ORIG_PV_FN
-    _TWIN = SourceFileLoader("physics_twin", str(ROOT / "src" / "03_physics_twin.py")).load_module()
-    _ORIG_PV_FN = _TWIN.compute_hourly_pv_kw
+    global _TWIN
+    _TWIN = import_module("src.03_physics_twin" if __package__ else "03_physics_twin")
 
     # Load all city weather files once per worker
     for city_key in CITIES:
@@ -38,16 +37,7 @@ def _init_worker():
     for (city_key, yr), wdf in _WEATHER_CACHE.items():
         city_cfg = CITIES[city_key]
         for panel_key in CATALOG["panels"]:
-            _PV_1KWP_CACHE[(city_key, yr, panel_key)] = _ORIG_PV_FN(wdf, city_cfg, panel_key, 1.0)
-
-    def _fast_pv_kw(weather_df, city_cfg, panel_key, pv_kwp):
-        if pv_kwp <= 0:
-            return np.zeros(len(weather_df), dtype=float)
-        yr = int(weather_df["year"].iloc[0])
-        city_key = next(k for k, v in CITIES.items() if v["name"] == city_cfg["name"])
-        return _PV_1KWP_CACHE[(city_key, yr, panel_key)] * float(pv_kwp)
-
-    _TWIN.compute_hourly_pv_kw = _fast_pv_kw
+            _PV_1KWP_CACHE[(city_key, yr, panel_key)] = _TWIN.compute_hourly_pv_kw(wdf, city_cfg, panel_key, 1.0)
 
 
 def compute_11yr_net_profit(res: dict) -> tuple[float, float]:
@@ -143,7 +133,8 @@ def _run_chunk(args: tuple[int, int, int]) -> list[dict]:
             subsidy_pct=sub_pct,
             critical_pct=crit_pct,
         )
-        res = _TWIN.simulate_year(_WEATHER_CACHE[(city, year)], profile, spec, rng)
+        res = _TWIN.simulate_year(_WEATHER_CACHE[(city, year)], profile, spec, rng,
+                                  pv_per_kwp=_PV_1KWP_CACHE[(city, year, spec.panel_key)])
         net_11yr, repl_cost = compute_11yr_net_profit(res)
         s_map = {s["season"]: s["net_saving_inr"] for s in res["seasonal"]}
 

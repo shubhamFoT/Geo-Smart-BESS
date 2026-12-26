@@ -1,12 +1,12 @@
 """
 Module 06 (v3.1): FastAPI Geo-Smart BESS Pan-India Recommender API
-7 Indian climatic zones (real 2023-2025 ERA5), sector-specific LightGBM + Split CQR surrogates,
+11 Indian anchor cities (archived 2023-2025 weather), sector-specific LightGBM + Split CQR surrogates,
 fast vectorized 11-Yr DCF NPV ranking, exact 3-year ERA5 verification (surrogate vs exact delta),
 PV-Only Kill-Criterion verdict, Base vs Supports ladder, and Battery-Only Policy Fork.
 """
 import json
 import time
-from importlib.machinery import SourceFileLoader
+from functools import lru_cache
 from pathlib import Path
 from typing import Literal, Optional
 import joblib
@@ -25,8 +25,8 @@ TARIFFS = json.loads((ROOT / "configs" / "tariffs_2026_11.json").read_text())
 EVAL_REPORT = json.loads((ROOT / "artifacts" / "eval_report.json").read_text())
 BUNDLE = joblib.load(ROOT / "artifacts" / "surrogate_bundle.joblib")
 
-TWIN = SourceFileLoader("physics_twin", str(ROOT / "src" / "03_physics_twin.py")).load_module()
-FIN = SourceFileLoader("finance_utils", str(ROOT / "src" / "finance_utils.py")).load_module()
+from src.twin_api import twin as TWIN, load_weather
+from src import finance_utils as FIN
 
 # Precomputed exact DCF factors matching src/finance_utils.py (horizon=11, disc=8%, esc=3%, pv_deg=0.5%, om=1%)
 _YRS = np.arange(1, 12, dtype=float)
@@ -34,27 +34,14 @@ _DCF_SAV_FACTOR = float(np.sum(((1.0 - 0.005) ** (_YRS - 1.0)) * ((1.0 + 0.03) *
 _DCF_OM_FACTOR = float(0.01 * np.sum(((1.0 + 0.03) ** (_YRS - 1.0)) / ((1.0 + 0.08) ** _YRS)))
 _UNIT_PACK_MAP = {k: float(v["pack_capex_inr_per_kwh"]) for k, v in CATALOG["batteries"].items()}
 
-WEATHER_3YR = {}
-PV_1KWP = {}
-ORIG_PV = TWIN.compute_hourly_pv_kw
-for c_key, c_cfg in CITIES.items():
-    wdf = pd.read_parquet(ROOT / "data" / "weather" / f"{c_key}_hourly.parquet")
-    for yr in (2023, 2024, 2025):
-        sub = wdf[wdf["year"] == yr].reset_index(drop=True)
-        WEATHER_3YR[(c_key, yr)] = sub
-        for p_key in CATALOG["panels"]:
-            PV_1KWP[(c_key, yr, p_key)] = ORIG_PV(sub, c_cfg, p_key, 1.0)
 
+@lru_cache(maxsize=16)
+def unit_pv(city, year, panel):
+    """Use the same validated weather as the twin, only for requested sites."""
+    profile = TWIN.compute_hourly_pv_kw(load_weather(city, year), CITIES[city], panel, 1.0)
+    profile.setflags(write=False)
+    return profile
 
-def _cached_pv(weather_df, city_cfg, panel_key, pv_kwp):
-    if pv_kwp <= 0:
-        return np.zeros(len(weather_df), dtype=float)
-    yr = int(weather_df["year"].iloc[0])
-    c_key = next(k for k, v in CITIES.items() if v["name"] == city_cfg["name"])
-    return PV_1KWP[(c_key, yr, panel_key)] * float(pv_kwp)
-
-
-TWIN.compute_hourly_pv_kw = _cached_pv
 
 app = FastAPI(title="Geo-Smart BESS Pan-India ML Recommender API", version="3.2.0")
 app.add_middleware(
@@ -374,12 +361,14 @@ def recommend(req: RecommendRequest):
     exact_annual_runs = []
     pv_only_annual_runs = []
     for yr in (2023, 2024, 2025):
+        weather = load_weather(req.city, yr)
+        unit = unit_pv(req.city, yr, spec.panel_key)
         for seed_offset in range(6):
             seed = 1000 + yr * 10 + seed_offset
-            sim = TWIN.simulate_year(WEATHER_3YR[(req.city, yr)], profile, spec, np.random.default_rng(seed))
+            sim = TWIN.simulate_year(weather, profile, spec, np.random.default_rng(seed), pv_per_kwp=unit)
             monthly_runs.extend(sim["monthly"])
             exact_annual_runs.append(float(sim["annual_saving_inr"]))
-            sim_pv = TWIN.simulate_year(WEATHER_3YR[(req.city, yr)], profile, pv_only_spec, np.random.default_rng(seed))
+            sim_pv = TWIN.simulate_year(weather, profile, pv_only_spec, np.random.default_rng(seed), pv_per_kwp=unit)
             pv_only_annual_runs.append(float(sim_pv["annual_saving_inr"]))
 
     mdf = pd.DataFrame(monthly_runs)
@@ -601,8 +590,7 @@ def recommend(req: RecommendRequest):
     }
 
 # === 11-ZONE POLICY ENDPOINTS ===
-from importlib.machinery import SourceFileLoader as _PolicyLoader
-_POLICY_MOD = _PolicyLoader("policy_zone_engine", str(ROOT / "src" / "policy_zone_engine.py")).load_module()
+from src import policy_zone_engine as _POLICY_MOD
 
 
 @app.get("/zones")
