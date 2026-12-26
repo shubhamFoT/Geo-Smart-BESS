@@ -287,16 +287,17 @@ def recommend(req: RecommendRequest):
     models = sec_bundle["models"]
     q_hat = float(sec_bundle["cqr_q_hat"])
 
-    p50 = models["annual_saving_p50"].predict(X_cand)
-    p10 = np.minimum(p50, models["annual_saving_p10"].predict(X_cand) - q_hat)
-    p90 = np.maximum(p50, models["annual_saving_p90"].predict(X_cand) + q_hat)
+    # Bound each request independently of the training artifact’s all-core setting.
+    p50 = models["annual_saving_p50"].predict(X_cand, num_threads=2)
+    p10 = np.minimum(p50, models["annual_saving_p10"].predict(X_cand, num_threads=2) - q_hat)
+    p90 = np.maximum(p50, models["annual_saving_p90"].predict(X_cand, num_threads=2) + q_hat)
 
     cand_df["saving_p10_inr"] = np.round(p10, 0)
     cand_df["saving_p50_inr"] = np.round(p50, 0)
     cand_df["saving_p90_inr"] = np.round(p90, 0)
-    cand_df["est_batt_life_yr"] = np.round(np.clip(models["est_batt_life_yr"].predict(X_cand), 1.0, 15.0), 1)
-    cand_df["derate_hours"] = np.round(np.clip(models["derate_hours"].predict(X_cand), 0.0, 8760.0), 0)
-    cand_df["peak_pack_temp_c"] = np.round(models["peak_pack_temp_c"].predict(X_cand), 1)
+    cand_df["est_batt_life_yr"] = np.round(np.clip(models["est_batt_life_yr"].predict(X_cand, num_threads=2), 1.0, 15.0), 1)
+    cand_df["derate_hours"] = np.round(np.clip(models["derate_hours"].predict(X_cand, num_threads=2), 0.0, 8760.0), 0)
+    cand_df["peak_pack_temp_c"] = np.round(models["peak_pack_temp_c"].predict(X_cand, num_threads=2), 1)
     cand_df["payback_p50_yr"] = np.where(
         cand_df["saving_p50_inr"] > 0,
         np.round(cand_df["est_capex_inr"] / cand_df["saving_p50_inr"], 2),
