@@ -1,0 +1,43 @@
+const assert = require("node:assert/strict");
+const engine = process.env.BROWSER || "chromium";
+
+(async () => {
+    const browser = await require("playwright")[engine].launch({executablePath:process.env.LAB_EXECUTABLE});
+    try {
+        const page = await browser.newPage({viewport:{width:360,height:740}, reducedMotion:"reduce"});
+        const $ = selector => page.locator(selector);
+        const focused = item => item.evaluate(el => el === document.activeElement);
+        await page.goto("http://127.0.0.1:8077/");
+        const toggle = $("#gs-mobile-toggle");
+        const menu = $("#gs-sidebar");
+        assert(await menu.evaluate(el => el.inert));
+        await toggle.focus();
+        await page.keyboard.press("Enter");
+        assert(await focused(menu.locator("[aria-current]")));
+        await page.keyboard.press("Escape");
+        assert(await focused(toggle) && await menu.evaluate(el => el.inert));
+        await toggle.press("Space");
+        await menu.locator('[data-gs-route="vpp"]').press("Enter");
+        assert(await focused($("#gs-page-title")) && await menu.evaluate(el => el.inert));
+        await page.route("**/vpp/day", route => route.fulfill({status:503, headers:{"Retry-After":"7"}}));
+        await $("#vpp-day").click();
+        await $("#vpp-status").filter({hasText:"Retry in 7 seconds"}).waitFor();
+        assert(await $("#vpp-day").isEnabled());
+        await page.unroute("**/vpp/day");
+        await $("#vpp-day").click();
+        await $("#vpp-results").waitFor({timeout:120000});
+        await $('#vpp-form [name="monthly_kwh"]').fill("550");
+        assert(await $("#vpp-results").isHidden() && await $("#vpp-csv").isDisabled());
+        await page.setViewportSize({width:1280,height:768});
+        await page.waitForFunction(() => !document.getElementById("gs-sidebar").inert);
+        await menu.locator('[data-gs-route="planner"]').click();
+        await page.route("**/recommend", route => route.fulfill({status:422,json:{detail:"<b>invalid</b>"}}));
+        await $("#runBtn").click();
+        await $("#outputArea [role=alert]").waitFor();
+        assert.equal(await $("#outputArea b").count(), 0);
+        assert.equal(await $("#outputArea [role=alert]").innerText(), "<b>invalid</b>");
+        console.log(engine, "navigation, busy recovery and text-only error rendering passed");
+    } finally {
+        await browser.close();
+    }
+})().catch(error => { console.error(error); process.exitCode = 1; });

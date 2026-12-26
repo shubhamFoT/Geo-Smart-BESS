@@ -94,7 +94,7 @@
                 <div class="gs-brand-sub">
                     Climate-Aware Energy Intelligence
                 </div>
-                <div class="gs-version">V4.0 DEVELOPMENT</div>
+                <div class="gs-version">V4.2.1 · RESEARCH</div>
 
                 <div class="gs-nav-label">WORKSPACE</div>
 
@@ -123,11 +123,11 @@
                     <button type="button"
                         class="gs-mobile-toggle"
                         id="gs-mobile-toggle"
-                        aria-label="Toggle navigation"
+                        aria-label="Toggle navigation" aria-controls="gs-sidebar"
                         aria-expanded="false">☰</button>
 
                     <div class="gs-topbar-title"
-                        id="gs-page-title">Overview</div>
+                        id="gs-page-title" tabindex="-1" role="heading" aria-level="1">Overview</div>
 
                     <div class="gs-model-label">
                         Research prototype · Bench pending
@@ -160,10 +160,10 @@
                         ${[
                             ["Climate anchor cities", "11",
                              "Indian regional configurations"],
-                            ["Training scenarios", "5,600",
+                            ["Dataset scenarios", "5,600",
                              "Simulated physics-twin scenarios"],
                             ["Historical weather", "3 years",
-                             "ERA5 reanalysis, 2023–2025"],
+                             "Open-Meteo archive, 2023–2025"],
                             ["Load archetypes", "8",
                              "Residential and commercial profiles"]
                         ].map(k => `
@@ -188,7 +188,7 @@
                                 <h3>${m.name}</h3>
                                 <p>${m.desc}</p>
                                 <div class="gs-module-status">
-                                    ${m.ready ? "Available" : "In development"}
+                                    ${m.ready ? "Available" : "Future concept"}
                                 </div>
                             </button>
                         `).join("")}
@@ -219,7 +219,20 @@
         const modulePage = document.getElementById("gs-module-page");
         const mobileToggle = document.getElementById("gs-mobile-toggle");
 
-        function navigate(id) {
+        const narrow = matchMedia("(max-width: 760px)");
+        function menu(open) {
+            sidebar.classList.toggle("gs-open", open);
+            sidebar.inert = narrow.matches && !open;
+            mobileToggle.setAttribute("aria-expanded", String(open));
+        }
+        function syncMenu() {
+            if (narrow.matches && sidebar.contains(document.activeElement)) mobileToggle.focus();
+            menu(false);
+        }
+        narrow.addEventListener("change", syncMenu);
+        syncMenu();
+
+        function navigate(id, focus = true) {
             const module = modules.find(m => m.id === id);
             if (!module) return;
 
@@ -268,7 +281,7 @@
                         <h2>${module.name}</h2>
                         <p>${module.desc}</p>
                         <div class="gs-module-status">
-                            Module under development
+                            Future concept
                         </div>
                         <p>
                             This workspace is reserved for the next
@@ -284,8 +297,8 @@
                 `;
             }
 
-            sidebar.classList.remove("gs-open");
-            mobileToggle.setAttribute("aria-expanded", "false");
+            menu(false);
+            if (focus) document.getElementById("gs-page-title").focus({preventScroll:true});
 
             window.scrollTo(0, 0);
 
@@ -302,13 +315,26 @@
         });
 
         mobileToggle.addEventListener("click", () => {
-            const open = sidebar.classList.toggle("gs-open");
-            mobileToggle.setAttribute("aria-expanded", String(open));
+            const open = !sidebar.classList.contains("gs-open");
+            menu(open);
+            if (open) sidebar.querySelector('[aria-current="page"]').focus();
+        });
+        root.addEventListener("keydown", event => {
+            if (event.key === "Escape" && sidebar.classList.contains("gs-open")) {
+                menu(false);
+                mobileToggle.focus();
+            }
+        });
+        root.addEventListener("focusin", event => {
+            if (narrow.matches && !sidebar.contains(event.target) && event.target !== mobileToggle) menu(false);
+        });
+        root.addEventListener("pointerdown", event => {
+            if (!sidebar.contains(event.target) && event.target !== mobileToggle) menu(false);
         });
 
         window.GeoSmartV4 = { navigate, modules };
 
-        navigate("overview");
+        navigate("overview", false);
     }
 
     if (document.readyState === "loading") {

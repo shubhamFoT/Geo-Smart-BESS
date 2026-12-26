@@ -186,7 +186,7 @@
                 <h2>${esc(cfg.name)} · ${esc(cfg.state)}</h2>
                 <p>${esc(cfg.region_label || cfg.climate_zone)}
                     · ${esc(cfg.discom)}</p>
-                <p>Historical ERA5 reanalysis · 2023–2025 ·
+                <p>Open-Meteo archive · 2023–2025 ·
                     ${fmt(c.hours)} hourly records</p>
             </div>
 
@@ -294,7 +294,7 @@
             </div>
 
             <div class="gs-disclaimer">
-                ERA5 is historical gridded reanalysis, not live
+                The archive provides historical gridded data, not live
                 weather or on-site sensor measurements. Climate
                 anchors approximate regional conditions.
                 Ambient exposure does not directly determine
@@ -333,7 +333,7 @@
         async mount(page) {
             const token = Symbol();
             page._climateToken = token;
-            page.innerHTML = `<div class="gs-card">
+            page.innerHTML = `<div class="gs-card" role="status">
                 Loading historical climate data…
             </div>`;
 
@@ -342,7 +342,7 @@
                 if (page._climateToken === token) render(page,data);
             } catch (e) {
                 if (page._climateToken !== token) return;
-                page.innerHTML = `<div class="gs-card">
+                page.innerHTML = `<div class="gs-card" role="alert">
                     <h2>Climate data unavailable</h2>
                     <p>${esc(e.message)}</p>
                     <button class="gs-primary"

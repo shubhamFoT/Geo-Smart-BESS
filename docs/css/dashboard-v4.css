@@ -351,3 +351,22 @@
         gap: 10px;
     }
 }
+
+#gs-v4-root :focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+.gs-sidebar .gs-nav-button:focus-visible {
+    outline-color: #ffcd70 !important;
+}
+.gs-workspace, .gs-topbar-title, .gs-kpi-grid > * { min-width: 0; }
+.gs-topbar-title, .gs-kpi-note { overflow-wrap: anywhere; }
+.gs-mobile-toggle { min-width: 44px; min-height: 44px; }
+@media (max-width: 480px) {
+    .gs-model-label { display: none; }
+    .gs-hero { padding: 18px; }
+    .gs-hero h1 { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .gs-sidebar { transition: none; }
+}

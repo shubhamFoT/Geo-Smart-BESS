@@ -335,7 +335,7 @@
     th, td { padding: 7px 6px; white-space: nowrap; }
   }
 </style>
-<link rel="stylesheet" href="./css/dashboard-v4.css">
+<link rel="stylesheet" href="./css/dashboard-v4.css?v=421">
 <link rel="stylesheet" href="./css/climate-v4.css">
 <link rel="stylesheet" href="./css/twin-v4.css">
 
@@ -370,11 +370,11 @@
 <header>
   <div>
     <h1>Geo-Smart BESS — Pan-India Climate-Tuned Recommender</h1>
-    <p>11 Indian Climatic Regions · 2026 State DISCOM Rules · Real 3-Year ERA5 Weather (2023–2025) · Sector LightGBM + Split CQR Twin</p>
+    <p>11 Indian Climatic Regions · Illustrative 2026 policy inputs · Open-Meteo Archive (2023–2025) · Sector LightGBM + Split CQR Twin</p>
   </div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
     <button type="button" class="tour-btn" onclick="startTour()">▶ 60s Judge Tour</button>
-    <div class="badge" id="modelBadge">Loading Pan-India 11-Zone ERA5 twin...</div>
+    <div class="badge" id="modelBadge">Loading Pan-India 11-Zone weather twin...</div>
   </div>
 </header>
 
@@ -548,7 +548,7 @@
             </select>
           </div>
         </div>
-        <div class="checkrow"><input id="include_dispatch_pay" type="checkbox" /> Include DISCOM Verified Dispatch Pay (₹1.4–1.8/kWh)</div>
+        <div class="checkrow"><input id="include_dispatch_pay" type="checkbox" /> Model hypothetical dispatch pay (₹1.4–1.8/kWh)</div>
         <div class="checkrow"><input id="include_backup_credit" type="checkbox" /> Net Out Replaced Lead-Acid Inverter (₹16,000)</div>
         <div class="checkrow"><input id="has_ev" type="checkbox" /> Home EV Night Charger (+10 kWh/day)</div>
       </div>
@@ -599,10 +599,11 @@
 
     <!-- Right Output Area (Main Result FIRST — Exactly Like Before) -->
     <div style="display:flex;flex-direction:column;gap:16px">
+      <div id="plannerStatus" role="status"></div>
       <div id="outputArea" class="panel">
         <h2>Ready — Pick Any of the 11 Indian Climate Regions</h2>
         <p style="color:var(--muted);margin:0">
-          Choose a region above (or click any quick demo preset like <b>Jaipur Home</b>, <b>Patna Home</b>, <b>Leh Cold Desert</b>, or <b>BPCL EV Outlet</b>) to run the real 3-year ERA5 LightGBM + Split CQR engine.
+          Choose a region above (or click any quick demo preset like <b>Jaipur Home</b>, <b>Patna Home</b>, <b>Leh Cold Desert</b>, or <b>BPCL EV Outlet</b>) to run the three-year archive-based LightGBM + Split CQR engine.
         </p>
       </div>
 
@@ -636,7 +637,7 @@
              style="font-size:0.77rem;color:var(--accent);text-decoration:none;font-weight:700">Full Equations Doc ↗</a>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
-          <span class="pill b-blue">ECMWF ERA5 (Hersbach 2020)</span>
+          <span class="pill b-blue">Open-Meteo archive</span>
           <span class="pill b-blue">Sandia SAPM (King 2004)</span>
           <span class="pill b-blue">NREL PVWatts (Dobos 2014)</span>
           <span class="pill b-green">Arrhenius LFP (Wang 2011)</span>
@@ -649,7 +650,7 @@
             <table>
               <thead><tr><th>Layer</th><th>Model / Equation</th><th>Peer-Reviewed / Lab Source</th></tr></thead>
               <tbody>
-                <tr><td><b>Weather</b></td><td>2023–2025 hourly GHI, DNI, DHI, T<sub>air</sub>, wind (11 anchors)</td><td>Hersbach et al. (2020), <i>QJRMS</i> — ECMWF ERA5 Reanalysis</td></tr>
+                <tr><td><b>Weather</b></td><td>2023–2025 hourly GHI, DNI, DHI, T<sub>air</sub>, wind (11 anchors)</td><td>Open-Meteo archive, source model unspecified</td></tr>
                 <tr><td><b>Solar PV</b></td><td>Isotropic POA + <code>sapm_cell</code> + <code>pvwatts</code></td><td>Liu &amp; Jordan (1960); King et al. (2004, Sandia); Dobos (2014, NREL) via <code>pvlib</code></td></tr>
                 <tr><td><b>Battery Ageing</b></td><td>Energy balance + Arrhenius acceleration AF</td><td>Wang et al. (2011), <i>J. Power Sources</i> (graphite-LiFePO<sub>4</sub> cycle life)</td></tr>
                 <tr><td><b>ML Intervals</b></td><td>LightGBM Quantiles + Split CQR calibration</td><td>Ke et al. (2017, NeurIPS); Romano, Patterson &amp; Cand&egrave;s (2019, NeurIPS)</td></tr>
@@ -669,7 +670,7 @@
 <footer class="site-footer">
   <div>
     <b>Team Strategos</b> (Shubham · Devansh Parashar) · Faculty of Technology, University of Delhi · BPCL × IIM Visakhapatnam Ideathon (Theme 2)<br/>
-    <span>Outputs are <b>illustrative L0 digital-twin simulations</b> across 11 Indian climatic zones (Gate G1 bench &amp; L2 thermal chamber validation pending). Weather: ECMWF ERA5 (2023–2025). Solar: Sandia SAPM / NREL PVWatts (<code>pvlib</code>).</span>
+    <span>Outputs are <b>illustrative L0 digital-twin simulations</b> across 11 Indian climatic zones (Gate G1 bench &amp; L2 thermal chamber validation pending). Weather: Open-Meteo archive (2023–2025). Solar: Sandia SAPM / NREL PVWatts (<code>pvlib</code>).</span>
   </div>
   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
     <a href="https://github.com/shubhamFoT/Geo-Smart-BESS" target="_blank" rel="noopener">GitHub Repo ↗</a>
@@ -681,7 +682,7 @@
 
 <script>
 const ZONES_BY_CITY = {"jaipur": {"zone_id": "Z01_HOT_ARID", "climate_zone_key": "hot_arid", "era5_anchor_city": "jaipur", "label": "Hot-Arid Desert (Thar)", "nbc_parent": "Hot-Dry", "representative_cities": ["Jaipur", "Jodhpur", "Bikaner", "Bhuj", "Ahmedabad"], "thermal_profile": {"summer_peak_c": 46.5, "winter_min_c": 7.0, "ambient_derating_pct": 13.5, "arrhenius_aging_factor": 1.38, "dust_ingress_risk": "extreme"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 5.3, "monsoon_cloud_drop_pct": 14, "pv_oversize_ratio": 1.0}, "bess_hardware_spec": {"recommended_catalog_key": "lfp_tropic_max", "thermal_management": "forced_air_finned_dust_filter", "enclosure_ip": "IP65_SAND_SEALED", "cold_lockout_heater": false, "hardware_bom_adder_inr": 5000}, "ui_badge": {"color": "#D97706", "tag": "46°C Heat + Dust Shield LFP"}}, "delhi": {"zone_id": "Z02_UPPER_GANGETIC", "climate_zone_key": "composite_plains", "era5_anchor_city": "delhi", "label": "Upper Gangetic Composite Plains", "nbc_parent": "Composite", "representative_cities": ["Delhi NCR", "Lucknow", "Chandigarh", "Kanpur", "Gurugram"], "thermal_profile": {"summer_peak_c": 45.5, "winter_min_c": 4.5, "ambient_derating_pct": 11.0, "arrhenius_aging_factor": 1.25, "dust_ingress_risk": "high"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 4.5, "monsoon_cloud_drop_pct": 24, "winter_fog_drop_pct": 28, "pv_oversize_ratio": 1.08}, "bess_hardware_spec": {"recommended_catalog_key": "lfp_tropic_max", "thermal_management": "dual_season_forced_air_bms_guard", "enclosure_ip": "IP54", "cold_lockout_heater": false, "hardware_bom_adder_inr": 4000}, "ui_badge": {"color": "#EA580C", "tag": "45°C Summer + Winter Smog Guard"}}, "patna": {"zone_id": "Z03_LOWER_GANGETIC_HUMID", "climate_zone_key": "lower_gangetic_humid", "era5_anchor_city": "patna", "label": "Middle-Lower Gangetic Humid Plains", "nbc_parent": "Composite", "representative_cities": ["Patna", "Varanasi", "Gaya", "Muzaffarpur", "Bhagalpur"], "thermal_profile": {"summer_peak_c": 44.0, "winter_min_c": 6.5, "ambient_derating_pct": 10.0, "arrhenius_aging_factor": 1.22, "dust_ingress_risk": "high"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 4.3, "monsoon_cloud_drop_pct": 32, "winter_fog_drop_pct": 34, "pv_oversize_ratio": 1.12}, "bess_hardware_spec": {"recommended_catalog_key": "lfp_tropic_max", "thermal_management": "forced_air_humid_conformal_bms", "enclosure_ip": "IP65", "cold_lockout_heater": false, "hardware_bom_adder_inr": 4500}, "ui_badge": {"color": "#CA8A04", "tag": "Gangetic Heat + Fog + Outage LFP"}}, "bhopal": {"zone_id": "Z04_CENTRAL_PLATEAU", "climate_zone_key": "central_plateau", "era5_anchor_city": "bhopal", "label": "Central Plateau Composite", "nbc_parent": "Composite", "representative_cities": ["Bhopal", "Indore", "Raipur", "Ranchi", "Nagpur"], "thermal_profile": {"summer_peak_c": 43.0, "winter_min_c": 8.0, "ambient_derating_pct": 8.0, "arrhenius_aging_factor": 1.18, "dust_ingress_risk": "medium"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 4.8, "monsoon_cloud_drop_pct": 26, "pv_oversize_ratio": 1.05}, "bess_hardware_spec": {"recommended_catalog_key": "lfp_tropic_max", "thermal_management": "thermally_controlled_fan", "enclosure_ip": "IP54", "cold_lockout_heater": false, "hardware_bom_adder_inr": 3000}, "ui_badge": {"color": "#65A30D", "tag": "Balanced Composite LFP"}}, "mumbai": {"zone_id": "Z05_WEST_COAST_MONSOON", "climate_zone_key": "west_coast_monsoon", "era5_anchor_city": "mumbai", "label": "West Coast Konkan Monsoon", "nbc_parent": "Warm-Humid", "representative_cities": ["Mumbai", "Panaji", "Mangaluru", "Ratnagiri", "Udupi"], "thermal_profile": {"summer_peak_c": 36.5, "winter_min_c": 18.0, "ambient_derating_pct": 4.0, "arrhenius_aging_factor": 1.08, "dust_ingress_risk": "low", "salt_mist_corrosion": "severe"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 4.2, "monsoon_cloud_drop_pct": 48, "pv_oversize_ratio": 1.15}, "bess_hardware_spec": {"recommended_catalog_key": "climate_flex_ip65", "thermal_management": "sealed_passive_conduction_anti_condensation", "enclosure_ip": "IP65_C4_MARINE_COAT", "cold_lockout_heater": false, "hardware_bom_adder_inr": 5200}, "ui_badge": {"color": "#0284C7", "tag": "IP65 Marine Salt & Monsoon Sealed"}}, "pune": {"zone_id": "Z06_TEMPERATE_PLATEAU", "climate_zone_key": "moderate_industrial", "era5_anchor_city": "pune", "label": "Temperate Deccan Plateau", "nbc_parent": "Temperate", "representative_cities": ["Pune", "Bengaluru", "Mysuru", "Nashik", "Coimbatore"], "thermal_profile": {"summer_peak_c": 36.0, "winter_min_c": 12.0, "ambient_derating_pct": 2.0, "arrhenius_aging_factor": 1.0, "dust_ingress_risk": "low"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 4.8, "monsoon_cloud_drop_pct": 22, "pv_oversize_ratio": 1.0}, "bess_hardware_spec": {"recommended_catalog_key": "lfp_tropic_max", "thermal_management": "passive_natural_convection", "enclosure_ip": "IP54", "cold_lockout_heater": false, "hardware_bom_adder_inr": 0}, "ui_badge": {"color": "#16A34A", "tag": "Temperate Passive LFP (Max Life)"}}, "chennai": {"zone_id": "Z07_EAST_COAST_CYCLONE", "climate_zone_key": "warm_humid_coastal", "era5_anchor_city": "chennai", "label": "East Coast Warm-Humid & Cyclone", "nbc_parent": "Warm-Humid", "representative_cities": ["Chennai", "Visakhapatnam", "Bhubaneswar", "Kolkata", "Puri"], "thermal_profile": {"summer_peak_c": 41.0, "winter_min_c": 17.0, "ambient_derating_pct": 7.5, "arrhenius_aging_factor": 1.16, "dust_ingress_risk": "medium", "salt_mist_corrosion": "severe"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 4.6, "monsoon_cloud_drop_pct": 30, "pv_oversize_ratio": 1.1, "cyclone_reserve_soc_floor_pct": 30}, "bess_hardware_spec": {"recommended_catalog_key": "climate_flex_ip65", "thermal_management": "closed_loop_finned_heat_exchanger", "enclosure_ip": "IP65_C4_MARINE_COAT", "cold_lockout_heater": false, "hardware_bom_adder_inr": 6000}, "ui_badge": {"color": "#0891B2", "tag": "Cyclone Reserve + Marine IP65"}}, "kochi": {"zone_id": "Z08_TROPICAL_EQUATORIAL", "climate_zone_key": "humid_monsoon", "era5_anchor_city": "kochi", "label": "Tropical Equatorial & Malabar", "nbc_parent": "Warm-Humid", "representative_cities": ["Kochi", "Thiruvananthapuram", "Kozhikode", "Port Blair"], "thermal_profile": {"summer_peak_c": 35.5, "winter_min_c": 21.0, "ambient_derating_pct": 3.5, "arrhenius_aging_factor": 1.07, "dust_ingress_risk": "low", "salt_mist_corrosion": "high"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 4.3, "monsoon_cloud_drop_pct": 40, "pv_oversize_ratio": 1.12}, "bess_hardware_spec": {"recommended_catalog_key": "climate_flex_ip65", "thermal_management": "passive_conduction_desiccant_breather", "enclosure_ip": "IP65_CONFORMAL_BMS", "cold_lockout_heater": false, "hardware_bom_adder_inr": 4500}, "ui_badge": {"color": "#0D9488", "tag": "Humidity-Proof Peak Shifter"}}, "guwahati": {"zone_id": "Z09_NORTHEAST_HUMID", "climate_zone_key": "northeast_humid", "era5_anchor_city": "guwahati", "label": "North-East Extreme Rainfall", "nbc_parent": "Warm-Humid", "representative_cities": ["Guwahati", "Shillong", "Dibrugarh", "Itanagar", "Aizawl"], "thermal_profile": {"summer_peak_c": 35.0, "winter_min_c": 9.0, "ambient_derating_pct": 3.0, "arrhenius_aging_factor": 1.04, "dust_ingress_risk": "low"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 3.6, "monsoon_cloud_drop_pct": 55, "pv_oversize_ratio": 1.28}, "bess_hardware_spec": {"recommended_catalog_key": "climate_flex_ip65", "thermal_management": "sealed_passive_anti_moisture", "enclosure_ip": "IP66", "cold_lockout_heater": false, "hardware_bom_adder_inr": 4800}, "ui_badge": {"color": "#2563EB", "tag": "1.28x Cloud-Compensated IP66"}}, "dehradun": {"zone_id": "Z10_SUB_HIMALAYAN_COLD", "climate_zone_key": "sub_himalayan_cold", "era5_anchor_city": "dehradun", "label": "Sub-Himalayan Cold Foothills", "nbc_parent": "Cold", "representative_cities": ["Dehradun", "Shimla", "Dharamshala", "Nainital", "Srinagar"], "thermal_profile": {"summer_peak_c": 36.0, "winter_min_c": 1.0, "ambient_derating_pct": 5.0, "arrhenius_aging_factor": 1.05, "dust_ingress_risk": "low"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 4.3, "monsoon_cloud_drop_pct": 32, "pv_oversize_ratio": 1.08}, "bess_hardware_spec": {"recommended_catalog_key": "climate_flex_naion", "thermal_management": "pcm_insulated_preheat_cold_charge_lockout", "enclosure_ip": "IP65_THERMAL_JACKET", "cold_lockout_heater": true, "hardware_bom_adder_inr": 5500}, "ui_badge": {"color": "#4F46E5", "tag": "Cold Charge Lockout + PCM"}}, "leh": {"zone_id": "Z11_COLD_DESERT", "climate_zone_key": "cold_desert", "era5_anchor_city": "leh", "label": "Trans-Himalayan Extreme Cold", "nbc_parent": "Cold", "representative_cities": ["Leh", "Kargil", "Keylong", "Tawang"], "thermal_profile": {"summer_peak_c": 26.0, "winter_min_c": -22.0, "ambient_derating_pct": 12.0, "arrhenius_aging_factor": 1.1, "dust_ingress_risk": "medium"}, "solar_profile": {"specific_yield_kwh_per_kw_day": 5.6, "monsoon_cloud_drop_pct": 10, "pv_oversize_ratio": 1.0}, "bess_hardware_spec": {"recommended_catalog_key": "climate_flex_naion", "thermal_management": "aerogel_insulated_no_li_plating_minus20c", "enclosure_ip": "IP65_COLD_RATED", "cold_lockout_heater": false, "hardware_bom_adder_inr": 3500}, "ui_badge": {"color": "#7C3AED", "tag": "Sodium-Ion (-20°C Safe)"}}};
-const STATES_BY_CITY = {"jaipur": {"state_name": "Rajasthan", "regulator": "RERC", "discoms": ["JVVNL (Jaipur)", "AVVNL", "JdVVNL (Jodhpur)"], "special_category_cfa": false, "state_subsidy": {"active": true, "flat_inr": 17000, "min_kw": 1, "max_cap_inr": 17000, "notes": "Mukhyamantri Nishulk Bijli Yojana flat top-up (verify active portal window)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 1000, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 3.4, "avg_domestic_tariff_inr_kwh": 7.5}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["VNM & GNM active under RERC amendment; 1 MW cap", "Deemed feasible up to 10 kW; highest solar yield in India"]}, "delhi": {"state_name": "Delhi", "regulator": "DERC", "discoms": ["BSES Rajdhani (BRPL)", "BSES Yamuna (BYPL)", "Tata Power-DDL"], "special_category_cfa": false, "state_subsidy": {"active": true, "per_kw_inr": 26000, "max_kw": 3, "max_cap_inr": 78000, "notes": "Up to ₹26,000/kW up to 3 kW under Delhi Solar Policy (verify live portal route)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 500, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 3.0, "avg_domestic_tariff_inr_kwh": 8.0}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["DERC July 2026 2nd Amendment: 2-stage digital workflow", "Zero feasibility fee & online click-box Connection Agreement up to 10 kW"]}, "patna": {"state_name": "Bihar", "regulator": "BERC", "discoms": ["SBPDCL (Patna)", "NBPDCL"], "special_category_cfa": false, "state_subsidy": {"active": true, "per_kw_inr": 10000, "max_kw": 2, "max_cap_inr": 20000, "notes": "Aug 2026 Bihar Cabinet top-up: ₹10,000/kW up to ₹20,000 (combined ₹98,000 at 3 kW)"}, "metering": {"regime": "net_metering_1to1", "draft_status": "BERC_2nd_Amendment_Draft_Oct_2026", "supports_vnm_gnm": false, "domestic_cap_kw": 500, "cap_bound_by_sanctioned_load": true, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "dt_hosting_cap_pct": 80, "surplus_export_rate_inr_kwh": 1.36, "avg_domestic_tariff_inr_kwh": 7.4}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Aug 2026 state top-up adds up to ₹20,000 over central CFA", "Oct 2026 Draft sets year-end surplus at 50% FiT (~₹1.36/kWh) — size tightly to household load"]}, "bhopal": {"state_name": "Madhya Pradesh", "regulator": "MPERC", "discoms": ["MPMKVVCL (Bhopal)", "MPPKVVCL (Indore)", "MPPoKVVCL (Jabalpur)"], "special_category_cfa": false, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Central PM Surya Ghar CFA (₹78k max)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 500, "cap_bound_by_sanctioned_load": true, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 2.65, "avg_domestic_tariff_inr_kwh": 7.1}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Deemed feasible up to 10 kW under PM Surya Ghar", "Group Net Metering allowed for domestic multi-connection premises"]}, "mumbai": {"state_name": "Maharashtra", "regulator": "MERC", "discoms": ["MSEDCL", "Tata Power Mumbai", "Adani Electricity", "BEST"], "special_category_cfa": false, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Central CFA (₹78k); SMART low-consumption scheme separate"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 500, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 3.5, "avg_domestic_tariff_inr_kwh": 9.2}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["High upper-slab domestic tariffs (~₹9–11/kWh) give rapid solar payback", "Net metering up to 500 kW residential / 5 MW C&I"]}, "pune": {"state_name": "Maharashtra", "regulator": "MERC", "discoms": ["MSEDCL", "Tata Power Mumbai", "Adani Electricity", "BEST"], "special_category_cfa": false, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Central CFA (₹78k); SMART low-consumption scheme separate"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 500, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 3.5, "avg_domestic_tariff_inr_kwh": 9.2}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["High upper-slab domestic tariffs (~₹9–11/kWh) give rapid solar payback", "Net metering up to 500 kW residential / 5 MW C&I"]}, "chennai": {"state_name": "Tamil Nadu", "regulator": "TNERC", "discoms": ["TANGEDCO (TNPDCL)"], "special_category_cfa": false, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Central PM Surya Ghar CFA (₹78k max)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": false, "domestic_cap_kw": 500, "cap_bound_by_sanctioned_load": true, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 2.75, "avg_domestic_tariff_inr_kwh": 7.8}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Technical feasibility waived up to 10 kW", "Bi-monthly slab billing rewards self-consumption & right-sized PV"]}, "kochi": {"state_name": "Kerala", "regulator": "KSERC", "discoms": ["KSEB Ltd"], "special_category_cfa": false, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Central PM Surya Ghar CFA only"}, "metering": {"regime": "net_billing_hybrid_incentivized", "supports_vnm_gnm": true, "domestic_cap_kw": 20, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 3.08, "avg_domestic_tariff_inr_kwh": 7.2}, "storage_policy": {"mandate_active": true, "mandate_threshold_kw": 10, "upcoming_threshold_kw_apr2027": 5, "peak_storage_fit_inr_kwh": 7.0}, "paperwork_highlights": ["Storage-backed evening export creates India's strongest residential BESS ROI", "Hybrid storage rules tighten on larger domestic systems (>5–10 kW)"]}, "guwahati": {"state_name": "Assam", "regulator": "AERC", "discoms": ["APDCL (Guwahati / Statewide)"], "special_category_cfa": true, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Eligible for ₹85,800 special-category central CFA (North-East +10% slab)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 500, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 2.5, "avg_domestic_tariff_inr_kwh": 7.4}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Special-category central subsidy up to ₹85,800 at 3 kW", "High monsoon cloud drop & outage hours favor hybrid backup + IP66 enclosure"]}, "dehradun": {"state_name": "Uttarakhand", "regulator": "UERC", "discoms": ["UPCL (Dehradun / Statewide)"], "special_category_cfa": true, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Eligible for ₹85,800 special-category central CFA (old UREDA top-up ended Mar 2025)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 1000, "cap_bound_by_sanctioned_load": false, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 2.0, "avg_domestic_tariff_inr_kwh": 6.4}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Special-category central subsidy up to ₹85,800 at 3 kW", "Domestic capacity allowed irrespective of sanctioned load (up to 1 MW)"]}, "leh": {"state_name": "Ladakh", "regulator": "JERC (J&K and Ladakh)", "discoms": ["LPDD (Ladakh Power Development Dept)"], "special_category_cfa": true, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Eligible for ₹85,800 special-category central CFA"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": false, "domestic_cap_kw": 500, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 2.4, "avg_domestic_tariff_inr_kwh": 5.5}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Sub-zero winters block standard Li-ion charging; Na-ion prevents lithium plating"]}};
+const STATES_BY_CITY = {"jaipur": {"state_name": "Rajasthan", "regulator": "RERC", "discoms": ["JVVNL (Jaipur)", "AVVNL", "JdVVNL (Jodhpur)"], "special_category_cfa": false, "state_subsidy": {"active": true, "flat_inr": 17000, "min_kw": 1, "max_cap_inr": 17000, "notes": "Mukhyamantri Nishulk Bijli Yojana flat top-up (verify active portal window)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 1000, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 3.4, "avg_domestic_tariff_inr_kwh": 7.5}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["VNM & GNM active under RERC amendment; 1 MW cap", "Deemed feasible up to 10 kW; highest solar yield in India"]}, "delhi": {"state_name": "Delhi", "regulator": "DERC", "discoms": ["BSES Rajdhani (BRPL)", "BSES Yamuna (BYPL)", "Tata Power-DDL"], "special_category_cfa": false, "state_subsidy": {"active": true, "per_kw_inr": 26000, "max_kw": 3, "max_cap_inr": 78000, "notes": "Up to ₹26,000/kW up to 3 kW under Delhi Solar Policy (verify live portal route)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 500, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 3.0, "avg_domestic_tariff_inr_kwh": 8.0}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["DERC July 2026 2nd Amendment: 2-stage digital workflow", "Zero feasibility fee & online click-box Connection Agreement up to 10 kW"]}, "patna": {"state_name": "Bihar", "regulator": "BERC", "discoms": ["SBPDCL (Patna)", "NBPDCL"], "special_category_cfa": false, "state_subsidy": {"active": true, "per_kw_inr": 10000, "max_kw": 2, "max_cap_inr": 20000, "notes": "Aug 2026 Bihar Cabinet top-up: ₹10,000/kW up to ₹20,000 (combined ₹98,000 at 3 kW)"}, "metering": {"regime": "net_metering_1to1", "draft_status": "BERC_2nd_Amendment_Draft_Oct_2026", "supports_vnm_gnm": false, "domestic_cap_kw": 500, "cap_bound_by_sanctioned_load": true, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "dt_hosting_cap_pct": 80, "surplus_export_rate_inr_kwh": 1.36, "avg_domestic_tariff_inr_kwh": 7.4}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Aug 2026 state top-up adds up to ₹20,000 over central CFA", "Oct 2026 Draft sets year-end surplus at 50% FiT (~₹1.36/kWh) — size tightly to household load"]}, "bhopal": {"state_name": "Madhya Pradesh", "regulator": "MPERC", "discoms": ["MPMKVVCL (Bhopal)", "MPPKVVCL (Indore)", "MPPoKVVCL (Jabalpur)"], "special_category_cfa": false, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Central PM Surya Ghar CFA (₹78k max)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 500, "cap_bound_by_sanctioned_load": true, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 2.65, "avg_domestic_tariff_inr_kwh": 7.1}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Deemed feasible up to 10 kW under PM Surya Ghar", "Group Net Metering allowed for domestic multi-connection premises"]}, "mumbai": {"state_name": "Maharashtra", "regulator": "MERC", "discoms": ["MSEDCL", "Tata Power Mumbai", "Adani Electricity", "BEST"], "special_category_cfa": false, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Central CFA (₹78k); SMART low-consumption scheme separate"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 500, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 3.5, "avg_domestic_tariff_inr_kwh": 9.2}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["High upper-slab domestic tariffs (~₹9–11/kWh) give rapid solar payback", "Net metering up to 500 kW residential / 5 MW C&I"]}, "pune": {"state_name": "Maharashtra", "regulator": "MERC", "discoms": ["MSEDCL", "Tata Power Mumbai", "Adani Electricity", "BEST"], "special_category_cfa": false, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Central CFA (₹78k); SMART low-consumption scheme separate"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 500, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 3.5, "avg_domestic_tariff_inr_kwh": 9.2}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["High upper-slab domestic tariffs (~₹9–11/kWh) give rapid solar payback", "Net metering up to 500 kW residential / 5 MW C&I"]}, "chennai": {"state_name": "Tamil Nadu", "regulator": "TNERC", "discoms": ["TANGEDCO (TNPDCL)"], "special_category_cfa": false, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Central PM Surya Ghar CFA (₹78k max)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": false, "domestic_cap_kw": 500, "cap_bound_by_sanctioned_load": true, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 2.75, "avg_domestic_tariff_inr_kwh": 7.8}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Technical feasibility waived up to 10 kW", "Bi-monthly slab billing rewards self-consumption & right-sized PV"]}, "kochi": {"state_name": "Kerala", "regulator": "KSERC", "discoms": ["KSEB Ltd"], "special_category_cfa": false, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Central PM Surya Ghar CFA only"}, "metering": {"regime": "net_billing_hybrid_incentivized", "supports_vnm_gnm": true, "domestic_cap_kw": 20, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 3.08, "avg_domestic_tariff_inr_kwh": 7.2}, "storage_policy": {"mandate_active": true, "mandate_threshold_kw": 10, "upcoming_threshold_kw_apr2027": 5, "peak_storage_fit_inr_kwh": 7.0}, "paperwork_highlights": ["Storage-backed evening export creates India's strongest residential BESS ROI", "Hybrid storage rules tighten on larger domestic systems (>5–10 kW)"]}, "guwahati": {"state_name": "Assam", "regulator": "AERC", "discoms": ["APDCL (Guwahati / Statewide)"], "special_category_cfa": true, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Eligible for ₹85,800 special-category central CFA (North-East +10% slab)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 500, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 2.5, "avg_domestic_tariff_inr_kwh": 7.4}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Special-category central subsidy up to ₹85,800 at 3 kW", "High monsoon cloud drop & outage hours favor hybrid backup + IP66 enclosure"]}, "dehradun": {"state_name": "Uttarakhand", "regulator": "UERC", "discoms": ["UPCL (Dehradun / Statewide)"], "special_category_cfa": true, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Eligible for ₹85,800 special-category central CFA (old UREDA top-up ended Mar 2025)"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": true, "domestic_cap_kw": 1000, "cap_bound_by_sanctioned_load": false, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 2.0, "avg_domestic_tariff_inr_kwh": 6.4}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Special-category central subsidy up to ₹85,800 at 3 kW", "Domestic capacity allowed irrespective of sanctioned load (up to 1 MW)"]}, "leh": {"state_name": "Ladakh", "regulator": "JERC (J&K and Ladakh)", "discoms": ["LPDD (Ladakh Power Development Dept)"], "special_category_cfa": true, "state_subsidy": {"active": false, "per_kw_inr": 0, "max_kw": 0, "max_cap_inr": 0, "notes": "Eligible for ₹85,800 special-category central CFA"}, "metering": {"regime": "net_metering_1to1", "supports_vnm_gnm": false, "domestic_cap_kw": 500, "single_phase_cap_kw": 5, "feasibility_waived_upto_kw": 10, "surplus_export_rate_inr_kwh": 2.4, "avg_domestic_tariff_inr_kwh": 5.5}, "storage_policy": {"mandate_active": false, "mandate_threshold_kw": null, "peak_storage_fit_inr_kwh": null}, "paperwork_highlights": ["Sub-zero winters block standard Li-ion charging; Na-ion charge limits are assumed"]}};
 const CENTRAL_RULES = {"pm_surya_ghar": {"scheme_closing_date": "2027-03-31", "dcr_panels_mandatory": true, "hybrid_battery_cfa_eligible": true, "standard_slabs_inr": {"per_kw_upto_2kw": 30000, "third_kw": 18000, "max_cap": 78000}, "special_category_slabs_inr": {"per_kw_upto_2kw": 33000, "third_kw": 19800, "max_cap": 85800}, "rwa_common_per_kw": 18000}, "mop_nov_2026_draft_toggle": {"draft_date": "2026-11-23", "comments_deadline": "2026-12-23", "general_commencement": "2027-04-01", "default_storage_mandate_above_kw": 10, "storage_min_daily_generation_pct": 20, "storage_mandate_effective_date": "2028-04-01", "tod_above_10kw_date": "2028-04-01", "tod_residential_date": "2029-04-01", "simulated_tod_solar_discount_pct": 20, "simulated_tod_evening_peak_surcharge_pct": 20, "allow_non_rooftop_premises_solar": true}};
 
 const RES_ARCHETYPES = [
@@ -705,7 +706,7 @@ const API_BASE = window.location.hostname.endsWith("github.io") ? "https://geo-s
 async function apiFetch(path, opts = {}, retries = 8) {
   for (let i = 0; i < retries; i++) {
     try {
-      const r = await fetch(API_BASE + path, opts);
+      const r = await fetch(API_BASE + path, {...opts, signal:AbortSignal.timeout(90000)});
       if (r.ok || (r.status >= 400 && r.status < 500)) return r;
       if ((r.status === 502 || r.status === 503 || r.status === 504) && i < retries - 1) {
         document.getElementById("modelBadge").textContent = `Waking live Pan-India API (${i + 1}/${retries})...`;
@@ -714,6 +715,7 @@ async function apiFetch(path, opts = {}, retries = 8) {
       }
       throw new Error("HTTP " + r.status);
     } catch (e) {
+      if (e.name === "TimeoutError") throw new Error("Request timed out. Please retry.");
       if (i === retries - 1) throw e;
       document.getElementById("modelBadge").textContent = `Connecting to live Pan-India API (${i + 1}/${retries})...`;
       await new Promise(res => setTimeout(res, 7000));
@@ -728,11 +730,11 @@ let LIVE_API_READY = false;
 let TOUR_IDX = -1;
 
 const TOUR_STEPS = [
-  { preset: "jaipur_home", target: "outputArea", text: "Jaipur Home (Thar Desert) at 33% subsidy ask: Tropic-Max LFP achieves EMI-neutrality while the Policy Fork proves Net Billing vs 1:1 Net Metering." },
-  { preset: "patna_home", target: "outputArea", text: "Patna Home (Lower Gangetic Humid): Real 2023–2025 ERA5 heat + fog profile paired with BERC 2026 rules and ₹98k combined central + Bihar cabinet solar subsidy." },
-  { temp: 45, target: "heatStressPanel", text: "Slide 4 Heat-Stress Check at 45°C: Generic NMC delivers about 72% of its rated evening energy while Tropic-Max LFP delivers about 100%." },
-  { preset: "leh_home", temp: -10, target: "outputArea", text: "Leh Cold Desert (−10°C winter): Li-ion packs hit 0°C charge lockout while Climate-Flex Na-Ion charges safely down to −20°C." },
-  { preset: "bpcl_outlet", target: "outputArea", text: "BPCL Solarised Retail Outlet + EV Charging Hub: C&I ToD + monthly kVA demand shaving + diesel displacement + optional VGF subsidy deliver rapid payback." }
+  { preset: "jaipur_home", target: "outputArea", text: "Jaipur Home (Thar Desert) at 33% subsidy ask: Tropic-Max LFP is compared against EMI costs. The policy scenarios compare Net Billing vs 1:1 Net Metering." },
+  { preset: "patna_home", target: "outputArea", text: "Patna Home (Lower Gangetic Humid): Explore archived weather and illustrative subsidy assumptions. Check eligibility separately." },
+  { temp: 45, target: "heatStressPanel", text: "Illustrative Heat-Stress Scenario at 45°C: Generic NMC delivers about 72% of its rated evening energy while Tropic-Max LFP delivers about 100%." },
+  { preset: "leh_home", temp: -10, target: "outputArea", text: "Leh Cold Desert (−10°C winter): Li-ion packs hit 0°C charge lockout while Climate-Flex Na-Ion uses an assumed −20°C threshold." },
+  { preset: "bpcl_outlet", target: "outputArea", text: "BPCL Solarised Retail Outlet + EV Charging Hub: C&I ToD + monthly kVA demand shaving + diesel displacement + optional VGF subsidy affect modeled payback." }
 ];
 
 function startTour() {
@@ -962,6 +964,7 @@ function applyPreset(key, doScroll = true) {
   LIVE_API_READY = prevLive;
   syncBillHint(); syncRoofHint();
   if (!LIVE_API_READY && PRESET_CACHE && PRESET_CACHE.presets && PRESET_CACHE.presets[key]) {
+    document.getElementById("plannerStatus").textContent = "Saved example · Run for a live calculation";
     renderResult(PRESET_CACHE.presets[key]);
     if (doScroll && window.innerWidth <= 980) {
       document.getElementById("outputArea").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1082,12 +1085,21 @@ function switchChart(mode) {
   }
 }
 
+function plannerError(message) {
+  LAST_DATA = null;
+  const error = document.createElement("div");
+  error.className = "err";
+  error.role = "alert";
+  error.textContent = message;
+  document.getElementById("outputArea").replaceChildren(error);
+}
+
 function renderResult(d) {
   LAST_DATA = d;
   const out = document.getElementById("outputArea");
   if (d.error || !d.best_recommendation) {
     const msg = d.error || (typeof d.detail === "string" ? d.detail : JSON.stringify(d.detail || "Backend still updating to 11 zones — retry in 60s."));
-    out.innerHTML = `<div class="err">${msg}</div>`;
+    plannerError(msg);
     return;
   }
   const b = d.best_recommendation;
@@ -1114,7 +1126,7 @@ function renderResult(d) {
     </div>`).join("");
 
   const sve = d.surrogate_vs_exact;
-  const twinPill = sve ? `<span class="pill b-green" title="LightGBM P50 ${fmtINR(sve.surrogate_p50_inr)} vs Exact 3-Yr ERA5 Twin ${fmtINR(sve.exact_twin_p50_inr)}">Exact 3-Yr Twin Δ ${sve.delta_pct}%</span>` : "";
+  const twinPill = sve ? `<span class="pill b-green" title="LightGBM P50 ${fmtINR(sve.surrogate_p50_inr)} vs Exact 3-Yr Archive Twin ${fmtINR(sve.exact_twin_p50_inr)}">Exact 3-Yr Twin Δ ${sve.delta_pct}%</span>` : "";
 
   const pvo = d.pv_only_comparison;
   const headlineTitle = (pvo && !pvo.battery_justified)
@@ -1213,7 +1225,7 @@ function renderResult(d) {
     ${forkSection}
 
     <div style="margin-top:16px">
-      <h2>Seasonal Return Breakdown (3-Year Real ERA5 Verified)</h2>
+      <h2>Seasonal Return Breakdown (Three simulated years)</h2>
       <div class="seasons">${seasonCards}</div>
     </div>
 
@@ -1239,7 +1251,7 @@ function renderResult(d) {
     </div>
 
     <details>
-      <summary>View Full 12-Month ERA5 Verification Table (Jan–Dec)</summary>
+      <summary>View Full 12-Month Simulation Table (Jan–Dec)</summary>
       <div style="overflow-x:auto;margin-top:8px">
         <table>
           <thead><tr><th>Month</th><th>Season</th><th>PV (kWh)</th><th>Load (kWh)</th><th>Eve Shift</th><th>Cycles</th><th>P10</th><th>P50</th><th>P90</th></tr></thead>
@@ -1251,7 +1263,12 @@ function renderResult(d) {
   `;
 }
 
+let plannerRun = 0;
 async function runRecommend(scrollOnMobile = false) {
+  const run = ++plannerRun;
+  const status = document.getElementById("plannerStatus");
+  status.textContent = "Checking designs against three weather years…";
+  LAST_DATA = null;
   const btn = document.getElementById("runBtn");
   btn.disabled = true; btn.textContent = "Scoring Pan-India 11-Zone Twin...";
   const sec = document.getElementById("sector").value;
@@ -1286,14 +1303,18 @@ async function runRecommend(scrollOnMobile = false) {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
     });
     const data = await r.json();
+    if (run !== plannerRun) return;
     renderResult(data);
+    status.textContent = data.best_recommendation ? "Live simulation complete" : "";
     if (scrollOnMobile && window.innerWidth <= 980) {
       document.getElementById("outputArea").scrollIntoView({ behavior: "smooth", block: "start" });
     }
   } catch (e) {
-    document.getElementById("outputArea").innerHTML = `<div class="err">API error: ${e.message}</div>`;
+    if (run !== plannerRun) return;
+    status.textContent = "";
+    plannerError("Request failed. " + e.message);
   } finally {
-    btn.disabled = false; btn.textContent = "Run Pan-India ML Recommendation";
+    if (run === plannerRun) { btn.disabled = false; btn.textContent = "Run Pan-India ML Recommendation"; }
   }
 }
 
@@ -1309,7 +1330,7 @@ function renderMetricsObj(m, suffix = "") {
     <div class="kpis">
       <div class="kpi"><div class="lbl">Residential CQR (${nZones} Zones)</div><div class="val" style="color:var(--green)">R² = ${rm.r2_p50}</div><div class="sub">Twin fidelity · MAE ${fmtINR(rm.mae_p50_inr)}/yr · P10–P90 ${(rm.cqr_p10_p90_coverage*100).toFixed(1)}%</div></div>
       <div class="kpi"><div class="lbl">Industry / C&amp;I CQR (${nZones} Zones)</div><div class="val" style="color:var(--accent)">R² = ${im.r2_p50}</div><div class="sub">Twin fidelity · MAE ${fmtINR(im.mae_p50_inr)}/yr · P10–P90 ${(im.cqr_p10_p90_coverage*100).toFixed(1)}%</div></div>
-      <div class="kpi"><div class="lbl">Climatic Coverage</div><div class="val" style="font-size:1.05rem">${nZones} Indian Regions</div><div class="sub">Real 2023–2025 ERA5 · ${m.version} · Gate G1 pending</div></div>
+      <div class="kpi"><div class="lbl">Climatic Coverage</div><div class="val" style="font-size:1.05rem">${nZones} Indian Regions</div><div class="sub">2023–2025 archive · ${m.version} · Gate G1 pending</div></div>
     </div>`;
 }
 
@@ -1345,13 +1366,13 @@ async function bootApp() {
 
 bootApp();
 </script>
-<script defer src="./js/climate-v4.js"></script>
+<script defer src="./js/climate-v4.js?v=421"></script>
 <script defer src="./js/twin-v4.js"></script>
 
 <script defer src="./js/multi-v42.js?v=42"></script>
 <script defer src="./js/studies-v41.js?v=42"></script>
-<script defer src="./js/vpp-v4.js?v=41"></script>
+<script defer src="./js/vpp-v4.js?v=421"></script>
 <script defer src="./js/finance-v4.js?v=41"></script>
-<script defer src="./js/dashboard-v4.js?v=2711"></script>
+<script defer src="./js/dashboard-v4.js?v=421"></script>
 </body>
 </html>

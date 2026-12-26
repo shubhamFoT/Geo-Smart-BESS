@@ -486,7 +486,17 @@
             if (!form.reportValidity()) throw Error("Check the fleet fields above");
             return payload();
         });
-        form.addEventListener("input", cancelStudies);
+        form.addEventListener("input", () => {
+            cancelStudies();
+            if (!controller && !result) return;
+            controller?.abort();
+            controller = result = resultMode = null;
+            $("vpp-results").hidden = true;
+            $("vpp-csv").disabled = true;
+            $("vpp-day").disabled = $("vpp-year").disabled = false;
+            $("vpp-status").classList.remove("error");
+            $("vpp-status").textContent = "Inputs changed. Run the simulation again.";
+        });
 
         function seriesFromDay(key,scale=1,selected=modes) {
 
@@ -841,6 +851,10 @@
                     }
                 );
 
+                if (response.status === 503 || response.status === 429) {
+                    const delay = Number(response.headers.get("Retry-After")) || 5;
+                    throw new Error("Simulation busy. Retry in " + delay + " seconds using the same button.");
+                }
                 const data = await response.json();
 
                 if (!response.ok) {
