@@ -72,8 +72,31 @@ jobs:
         run: |
           docker build -t geosmart:ci .
           cid=$(docker run -d -p 127.0.0.1:8078:7860 geosmart:ci)
-          trap 'docker stop "$cid"' EXIT
-          curl --retry 60 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8078/health
+          trap 'rc=$?; if [ "$rc" -ne 0 ]; then docker logs "$cid" || true; fi; docker rm -f "$cid" >/dev/null || true; exit "$rc"' EXIT
+          ready=0
+          for attempt in $(seq 1 60); do
+            echo "Container readiness check: $attempt/60"
+            if curl --connect-timeout 2 --max-time 5 -fsS http://127.0.0.1:8078/health; then
+              ready=1
+              break
+            fi
+            if [ "$(docker inspect --format '{{.State.Running}}' "$cid")" != "true" ]; then
+              echo "Container exited during startup"
+              docker logs "$cid" || true
+              exit 1
+            fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "Container failed readiness validation"
+            docker inspect --format '{{json .State}}' "$cid" || true
+            docker logs "$cid" || true
+            exit 1
+          fi
+          echo "Container readiness: PASS"
+          test "$(docker exec "$cid" id -u)" -ne 0
+          echo "Non-root execution: PASS"
+          set -o pipefail
           curl -fsS http://127.0.0.1:8078/ | cmp - frontend/index.html
           curl -fsS -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:8078/simulate/day |
             python -c 'import json, sys; assert len(json.load(sys.stdin)["hourly"]) == 24'
