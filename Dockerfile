@@ -24,4 +24,4 @@ COPY --chown=user artifacts/eval_report.json ./artifacts/eval_report.json
 USER user
 EXPOSE 7860
 
-CMD ["sh", "-c", "uvicorn src.server:app --no-access-log --host 0.0.0.0 --port ${PORT:-7860}"]
+CMD ["sh", "-c", "exec uvicorn src.server:app --no-access-log --host 0.0.0.0 --port ${PORT:-7860}"]

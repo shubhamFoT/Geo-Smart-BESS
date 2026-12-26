@@ -22,7 +22,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          python -m pip install -r requirements.txt pytest==9.2.0
+          python -m pip install -r requirements-test.txt
           python -m pip check
 
       - name: Verify historical models, financial API, dispatch, AC network, jobs and stress cases
@@ -56,13 +56,24 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/browser" --no-save playwright@1.56.1
           "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
-          python -m uvicorn src.server:app --host 127.0.0.1 --port 8077 &
+          python -m uvicorn src.server:app --host 127.0.0.1 --port 8077 --no-access-log &
           pid=$!
           trap 'kill "$pid"' EXIT
-          curl --retry 20 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8077/health
+          curl --retry 60 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8077/health
           export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
           node scripts/finance_browser.cjs
           for browser in chromium firefox webkit; do
             BROWSER="$browser" node scripts/v41_browser.cjs
             BROWSER="$browser" node scripts/v42_browser.cjs
+            BROWSER="$browser" node scripts/release_browser.cjs
           done
+
+      - name: Verify the non-root Docker image and dashboard
+        run: |
+          docker build -t geosmart:ci .
+          cid=$(docker run -d -p 127.0.0.1:8078:7860 geosmart:ci)
+          trap 'docker stop "$cid"' EXIT
+          curl --retry 60 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8078/health
+          curl -fsS http://127.0.0.1:8078/ | cmp - frontend/index.html
+          curl -fsS -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:8078/simulate/day |
+            python -c 'import json, sys; assert len(json.load(sys.stdin)["hourly"]) == 24'
