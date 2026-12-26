@@ -1,7 +1,7 @@
 """
 Module 06 (v3.1): FastAPI Geo-Smart BESS Pan-India Recommender API
 11 Indian anchor cities (archived 2023-2025 weather), sector-specific LightGBM + Split CQR surrogates,
-fast vectorized 11-Yr DCF NPV ranking, exact 3-year ERA5 verification (surrogate vs exact delta),
+fast vectorized 11-Yr DCF NPV ranking, exact 3-year archive verification (surrogate vs exact delta),
 PV-Only Kill-Criterion verdict, Base vs Supports ladder, and Battery-Only Policy Fork.
 """
 import json
@@ -13,6 +13,8 @@ import joblib
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.exceptions import RequestValidationError
+from src.http_limits import RequestLimits, invalid_request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
@@ -43,12 +45,15 @@ def unit_pv(city, year, panel):
     return profile
 
 
-app = FastAPI(title="Geo-Smart BESS Pan-India ML Recommender API", version="3.2.0")
+app = FastAPI(title="Geo-Smart BESS Pan-India ML Recommender API", version="4.2.1")
+app.add_exception_handler(RequestValidationError, invalid_request)
+app.add_middleware(RequestLimits)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "DELETE", "HEAD"],
+    allow_headers=["Content-Type"],
+    expose_headers=["Retry-After"],
 )
 
 ASSETS_DIR = ROOT / "frontend" / "assets"
@@ -59,7 +64,7 @@ RES_ARCHETYPES = {"home_a", "home_b"}
 IND_ARCHETYPES = {"ci_cold_storage", "ci_1shift", "ci_2shift", "ci_continuous", "ci_bpcl_ev_hub", "ci_commercial_it"}
 
 
-class RecommendRequest(BaseModel):
+class RecommendRequest(BaseModel, extra="forbid", allow_inf_nan=False):
     city: Literal["jaipur", "leh", "kochi", "pune", "delhi", "guwahati", "chennai", "patna", "bhopal", "mumbai", "dehradun"] = "jaipur"
     sector: Literal["residential", "industry"] = "residential"
     archetype: Literal[
@@ -145,13 +150,13 @@ def _encode_df(df: pd.DataFrame) -> pd.DataFrame:
 def _climate_rationale(city_cfg: dict, batt_key: str, sector: str, peak_temp: float, derate_hrs: int) -> str:
     zone = city_cfg["climate_zone"]
     if zone in ("cold_desert", "sub_himalayan_cold") and batt_key == "climate_flex_naion":
-        return f"Cold-Desert match ({city_cfg['name']}): Na-Ion charges safely down to −20°C with zero lithium plating while avoiding winter lockout."
+        return f"Cold-Desert match ({city_cfg['name']}): the Na-Ion scenario assumes a −20°C charge threshold. Hardware testing is pending."
     if zone in ("humid_monsoon", "northeast_humid", "warm_humid_coastal", "west_coast_monsoon") and batt_key == "climate_flex_ip65":
-        return f"Humid-Coastal match ({city_cfg['name']}): Sealed IP65 LFP avoids the 1.35× moisture-ingress ageing penalty during monsoon peaks."
+        return f"Humid-Coastal match ({city_cfg['name']}): the model exempts sealed IP65 LFP from the 1.35× moisture-ingress ageing penalty during monsoon peaks."
     if zone in ("hot_arid", "composite_plains", "lower_gangetic_humid", "central_plateau") and batt_key == "lfp_tropic_max":
-        return f"Heat-Stress match ({city_cfg['name']}): Forced-air Tropic-Max LFP caps peak temperature at {peak_temp}°C ({derate_hrs}h derating) vs generic NMC thermal throttling."
+        return f"Heat-Stress match ({city_cfg['name']}): estimated Tropic-Max LFP peak {peak_temp}°C ({derate_hrs}h derating)."
     if sector == "industry":
-        return f"C&I Demand-Charge & ToD match ({city_cfg['name']} · {city_cfg['discom']}): Shaves monthly kVA peaks, offsets evening ToD surcharge, and displaces diesel backup."
+        return f"C&I Demand-Charge & ToD match ({city_cfg['name']} · {city_cfg['discom']}): the model accounts for demand charges, evening tariffs and diesel backup."
     return f"Balanced climate-tariff fit for {city_cfg['name']} ({city_cfg['region_label']}) under {city_cfg['discom']} tariffs."
 
 
@@ -173,7 +178,7 @@ def version():
 
 
 def compute_slide4_stress_curve(ambient_c: float) -> list:
-    """Calibrated 4-hr evening energy delivery vs ambient temperature matching Pitch Deck Slide 4."""
+    """Illustrative 4-hr evening energy delivery vs ambient temperature matching Pitch Deck Slide 4."""
     packs = [
         {"key": "nmc_generic", "label": CATALOG["batteries"]["nmc_generic"]["label"], "rise": 16.4, "pcm": 0.0, "knee": 54.3, "slope": 0.038, "low_chg": 0.0},
         {"key": "lfp_tropic_max", "label": CATALOG["batteries"]["lfp_tropic_max"]["label"], "rise": 2.8, "pcm": 0.0, "knee": 47.8, "slope": 0.030, "low_chg": 0.0},

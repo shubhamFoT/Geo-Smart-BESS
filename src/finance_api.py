@@ -9,8 +9,6 @@ from time import monotonic
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException
-from fastapi.exceptions import RequestValidationError
-from fastapi.routing import APIRoute
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from src.finance_break_even import break_even
@@ -22,22 +20,7 @@ from src.vpp_services import Fleet, Service, Contract, Window
 from src.vpp_finance import Terms, settle
 
 
-class FinanceRoute(APIRoute):
-    def get_route_handler(self):
-        handle = super().get_route_handler()
-
-        async def checked(request):
-            try:
-                return await handle(request)
-            except RequestValidationError as exc:
-                # Never echo invalid JSON numbers (including NaN) in FastAPI errors.
-                errors = ['.'.join(map(str, e['loc'])) + ' ' + e['msg'] for e in exc.errors()[:5]]
-                raise HTTPException(422, ' / '.join(errors)) from exc
-
-        return checked
-
-
-router = APIRouter(prefix="/finance", tags=["Financial Lab"], route_class=FinanceRoute)
+router = APIRouter(prefix="/finance", tags=["Financial Lab"])
 STRICT = ConfigDict(extra="forbid", allow_inf_nan=False, strict=True)
 Rate = Annotated[float, Field(ge=0, le=1)]
 Decay = Annotated[float, Field(ge=0, lt=1)]

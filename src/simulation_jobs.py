@@ -10,14 +10,15 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Response
 from pydantic import Field, ValidationError
 
-from src.finance_api import Commercial, Model, FinanceRoute, economics
+from src.finance_api import Commercial, Model, economics
+from src.http_limits import validation_detail
 from src.distribution import Network, distribution
 from src.predictive import Strategy, predictive
 from src.uncertainty import Stress, uncertainty
 from src.multi_studies import Multi, Trials, comparison, frontier, contracts
 from src.workload import GATE, probe
 
-router = APIRouter(prefix="/jobs", tags=["Managed simulations"], route_class=FinanceRoute)
+router = APIRouter(prefix="/jobs", tags=["Managed simulations"])
 OPERATIONS = {
     "economics": (Commercial, economics),
     "distribution": (Network, distribution),
@@ -181,7 +182,7 @@ def submit(req: Submit):
     try:
         params = model.model_validate(req.inputs)
     except ValidationError as exc:
-        raise HTTPException(422, str(exc)[:600]) from exc
+        raise HTTPException(422, validation_detail(exc)) from exc
     return queue.submit((req.operation, params.model_dump_json(), req.timeout_s), lambda: execute(params))
 
 

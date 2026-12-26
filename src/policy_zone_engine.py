@@ -5,6 +5,7 @@ Customer Mode sizing, statutory guardrails, PM Surya Ghar + state subsidies,
 and the MoP Nov 2026 Draft (Apr 2028 storage & ToD) toggle.
 """
 import json
+import math
 from pathlib import Path
 from typing import Literal, Optional
 from pydantic import BaseModel, Field
@@ -22,8 +23,8 @@ def load_discom_rules() -> dict:
     return json.loads(DISCOM_PATH.read_text(encoding="utf-8"))
 
 
-class CustomerPolicyRequest(BaseModel):
-    city_name: str = Field("Patna", description="Display city name or PIN prefix from discom_rules_2026.json")
+class CustomerPolicyRequest(BaseModel, extra="forbid", allow_inf_nan=False):
+    city_name: str = Field("Patna", max_length=100, pattern=r"\S", description="Display city name or PIN prefix from discom_rules_2026.json")
     monthly_bill_inr: float = Field(4500.0, ge=500.0, le=100000.0)
     roof_sqft: float = Field(450.0, ge=80.0, le=20000.0)
     sanctioned_load_kw: float = Field(5.0, ge=1.0, le=50.0)
@@ -68,7 +69,8 @@ def evaluate_customer_policy(req: CustomerPolicyRequest) -> dict:
     monthly_kwh = req.monthly_bill_inr / max(1.0, tariff)
     raw_kw = (monthly_kwh / (30.0 * yield_day)) * oversize
     max_roof_kw = req.roof_sqft / 90.0  # ~90 sq ft per kW for 550 Wp TOPCon
-    recommended_kw = max(1.0, round(min(raw_kw, max_roof_kw) * 2.0) / 2.0)
+    # Round demand to half-kW, but never round past available roof space.
+    recommended_kw = min(max(1.0, round(raw_kw * 2) / 2), math.floor(max_roof_kw * 2) / 2)
     panel_count = int(-(-recommended_kw * 1000 // 550))  # ceiling division
 
     # Statutory & DISCOM guardrails
@@ -105,10 +107,10 @@ def evaluate_customer_policy(req: CustomerPolicyRequest) -> dict:
 
     verdict_code = "PV_ONLY_KILL_SWITCH"
     recommended_bess_kwh = 0.0
-    verdict_title = "Skip Battery — PV-Only Saves More Today"
+    verdict_title = "PV-only screening case"
     verdict_reason = (
-        f"Under {state['regulator']} 1:1 net metering with rare outages, the grid acts as a free battery. "
-        f"Skipping storage avoids unnecessary CAPEX and delivers fastest payback."
+        f"Under {state['regulator']} 1:1 net metering with rare outages, consider PV alone. "
+        f"Storage adds capital cost. Compare discounted cash flows separately."
     )
 
     if state_mandate or draft_mandate or backup_needed or peak_storage_fit:
@@ -116,11 +118,11 @@ def evaluate_customer_policy(req: CustomerPolicyRequest) -> dict:
         recommended_bess_kwh = 10.24 if req.outage_tier == "heavy" else 5.12
         if draft_mandate:
             min_daily_storage = round(recommended_kw * yield_day * (draft_cfg["storage_min_daily_generation_pct"] / 100.0), 2)
-            recommended_bess_kwh = max(recommended_bess_kwh, round(min_daily_storage / 5.12 + 0.49) * 5.12)
+            recommended_bess_kwh = max(recommended_bess_kwh, math.ceil(min_daily_storage / 5.12) * 5.12)
             verdict_title = "Solar + Climate-Tuned BESS (2028 Draft Mandate)"
             verdict_reason = (
                 f"MoP Nov 2026 Draft proposes >=20% daily-generation storage above 10 kW from Apr 2028 "
-                f"(~{min_daily_storage} kWh min). {zone['label']} spec prevents {zone['thermal_profile']['ambient_derating_pct']}% thermal derating."
+                f"(~{min_daily_storage} kWh min). {zone['label']} hardware assumptions require validation."
             )
         elif state_mandate or peak_storage_fit:
             verdict_title = "Solar + Climate-Tuned BESS (High Tariff Arbitrage)"
@@ -131,15 +133,15 @@ def evaluate_customer_policy(req: CustomerPolicyRequest) -> dict:
         else:
             verdict_title = "Solar + Climate-Tuned BESS (Outage Resilience)"
             verdict_reason = (
-                f"Frequent/heavy power cuts justify {recommended_bess_kwh:.2f} kWh of "
+                f"The outage scenario assumes {recommended_bess_kwh:.2f} kWh of "
                 f"{zone['bess_hardware_spec']['recommended_catalog_key']} ({zone['ui_badge']['tag']})."
             )
     elif req.simulate_2028_draft:
         verdict_code = "HYBRID_INVERTER_BATTERY_READY"
         verdict_title = "Solar + Hybrid Inverter (Battery-Ready for 2028/29 ToD)"
         verdict_reason = (
-            "Lock PM Surya Ghar subsidy before Mar 31, 2027 with a hybrid inverter now, and add the "
-            f"{zone['ui_badge']['tag']} battery pack once residential ToD spreads roll out in 2029."
+            "In this draft scenario, consider a hybrid inverter and evaluate the "
+            f"{zone['ui_badge']['tag']} battery pack if time-of-day tariffs change."
         )
 
     # PM Surya Ghar Central CFA + State Top-Up
@@ -157,7 +159,7 @@ def evaluate_customer_policy(req: CustomerPolicyRequest) -> dict:
 
     state_sub_cfg = state["state_subsidy"]
     state_subsidy = 0.0
-    if state_sub_cfg.get("active"):
+    if state_sub_cfg.get("active") and recommended_kw >= state_sub_cfg.get("min_kw", 0):
         if "flat_inr" in state_sub_cfg:
             state_subsidy = float(state_sub_cfg["flat_inr"])
         else:
@@ -180,6 +182,8 @@ def evaluate_customer_policy(req: CustomerPolicyRequest) -> dict:
     sync_backup_hrs = {"rare": 0.0, "frequent": 2.5, "heavy": 5.0}[req.outage_tier]
 
     return {
+        "limitations": "Illustrative policy snapshot. Check eligibility, roof layout and tariffs independently. "
+                       "Simple payback ignores discounting, degradation and replacements.",
         "location": {
             "city_name": city_label,
             "era5_anchor": map_entry["era5_anchor"],

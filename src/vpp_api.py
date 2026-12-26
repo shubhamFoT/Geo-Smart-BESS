@@ -22,7 +22,7 @@ from src.workload import capacity
 router = APIRouter(tags=["Grid Intelligence & VPP"])
 
 
-class VPPRequest(BaseModel):
+class VPPRequest(BaseModel, extra="forbid", allow_inf_nan=False):
 
     city: str = "jaipur"
 

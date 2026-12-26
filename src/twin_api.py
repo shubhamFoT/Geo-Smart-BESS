@@ -47,7 +47,7 @@ CI_ARCHETYPES = {
 }
 
 
-class TwinRequest(BaseModel):
+class TwinRequest(BaseModel, extra="forbid", allow_inf_nan=False):
 
     city: str = "jaipur"
     year: Literal[2023, 2024, 2025] = 2025
