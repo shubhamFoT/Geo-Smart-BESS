@@ -176,18 +176,27 @@ def _run_chunk(args: tuple[int, int, int]) -> list[dict]:
     return rows
 
 
-def main(total_samples: int = 3600):
+def sample_tasks(total_samples):
+    """Stable RNG streams independent of CPU count. Preserve eight original seed offsets."""
+    if total_samples < 1:
+        raise ValueError("Positive sample count required")
+    size, remainder = divmod(total_samples, 8)
+    return [(i, size + int(i < remainder), 202611) for i in range(min(total_samples, 8))]
+
+
+def main(total_samples: int = 5600):
     t0 = time.perf_counter()
-    workers = max(1, min(os.cpu_count() or 4, 8))
-    chunk_size = total_samples // workers
-    tasks = [(i, chunk_size, 202611) for i in range(workers)]
-    print(f"[build] Running {chunk_size * workers:,} 8,760-hr scenarios across {workers} CPU workers...")
+    tasks = sample_tasks(total_samples)
+    workers = min(os.cpu_count() or 4, len(tasks))
+    print(f"[build] Running {total_samples:,} annual scenarios across {workers} CPU workers...")
 
     all_rows = []
     with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker) as pool:
         for part in pool.map(_run_chunk, tasks):
             all_rows.extend(part)
 
+    if len(all_rows) != total_samples:
+        raise RuntimeError("Incomplete simulation dataset")
     df = pd.DataFrame(all_rows)
     df.to_parquet(OUT_PATH, index=False)
     dt = time.perf_counter() - t0

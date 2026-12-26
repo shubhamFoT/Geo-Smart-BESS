@@ -1,4 +1,4 @@
-"""Generate the static climate intelligence dataset from ERA5."""
+"""Generate the static climate intelligence dataset from archived weather."""
 import json
 from pathlib import Path
 import pandas as pd
@@ -13,7 +13,7 @@ def r(value, digits=2):
 
 output = {
     "schema_version": 1,
-    "source": "Repository ERA5 reanalysis dataset, 2023-2025",
+    "source": "Open-Meteo archive, 2023-2025",
     "cities": {},
     "zones": zones["zones"],
     "batteries": catalog["batteries"]
@@ -67,9 +67,9 @@ output["total_hours"] = sum(
 assert len(output["cities"]) == 11
 assert output["total_hours"] == 289344
 
-target = ROOT / "docs/assets/climate-v4.json"
-target.write_text(json.dumps(
-    output, ensure_ascii=False, allow_nan=False, indent=2
-), encoding="utf-8")
+encoded = json.dumps(output, ensure_ascii=False, allow_nan=False, indent=2)
+for directory in ("docs", "frontend"):
+    target = ROOT / directory / "assets/climate-v4.json"
+    target.write_text(encoded, encoding="utf-8")
 
 print(f"Generated {target.name}: {target.stat().st_size:,} bytes")

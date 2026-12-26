@@ -1,6 +1,6 @@
 """
 Module 01: Fetch 3 years of real hourly solar & weather data (2023-2025)
-from Open-Meteo Historical Weather API (ERA5, CC BY 4.0) in Asia/Kolkata IST.
+from Open-Meteo Historical Weather API (source model unspecified, CC BY 4.0) in Asia/Kolkata IST.
 """
 import json
 import time

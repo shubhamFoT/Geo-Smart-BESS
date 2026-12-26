@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source": "Repository ERA5 reanalysis dataset, 2023-2025",
+  "source": "Open-Meteo archive, 2023-2025",
   "cities": {
     "jaipur": {
       "config": {

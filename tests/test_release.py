@@ -34,3 +34,14 @@ def test_policy_roof_and_empty_city():
         assert response["sizing"]["recommended_pv_kw"] * 90 <= area
         if area < 90:
             assert response["financials"]["state_subsidy_inr"] == 0
+
+
+def test_training_partition_preserves_count_and_seed_streams():
+    from importlib import import_module
+
+    builder = import_module("src.04_build_dataset")
+    assert builder.sample_tasks(5600) == [(i, 700, 202611) for i in range(8)]
+    for count in (1, 7, 13, 5599):
+        assert sum(n for _, n, _ in builder.sample_tasks(count)) == count
+    with pytest.raises(ValueError):
+        builder.sample_tasks(0)

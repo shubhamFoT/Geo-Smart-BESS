@@ -169,7 +169,7 @@ def main():
         "weather_years": [2023, 2024, 2025],
         "cities": CATEGORY_MAPS["city"],
         "sectors": sectors_report,
-        "disclaimer": "Physics-informed digital twin with sector-specific LightGBM + Split CQR quantile surrogates trained on ERA5 weather and synthetic loads; L1 bench validation pending.",
+        "disclaimer": "Physics-informed digital twin with sector-specific LightGBM + Split CQR quantile surrogates trained on archived weather and synthetic loads; L1 bench validation pending.",
     }
 
     joblib.dump(

@@ -108,5 +108,5 @@
       }
     }
   },
-  "disclaimer": "Physics-informed digital twin with sector-specific LightGBM + Split CQR quantile surrogates trained on ERA5 weather and synthetic loads; L1 bench validation pending."
+  "disclaimer": "Physics-informed digital twin with sector-specific LightGBM + Split CQR quantile surrogates trained on archived weather and synthetic loads; L1 bench validation pending."
 }

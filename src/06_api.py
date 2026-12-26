@@ -445,7 +445,7 @@ def recommend(req: RecommendRequest):
     city_cfg = CITIES[req.city]
     best_card = _fmt_card(best)
 
-    # 1. Surrogate vs Exact 3-Year ERA5 Twin Fidelity Check
+    # 1. Surrogate vs Exact 3-Year Archive Twin Fidelity Check
     exact_p50 = round(float(np.median(exact_annual_runs)), 0)
     surr_p50 = float(best_card["annual_saving_p50_inr"])
     delta_pct = round(abs(surr_p50 - exact_p50) / max(1.0, abs(exact_p50)) * 100.0, 2)
@@ -591,7 +591,7 @@ def recommend(req: RecommendRequest):
         "monthly_returns": monthly_summary,
         "policy_fork": policy_fork,
         "disclaimer": EVAL_REPORT["disclaimer"],
-        "percentile_basis": "P10/P50/P90 across 3 ERA5 weather years x 6 load/outage seeds (18 exact runs per month)",
+        "percentile_basis": "P10/P50/P90 across 3 archived weather years x 6 load/outage seeds (18 exact runs per month)",
     }
 
 # === 11-ZONE POLICY ENDPOINTS ===
