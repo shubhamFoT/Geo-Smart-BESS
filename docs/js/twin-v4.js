@@ -24,7 +24,7 @@
         ci_1shift: "Industrial - one shift",
         ci_2shift: "Industrial - two shifts",
         ci_continuous: "Continuous industry",
-        ci_bpcl_ev_hub: "BPCL EV energy hub",
+        ci_bpcl_ev_hub: "EV energy hub",
         ci_commercial_it: "Commercial / IT"
     };
 

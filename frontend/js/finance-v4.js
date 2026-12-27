@@ -3,7 +3,7 @@
     const base = (location.hostname.endsWith("github.io") ? "https://geo-smart-bess.onrender.com" : "") + "/finance/";
     const tabs = ["Site economics", "Lifetime cash flow", "Sensitivity", "Financing", "VPP economics", "Assumptions"];
     const esc = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
-    const text = s => s.replaceAll("_"," ").replace(/^./, c => c.toUpperCase());
+    const text = s => s === "ci_bpcl_ev_hub" ? "EV charging hub" : s.replaceAll("_"," ").replace(/^./, c => c.toUpperCase());
     const fmt = (v, d=2) => v == null ? "—" : v.toLocaleString("en-IN",{maximumFractionDigits:d});
     const money = (v, d=0) => v == null ? "—" : (v < 0 ? "−" : "") + "₹" + fmt(Math.abs(v),d);
     const percent = v => v == null ? "—" : fmt(100*v)+"%";

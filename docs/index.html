@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Geo-Smart BESS · Pan-India 11-Zone Climate-Tuned Recommender | Team Strategos</title>
+<title>Geo-Smart BESS · Pan-India 11-Zone Climate-Tuned Recommender</title>
+<meta name="description" content="An independent climate-aware energy intelligence and battery storage decision-support platform." />
 <style>
   :root {
     --bg: #F6F8FB;
@@ -35,31 +36,6 @@
   }
   button, select, input { touch-action: manipulation; }
 
-  /* Official Organiser + College Bar (Matches Slide 1 Header) */
-  .inst-bar {
-    background: #FFFFFF;
-    color: var(--navy);
-    border-bottom: 3px solid var(--gold);
-    padding: 10px 24px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    box-shadow: 0 1px 4px rgba(15, 42, 68, 0.06);
-  }
-  .inst-group { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-  .inst-bar img { height: 40px; width: auto; object-fit: contain; display: block; }
-  .inst-bar img.fot { height: 36px; }
-  .inst-divider { width: 1px; height: 30px; background: var(--border); }
-  .team-pill {
-    display: flex; align-items: center; gap: 12px;
-    background: #F6F8FB; border: 1px solid var(--border);
-    border-left: 3px solid var(--navy);
-    border-radius: 8px; padding: 6px 14px;
-  }
-  .team-pill .tname { font-weight: 800; font-size: 0.9rem; color: var(--navy); }
-  .team-pill .tmembers { font-size: 0.76rem; color: var(--muted); }
 
   /* Executive Navy Slide Banner */
   header {
@@ -309,10 +285,6 @@
   .site-footer a { color: var(--accent); font-weight: 700; text-decoration: none; }
 
   @media (max-width: 768px) {
-    .inst-bar { padding: 8px 12px; gap: 8px; justify-content: center; }
-    .inst-group { gap: 10px; justify-content: center; width: 100%; }
-    .inst-bar img { height: 28px; }
-    .inst-bar img.fot { height: 26px; }
     header { padding: 12px 14px; gap: 8px; }
     header h1 { font-size: 1.12rem; line-height: 1.25; }
     header p { font-size: 0.77rem; }
@@ -345,27 +317,6 @@
 </head>
 <body>
 
-<!-- Official Organiser + College + Team Branding Bar -->
-<div class="inst-bar">
-  <div class="inst-group">
-    <img src="./assets/iimv.png" alt="IIM Visakhapatnam" />
-    <div class="inst-divider"></div>
-    <img src="./assets/bpcl.png" alt="Bharat Petroleum (BPCL)" />
-    <div style="font-size:0.78rem;color:#0F2A44;font-weight:700">
-      BPCL × IIM Visakhapatnam Ideathon<br/>
-      <span style="font-weight:500;color:#5B6B7C">Theme 2: Energy Storage &amp; Grid Resilience</span>
-    </div>
-  </div>
-  <div class="inst-group">
-    <div class="team-pill">
-      <div>
-        <div class="tname">Team Strategos</div>
-        <div class="tmembers">Shubham · Devansh Parashar</div>
-      </div>
-    </div>
-    <img class="fot" src="./assets/fot_du.png" alt="Faculty of Technology, University of Delhi" />
-  </div>
-</div>
 
 <header>
   <div>
@@ -373,16 +324,16 @@
     <p>11 Indian Climatic Regions · Illustrative 2026 policy inputs · Open-Meteo Archive (2023–2025) · Sector LightGBM + Split CQR Twin</p>
   </div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-    <button type="button" class="tour-btn" onclick="startTour()">▶ 60s Judge Tour</button>
+    <button type="button" class="tour-btn" onclick="startTour()">▶ 60s Product Tour</button>
     <div class="badge" id="modelBadge">Loading Pan-India 11-Zone weather twin...</div>
   </div>
 </header>
 
 <div class="wrap">
-  <!-- Interactive Guided Judge Tour Banner -->
+  <!-- Interactive Guided Product Tour Banner -->
   <div class="tour-banner" id="tourBanner">
     <div>
-      <div style="font-size:0.74rem;color:#F59E0B;font-weight:800;text-transform:uppercase" id="tourStepTag">Judge Tour · Step 1 of 5</div>
+      <div style="font-size:0.74rem;color:#F59E0B;font-weight:800;text-transform:uppercase" id="tourStepTag">Product Tour · Step 1 of 5</div>
       <div style="font-size:0.88rem;margin-top:2px" id="tourStepText"></div>
     </div>
     <div style="display:flex;gap:8px">
@@ -471,7 +422,7 @@
         <button type="button" class="pchip" onclick="applyPreset('leh_home')">❄️ Leh Cold Desert</button>
         <button type="button" class="pchip" onclick="applyPreset('kochi_home')">🌧️ Kochi Monsoon</button>
         <button type="button" class="pchip" onclick="applyPreset('dehradun_home')">🏔️ Dehradun Foothills</button>
-        <button type="button" class="pchip" onclick="applyPreset('bpcl_outlet')">⛽ BPCL EV Outlet</button>
+        <button type="button" class="pchip" onclick="applyPreset('bpcl_outlet')">⛽ EV Outlet</button>
         <button type="button" class="pchip" onclick="applyPreset('pune_cold')">🧊 Pune Cold Storage</button>
         <button type="button" class="pchip" onclick="applyPreset('chennai_factory')">🏭 Chennai Factory</button>
       </div>
@@ -536,7 +487,7 @@
             <select id="subsidy_pct">
               <option value="0" selected>0% (Current Baseline)</option>
               <option value="0.20">20%</option>
-              <option value="0.33">33% (Team Strategos Ask)</option>
+              <option value="0.33">33% (illustrative)</option>
               <option value="0.50">50% (Ember Proposal)</option>
             </select>
           </div>
@@ -603,7 +554,7 @@
       <div id="outputArea" class="panel">
         <h2>Ready — Pick Any of the 11 Indian Climate Regions</h2>
         <p style="color:var(--muted);margin:0">
-          Choose a region above (or click any quick demo preset like <b>Jaipur Home</b>, <b>Patna Home</b>, <b>Leh Cold Desert</b>, or <b>BPCL EV Outlet</b>) to run the three-year archive-based LightGBM + Split CQR engine.
+          Choose a region above (or click any quick demo preset like <b>Jaipur Home</b>, <b>Patna Home</b>, <b>Leh Cold Desert</b>, or <b>EV Outlet</b>) to run the three-year archive-based LightGBM + Split CQR engine.
         </p>
       </div>
 
@@ -669,7 +620,7 @@
 
 <footer class="site-footer">
   <div>
-    <b>Team Strategos</b> (Shubham · Devansh Parashar) · Faculty of Technology, University of Delhi · BPCL × IIM Visakhapatnam Ideathon (Theme 2)<br/>
+    <b>Team Strategos</b> (Shubham · Devansh Parashar)<br/>
     <span>Outputs are <b>illustrative L0 digital-twin simulations</b> across 11 Indian climatic zones (Gate G1 bench &amp; L2 thermal chamber validation pending). Weather: Open-Meteo archive (2023–2025). Solar: Sandia SAPM / NREL PVWatts (<code>pvlib</code>).</span>
   </div>
   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
@@ -690,7 +641,7 @@ const RES_ARCHETYPES = [
   ["home_b", "Affluent / Villa — HIG (6–15 kWp, Central HVAC)"]
 ];
 const IND_ARCHETYPES = [
-  ["ci_bpcl_ev_hub", "BPCL Solarised Retail Outlet + EV Charging Hub"],
+  ["ci_bpcl_ev_hub", "Solarised Retail Outlet + EV Charging Hub"],
   ["ci_cold_storage", "Cold Storage / Agri Reefer (24×7 Thermal Load)"],
   ["ci_commercial_it", "IT Park / Commercial Complex / Hospital Wing"],
   ["ci_1shift", "Manufacturing — 1-Shift (08:00–18:00)"],
@@ -734,7 +685,7 @@ const TOUR_STEPS = [
   { preset: "patna_home", target: "outputArea", text: "Patna Home (Lower Gangetic Humid): Explore archived weather and illustrative subsidy assumptions. Check eligibility separately." },
   { temp: 45, target: "heatStressPanel", text: "Illustrative Heat-Stress Scenario at 45°C: Generic NMC delivers about 72% of its rated evening energy while Tropic-Max LFP delivers about 100%." },
   { preset: "leh_home", temp: -10, target: "outputArea", text: "Leh Cold Desert (−10°C winter): Li-ion packs hit 0°C charge lockout while Climate-Flex Na-Ion uses an assumed −20°C threshold." },
-  { preset: "bpcl_outlet", target: "outputArea", text: "BPCL Solarised Retail Outlet + EV Charging Hub: C&I ToD + monthly kVA demand shaving + diesel displacement + optional VGF subsidy affect modeled payback." }
+  { preset: "bpcl_outlet", target: "outputArea", text: "Solarised Retail Outlet + EV Charging Hub: C&I ToD + monthly kVA demand shaving + diesel displacement + optional VGF subsidy affect modeled payback." }
 ];
 
 function startTour() {
@@ -753,7 +704,7 @@ function stopTour() {
 }
 function runTourStep() {
   const s = TOUR_STEPS[TOUR_IDX];
-  document.getElementById("tourStepTag").textContent = `Judge Guided Tour · Step ${TOUR_IDX + 1} of ${TOUR_STEPS.length}`;
+  document.getElementById("tourStepTag").textContent = `Guided Tour · Step ${TOUR_IDX + 1} of ${TOUR_STEPS.length}`;
   document.getElementById("tourStepText").textContent = s.text;
   document.getElementById("tourNextBtn").textContent = TOUR_IDX === TOUR_STEPS.length - 1 ? "Finish Tour ✓" : "Next Step →";
   if (s.temp !== undefined) setStressTemp(s.temp);
@@ -798,7 +749,7 @@ function exportCSV() {
   if (!LAST_DATA || LAST_DATA.error) { alert("Run a recommendation first to export CSV."); return; }
   const d = LAST_DATA, b = d.best_recommendation;
   const rows = [
-    ["Geo-Smart BESS Report (Team Strategos - 11-Zone Illustrative L0 Twin)"],
+    ["Geo-Smart BESS Report (11-Zone Illustrative L0 Twin)"],
     ["City", d.site.city, "Region", d.site.region_label, "DISCOM", d.site.discom, "Sector", d.site.sector],
     ["Recommended PV", `${b.pv_kwp} kWp ${b.panel_label}`, "Recommended BESS", `${b.batt_kwh} kWh ${b.battery_label}`],
     ["Net CAPEX (INR)", b.est_capex_inr, "Annual Saving P50 (INR)", b.annual_saving_p50_inr, "11-Yr NPV (INR)", b.npv_11yr_inr, "IRR (%)", b.irr_pct ?? "N/A"],
@@ -1367,12 +1318,12 @@ async function bootApp() {
 bootApp();
 </script>
 <script defer src="./js/climate-v4.js?v=421"></script>
-<script defer src="./js/twin-v4.js"></script>
+<script defer src="./js/twin-v4.js?v=422"></script>
 
 <script defer src="./js/multi-v42.js?v=42"></script>
 <script defer src="./js/studies-v41.js?v=42"></script>
 <script defer src="./js/vpp-v4.js?v=421"></script>
-<script defer src="./js/finance-v4.js?v=41"></script>
-<script defer src="./js/dashboard-v4.js?v=421"></script>
+<script defer src="./js/finance-v4.js?v=422"></script>
+<script defer src="./js/dashboard-v4.js?v=422"></script>
 </body>
 </html>

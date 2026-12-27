@@ -60,7 +60,7 @@
         {
             id: "bpcl",
             icon: "↯",
-            name: "BPCL Energy Hub",
+            name: "EV Energy Hub",
             desc: "Solar-storage optimization for commercial sites and EV charging."
         },
         {
@@ -94,7 +94,7 @@
                 <div class="gs-brand-sub">
                     Climate-Aware Energy Intelligence
                 </div>
-                <div class="gs-version">V4.2.1 · RESEARCH</div>
+                <div class="gs-version">V4.2.2 · RESEARCH</div>
 
                 <div class="gs-nav-label">WORKSPACE</div>
 
@@ -110,11 +110,7 @@
                 </nav>
 
                 <div class="gs-sidebar-footer">
-                    TEAM STRATEGOS<br>
-                    Faculty of Technology<br>
-                    University of Delhi<br><br>
-                    BPCL × IIM Visakhapatnam<br>
-                    Energy Storage & Grid Resilience
+                    Developed by Team Strategos<br>Shubham · Devansh Parashar
                 </div>
             </aside>
 
@@ -144,10 +140,7 @@
                             Who powers the evening?
                         </h1>
                         <p>
-                            A geography-aware energy intelligence platform
-                            combining physics-based battery modelling,
-                            machine learning, regional electricity policies
-                            and optimized storage decisions.
+                            An independent climate-aware energy intelligence and battery storage decision-support platform.
                         </p>
                         <button type="button"
                             class="gs-primary"
