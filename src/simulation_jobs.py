@@ -10,6 +10,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Response
 from pydantic import Field, ValidationError
 
+from src.campus import Campus, study
 from src.finance_api import Commercial, Model, economics
 from src.http_limits import validation_detail
 from src.distribution import Network, distribution
@@ -20,6 +21,7 @@ from src.workload import GATE, probe
 
 router = APIRouter(prefix="/jobs", tags=["Managed simulations"])
 OPERATIONS = {
+    "campus": (Campus, study),
     "economics": (Commercial, economics),
     "distribution": (Network, distribution),
     "predictive": (Strategy, predictive),
@@ -31,7 +33,7 @@ OPERATIONS = {
 
 
 class Submit(Model):
-    operation: Literal["economics", "distribution", "predictive", "uncertainty", "multi", "frontier", "contracts"]
+    operation: Literal["campus", "economics", "distribution", "predictive", "uncertainty", "multi", "frontier", "contracts"]
     inputs: dict = Field(default_factory=dict)
     timeout_s: int = Field(120, ge=1, le=240)
 

@@ -209,6 +209,7 @@ def simulate_year(
     rng: np.random.Generator,
     return_telemetry: bool = False,
     *, return_accounting: bool = False, initial_state=None, pv_per_kwp=None,
+    campus_load=None, inverter_kw=None,
 ) -> dict:
     """Runs a full-year hourly electro-thermal + economic simulation and returns KPIs + monthly/seasonal tables."""
     city_cfg = CITIES[spec.city]
@@ -222,7 +223,13 @@ def simulate_year(
         if pv_per_kwp.shape != (len(weather_year_df),):
             raise ValueError("PV profile must match weather hours")
         pv_kw = pv_per_kwp * spec.pv_kwp
-    load_kw, outage = generate_hourly_load_and_outages(weather_year_df, profile, city_cfg, rng)
+    if campus_load is None:
+        load_kw, outage = generate_hourly_load_and_outages(weather_year_df, profile, city_cfg, rng)
+    else:
+        load_kw = np.asarray(campus_load, dtype=float)
+        if load_kw.shape != pv_kw.shape or not np.isfinite(load_kw).all() or np.any(load_kw < 0):
+            raise ValueError("Invalid campus load")
+        outage = np.zeros(len(load_kw), dtype=bool)  # grid-connected campus study
 
     n = len(weather_year_df)
     hours = weather_year_df["hour"].to_numpy()
@@ -237,6 +244,10 @@ def simulate_year(
     soc = cap_kwh * 0.50 if cap_kwh > 0 else 0.0
     rte_sqrt = float(np.sqrt(batt["rte"]))
     max_p_kw = cap_kwh * batt["max_c_rate"]
+    if inverter_kw is not None:
+        if not math.isfinite(inverter_kw) or inverter_kw < 0:
+            raise ValueError("Invalid inverter limit")
+        max_p_kw = min(max_p_kw, inverter_kw)
     peak_set = set(tariff["peak_hours"])
     solar_set = set(tariff["solar_hours"])
 
