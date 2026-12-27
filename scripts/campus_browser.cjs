@@ -3,7 +3,9 @@ const fs = require("node:fs");
 const engine = process.env.BROWSER || "chromium";
 const dest = process.env.LAB_SHOTS;
 (async () => {
-  const browser = await require("playwright")[engine].launch({executablePath:process.env.LAB_EXECUTABLE});
+  const browser = await require("playwright")[engine].launch({
+    executablePath: process.env.LAB_EXECUTABLE,
+  });
   try {
     for (const width of [1440, 375]) {
       const page = await browser.newPage({
@@ -31,6 +33,21 @@ const dest = process.env.LAB_SHOTS;
       const shot = async (name) => {
         if (dest)
           await page.screenshot({
+            // Capture the workspace without the developer names in the desktop sidebar.
+            clip:
+              width > 1000
+                ? await page.evaluate(() => {
+                    const x = document
+                      .querySelector(".gs-workspace")
+                      .getBoundingClientRect().left;
+                    return {
+                      x,
+                      y: 0,
+                      width: innerWidth - x,
+                      height: innerHeight,
+                    };
+                  })
+                : undefined,
             path: dest + "/" + name + "-" + width + ".png",
           });
       };
