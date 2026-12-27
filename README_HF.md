@@ -8,4 +8,4 @@ app_port: 7860
 pinned: false
 ---
 # Geo-Smart BESS — Physics-Informed Digital Twin + LightGBM CQR API
-FastAPI backend for Team Strategos (BPCL × IIM Visakhapatnam NTMIL Ideathon, Theme 2).
+Independent Geo-Smart BESS research backend developed by Team Strategos.

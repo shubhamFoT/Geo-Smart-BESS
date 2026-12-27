@@ -1,7 +1,7 @@
 
 # Geo-Smart BESS — Physics Twin, Financial & ML Surrogate Equations
 
-**Team Strategos** · BPCL × IIM Visakhapatnam Ideathon (Theme 2) · Release `sector-cqr-v3-pan-india`
+**Team Strategos** · Release `sector-cqr-v3-pan-india`
 
 ## 1. Meteorological Data (`src/01_fetch_weather.py`)
 

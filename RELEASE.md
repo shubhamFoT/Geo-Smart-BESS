@@ -1,6 +1,6 @@
 # V4.2.1 · Step 28 release review
 
-**Scope** — Stabilize the research prototype following Step 27.19. No Step 28 specification surfaced in the tracked roadmap, reports or Git history. Geo-Rating, Battery Passport, BPCL Energy Hub and the separate validation workspace remain concepts. The release adds no tariff product, hosting service or live control path.
+**Scope** — Stabilize the research prototype following Step 27.19. No Step 28 specification surfaced in the tracked roadmap, reports or Git history. Geo-Rating, Battery Passport, EV Energy Hub and the separate validation workspace remain concepts. The release adds no tariff product, hosting service or live control path.
 
 ## Changes affecting users
 

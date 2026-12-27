@@ -1,7 +1,7 @@
 # Geo-Smart BESS — Pan-India 11-Zone Climate-Tuned Solar + Storage Recommender
 
 **Team Strategos** (`Shubham` · `Devansh Parashar`)  
-Faculty of Technology, University of Delhi · **BPCL × IIM Visakhapatnam Ideathon (Theme 2: Energy Storage & Grid Resilience)**
+An independent climate-aware energy intelligence and battery storage decision-support platform.
 
 [![Live Web App](https://img.shields.io/badge/Live%20Web%20App-GitHub%20Pages-0284c7?style=flat-square)](https://shubhamfot.github.io/Geo-Smart-BESS/)
 [![Live ML API](https://img.shields.io/badge/Live%20ML%20API-Render%20Docker-22c55e?style=flat-square)](https://geo-smart-bess.onrender.com/docs)
@@ -31,7 +31,7 @@ The public links below describe the existing deployment. Check its `/version` an
 | Public dashboard | Overview, Geo-Planner, Climate Intelligence, Digital Twin, Grid & VPP and Financial Lab |
 | Public API | Recommendation, climate, policy, daily and annual twin, battery comparison, VPP, nine Financial Lab routes and managed simulations |
 | Internal Python modules | Matched project economics, periodic battery operation, tariff and subsidy sensitivity, break-even analysis, coordinated flexibility and stakeholder cash flows |
-| Future work | Geo-Rating, Battery Passport, BPCL Energy Hub and a standalone validation workspace |
+| Future work | Geo-Rating, Battery Passport, EV Energy Hub and a standalone validation workspace |
 
 Geo-Planner retains its existing 11-year valuation. The Financial Lab
 uses a configurable horizon and separates the investment in solar, the addition
@@ -121,7 +121,7 @@ The weather series use **hourly historical data** (2023–2025, `26,304` hours/c
 1. **Electro-Thermal Digital Twin (`src/03_physics_twin.py`):** Hourly `pvlib` POA transposition + SAPM cell temperature + seasonal soiling coupled with battery thermal derating, Arrhenius cycle ageing, humid/coastal moisture-ingress penalty (`1.35×` for non-IP65 in humid/monsoon zones), cold-foothill wear (`1.22×`), and sub-zero Li-plating wear (`1.45×` for unheated Li-ion in cold desert).
 2. **8 Load Archetypes (`src/02_load_synth.py`):**
    * *Residential:* Average Home (MIG, `home_a`), Villa / Affluent Home (HIG, `home_b`), optional evening EV charging.
-   * *Industry / C&I:* **BPCL Solarised Retail Outlet + EV Charging Hub** (`ci_bpcl_ev_hub`), Cold Storage (`ci_cold_storage`), IT Park / Commercial Complex (`ci_commercial_it`), 1-Shift, 2-Shift, and 24×7 Continuous manufacturing.
+   * *Industry / C&I:* **Solarised Retail Outlet + EV Charging Hub** (`ci_bpcl_ev_hub`), Cold Storage (`ci_cold_storage`), IT Park / Commercial Complex (`ci_commercial_it`), 1-Shift, 2-Shift, and 24×7 Continuous manufacturing.
 3. **Sector-Specific LightGBM + Split CQR (`src/05_train_surrogate.py`):** Uses **5,600** simulated annual cases, including leap years, split into 3,919 training, 840 calibration and 841 test cases (`artifacts/synthetic_grid.parquet`) across all 11 zones to score all feasible roof/budget/backup candidates in milliseconds with **80% target marginal coverage** for savings intervals.
 4. **Exact 3-Year Verification + Financial Engine (`src/06_api.py`, `src/finance_utils.py`):** Re-simulates the #1 ranked hardware configuration across all 3 archived weather years (`2023–2025 × 6 seeds`) for monthly & seasonal P10/P50/P90 returns, and computes **PM Surya Ghar PV CFA**, **BESS subsidy / VGF**, **11-Year NPV (8% discount)**, **bisection IRR (%)**, and **10-Year 7% Loan EMI neutrality (90% LTV)**.
 
@@ -160,7 +160,7 @@ Geo-Smart-BESS/
 ├── frontend/                       # Local FastAPI dashboard & preset cache
 ├── docs/
 │   ├── index.html                  # GitHub Pages frontend wired to Render API
-│   ├── assets/                     # IIMV, BPCL, and FoT-DU logos & preset cache
+│   ├── assets/                     # Climate data and preset cache
 │   └── EQUATIONS.md                # Full physics, tariff, finance, and ML equations
 ├── artifacts/                      # Trained surrogate_bundle.joblib & eval_report.json
 ├── tests/                          # Physics, finance, network, dispatch, jobs and API checks
