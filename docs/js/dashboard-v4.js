@@ -46,6 +46,10 @@
             desc: "Battery-only economics, policy sensitivity and investment viability."
         },
         {
+            id: "campus", icon: "▥", name: "Campus Intelligence", ready: true,
+            desc: "Compare schedules, solar and storage across a campus."
+        },
+        {
             id: "rating",
             icon: "◇",
             name: "Geo-Rating",
@@ -94,7 +98,7 @@
                 <div class="gs-brand-sub">
                     Climate-Aware Energy Intelligence
                 </div>
-                <div class="gs-version">V4.2.2 · RESEARCH</div>
+                <div class="gs-version">V4.3.0 RC · RESEARCH</div>
 
                 <div class="gs-nav-label">WORKSPACE</div>
 
@@ -248,6 +252,7 @@
             });
 
             modulePage._climateToken = null;
+            window.GeoSmartCampus?.unmount();
             window.GeoSmartFinance?.unmount();
             if (window.GeoSmartTwin) {
                 window.GeoSmartTwin.unmount();
@@ -259,7 +264,9 @@
                 window.GeoSmartVPP.unmount();
             }
 
-            if (id === "finance" && window.GeoSmartFinance) {
+            if (id === "campus") {
+                window.GeoSmartCampus.mount(modulePage);
+            } else if (id === "finance" && window.GeoSmartFinance) {
                 window.GeoSmartFinance.mount(modulePage);
             } else if (id === "vpp" && window.GeoSmartVPP) {
                 window.GeoSmartVPP.mount(modulePage);

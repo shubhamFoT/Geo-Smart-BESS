@@ -1,0 +1,191 @@
+#campus {
+  text-align: left;
+  color: #102d47;
+  font-size: 14px;
+  line-height: 1.55;
+  min-width: 0;
+}
+#campus * {
+  box-sizing: border-box;
+}
+#campus section,
+#campus form {
+  border: 1px solid #dae3ef;
+  background: white;
+  border-radius: 16px;
+  padding: clamp(14px, 2vw, 26px);
+  margin: 0 0 16px;
+  min-width: 0;
+}
+#campus .lead {
+  background: #102d47;
+  color: white;
+  border: 0;
+  border-left: 6px solid #edaa34;
+}
+#campus .lead h2 {
+  color: white;
+  margin: 6px 0;
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: 1.2;
+}
+#campus .lead small {
+  color: #ffcb69;
+  font-weight: 750;
+  letter-spacing: 2px;
+}
+#campus h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+#campus p {
+  margin: 8px 0;
+  color: #415970;
+  line-height: 1.55;
+}
+#campus .fields,
+#campus .pair,
+#campus .stats {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+}
+#campus .pair {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr));
+}
+#campus label {
+  display: grid;
+  gap: 5px;
+  align-content: end;
+  font-size: 13px;
+  font-weight: 650;
+  min-width: 0;
+}
+#campus :is(input, select, button) {
+  border: 1px solid #b3c6d8;
+  border-radius: 8px;
+  font: inherit;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  min-height: 42px;
+  background: white;
+  color: #10314f;
+  padding: 9px;
+}
+#campus button {
+  width: auto;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 700;
+}
+#campus button[type="submit"] {
+  background: #06675e;
+  color: white;
+  border: 0;
+}
+#campus button:disabled {
+  opacity: 0.6;
+}
+#campus fieldset {
+  min-width: 0;
+  border: 1px solid #ccd8e5;
+  margin: 12px 0;
+  padding: 14px;
+  border-radius: 10px;
+}
+#campus summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 700;
+}
+#campus details {
+  border-top: 1px solid #dae3ef;
+  margin-top: 14px;
+}
+#campus .actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+#campus :focus-visible {
+  outline: 3px solid #bd6200;
+  outline-offset: 2px;
+}
+#campus .scroll {
+  overflow: auto;
+}
+#campus table {
+  width: 100%;
+  font-size: 13px;
+  border-collapse: collapse;
+  color: #102d47;
+}
+#campus :is(td, th) {
+  text-align: right;
+  padding: 9px 8px;
+  border-bottom: 1px solid #dae3ef;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#campus th:first-child {
+  text-align: left;
+  white-space: normal;
+  min-width: 140px;
+}
+#campus thead,
+#campus .stats div {
+  background: #edf5f9;
+}
+#campus .stats div {
+  padding: 14px;
+  border-radius: 10px;
+}
+#campus strong {
+  display: block;
+  font-size: 23px;
+  color: #06675e;
+}
+#campus svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#campus pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+@media print {
+  body:has(#gs-module-page:not([hidden]) #campus)
+    :is(.gs-sidebar, .gs-topbar, #campus form, #campus button, #campus .lead) {
+    display: none !important;
+  }
+  body:has(#gs-module-page:not([hidden]) #campus) :is(.gs-workspace, #gs-module-page, #gs-v4-root, #campus .scroll) {
+    display: block !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  body:has(#gs-module-page:not([hidden]) #campus) [hidden] {
+    display: none !important;
+  }
+  #campus section {
+    padding: 8px;
+    break-inside: avoid;
+  }
+  #campus :is(td, th) {
+    padding: 4px;
+    font-size: 10px;
+  }
+  #campus .pair {
+    display: block;
+  }
+  #campus svg {
+    max-height: 170px;
+  }
+}

@@ -1,4 +1,4 @@
-# HTTP API · 4.2.1
+# HTTP API · 4.3.0-rc.1
 
 Start the [local server](README.md#run-locally). Inspect `/docs` or `/openapi.json` on that server for current field names, types and bounds. The public service can lag this branch. Times use IST. Incoming JSON is limited to 65,536 bytes, including streamed requests. Use the documented keys. Legacy endpoints now reject unknown fields. Send finite numbers. Power is in kW unless labeled MW, energy in kWh unless labeled MWh, currency in INR. Use percentages for fields ending in `_pct`. Planner and twin subsidy inputs are fractions.
 
@@ -9,6 +9,7 @@ Start the [local server](README.md#run-locally). Inspect `/docs` or `/openapi.js
 | POST /customer-policy | City or PIN prefix, bill and site screen. Confirm resolved location before use |
 | POST /recommend | Rank candidate systems, replay the winner and compare against PV-only |
 | POST /simulate/day, /simulate/year, /simulate/compare | Hourly selected day, annual totals with optional hourly rows, or battery comparison |
+| GET /campus/config | Synthetic preset, city keys and regional prices for [campus jobs](CAMPUS.md) |
 | GET /vpp/config | Fleet settings and available hardware |
 | POST /vpp/day, /vpp/simulate | Day or year of baseline, independent and coordinated fleet operation |
 | GET /finance/config | Default cases, version and deployment identity |

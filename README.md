@@ -8,7 +8,7 @@ An independent climate-aware energy intelligence and battery storage decision-su
 [![Model](https://img.shields.io/badge/Surrogate-LightGBM%20%2B%20Split%20CQR%20v3-f59e0b?style=flat-square)](artifacts/eval_report.json)
 [![Tests](https://github.com/shubhamFoT/Geo-Smart-BESS/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/shubhamFoT/Geo-Smart-BESS/actions/workflows/tests.yml)
 
-**Step 28 · V4.2.1 research release candidate** — Compare solar and storage designs, inspect simulated hourly behavior and test fleet contracts against a synthetic network. Software validation cannot establish hardware performance, investment returns or approval for grid operation.
+**V4.3.0 release candidate · local development** — Compare solar and storage designs, inspect simulated hourly behavior and test fleet contracts against a synthetic network. Software validation cannot establish hardware performance, investment returns or approval for grid operation.
 
 [Validation report and benchmarks](reports/step28/README.md) · [Architecture](ARCHITECTURE.md) · [HTTP API](API.md) · [Release notes and rollback](RELEASE.md)
 
@@ -28,6 +28,7 @@ The public links below describe the existing deployment. Check its `/version` an
 
 | Surface | Available capabilities |
 | --- | --- |
+| Local candidate | [Campus Intelligence](CAMPUS.md) with matched annual scenarios, a daily audit and meter CSV import |
 | Public dashboard | Overview, Geo-Planner, Climate Intelligence, Digital Twin, Grid & VPP and Financial Lab |
 | Public API | Recommendation, climate, policy, daily and annual twin, battery comparison, VPP, nine Financial Lab routes and managed simulations |
 | Internal Python modules | Matched project economics, periodic battery operation, tariff and subsidy sensitivity, break-even analysis, coordinated flexibility and stakeholder cash flows |
