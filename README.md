@@ -10,7 +10,7 @@ An independent climate-aware energy intelligence and battery storage decision-su
 
 **V4.4.0 · Campus VPP candidate** — Compare solar and storage designs, inspect simulated hourly behavior and test fleet contracts against a synthetic network. Software validation cannot establish hardware performance, investment returns or approval for grid operation.
 
-[Campus validation and benchmarks](reports/v4_4/README.md) · [Step 28 record](reports/step28/README.md) · [Architecture](ARCHITECTURE.md) · [HTTP API](API.md) · [Release notes and rollback](RELEASE.md)
+[Peak investigation and AC design lab](reports/v4_4/investigation/README.md) · [Legacy campus validation and benchmarks](reports/v4_4/README.md) · [Step 28 record](reports/step28/README.md) · [Architecture](ARCHITECTURE.md) · [HTTP API](API.md) · [Release notes and rollback](RELEASE.md)
 
 The public links below describe the existing deployment. Check its `/version` and `/finance/config` before comparing it with this branch.
 
