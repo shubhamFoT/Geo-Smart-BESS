@@ -185,7 +185,9 @@ def submit(req: Submit):
         params = model.model_validate(req.inputs)
     except ValidationError as exc:
         raise HTTPException(422, validation_detail(exc)) from exc
-    return queue.submit((req.operation, params.model_dump_json(), req.timeout_s), lambda: execute(params))
+    # A meter is private even when another user uploads identical readings.
+    identity = token_urlsafe(24) if getattr(params, "meter", None) else params.model_dump_json()
+    return queue.submit((req.operation, identity, req.timeout_s), lambda: execute(params))
 
 
 @router.get("/{job_id}")

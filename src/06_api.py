@@ -9,7 +9,7 @@ import time
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal, Optional
-import joblib
+from src.simulation_cache import limited
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
@@ -25,7 +25,14 @@ CITIES = json.loads((ROOT / "configs" / "cities.json").read_text())
 CATALOG = json.loads((ROOT / "configs" / "hardware_catalog.json").read_text())
 TARIFFS = json.loads((ROOT / "configs" / "tariffs_2026_11.json").read_text())
 EVAL_REPORT = json.loads((ROOT / "artifacts" / "eval_report.json").read_text())
-BUNDLE = joblib.load(ROOT / "artifacts" / "surrogate_bundle.joblib")
+
+
+@lru_cache(maxsize=1)
+def planner_bundle():
+    # /recommend holds the shared simulation gate through loading and inference.
+    import joblib
+    return joblib.load(ROOT / "artifacts" / "surrogate_bundle.joblib")
+
 
 from src.twin_api import twin as TWIN, load_weather
 from src import finance_utils as FIN
@@ -45,7 +52,7 @@ def unit_pv(city, year, panel):
     return profile
 
 
-app = FastAPI(title="Geo-Smart BESS Pan-India ML Recommender API", version="4.4.0")
+app = FastAPI(title="Geo-Smart BESS Pan-India ML Recommender API", version="4.5.0")
 app.add_exception_handler(RequestValidationError, invalid_request)
 app.add_middleware(RequestLimits)
 app.add_middleware(
@@ -53,7 +60,7 @@ app.add_middleware(
     allow_origins=["*"],
     allow_methods=["GET", "POST", "DELETE", "HEAD"],
     allow_headers=["Content-Type"],
-    expose_headers=["Retry-After"],
+    expose_headers=["Retry-After", "X-Simulation"],
 )
 
 ASSETS_DIR = ROOT / "frontend" / "assets"
@@ -136,9 +143,9 @@ def _vectorized_npv_11yr(capex: np.ndarray, saving_p50: np.ndarray, batt_kwh: np
 
 
 def _encode_df(df: pd.DataFrame) -> pd.DataFrame:
-    cat_maps = BUNDLE["category_maps"]
+    cat_maps = planner_bundle()["category_maps"]
     out = pd.DataFrame(index=df.index)
-    for col in BUNDLE["feature_cols"]:
+    for col in planner_bundle()["feature_cols"]:
         if col in cat_maps:
             m = {v: i for i, v in enumerate(cat_maps[col])}
             out[col] = df[col].map(m).fillna(-1).astype(int)
@@ -224,6 +231,7 @@ def metrics():
 
 
 @app.post("/recommend")
+@limited
 def recommend(req: RecommendRequest):
     policy = "ci_tod_kva" if req.sector == "industry" else req.policy_regime
 
@@ -283,7 +291,7 @@ def recommend(req: RecommendRequest):
 
     # Time LightGBM surrogate inference + vectorized DCF NPV ranking
     t0 = time.perf_counter()
-    sec_bundle = BUNDLE["sectors"][req.sector]
+    sec_bundle = planner_bundle()["sectors"][req.sector]
     models = sec_bundle["models"]
     q_hat = float(sec_bundle["cqr_q_hat"])
 

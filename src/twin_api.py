@@ -14,6 +14,7 @@ from typing import Literal
 import numpy as np
 import pandas as pd
 
+from src.simulation_cache import replay
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, model_validator
 
@@ -191,7 +192,6 @@ class CompareRequest(DayRequest):
         return self
 
 
-@lru_cache(maxsize=16)
 def load_weather(city, year):
 
     path = ROOT / "data" / "weather" / f"{city}_hourly.parquet"
@@ -202,7 +202,12 @@ def load_weather(city, year):
             detail="Historical weather unavailable"
         )
 
-    weather = pd.read_parquet(path)
+    return _weather_year(path, year, path.stat().st_mtime_ns)
+
+
+@lru_cache(maxsize=16)
+def _weather_year(path, year, revision):
+    weather = pd.read_parquet(path, filters=[("year", "=", year)], use_threads=False)
 
     weather = weather.loc[
         weather["year"] == year
@@ -358,7 +363,6 @@ def extract_day(req, annual, telemetry):
     }
 
 
-@router.post("/simulate/day")
 def simulate_day(req: DayRequest):
 
     annual, telemetry = run_physics(req)
@@ -366,7 +370,6 @@ def simulate_day(req: DayRequest):
     return extract_day(req, annual, telemetry)
 
 
-@router.post("/simulate/year")
 def simulate_year_endpoint(req: YearRequest):
 
     annual, telemetry = run_physics(req)
@@ -386,7 +389,6 @@ def simulate_year_endpoint(req: YearRequest):
     return response
 
 
-@router.post("/simulate/compare")
 def simulate_compare(req: CompareRequest):
 
     results = []
@@ -419,3 +421,9 @@ def simulate_compare(req: CompareRequest):
         ),
         "results": results
     }
+
+router.post("/simulate/day")(replay(simulate_day))
+
+router.post("/simulate/year")(replay(simulate_year_endpoint))
+
+router.post("/simulate/compare")(replay(simulate_compare))

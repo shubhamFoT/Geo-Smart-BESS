@@ -7,6 +7,7 @@ from typing import Literal
 import numpy as np
 import pandas as pd
 
+from src.simulation_cache import replay
 from fastapi import APIRouter
 from pydantic import BaseModel, Field, model_validator
 
@@ -280,7 +281,6 @@ def vpp_config():
     }
 
 
-@router.post("/vpp/simulate")
 def vpp_simulate(req: VPPRequest):
 
     result = execute(req)
@@ -295,7 +295,6 @@ def vpp_simulate(req: VPPRequest):
     return result
 
 
-@router.post("/vpp/day")
 def vpp_day(req: VPPDayRequest):
 
     result = execute(req)
@@ -432,3 +431,7 @@ def vpp_day(req: VPPDayRequest):
         "annual_summary": result["summary"],
         "hourly": hourly
     }
+
+router.post("/vpp/simulate")(replay(vpp_simulate))
+
+router.post("/vpp/day")(replay(vpp_day))

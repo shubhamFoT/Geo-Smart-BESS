@@ -7,6 +7,8 @@ RUN useradd -m -u 1000 user
 ENV HOME=/tmp \
     PATH="/home/user/.local/bin:$PATH" \
     OPENBLAS_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    NUMEXPR_NUM_THREADS=1 \
     OMP_NUM_THREADS=2 \
     PYTHONUNBUFFERED=1
 
@@ -24,4 +26,4 @@ COPY --chown=user artifacts/eval_report.json ./artifacts/eval_report.json
 USER user
 EXPOSE 7860
 
-CMD ["sh", "-c", "exec uvicorn src.server:app --no-access-log --host 0.0.0.0 --port ${PORT:-7860}"]
+CMD ["sh", "-c", "exec uvicorn src.server:app --workers 1 --no-access-log --host 0.0.0.0 --port ${PORT:-7860}"]
