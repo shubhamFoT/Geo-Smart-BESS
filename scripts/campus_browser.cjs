@@ -87,6 +87,46 @@ const dest = process.env.LAB_SHOTS;
           printBackground: true,
         });
       }
+      const advanced = page.getByText("Advanced Technical Details", {
+        exact: true,
+      });
+      assert.equal(await $("#campus pre").isVisible(), false);
+      await advanced.press("Enter");
+      assert.equal(await $("#campus pre").isVisible(), true);
+      await advanced.press("Enter");
+      await advanced.evaluate((el) => el.closest("section").scrollIntoView());
+      await page.waitForTimeout(450);
+      await shot("assumptions");
+      const picker = $("#ca-profile");
+      await picker.selectOption("custom");
+      await $("#campus [name=day]").fill("55");
+      for (const key of ["north", "iitgn"]) {
+        await picker.selectOption(key);
+        if (key === "north") {
+          await $("#campus [name=enabled0]").press("Space");
+          assert.equal(await $("#campus [name=enabled0]").isChecked(), false);
+          await $("#campus [name=enabled0]").press("Space");
+        }
+        await button.press("Enter");
+        await $("#ca-year").waitFor({ timeout: 45000 });
+        await page.waitForTimeout(500);
+        await shot(key);
+        assert.match(await $("#campus").innerText(), /Officially reported/);
+        assert.equal(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          true,
+        );
+      }
+      await $("#ca-compare").press("Enter");
+      await page.waitForTimeout(500);
+      assert.match(await $("#campus").innerText(), /9 accounts/);
+      await shot("comparison");
+      await picker.selectOption("custom");
+      assert.equal(await $("#campus [name=day]").inputValue(), "55");
+      await picker.selectOption("fot");
+      assert.equal(await $("#campus [name=day]").inputValue(), "168");
       await $("#campus [name=day]").fill("1");
       assert.equal(await $("#ca-year").count(), 0);
       const csv = $("#campus [name=file]");
@@ -125,6 +165,24 @@ const dest = process.env.LAB_SHOTS;
       await upload(data);
       assert.match(await $("#campus").innerText(), /Imported gross load/);
       assert.match(await $("#campus").innerText(), /43,800/);
+      assert.equal(await $("#ca-day").count(), 0);
+      await advanced.press("Enter");
+      const exported = JSON.parse(await $("#campus pre").innerText());
+      assert.ok(!("meter" in exported.input));
+      assert.ok(!JSON.stringify(exported).includes("sample.csv"));
+      const pending = page.waitForEvent("download");
+      await $("#ca-download").press("Enter");
+      assert.deepEqual(
+        JSON.parse(fs.readFileSync(await (await pending).path(), "utf8")),
+        exported,
+      );
+      await page.emulateMedia({ colorScheme: "dark" });
+      assert.equal(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        true,
+      );
       assert.deepEqual(errors, []);
       await page.close();
       console.log(

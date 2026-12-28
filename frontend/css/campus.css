@@ -163,7 +163,8 @@
     :is(.gs-sidebar, .gs-topbar, #campus form, #campus button, #campus .lead) {
     display: none !important;
   }
-  body:has(#gs-module-page:not([hidden]) #campus) :is(.gs-workspace, #gs-module-page, #gs-v4-root, #campus .scroll) {
+  body:has(#gs-module-page:not([hidden]) #campus)
+    :is(.gs-workspace, #gs-module-page, #gs-v4-root, #campus .scroll) {
     display: block !important;
     overflow: visible !important;
     margin: 0 !important;
@@ -187,5 +188,71 @@
   }
   #campus svg {
     max-height: 170px;
+  }
+}
+#campus .account {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: center;
+  border-top: 1px solid #91aab855;
+  padding: 6px 0;
+}
+#campus .account:has(details[open]) {
+  display: block;
+}
+#campus .account label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 12px;
+}
+#campus input[type="checkbox"] {
+  width: 20px;
+  accent-color: #087769;
+}
+#campus .account details {
+  border: 0;
+  margin: 0;
+}
+#campus dt {
+  font-weight: bold;
+  margin-top: 10px;
+}
+#campus dd {
+  margin: 0;
+}
+#campus h4 {
+  margin: 16px 0 6px;
+  font-size: 16px;
+}
+#campus #ca-compare {
+  margin-top: 12px;
+}
+#campus a {
+  color: #06675e;
+  text-decoration: underline;
+}
+#campus [tabindex="-1"] {
+  scroll-margin-top: 90px;
+}
+@media screen and (prefers-color-scheme: dark) {
+  #campus,
+  #campus :is(section, form, input, select, table, button, details) {
+    color: #eff8ff;
+    background: #102538;
+    border-color: #526c81;
+  }
+  #campus :is(p, summary, legend, label, h3, h4) {
+    color: #d1e5f3;
+  }
+  #campus :is(thead, .stats div) {
+    background: #203d52;
+  }
+  #campus :is(strong, a) {
+    color: #74ead6;
+  }
+  #campus svg {
+    background: white;
+    border-radius: 10px;
   }
 }
