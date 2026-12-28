@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Geo-Smart BESS · Pan-India 11-Zone Climate-Tuned Recommender</title>
-<link rel="stylesheet" href="./css/campus.css?v=440" />
+<link rel="stylesheet" href="./css/campus.css?v=450" />
 <meta name="description" content="An independent climate-aware energy intelligence and battery storage decision-support platform." />
 <style>
   :root {
@@ -308,13 +308,14 @@
     th, td { padding: 7px 6px; white-space: nowrap; }
   }
 </style>
-<link rel="stylesheet" href="./css/dashboard-v4.css?v=421">
-<link rel="stylesheet" href="./css/climate-v4.css">
-<link rel="stylesheet" href="./css/twin-v4.css">
+<link rel="stylesheet" href="./css/dashboard-v4.css?v=450">
+<link rel="stylesheet" href="./css/climate-v4.css?v=450">
+<link rel="stylesheet" href="./css/twin-v4.css?v=450">
 
-<link rel="stylesheet" href="./css/vpp-v4.css?v=1797222605">
-<link rel="stylesheet" href="./css/studies-v41.css?v=42">
-<link rel="stylesheet" href="./css/finance-v4.css?v=2711">
+<link rel="stylesheet" href="./css/vpp-v4.css?v=450">
+<link rel="stylesheet" href="./css/studies-v41.css?v=450">
+<link rel="stylesheet" href="./css/finance-v4.css?v=450">
+<link rel="stylesheet" href="./css/workspace.css?v=450">
 </head>
 <body>
 
@@ -418,7 +419,7 @@
       <!-- 1-Click Demo Presets -->
       <div style="font-size:0.72rem;color:var(--muted);margin-bottom:5px;font-weight:600">QUICK DEMO PRESETS:</div>
       <div class="presets">
-        <button type="button" class="pchip" onclick="applyPreset('jaipur_home')">🏜️ Jaipur Home (Slide 5 Ask)</button>
+        <button type="button" class="pchip" onclick="applyPreset('jaipur_home')">🏜️ Jaipur Home</button>
         <button type="button" class="pchip" onclick="applyPreset('patna_home')">🌾 Patna Home (Bihar)</button>
         <button type="button" class="pchip" onclick="applyPreset('leh_home')">❄️ Leh Cold Desert</button>
         <button type="button" class="pchip" onclick="applyPreset('kochi_home')">🌧️ Kochi Monsoon</button>
@@ -428,17 +429,17 @@
         <button type="button" class="pchip" onclick="applyPreset('chennai_factory')">🏭 Chennai Factory</button>
       </div>
 
-      <label id="lblArchetype">Home Size / Profile</label>
+      <label for="archetype" id="lblArchetype">Home Size / Profile</label>
       <select id="archetype"></select>
 
       <div class="row2">
         <div>
-          <label id="lblMonthlyKwh">Monthly Electricity (kWh)</label>
+          <label for="monthly_kwh" id="lblMonthlyKwh">Monthly Electricity (kWh)</label>
           <input id="monthly_kwh" type="number" value="510" min="60" max="250000" oninput="syncBillHint()" />
           <div class="hint" id="billHint">≈ ₹3,825/mo typical bill</div>
         </div>
         <div>
-          <label id="lblKva">Sanctioned Load (kVA)</label>
+          <label for="contract_kva" id="lblKva">Sanctioned Load (kVA)</label>
           <input id="contract_kva" type="number" value="5" min="2" max="1000" />
           <div class="hint" id="kvaHint">Printed on your DISCOM bill</div>
         </div>
@@ -446,12 +447,12 @@
 
       <div class="row2">
         <div>
-          <label>Usable Roof / Canopy (m²)</label>
+          <label for="roof_area_m2">Usable Roof / Canopy (m²)</label>
           <input id="roof_area_m2" type="number" value="60" min="12" max="15000" oninput="syncRoofHint()" />
           <div class="hint" id="roofHint">≈ 646 sq. ft</div>
         </div>
         <div>
-          <label>Max Budget (₹)</label>
+          <label for="budget_inr">Max Budget (₹)</label>
           <input id="budget_inr" type="number" value="250000" min="60000" max="100000000" step="10000" />
           <div class="hint" id="budgetHint">Net of applicable subsidies</div>
         </div>
@@ -459,11 +460,11 @@
 
       <div class="row2">
         <div>
-          <label>Backup Autonomy (hrs)</label>
+          <label for="min_backup_hrs">Backup Autonomy (hrs)</label>
           <input id="min_backup_hrs" type="number" value="2.5" min="0" max="12" step="0.5" />
         </div>
         <div>
-          <label>Optimization Goal</label>
+          <label for="objective">Optimization Goal</label>
           <select id="objective">
             <option value="max_npv">Max 11-Year NPV / Profit</option>
             <option value="fastest_payback">Fastest Payback (Years)</option>
@@ -475,7 +476,7 @@
       <!-- Residential Policy & Subsidy Lab (All Original Options Restored) -->
       <div id="resExtras" class="subbox">
         <div class="subbox-title">Tariff &amp; PM Surya Ghar 2.0 Policy Lab</div>
-        <label style="margin-top:2px">State Tariff Regime</label>
+        <label for="policy_regime" style="margin-top:2px">State Tariff Regime</label>
         <select id="policy_regime">
           <option value="net_billing" selected>Net Billing (Import Retail · Export Feed-in)</option>
           <option value="tod_only">ToD Spread Only (−20% Solar / +10% Peak)</option>
@@ -484,7 +485,7 @@
 
         <div class="row2">
           <div>
-            <label>BESS Subsidy (%)</label>
+            <label for="subsidy_pct">BESS Subsidy (%)</label>
             <select id="subsidy_pct">
               <option value="0" selected>0% (Current Baseline)</option>
               <option value="0.20">20%</option>
@@ -493,16 +494,16 @@
             </select>
           </div>
           <div>
-            <label>Evening Dispatch Start</label>
+            <label for="dispatch_start_hr">Evening Dispatch Start</label>
             <select id="dispatch_start_hr">
               <option value="18">18:00 (Peak Focus)</option>
               <option value="17">17:00 (Ramp −15% Focus)</option>
             </select>
           </div>
         </div>
-        <div class="checkrow"><input id="include_dispatch_pay" type="checkbox" /> Model hypothetical dispatch pay (₹1.4–1.8/kWh)</div>
-        <div class="checkrow"><input id="include_backup_credit" type="checkbox" /> Net Out Replaced Lead-Acid Inverter (₹16,000)</div>
-        <div class="checkrow"><input id="has_ev" type="checkbox" /> Home EV Night Charger (+10 kWh/day)</div>
+        <label class="checkrow"><input id="include_dispatch_pay" type="checkbox" /> Model hypothetical dispatch pay (₹1.4–1.8/kWh)</label>
+        <label class="checkrow"><input id="include_backup_credit" type="checkbox" /> Net Out Replaced Lead-Acid Inverter (₹16,000)</label>
+        <label class="checkrow"><input id="has_ev" type="checkbox" /> Home EV Night Charger (+10 kWh/day)</label>
       </div>
 
       <!-- Industry / C&I Engineering Controls (Original Options + BESS Subsidy / VGF Selector Added) -->
@@ -510,19 +511,19 @@
         <div class="subbox-title">Industrial &amp; C&amp;I Tariff, Subsidy &amp; Reliability Controls</div>
         <div class="row2">
           <div>
-            <label>Critical Backup Sizing %</label>
+            <label for="critical_load_pct">Critical Backup Sizing %</label>
             <input id="critical_load_pct" type="number" value="65" min="15" max="100" step="5" />
             <div class="hint">Essential chillers / EV / PLC</div>
           </div>
           <div>
-            <label>Diesel DG Cost (₹/kWh)</label>
+            <label for="dg_cost_inr_kwh">Diesel DG Cost (₹/kWh)</label>
             <input id="dg_cost_inr_kwh" type="number" value="26.5" min="12" max="55" step="0.5" />
             <div class="hint">Avoided outage fuel cost</div>
           </div>
         </div>
         <div class="row2">
           <div>
-            <label>BESS Subsidy / VGF (%)</label>
+            <label for="ind_subsidy_pct">BESS Subsidy / VGF (%)</label>
             <select id="ind_subsidy_pct">
               <option value="0" selected>0% (Commercial Baseline)</option>
               <option value="0.15">15% (State Capital Subsidy)</option>
@@ -533,7 +534,7 @@
             </select>
           </div>
           <div>
-            <label>Hardware Chemistry Filter</label>
+            <label for="battery_filter">Hardware Chemistry Filter</label>
             <select id="battery_filter">
               <option value="auto" selected>Auto — ML Climate Optimal</option>
               <option value="lfp_tropic_max">Force: Tropic-Max LFP</option>
@@ -559,10 +560,10 @@
         </p>
       </div>
 
-      <!-- Interactive Heat & Cold Climate Stress Lab (Matches Slide 4 Hardware Story) -->
+      <!-- Interactive Heat & Cold Climate Stress Lab -->
       <section class="panel" id="heatStressPanel">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <h2 style="margin:0;border:none;padding:0">Climate Stress Lab: 4-Hr Evening Energy vs. Ambient Temp <span class="tag t-model">SLIDE 4 MODEL</span></h2>
+          <h2 style="margin:0;border:none;padding:0">Climate Stress Lab: 4-Hr Evening Energy vs. Ambient Temp <span class="tag t-model">ILLUSTRATIVE MODEL</span></h2>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button type="button" class="pchip" onclick="setStressTemp(45)">🏜️ 45°C Jaipur/Patna (100% vs 72%)</button>
             <button type="button" class="pchip" onclick="setStressTemp(50)">🔥 50°C Extreme (88% vs 53%)</button>
@@ -574,7 +575,7 @@
           <input id="stressTemp" type="range" min="-15" max="50" step="1" value="45" oninput="renderHeatStress(this.value)" style="flex:1;min-width:160px;min-height:auto;padding:0" />
         </div>
         <div class="stress-grid" id="stressCards"></div>
-        <div class="foot">Normalized to each pack's nominal usable evening capacity (isolating thermal derating from DoD sizing). Matches Slide 4 exactly: at <b>45°C</b>, Tropic-Max holds <b>47.8°C (100%)</b> vs Generic NMC <b>61.4°C (73%)</b>; at <b>50°C</b>, Tropic-Max delivers <b>85%</b> vs NMC <b>54%</b>; Na-Ion 100% uses the PCM <b>[ASSUMPTION]</b>.</div>
+        <div class="foot">Each value is relative to the pack’s nominal usable evening energy. This illustrative stress curve uses assumed thermal management, including PCM for sodium-ion. Hardware validation is pending.</div>
       </section>
 
       <section class="panel" id="metricsPanel">
@@ -660,15 +661,16 @@ async function apiFetch(path, opts = {}, retries = 8) {
     try {
       const r = await fetch(API_BASE + path, {...opts, signal:AbortSignal.timeout(90000)});
       if (r.ok || (r.status >= 400 && r.status < 500)) return r;
-      if ((r.status === 502 || r.status === 503 || r.status === 504) && i < retries - 1) {
+      if ((r.status === 502 || r.status === 503 || r.status === 504) && opts.method !== "POST" && i < retries - 1) {
         document.getElementById("modelBadge").textContent = `Waking live Pan-India API (${i + 1}/${retries})...`;
         await new Promise(res => setTimeout(res, 7000));
         continue;
       }
+      if (r.status === 503) throw new Error("Server busy. Retry in " + (r.headers.get("Retry-After") || 5) + " seconds.");
       throw new Error("HTTP " + r.status);
     } catch (e) {
       if (e.name === "TimeoutError") throw new Error("Request timed out. Please retry.");
-      if (i === retries - 1) throw e;
+      if (i === retries - 1 || opts.method === "POST") throw e;
       document.getElementById("modelBadge").textContent = `Connecting to live Pan-India API (${i + 1}/${retries})...`;
       await new Promise(res => setTimeout(res, 7000));
     }
@@ -682,7 +684,7 @@ let LIVE_API_READY = false;
 let TOUR_IDX = -1;
 
 const TOUR_STEPS = [
-  { preset: "jaipur_home", target: "outputArea", text: "Jaipur Home (Thar Desert) at 33% subsidy ask: Tropic-Max LFP is compared against EMI costs. The policy scenarios compare Net Billing vs 1:1 Net Metering." },
+  { preset: "jaipur_home", target: "outputArea", text: "Jaipur Home (Thar Desert) at 33% assumed subsidy: Tropic-Max LFP is compared against EMI costs. The policy scenarios compare Net Billing vs 1:1 Net Metering." },
   { preset: "patna_home", target: "outputArea", text: "Patna Home (Lower Gangetic Humid): Explore archived weather and illustrative subsidy assumptions. Check eligibility separately." },
   { temp: 45, target: "heatStressPanel", text: "Illustrative Heat-Stress Scenario at 45°C: Generic NMC delivers about 72% of its rated evening energy while Tropic-Max LFP delivers about 100%." },
   { preset: "leh_home", temp: -10, target: "outputArea", text: "Leh Cold Desert (−10°C winter): Li-ion packs hit 0°C charge lockout while Climate-Flex Na-Ion uses an assumed −20°C threshold." },
@@ -784,7 +786,19 @@ function syncRoofHint() {
   document.getElementById("roofHint").textContent = `≈ ${Math.round(m2 * 10.764).toLocaleString("en-IN")} sq. ft`;
 }
 
+function clearPlanner() {
+  plannerRun++;
+  LAST_DATA = null;
+  document.getElementById("outputArea").replaceChildren();
+  document.getElementById("plannerStatus").textContent = "Inputs changed. Run a new recommendation.";
+  const button = document.getElementById("runBtn");
+  button.disabled = false;
+  button.textContent = "Run Pan-India ML Recommendation";
+}
+document.getElementById("configPanel").addEventListener("input", clearPlanner);
+
 function selectCity(c) {
+  clearPlanner();
   document.getElementById("city").value = c;
   document.querySelectorAll(".rbtn").forEach(b => b.classList.toggle("active", b.dataset.city === c));
   if (CITY_DG[c]) document.getElementById("dg_cost_inr_kwh").value = CITY_DG[c];
@@ -793,6 +807,7 @@ function selectCity(c) {
 }
 
 function setSector(sec, keepValues = false) {
+  clearPlanner();
   document.getElementById("sector").value = sec;
   document.getElementById("btnRes").classList.toggle("active", sec === "residential");
   document.getElementById("btnInd").classList.toggle("active", sec === "industry");
@@ -1170,7 +1185,7 @@ function renderResult(d) {
       <div class="kpi"><div class="lbl">11-Year NPV (8% Disc.)</div><div class="val" style="color:${(b.npv_11yr_inr ?? 0) >= 0 ? 'var(--green)' : 'var(--red)'}">${fmtINR(b.npv_11yr_inr)}</div><div class="sub">IRR: <b>${b.irr_pct != null ? b.irr_pct + '%' : 'N/A'}</b> · 3% tariff esc.</div></div>
       <div class="kpi"><div class="lbl">Solar + BESS Payback <span class="tag t-model">MODEL</span></div><div class="val">${b.payback_p50_yr} yr</div><div class="sub">P10–P90: <b>${b.payback_p10_yr ?? b.payback_p50_yr}–${b.payback_p90_yr ?? b.payback_p50_yr} yr</b> · Life ${b.est_batt_life_yr} yr</div></div>
       <div class="kpi"><div class="lbl">10-Yr Loan EMI (7%, 90% LTV)</div><div class="val">${fmtINR(b.monthly_emi_inr)}/mo</div><div class="sub">Saving: ${fmtINR(b.monthly_saving_inr)}/mo · ${b.emi_neutral ? '<b style="color:var(--green)">EMI-Neutral ✓</b>' : '<b style="color:var(--amber)">Needs Support</b>'}</div></div>
-      <div class="kpi"><div class="lbl">Valuation Basis</div><div class="val" style="font-size:1.0rem">System (PV + BESS)</div><div class="sub">Slide 5 isolates battery-only arbitrage</div></div>
+      <div class="kpi"><div class="lbl">Valuation Basis</div><div class="val" style="font-size:1.0rem">System (PV + BESS)</div><div class="sub">Includes solar and battery cash flows</div></div>
     </div>
 
     ${ladderSection}
@@ -1218,6 +1233,7 @@ function renderResult(d) {
 let plannerRun = 0;
 async function runRecommend(scrollOnMobile = false) {
   const run = ++plannerRun;
+  document.getElementById("outputArea").replaceChildren();
   const status = document.getElementById("plannerStatus");
   status.textContent = "Checking designs against three weather years…";
   LAST_DATA = null;
@@ -1286,9 +1302,14 @@ function renderMetricsObj(m, suffix = "") {
     </div>`;
 }
 
+function resultSource(response) {
+  return response.headers.get("X-Simulation") === "cached" ? "Cached live result" :
+    response.headers.get("X-Simulation") === "fresh" ? "Fresh live result" : "Live API";
+}
 async function bootApp() {
   setSector("residential", false);
   renderHeatStress(45);
+  const initialRevision = plannerRun;
   const urlPreset = new URLSearchParams(window.location.search).get("preset");
   const validPresets = ["jaipur_home", "patna_home", "dehradun_home", "leh_home", "kochi_home", "bpcl_outlet", "pune_cold", "chennai_factory"];
   const initialPreset = (urlPreset && validPresets.includes(urlPreset)) ? urlPreset : "jaipur_home";
@@ -1298,17 +1319,17 @@ async function bootApp() {
     if (cr.ok) {
       PRESET_CACHE = await cr.json();
       if (PRESET_CACHE.metrics) renderMetricsObj(PRESET_CACHE.metrics, " · Instant Snapshot");
-      applyPreset(initialPreset, false);
+      if (plannerRun === initialRevision) applyPreset(initialPreset, false);
     }
   } catch (_) {}
 
   try {
-    const r = await apiFetch("/metrics", {}, 6);
+    const r = await apiFetch("/metrics", {}, 1);
     if (r && r.ok) {
       const m = await r.json();
       LIVE_API_READY = true;
       renderMetricsObj(m, " · Live API");
-      if (!PRESET_CACHE) runRecommend(false);
+      if (!PRESET_CACHE && plannerRun === initialRevision) runRecommend(false);
     }
   } catch (_) {
     if (PRESET_CACHE && PRESET_CACHE.metrics) renderMetricsObj(PRESET_CACHE.metrics, " · Snapshot Mode");
@@ -1316,16 +1337,10 @@ async function bootApp() {
 }
 
 
-bootApp();
+let plannerReady;
+function openPlanner() { plannerReady ??= bootApp(); }
 </script>
-<script defer src="./js/climate-v4.js?v=421"></script>
-<script defer src="./js/twin-v4.js?v=422"></script>
 
-<script defer src="./js/multi-v42.js?v=42"></script>
-<script defer src="./js/studies-v41.js?v=42"></script>
-<script defer src="./js/vpp-v4.js?v=421"></script>
-<script defer src="./js/finance-v4.js?v=422"></script>
-<script defer src="./js/campus.js?v=440"></script>
-<script defer src="./js/dashboard-v4.js?v=440"></script>
+<script defer src="./js/dashboard-v4.js?v=450"></script>
 </body>
 </html>

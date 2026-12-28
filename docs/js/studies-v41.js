@@ -31,11 +31,14 @@
         form.oninput=cancel;
         form.onsubmit=async e=>{
             e.preventDefault();
+            if(active) return;
             cancel();
             const request=active=new AbortController();
             const timer=setTimeout(()=>request.abort(),250000);
             const get=async (path,opts={})=>{
                 const r=await fetch(base+path,{...opts,signal:request.signal,cache:"no-store"});
+                if(r.status===404) throw Error("Job expired or server restarted");
+                if(r.status===429) throw Error("Queue full. Retry after "+(r.headers.get("Retry-After")||10)+" s");
                 if(!r.ok) throw Error((await r.json().catch(()=>({}))).detail || "Server unavailable");
                 return r.json();
             };

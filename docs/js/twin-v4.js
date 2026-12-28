@@ -281,7 +281,7 @@
                 hour = 0;
                 $("tw-results").hidden = false;
                 $("tw-csv").disabled = false;
-                $("tw-status").textContent = "Simulation complete — 24 hourly steps.";
+                $("tw-status").textContent = "Simulation complete — 24 hourly steps · "+resultSource(response);
                 render();
 
             } catch(error) {
@@ -849,7 +849,7 @@
                     : annualView(result);
 
                 panel.hidden=false;
-                $("tw-status").textContent="Analysis complete.";
+                $("tw-status").textContent="Analysis complete · "+resultSource(response);
                 panel.scrollIntoView({behavior:"smooth",block:"start"});
 
             } catch(error) {
@@ -878,6 +878,17 @@
             ()=>runAnalysis("year"));
 
 
+        form.addEventListener("input", () => {
+            stop();
+            controller?.abort();
+            analysisController?.abort();
+            controller = analysisController = data = null;
+            $("tw-results").hidden = $("tw-analysis").hidden = true;
+            $("tw-csv").disabled = true;
+            for (const id of ["tw-run","tw-compare","tw-annual"]) $(id).disabled = false;
+            $("tw-status").classList.remove("tw-error");
+            $("tw-status").textContent = "Inputs changed. Run a new simulation.";
+        });
         form.addEventListener("submit",simulate);
         $("tw-play").addEventListener("click",play);
         $("tw-prev").addEventListener("click",()=>{stop();hour=Math.max(0,hour-1);render();});

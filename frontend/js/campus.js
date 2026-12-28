@@ -102,6 +102,8 @@
         : {},
       1,
     );
+    if (res.status === 404) throw Error("Job expired or server restarted. Submit again.");
+    if (res.status === 429) throw Error("Queue full. Retry in " + (res.headers.get("Retry-After") || 10) + " seconds.");
     const data = await res.json();
     if (!res.ok) throw Error(data.detail || "Request failed");
     return data;
@@ -395,7 +397,7 @@
   async function mount(page) {
     const token = (active = {});
     page.innerHTML =
-      '<div id="campus"><section class="lead"><small>CAMPUS INTELLIGENCE / ANNUAL STUDY</small><h2>Campus virtual power plant</h2><p><a href="./plant/">Open energy command centre →</a></p><h3>Legacy annual study</h3>Compare demand controls, rooftop solar and storage with the same service requirements.</section><div role="status">Loading campus assumptions…</div></div>';
+      '<div id="campus"><section class="lead"><small>CAMPUS INTELLIGENCE / ANNUAL STUDY</small><h2>Campus virtual power plant</h2><p>Precomputed demonstrations · Inspect hourly transfers, battery dispatch and annual costs.</p><div class="gs-links"><a href="./plant/?demo=iitgn">IIT Gandhinagar</a><a href="./plant/?demo=north">DU North Campus</a><a href="./plant/?demo=fot">FoT pilot</a></div><p><a href="./plant/">Open configurable energy command centre →</a></p><h3>Live annual study</h3>Compare demand controls, rooftop solar and storage with the same service requirements.</section><div role="status">Loading campus assumptions…</div></div>';
     const root = page.querySelector("#campus"),
       status = root.querySelector("[role=status]");
     try {
@@ -541,6 +543,7 @@
         update();
         form.onsubmit = async (e) => {
           e.preventDefault();
+          if (token.cancel) return;
           update();
           const c = structuredClone(p);
           for (const key of Object.keys(p)) {
@@ -585,20 +588,34 @@
           const lock = (value) =>
             [picker, ...Array.from(f)].forEach((el) => (el.disabled = value));
           lock(true);
+          const cancel = document.createElement("button");
+          cancel.textContent = "Cancel study";
+          cancel.type = "button";
+          status.after(cancel);
+          let cancelled = false, path;
+          const unsubscribe = () => fetch(API_BASE + path, {method:"DELETE"}).catch(() => {});
+          token.cancel = cancel.onclick = () => {
+            cancelled = true;
+            if (path) unsubscribe();
+            cancel.disabled = true;
+            status.textContent = "Cancellation requested…";
+          };
           status.textContent = "Checking annual inputs…";
           try {
             if (file) c.meter = await meter(file, c.year);
-            if (active !== token) return;
+            if (cancelled || active !== token) return;
             const job = await request("/jobs", {
               operation: "campus",
               inputs: c,
             });
-            const path = "/jobs/" + job.job_id;
-            while (active === token) {
+            path = "/jobs/" + job.job_id;
+            if (cancelled) return unsubscribe();
+            while (!cancelled && active === token) {
               const state = await request(path);
+              if (cancelled) return;
               if (state.status === "completed") {
                 const data = await request(path + "/result");
-                if (active !== token) return;
+                if (cancelled || active !== token) return;
                 report(out, data, c);
                 runs[key] = {
                   cases: data.cases,
@@ -625,6 +642,9 @@
           } catch (err) {
             status.textContent = err.message;
           } finally {
+            cancel.remove();
+            token.cancel = null;
+            if (cancelled) status.textContent = "Cancelled. Submit again to retry.";
             lock(false);
           }
         };
@@ -637,6 +657,7 @@
   window.GeoSmartCampus = {
     mount,
     unmount() {
+      active?.cancel?.();
       active = null;
     },
   };

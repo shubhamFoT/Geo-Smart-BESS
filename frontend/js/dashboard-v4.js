@@ -98,7 +98,7 @@
                 <div class="gs-brand-sub">
                     Climate-Aware Energy Intelligence
                 </div>
-                <div class="gs-version">V4.4.0 · RESEARCH</div>
+                <div class="gs-version">V4.5 RC · RESEARCH</div>
 
                 <div class="gs-nav-label">WORKSPACE</div>
 
@@ -129,6 +129,7 @@
                     <div class="gs-topbar-title"
                         id="gs-page-title" tabindex="-1" role="heading" aria-level="1">Overview</div>
 
+                    <button type="button" class="gs-api" aria-live="polite" title="Check live API availability">Check API</button>
                     <div class="gs-model-label">
                         Research prototype · Bench pending
                     </div>
@@ -153,6 +154,11 @@
                         </button>
                     </div>
 
+                    <section class="gs-card" style="margin:16px 0">
+                        <h2>Precomputed demonstrations</h2>
+                        <p>Explore simulated results without a live API connection.</p>
+                        <div class="gs-links"><a href="./plant/?demo=iitgn">IIT Gandhinagar</a><a href="./plant/?demo=north">DU North Campus</a><a href="./plant/?demo=fot">FoT pilot</a><a href="./plant/replay.html">Residential Twin</a><a href="./plant/replay.html?fleet">Residential VPP</a></div>
+                    </section>
                     <div class="gs-kpi-grid">
                         ${[
                             ["Climate anchor cities", "11",
@@ -211,6 +217,22 @@
         document.getElementById("gs-planner-container")
             .appendChild(legacy);
 
+        const check = root.querySelector(".gs-api");
+        check.onclick = async () => {
+            check.disabled = true;
+            check.textContent = "Checking…";
+            try {
+                const response = await apiFetch("/health", {}, 1);
+                if (!response.ok || (await response.json()).status !== "ok") throw Error();
+                check.textContent = "API online";
+            } catch {
+                check.textContent = "Retry API";
+            } finally {
+                check.disabled = false;
+                check.title = "Last check " + new Date().toLocaleTimeString() + " · Check again";
+            }
+        };
+
         const sidebar = document.getElementById("gs-sidebar");
         const overview = document.getElementById("gs-overview");
         const modulePage = document.getElementById("gs-module-page");
@@ -229,7 +251,24 @@
         narrow.addEventListener("change", syncMenu);
         syncMenu();
 
-        function navigate(id, focus = true) {
+        const assets = {
+            climate: ["climate-v4"], twin: ["twin-v4"], campus: ["campus"],
+            finance: ["multi-v42", "studies-v41", "finance-v4"],
+            vpp: ["multi-v42", "studies-v41", "vpp-v4"]
+        };
+        const scripts = new Map();
+        function load(name) {
+            if (!scripts.has(name)) scripts.set(name, new Promise((resolve,reject) => {
+                const script = document.createElement("script");
+                script.src = "./js/" + name + ".js?v=450";
+                script.onload = resolve;
+                script.onerror = () => { scripts.delete(name); script.remove(); reject(); };
+                document.head.append(script);
+            }));
+            return scripts.get(name);
+        }
+        let revision = 0;
+        async function navigate(id, focus = true) {
             const module = modules.find(m => m.id === id);
             if (!module) return;
 
@@ -264,6 +303,23 @@
                 window.GeoSmartVPP.unmount();
             }
 
+            menu(false);
+            if (focus) document.getElementById("gs-page-title").focus({preventScroll:true});
+
+            window.scrollTo(0, 0);
+
+            const current = ++revision;
+            if (assets[id]) {
+                modulePage.innerHTML = '<p role="status">Loading workspace…</p>';
+                try {
+                    await Promise.all(assets[id].map(load));
+                } catch {
+                    if (current === revision)
+                        modulePage.innerHTML = `<p role="alert">Workspace unavailable. Check your connection.</p><button data-gs-route="${id}">Retry</button>`;
+                    return;
+                }
+                if (current !== revision) return;
+            }
             if (id === "campus") {
                 window.GeoSmartCampus.mount(modulePage);
             } else if (id === "finance" && window.GeoSmartFinance) {
@@ -297,12 +353,8 @@
                 `;
             }
 
-            menu(false);
-            if (focus) document.getElementById("gs-page-title").focus({preventScroll:true});
-
-            window.scrollTo(0, 0);
-
             if (id === "planner") {
+                openPlanner();
                 requestAnimationFrame(() => {
                     window.dispatchEvent(new Event("resize"));
                 });
@@ -334,7 +386,8 @@
 
         window.GeoSmartV4 = { navigate, modules };
 
-        navigate("overview", false);
+        const target = new URLSearchParams(location.search).get("workspace");
+        navigate(["twin","vpp"].includes(target) ? target : "overview", false);
     }
 
     if (document.readyState === "loading") {

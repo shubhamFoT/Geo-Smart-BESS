@@ -907,7 +907,7 @@
                 $("vpp-csv").disabled = false;
 
                 status.textContent =
-                    "Simulation complete";
+                    "Simulation complete · "+resultSource(response);
 
             } catch (error) {
 

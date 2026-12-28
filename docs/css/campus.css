@@ -235,24 +235,3 @@
 #campus [tabindex="-1"] {
   scroll-margin-top: 90px;
 }
-@media screen and (prefers-color-scheme: dark) {
-  #campus,
-  #campus :is(section, form, input, select, table, button, details) {
-    color: #eff8ff;
-    background: #102538;
-    border-color: #526c81;
-  }
-  #campus :is(p, summary, legend, label, h3, h4) {
-    color: #d1e5f3;
-  }
-  #campus :is(thead, .stats div) {
-    background: #203d52;
-  }
-  #campus :is(strong, a) {
-    color: #74ead6;
-  }
-  #campus svg {
-    background: white;
-    border-radius: 10px;
-  }
-}
