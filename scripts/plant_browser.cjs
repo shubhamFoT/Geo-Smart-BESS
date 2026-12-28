@@ -63,6 +63,23 @@ const engine = process.env.BROWSER || "chromium";
       const download = page.waitForEvent("download");
       await page.click("#download");
       assert.equal((await download).suggestedFilename(), "campus-plan.txt");
+      await page.fill("#budget", "0");
+      await page.click("#explore");
+      await page.locator("#labResults").waitFor();
+      assert.equal(await page.locator("#designTable tbody tr").count(), 10);
+      assert.match(await page.innerText("#recommend"), /Existing leads/);
+      assert.match(await page.innerText("#designTable"), /Over budget/);
+      assert(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+      await page.fill("#budget", "");
+      await page.selectOption("#policy", "Q");
+      await page.click("#explore");
+      await page.locator("#labResults").waitFor();
+      assert.match(await page.innerText("#designTable"), /Pareto/);
+      await shot("design", "design");
       await page.fill("#name", "Gandhinagar");
       assert.equal(await page.locator("#list button").count(), 1);
       await page.selectOption("#site", "north");
@@ -71,6 +88,10 @@ const engine = process.env.BROWSER || "chromium";
       );
       assert.match(await page.innerText("#delta"), /58,256/);
       await shot("north", "compare");
+      await page.selectOption("#placement", "central");
+      await page.click("#explore");
+      await page.click("#cancelLab");
+      assert(await page.isHidden("#labResults"));
       await page.click("#isolate");
       assert(await page.isHidden("#output"));
       await page.click("#add");

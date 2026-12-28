@@ -19,7 +19,7 @@ const table = (heads, rows) =>
 const [data, directory] = await Promise.all(
   ["data", "catalogue"].map((p) => fetch(p + ".json").then((x) => x.json())),
 );
-let c, r, worker, timer;
+let c, r, worker, timer, lab;
 html(
   "mode",
   Object.entries(cases)
@@ -306,6 +306,7 @@ $("play").onclick = () => {
 $("hour").oninput = frame;
 $("mode").onchange = render;
 function dirty() {
+  resetLab();
   stop();
   worker?.terminate();
   $("output").hidden = true;
@@ -533,3 +534,179 @@ function load() {
 }
 $("site").onchange = load;
 load();
+
+import { frontier } from "./design.mjs";
+function resetLab() {
+  lab?.terminate();
+  $("labResults").hidden = true;
+  $("cancelLab").hidden = true;
+  txt("labStatus", "");
+}
+function showDesigns(rows, budget) {
+  const eligible = rows.filter(
+    (x) => x.ok && (budget === null || x.capex <= budget),
+  );
+  const front = frontier(rows, budget);
+  const metric = $("rank").value,
+    sign = metric === "wear" ? -1 : 1;
+  const best = front.sort(
+    (a, b) => sign * (b[metric] - a[metric]) || b.npv - a.npv,
+  )[0];
+  const X = Math.max(1, ...rows.map((x) => Math.abs(x.shave))),
+    Y = Math.max(1, ...rows.map((x) => Math.abs(x.npv)));
+  const bars = rows
+    .map((x, i) => {
+      const color = front.includes(x)
+        ? "#047564"
+        : eligible.includes(x)
+          ? "#396695"
+          : "#8796a2";
+      const y = 52 + i * 24;
+      function bar(center, ratio) {
+        const end = center + ratio * 177;
+        return (
+          '<path stroke="#c5d5de" d="M' +
+          (center - 177) +
+          " " +
+          y +
+          'h354"/><path stroke="' +
+          color +
+          '" stroke-width="7" d="M' +
+          center +
+          " " +
+          y +
+          "H" +
+          end +
+          '"/><circle cx="' +
+          end +
+          '" cy="' +
+          y +
+          '" r="5" fill="' +
+          color +
+          '"/>'
+        );
+      }
+      return (
+        '<text x="15" y="' +
+        (y + 5) +
+        '" fill="' +
+        color +
+        '">' +
+        (i + 1) +
+        " · " +
+        esc(x.name) +
+        "</text>" +
+        bar(405, x.shave / X) +
+        bar(810, x.npv / Y)
+      );
+    })
+    .join("");
+  html(
+    "plot",
+    '<svg viewBox="0 0 1020 290" role="img" aria-label="Peak reduction and net present value relative to existing assets"><rect width="1020" height="290" fill="#f4f8fb"/><g text-anchor="middle" font-weight="bold"><text x="405" y="25">Peak reduction ± ' +
+      fmt(X) +
+      ' kW</text><text x="810" y="25">NPV ± ₹' +
+      fmt(Y / 1e6) +
+      'm</text></g><path d="M405 36V281 M810 36V281" stroke="#17374d"/>' +
+      bars +
+      "</svg>",
+  );
+  html(
+    "designTable",
+    table(
+      [
+        "Option",
+        "Status",
+        "kWp",
+        "kWh",
+        "Capex ₹",
+        "Peak cut kW",
+        "Bill ₹",
+        "NPV ₹",
+        "PV used %",
+        "Fade %/yr",
+        "Flags / misses",
+      ],
+      rows.map((x, i) => [
+        i + 1 + " · " + x.name,
+        !x.ok
+          ? "Infeasible"
+          : !eligible.includes(x)
+            ? "Over budget"
+            : front.includes(x)
+              ? "Pareto"
+              : "Dominated",
+        ...[
+          x.kwp,
+          x.kwh,
+          x.capex,
+          x.shave,
+          x.bill,
+          x.npv,
+          x.utilization * 100,
+          x.wear * 100,
+        ].map(fmt),
+        x.flags + " / " + x.miss,
+      ]),
+    ),
+  );
+  txt(
+    "recommend",
+    !best
+      ? "No eligible option. Check network constraints and budget."
+      : best.name +
+          " leads on " +
+          $("rank").selectedOptions[0].textContent +
+          " among " +
+          eligible.length +
+          " feasible designs. Incremental NPV ₹" +
+          fmt(best.npv) +
+          ". " +
+          (best.npv <= 0
+            ? "No positive investment case for this choice."
+            : "Verify installed costs and site permissions.") +
+          " As-entered storage and controls versus PV only change NPV by ₹" +
+          fmt(rows[6].npv - rows[1].npv) +
+          "." +
+          ($("policy").value === "O" || !rows[3].ok || !rows[6].ok
+            ? ""
+            : " Compared with local pack routing, the same fleet changes the annual bill by ₹" +
+              fmt(rows[6].bill - rows[3].bill) +
+              " and peak by " +
+              fmt(rows[6].peak - rows[3].peak) +
+              " kW."),
+  );
+  $("labResults").hidden = false;
+}
+$("cancelLab").onclick = resetLab;
+for (const id of ["policy", "rank", "placement", "budget"])
+  $(id).oninput = resetLab;
+$("explore").onclick = () => {
+  resetLab();
+  const field = $("budget"),
+    budget = field.value === "" ? null : field.valueAsNumber;
+  if (!field.validity.valid)
+    return txt("labStatus", "Enter a non-negative budget or leave blank.");
+  lab = new Worker("lab-worker.mjs", { type: "module" });
+  $("cancelLab").hidden = false;
+  txt("labStatus", "Starting annual AC comparisons…");
+  const fail = (s) => {
+    resetLab();
+    txt("labStatus", s);
+  };
+  lab.onerror = () => fail("Unable to start design worker.");
+  lab.onmessage = ({ data }) => {
+    if (data.error) return fail(data.error);
+    if (data.rows) {
+      lab.terminate();
+      $("cancelLab").hidden = true;
+      showDesigns(data.rows, budget);
+      txt("labStatus", "Completed · 10 annual designs");
+    } else txt("labStatus", data.progress + " / 10 designs evaluated");
+  };
+  lab.postMessage({
+    c,
+    placement: $("placement").value,
+    mode: $("policy").value,
+  });
+};

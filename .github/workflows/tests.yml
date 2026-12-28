@@ -48,6 +48,7 @@ jobs:
           for file in docs/js/*.js scripts/*browser.cjs; do node --check "$file"; done
           sed -n '/^<script>$/,/^<\/script>$/p' frontend/index.html | sed '1d;$d' | node --check
           node tests/plant.test.mjs
+          node tests/design.test.mjs
           diff -qr --exclude EQUATIONS.md --exclude FINANCE.md docs frontend
           if [[ "$BASE" == 0000000000000000000000000000000000000000 ]]; then
             BASE=HEAD^

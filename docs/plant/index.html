@@ -26,8 +26,9 @@
     </section>
     <nav>
       <a href="#flow">Energy network</a><a href="#compare">Dispatch</a
-      ><a href="#impact">Impact & plan</a><a href="#audit">Buildings & fleet</a
-      ><a href="#directory">Catalogue</a><a href="#sources">Evidence</a>
+      ><a href="#impact">Impact & plan</a><a href="#design">Design lab</a
+      ><a href="#audit">Buildings & fleet</a><a href="#directory">Catalogue</a
+      ><a href="#sources">Evidence</a>
     </nav>
     <p id="status" role="status"></p>
     <div id="output" hidden>
@@ -61,7 +62,9 @@
         <p>
           Synthetic single-line allocation • Each account is isolated. Arrows
           show delivered energy per hour. Feeder ratings and voltage drops are
-          screening assumptions. Zero scheduled export still requires real-time curtailment. A separate AC replay of central D found reverse flow in 155 IITGN and 2,195 DU account-hours.
+          screening assumptions. Zero scheduled export still requires real-time
+          curtailment. A separate AC replay of central D found reverse flow in
+          155 IITGN and 2,195 DU account-hours.
         </p>
         <div class="scroll" id="nodes"></div>
         <h3>Day profile · kW</h3>
@@ -69,7 +72,7 @@
       </section>
       <section id="compare">
         <small>365 DAYS &nbsp; / &nbsp; SAME WEATHER AND SERVICE</small>
-        <h2>Dispatch comparison</h2>
+        <h2>Dispatch comparison · legacy transfer model</h2>
         <div id="delta"></div>
         <div class="scroll" id="table"></div>
         <p>
@@ -99,6 +102,72 @@
         <button id="download">Download action plan</button>
       </section>
     </div>
+    <section id="design">
+      <small>DESIGN OPTIMISATION LAB · 2025 AC STUDY</small>
+      <h2>Which investment survives the constraints?</h2>
+      <p>
+        Use the building editor below for proposed kWp, pack kWh, inverter kW,
+        occupancy, reserve and account limits. The lab uses the same draft and
+        prices. It replaces the legacy percentage loss with a synthetic radial
+        AC calculation. Compare rows within this lab only.
+      </p>
+      <div class="top">
+        <label
+          >Dispatch<select id="policy">
+            <option value="P">Causal · surplus only</option>
+            <option value="G">Causal · import-backed</option>
+            <option value="Q">Causal · guarded</option>
+            <option value="O">Perfect forecast · reference</option>
+          </select></label
+        >
+        <label
+          >Storage placement<select id="placement">
+            <option value="distributed">As entered</option>
+            <option value="central">One pack per account</option>
+          </select></label
+        >
+        <label
+          >Capital ceiling ₹ · optional<input
+            type="number"
+            min="0"
+            step="any"
+            id="budget"
+            placeholder="Unconstrained"
+        /></label>
+        <label
+          >Rank feasible designs by<select id="rank">
+            <option value="npv">Lifecycle NPV</option>
+            <option value="shave">Peak reduction</option>
+            <option value="utilization">PV utilization</option>
+            <option value="wear">Lowest worst-pack fade</option>
+          </select></label
+        >
+      </div>
+      <p>
+        Half and double packs scale inverter power proportionally. Half PV
+        scales only additions. Central placement pools ratings within each
+        account at an extra synthetic feeder with the first group's efficiency,
+        availability and reserve. Inverter cost is bundled per kWh. Get a
+        separate quote before comparing power ratings.
+      </p>
+      <button id="explore">Evaluate 10 designs</button>
+      <button id="cancelLab" hidden>Cancel</button>
+      <p id="labStatus" role="status"></p>
+      <div id="labResults" hidden>
+        <div id="plot" class="scroll"></div>
+        <div id="designTable" class="scroll"></div>
+        <p id="recommend"></p>
+        <p>
+          Green marks nondominated options across all four metrics within
+          budget. Annual screen rejects any thermal dispatch error, terminal
+          miss, export breach, voltage or loading flag. Peak reduction and NPV
+          use existing PV as the reference. Local routing uses the selected
+          causal rule with pack access confined to its node. Independent and
+          legacy rows are retrospective surplus-only benchmarks. Precharging can
+          increase imports. No permission to operate is implied.
+        </p>
+      </div>
+    </section>
     <section id="audit">
       <small>SCENARIO DESIGN</small>
       <h2>Building audit & battery fleet</h2>
