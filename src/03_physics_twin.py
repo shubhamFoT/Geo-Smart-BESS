@@ -209,13 +209,13 @@ def simulate_year(
     rng: np.random.Generator,
     return_telemetry: bool = False,
     *, return_accounting: bool = False, initial_state=None, pv_per_kwp=None,
-    campus_load=None, inverter_kw=None,
+    campus_load=None, inverter_kw=None, campus_site=None, campus_tariff=None,
 ) -> dict:
     """Runs a full-year hourly electro-thermal + economic simulation and returns KPIs + monthly/seasonal tables."""
-    city_cfg = CITIES[spec.city]
+    city_cfg = campus_site or CITIES[spec.city]
     panel = CATALOG["panels"][spec.panel_key]
     batt = CATALOG["batteries"][spec.battery_key]
-    tariff = TARIFFS[profile.sector][spec.city]
+    tariff = campus_tariff or TARIFFS[profile.sector][spec.city]
 
     if pv_per_kwp is None:
         pv_kw = compute_hourly_pv_kw(weather_year_df, city_cfg, spec.panel_key, spec.pv_kwp)
