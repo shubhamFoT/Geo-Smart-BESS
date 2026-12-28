@@ -45,7 +45,8 @@ jobs:
         run: |
           python -m compileall -q src scripts tests
           python -c 'from src.server import app; assert {"/finance/evaluate", "/jobs", "/jobs/{job_id}/result"} <= app.openapi()["paths"].keys()'
-          for file in docs/js/*.js scripts/*browser.cjs; do node --check "$file"; done
+          sha256sum -c reports/v4_5/SHA256SUMS
+          for file in docs/js/*.js docs/plant/*.mjs scripts/*browser.cjs; do node --check "$file"; done
           sed -n '/^<script>$/,/^<\/script>$/p' frontend/index.html | sed '1d;$d' | node --check
           node tests/plant.test.mjs
           node tests/design.test.mjs
@@ -79,6 +80,7 @@ jobs:
           for browser in chromium firefox webkit; do
             BROWSER="$browser" node scripts/campus_browser.cjs
             BROWSER="$browser" node scripts/plant_browser.cjs
+            BROWSER="$browser" node scripts/v45_browser.cjs
           done
 
       - name: Verify the non-root Docker image and dashboard
