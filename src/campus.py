@@ -8,6 +8,7 @@ from pydantic import Field, model_validator
 from src.finance_api import Model, Rate, Hour, UnitPrice
 from src.finance_utils import evaluate_project_finance
 from src.twin_api import twin, CITIES, CATALOG, load_weather
+from src.campus_weather import SITE, RATES, gandhinagar
 from src.workload import checkpoint
 
 PACK = "lfp_tropic_max"
@@ -49,7 +50,44 @@ def buildings():
     }
 
 
+# A registry key owns its categories exclusively. Counts are equivalent load
+# blocks, never a claim about the physical inventory.
+NORTH = {
+    "Arts faculty": (4, 0, 0, 0, 0),
+    "Science faculty · teaching only": (3, 0, 0, 0, 0),
+    "Research laboratories": (0, 4, 0, 0, 0),
+    "Daulat Ram College": (4, 2, 1, 0, 1),
+    "Hansraj College": (5, 2, 1, 0, 1),
+    "University hostels": (0, 0, 0, 6, 0),
+    "Central library": (0, 0, 2, 0, 0),
+    "Central administration": (0, 0, 1, 0, 0),
+    "Sports and shared services": (0, 0, 0, 0, 3),
+}
+
+
+class Account(Model):
+    name: str
+    enabled: bool = True
+    buildings: dict[str, Building]
+    existing_kwp: Power = 0
+    energy_rate: UnitPrice | None = None
+    demand_rate: UnitPrice | None = None
+
+    @model_validator(mode="after")
+    def scope(self):
+        if self.name not in NORTH or set(self.buildings) != {
+            k for k, n in zip(PRESET, NORTH[self.name]) if n
+        }:
+            raise ValueError("Unknown institution or out-of-scope category")
+        return self
+
+
 class Campus(Model):
+    profile: Literal["fot", "north", "iitgn", "custom"] = "fot"
+    accounts: list[Account] = Field(default_factory=list, max_length=len(NORTH))
+    existing_kwp: Power = 0
+    area_m2: float | None = Field(None, gt=0, le=1e9)
+    occupants: int | None = Field(None, gt=0, le=10000000)
     city: str = "delhi"
     year: Literal[2023, 2024, 2025] = 2025
     day: int = Field(168, ge=1, le=366)
@@ -72,10 +110,28 @@ class Campus(Model):
 
     @model_validator(mode="after")
     def valid(self):
-        if self.city not in CITIES or self.day > 365 + (self.year == 2024):
+        if self.profile == "iitgn":
+            if self.city != "gandhinagar" or self.year != 2025:
+                raise ValueError("IITGN requires Gandhinagar 2025")
+        elif self.city not in CITIES:
+            raise ValueError("Unknown city")
+        if self.profile == "north":
+            names = [x.name for x in self.accounts]
+            if (
+                self.city != "delhi"
+                or self.meter
+                or self.existing_kwp
+                or self.buildings
+                or len(names) != len(set(names))
+                or not any(x.enabled for x in self.accounts)
+            ):
+                raise ValueError(
+                    "Select distinct Delhi accounts without a parent meter or parent loads"
+                )
+        elif self.accounts or self.buildings.keys() != PRESET.keys():
+            raise ValueError("Expected all five building categories and one meter")
+        if self.day > 365 + (self.year == 2024):
             raise ValueError("Unknown city or day")
-        if self.buildings.keys() != PRESET.keys():
-            raise ValueError("Expected all five building categories")
         for h in self.holidays:
             date.fromisoformat(f"{self.year}-{h}")
         if bool(self.battery_kwh) != bool(self.inverter_kw):
@@ -113,6 +169,8 @@ def profiles(c, w, pv):
     parts = {}
     tasks = []
     for name in PRESET:
+        if name not in c.buildings:
+            continue
         b = c.buildings[name]
         opened = (h >= b.start) & (h < b.end)
         activity = np.where(term, np.where(weekday, 1.0, 0.18), 0.12)
@@ -127,7 +185,7 @@ def profiles(c, w, pv):
         room = b.count * (
             b.lighting + b.hvac * thermal + b.fans * np.clip((t - 18) / 10, 0, 1)
         )
-        idle = room * 0.10 * (~opened)
+        idle = room * (0.02 if c.profile == "iitgn" else 0.10) * (~opened)
         fixed = essential + room * occ + idle + b.count * b.plugs * 0.8 * occ
         task = b.count * b.plugs * c.flexible * occ.reshape(-1, 24)[:, b.end - 1]
         fixed[b.end - 1 :: 24] += b.count * b.plugs * 0.2 * occ[b.end - 1 :: 24]
@@ -163,19 +221,146 @@ def profiles(c, w, pv):
     return baseline, managed.ravel(), protected, parts, float(saved.sum()), moved, audit
 
 
+def presets():
+    accounts = []
+    for name, counts in NORTH.items():
+        blocks = {
+            k: b.model_copy(update={"count": n})
+            for (k, b), n in zip(buildings().items(), counts)
+            if n
+        }
+        accounts.append(
+            Account(
+                name=name,
+                buildings=blocks,
+                existing_kwp=333 if name == "Daulat Ram College" else 0,
+            )
+        )
+    efficient = buildings()
+    for b, n in zip(efficient.values(), [18, 16, 6, 12, 6]):
+        b.count = n
+        b.lighting *= 0.55
+        b.hvac *= 0.8
+    return dict(
+        fot=Campus(),
+        custom=Campus(profile="custom"),
+        north=Campus(
+            profile="north",
+            buildings={},
+            accounts=accounts,
+            pv_kwp=120,
+            battery_kwh=60,
+            inverter_kw=24,
+            control_cost=100000,
+        ),
+        iitgn=Campus(
+            profile="iitgn",
+            city="gandhinagar",
+            buildings=efficient,
+            area_m2=2169552 * 0.09290304,
+            existing_kwp=500,
+            recovery=0.15,
+            flexible=0.05,
+            control_cost=2000000,
+        ),
+    )
+
+
 def study(c, full=False):
     checkpoint("Matching campus schedules")
-    w = load_weather(c.city, c.year)
-    tariff = twin.TARIFFS["industry"][c.city]
-    pv = twin.compute_hourly_pv_kw(w, CITIES[c.city], PANEL, 1.0)
-    solar = pv * c.pv_kwp
+    if c.city == "gandhinagar":
+        w, site, tariff = gandhinagar(), SITE, RATES
+    else:
+        w, site, tariff = (
+            load_weather(c.city, c.year),
+            CITIES[c.city],
+            twin.TARIFFS["industry"][c.city],
+        )
+    pv = twin.compute_hourly_pv_kw(w, site, PANEL, 1.0)
+    results = {}
+    peaks = {k: np.zeros(len(w)) for k in "ABCD"}
+    for account in c.accounts or [None]:
+        if account and not account.enabled:
+            continue
+        local = c
+        if account:
+            local = c.model_copy(
+                update={
+                    k: v
+                    for k, v in account.model_dump(
+                        exclude={"name", "enabled", "buildings"}
+                    ).items()
+                    if v is not None
+                }
+                | {"buildings": account.buildings}
+            )
+        result = _dispatch(local, w, site, tariff, pv, full, peaks)
+        results[account.name if account else c.profile] = result
+    out = next(iter(results.values()))
+    if c.accounts:
+        cases = {}
+        for key in peaks:
+            rows = [r["cases"][key] for r in results.values()]
+            row = {m: sum(x[m] for x in rows) for m in rows[0] if m != "payback_yr"}
+            row["peak_kw"] = float(peaks[key].max())
+            net = row["net_saving_inr"]
+            row["payback_yr"] = row["capex_inr"] / net if net > 0 else None
+            cases[key] = row
+        hourly = {
+            k: np.sum([r["hourly"][k] for r in results.values()], axis=0).tolist()
+            for k in out["hourly"]
+            if k != "pack_c"
+        }
+        out = dict(
+            source="Synthetic schedules · independent accounts",
+            cases=cases,
+            tariff=tariff,
+            life=None,
+            hourly=hourly,
+            accounts={
+                n: dict(cases=r["cases"], life=r["life"]) for n, r in results.items()
+            },
+            groups={
+                n + " / " + k: v
+                for n, r in results.items()
+                for k, v in r["groups"].items()
+            },
+            tasks=[
+                dict(t, group=n + " / " + t["group"])
+                for n, r in results.items()
+                for t in r["tasks"]
+            ],
+        )
+    a, d = out["cases"]["A"], out["cases"]["D"]
+
+    def ratio(x, y):
+        return x / y if y else None
+
+    out["normalized"] = dict(
+        kwh_m2=ratio(a["load_kwh"], c.area_m2),
+        kwh_person=ratio(a["load_kwh"], c.occupants),
+        peak_pct=ratio(100 * (a["peak_kw"] - d["peak_kw"]), a["peak_kw"]),
+        conserved_pct=ratio(100 * d["saved_kwh"], a["load_kwh"]),
+        renewable_pct=ratio(
+            100 * (d["direct_kwh"] + d["discharge_kwh"]), d["load_kwh"]
+        ),
+        bill_saving_per_kwh=ratio(a["bill_inr"] - d["bill_inr"], a["load_kwh"]),
+    )
+    return out
+
+
+def _dispatch(c, w, site, tariff, pv, full, peaks_by_case):
+    existing = pv * c.existing_kwp
+    solar = pv * (c.existing_kwp + c.pv_kwp)
     a, b, essential, parts, saved, moved, tasks = profiles(c, w, solar)
     if np.any(b + 1e-8 < essential) or not np.isclose(
         (a - b).sum(), saved, rtol=1e-10, atol=1e-6
     ):
         raise ArithmeticError("Campus service or task balance failed")
     checkpoint("Thermal dispatch")
-    spec = twin.DesignSpec(c.city, PANEL, c.pv_kwp, PACK, c.battery_kwh, "ci_tod_kva")
+    spec = twin.DesignSpec(
+        c.city, PANEL, c.existing_kwp + c.pv_kwp, PACK, c.battery_kwh, "ci_tod_kva"
+    )
     profile = twin.SiteProfile(
         "industry",
         "ci_commercial_it",
@@ -194,6 +379,8 @@ def study(c, full=False):
         pv_per_kwp=pv,
         campus_load=b,
         inverter_kw=c.inverter_kw,
+        campus_site=site,
+        campus_tariff=tariff,
     )
     cost = result["accounting"]
     tr = result["telemetry"]
@@ -217,14 +404,15 @@ def study(c, full=False):
     demand = (
         tariff["demand_charge_inr_kva_mo"] if c.demand_rate is None else c.demand_rate
     )
-    zero = np.zeros_like(a)
+    base_import = np.maximum(a - existing, 0)
     cases = {}
     for name, load, gen, imports in [
-        ("A", a, zero, a),
-        ("B", b, zero, b),
+        ("A", a, existing, base_import),
+        ("B", b, existing, np.maximum(b - existing, 0)),
         ("C", b, solar, np.maximum(b - solar, 0)),
         ("D", b, solar, grid),
     ]:
+        peaks_by_case[name] += imports
         storage = name == "D"
         peaks = [float(imports[w.month == m].max()) for m in range(1, 13)]
         bill = float(
@@ -232,7 +420,11 @@ def study(c, full=False):
         )
         capex = (
             (c.control_cost if name != "A" else 0)
-            + (cost["pv_gross_inr"] if name in "CD" else 0)
+            + (
+                c.pv_kwp * CATALOG["panels"][PANEL]["capex_ci_inr_per_kwp"]
+                if name in "CD"
+                else 0
+            )
             + (cost["battery_net_inr"] if storage else 0)
         )
         saving = cases["A"]["bill_inr"] - bill if cases else 0.0
@@ -258,6 +450,8 @@ def study(c, full=False):
         cases[name] = dict(
             load_kwh=float(load.sum()),
             grid_kwh=float(imports.sum()),
+            existing_kwh=float(existing.sum()),
+            additional_kwh=float((gen - existing).sum()),
             pv_kwh=float(gen.sum()),
             direct_kwh=direct,
             self_kwh=direct + ch,
@@ -265,7 +459,7 @@ def study(c, full=False):
             peak_kw=max(peaks),
             saved_kwh=saved if name != "A" else 0.0,
             shifted_kwh=moved if name != "A" else 0.0,
-            avoided_kwh=float((a - imports).sum()),
+            avoided_kwh=float((base_import - imports).sum()),
             charge_kwh=ch,
             discharge_kwh=dis,
             loss_kwh=ch - dis - stored,
@@ -299,8 +493,12 @@ def study(c, full=False):
         tasks=tasks,
         tariff=tariff,
         life=cost["battery_life_yr"],
-        hourly={
-            k: (v if full else v[start : start + 24]).tolist()
-            for k, v in series.items()
-        },
+        hourly=(
+            {}
+            if c.meter
+            else {
+                k: (v if full else v[start : start + 24]).tolist()
+                for k, v in series.items()
+            }
+        ),
     )

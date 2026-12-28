@@ -645,6 +645,6 @@ app.include_router(job_router)
 
 @app.get("/campus/config")
 def campus_config():
-    from src.campus import Campus, CITIES, twin
-    return {"preset": Campus().model_dump(), "cities": list(CITIES),
-            "tariffs": twin.TARIFFS["industry"]}
+    from src.campus import Campus, CITIES, twin, presets, RATES
+    return {"profiles": presets(), "preset": Campus().model_dump(), "cities": list(CITIES),
+            "tariffs": twin.TARIFFS["industry"] | {"gandhinagar":RATES}}
