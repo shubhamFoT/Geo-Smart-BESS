@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Residential playback · Geo-Smart BESS</title>
+<link rel="stylesheet" href="plant.css">
+<link rel="stylesheet" href="../css/workspace.css?v=450">
+<header><a href="../">← Geo-Smart BESS</a><b>Residential playback</b><small>PRECOMPUTED DEMO · V4.4 / 489d2e1</small></header>
+<main>
+<nav class="gs-links"><a href="replay.html">Digital Twin</a><a href="?fleet">Residential VPP</a><a href="./?demo=iitgn">Campus VPP</a></nav>
+<p role="status" id="status">Loading saved simulation…</p>
+<div hidden id="output">
+<section>
+<small>JAIPUR · 17 JUNE 2025 · IST</small>
+<h1 id="title"></h1>
+<p id="scope"></p>
+<div class="controls">
+<button id="play">Play</button>
+<input type="range" min="0" max="23" value="12" aria-label="Hour" id="hour">
+<output for="hour" id="time"></output>
+</div>
+<div id="stats"></div>
+<div id="chart" tabindex="0" role="region" aria-label="Scrollable hourly power chart"></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Hourly values"><table id="values"></table></div>
+</section>
+<section>
+<h2>Annual results · 2025</h2>
+<div id="money"></div>
+<p id="basis"></p>
+<details><summary>Inputs and provenance</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere" id="inputs"></pre></details>
+<a id="live">Configure a new live simulation →</a>
+</section>
+</div>
+</main>
+<script type="module" src="replay.mjs?v=450"></script>
+</html>

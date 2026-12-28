@@ -19,7 +19,12 @@ const table = (heads, rows) =>
 const [data, directory] = await Promise.all(
   ["data", "catalogue"].map((p) => fetch(p + ".json").then((x) => x.json())),
 );
-let c, r, worker, timer, lab;
+let c, r, worker, timer, lab, generation = 0;
+for (const id of ["map", "chart", "annual", "nodes", "table", "edit"]) {
+  $(id).tabIndex = 0;
+  $(id).setAttribute("role", "region");
+  $(id).setAttribute("aria-label", "Scrollable campus " + id);
+}
 html(
   "mode",
   Object.entries(cases)
@@ -67,16 +72,16 @@ function frame() {
     .map((l) => {
       const color =
         l.type === "PV"
-          ? "#ffc76b"
+          ? "#a84d00"
           : l.type === "Charge"
-            ? "#5de2be"
-            : "#94beff";
+            ? "#006959"
+            : "#205ca6";
       return `<path d="M330 ${y(l.from)} C505 ${y(l.from)} 555 ${y(l.to)} 730 ${y(l.to)}" stroke="${color}" stroke-width="${Math.min(10, 1.5 + Math.sqrt(l.received) / 2)}" fill="none" opacity=".9"><title>${short(l.from)} → ${short(l.to)} · ${fmt(l.received)} kW</title></path><path d="M720 ${y(l.to) - 7}l14 7 -14 7Z" fill="${color}"/>`;
     })
     .join("");
   html(
     "map",
-    `<svg viewBox="0 0 1060 ${height}" role="img" aria-label="Hourly transfers by origin and destination"><g font-size="12" fill="#96bed1" letter-spacing="1.3"><text x="18" y="21">SOURCE · PV OUTPUT</text><text x="745" y="21">RECEIVER · END USE</text><text x="388" y="21" fill="#ffc76b">PV</text><text x="446" y="21" fill="#5de2be">TO PACK</text><text x="555" y="21" fill="#94beff">FROM PACK</text></g>${lines}${nodes.map((n, i) => [0, 1].map((j) => `<g transform="translate(${j ? 735 : 12},${y(i) - 19})"><rect rx="8" width="315" height="40" fill="${(j ? n.received : n.sent) > 0.01 ? "#20556a" : "#16374e"}"/><text x="10" y="25" fill="white" font-size="14">${short(i)}</text><text x="304" y="25" text-anchor="end" font-weight="bold" fill="${j ? "#acf1df" : "#ffd894"}">${fmt(j ? n.demand : n.pv)} kW</text></g>`).join("")).join("")}${links.length ? "" : `<text x="530" y="${height / 2}" fill="white" text-anchor="middle">No eligible transfers this hour</text>`}</svg>`,
+    `<svg viewBox="0 0 1060 ${height}" role="img" aria-label="Hourly transfers by origin and destination"><g font-size="12" fill="#435970" letter-spacing="1.3"><text x="18" y="21">SOURCE · PV OUTPUT</text><text x="745" y="21">RECEIVER · END USE</text><text x="388" y="21" fill="#a84d00">PV</text><text x="446" y="21" fill="#006959">TO PACK</text><text x="555" y="21" fill="#205ca6">FROM PACK</text></g>${lines}${nodes.map((n, i) => [0, 1].map((j) => `<g transform="translate(${j ? 735 : 12},${y(i) - 19})"><rect rx="8" width="315" height="40" fill="${(j ? n.received : n.sent) > 0.01 ? "#d6eee9" : "#e5edf5"}"/><text x="10" y="25" fill="#102d47" font-size="14">${short(i)}</text><text x="304" y="25" text-anchor="end" font-weight="bold" fill="${j ? "#035947" : "#884000"}">${fmt(j ? n.demand : n.pv)} kW</text></g>`).join("")).join("")}${links.length ? "" : `<text x="530" y="${height / 2}" fill="#102d47" text-anchor="middle">No eligible transfers this hour</text>`}</svg>`,
   );
   html(
     "links",
@@ -306,13 +311,19 @@ $("play").onclick = () => {
 $("hour").oninput = frame;
 $("mode").onchange = render;
 function dirty() {
+  generation++;
+  $("cancelRun").hidden = true;
   resetLab();
   stop();
   worker?.terminate();
   $("output").hidden = true;
   txt("status", "Draft changed · run again to update comparisons.");
 }
-function run() {
+$("cancelRun").onclick = () => {
+  dirty();
+  txt("status", "Cancelled. Run the annual comparison to retry.");
+};
+async function run(demo) {
   dirty();
   try {
     validate(c, data);
@@ -320,19 +331,17 @@ function run() {
     if (!(day >= 1 && day <= 365)) throw Error("Choose a date in 2025");
     txt("error", "");
     txt("status", "Comparing ten annual dispatch cases locally…");
-    worker = new Worker("worker.mjs", { type: "module" });
-    worker.onerror = () =>
-      txt(
-        "status",
-        "Worker failed. Serve the app over HTTP with JavaScript modules enabled.",
-      );
-    worker.onmessage = ({ data }) => {
+    const current = generation;
+    $("cancelRun").hidden = false;
+    const show = (data, source) => {
+      if (current !== generation) return;
+      $("cancelRun").hidden = true;
+      worker?.terminate();
       if (data.error) return txt("status", data.error);
       r = data.result;
       render();
       $("output").hidden = false;
-      txt(
-        "status",
+      txt("status", source + " · " +
         c.city +
           " weather · " +
           new Set(c.nodes.map((b) => b.account)).size +
@@ -346,8 +355,24 @@ function run() {
             : "synthetic loads"),
       );
     };
+    if (typeof demo === "string" && day === 11) {
+      txt("status", "Loading precomputed comparison…");
+      try {
+        const response = await fetch(demo + ".json.gz?v=450");
+        const saved = await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).json();
+        if (current !== generation) return;
+        if (JSON.stringify(saved.c) === JSON.stringify(c))
+          return show(saved, "Precomputed demo · V4.4 (489d2e1) · 11 Jan 2025");
+      } catch { /* Static host or browser lacks gzip support. Recompute locally. */ }
+      if (current !== generation) return;
+      txt("status", "Demo unavailable. Computing locally…");
+    }
+    worker = new Worker("worker.mjs", { type: "module" });
+    worker.onerror = () => show({error:"Worker failed. Serve over HTTP and retry."});
+    worker.onmessage = ({data}) => show(data, "Fresh local simulation · V4.5");
     worker.postMessage({ c, day });
   } catch (e) {
+    $("cancelRun").hidden = true;
     txt("error", e.message);
     txt("status", e.message);
   }
@@ -526,14 +551,16 @@ $("custom").onclick = () =>
   choose($("name").value.trim() || "Custom institution");
 $("name").oninput = list;
 list();
-function load() {
+function load(demo) {
   c = structuredClone(data.sites[$("site").value]);
   txt("title", $("site").selectedOptions[0].textContent);
   editor();
-  run();
+  run(demo);
 }
 $("site").onchange = load;
-load();
+const demo = new URLSearchParams(location.search).get("demo");
+if (["iitgn", "north", "fot"].includes(demo)) $("site").value = demo;
+load($("site").value === demo ? demo : null);
 
 import { frontier } from "./design.mjs";
 function resetLab() {
