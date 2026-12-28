@@ -41,3 +41,11 @@ Use the returned `job_id` for status, result or cancellation. Poll every 1–2 s
 | 5xx or interrupted connection | Check health and state before retrying. An accepted request can continue running |
 
 Public, credential-free simulation endpoints allow cross-origin browser access. Do not submit personal records. Handles are bearer capabilities and must stay out of shared logs and analytics. The container disables Uvicorn access logs. Hosting proxies can still log paths. Restarting discards jobs. There is no durable queue, identity layer, per-client quota or availability guarantee.
+
+## V4.4 campus VPP
+
+GET /plant/ serves the standalone workspace, including /plant/catalogue.json and /plant/data.json. It also works under a relative static hosting prefix. The command centre uses a module worker. It never submits meter data to the API. The legacy POST /jobs campus contract and GET /campus/config remain as documented in CAMPUS.md. GET /version identifies API 4.4.0 independently of the deployed ML bundle.
+
+Import compare(data, config, day) from frontend/plant/engine.mjs for Node 24 or modern browsers. Clone a data.sites entry (iitgn, north or fot). day selects an IST audit day from 1 to 365. compare returns an object keyed by A, C, B, R, D, F, S, K, E and I. Each value contains annual kWh, peak kW, INR bill and cash vectors, t CO₂, account peaks, pack lives, daily peaks and 24 trace frames. Links index config.nodes and specify sent and received kWh for PV, Pack or Charge. The lower-level simulate(data, config, mode, day, days, observe) accepts a synchronous account-hour observer for scientific replay. Use full years for economics.
+
+One to 32 nodes, integer account 1–9999, hours [start,end), positive feeder and transformer kVA. Capacity kWh, aggregate inverter power kW, existing and extra kWp, efficiency fractions 0.5–1, reserve 0.1–1. A meter array replaces a group's demand with 8,760 nonnegative hourly gross kWh readings. The optional browser CSV uses timestamp,kwh with 2025-01-01T00:00 through 2025-12-31T23:00 in order. Never paste private JSON into a public issue. Downloaded plans contain summaries. See [model and limitations](reports/v4_4/README.md).

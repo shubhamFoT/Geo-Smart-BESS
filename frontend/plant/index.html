@@ -61,7 +61,7 @@
         <p>
           Synthetic single-line allocation • Each account is isolated. Arrows
           show delivered energy per hour. Feeder ratings and voltage drops are
-          screening assumptions.
+          screening assumptions. Zero scheduled export still requires real-time curtailment. A separate AC replay of central D found reverse flow in 155 IITGN and 2,195 DU account-hours.
         </p>
         <div class="scroll" id="nodes"></div>
         <h3>Day profile · kW</h3>
@@ -90,6 +90,10 @@
           fixed annual performance. Grid CO₂ uses 0.727 kg/kWh. All values are
           screening estimates.
         </p>
+        <details>
+          <summary>Cash flow by year · selected case</summary>
+          <div class="scroll" id="cash"></div>
+        </details>
         <h3>Implementation action plan</h3>
         <p id="plan"></p>
         <button id="download">Download action plan</button>
@@ -105,10 +109,36 @@
         and approval.
       </p>
       <div class="scroll" id="edit"></div>
+      <label
+        >New group type<select id="kind">
+          <option>Custom</option>
+          <option>Academic</option>
+          <option>Laboratories</option>
+          <option>Hostels</option>
+          <option>Library</option>
+          <option>Administration</option>
+          <option>Cafeteria and mess</option>
+          <option>Auditorium</option>
+          <option>Sports</option>
+          <option>Water pumping</option>
+          <option>EV charging</option>
+        </select></label
+      >
+      <p>
+        New groups start from illustrative ratings. For pumps or EVs, set plug
+        kW and a service window. Only the eligible plug share can move.
+      </p>
       <button id="add">Add building</button>
       <button id="isolate">Separate every node</button>
       <h3>VPP controller & network</h3>
       <div id="fields"></div>
+      <p>
+        Balanced retains extra hostel energy before evening. Peak targets the
+        largest net loads. Cost uses peak control when demand fees apply and
+        immediate use otherwise. Renewable uses available energy immediately.
+        Preserve halves usable inventory. The action plan ranks feasible
+        simulated alternatives under this priority.
+      </p>
       <details>
         <summary>Advanced inputs · circuits, calendars and weather</summary>
         <p>

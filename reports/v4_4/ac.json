@@ -1,0 +1,46 @@
+{
+  "iitgn-D": {
+    "samples": 8760,
+    "failed": 0,
+    "low": 0.9786741907950911,
+    "high": 1.0,
+    "loading": 74.61429318782103,
+    "reverse": 155,
+    "violations": 0,
+    "loss_mwh": 32.95164800317995,
+    "max_residual_mva": 2.4997537944117304e-11
+  },
+  "iitgn-E": {
+    "samples": 8760,
+    "failed": 0,
+    "low": 0.9787500482311027,
+    "high": 1.0,
+    "loading": 74.329637796038,
+    "reverse": 154,
+    "violations": 0,
+    "loss_mwh": 32.91467761710841,
+    "max_residual_mva": 2.5165429358687266e-11
+  },
+  "north-D": {
+    "samples": 78840,
+    "failed": 0,
+    "low": 0.996045487327653,
+    "high": 1.0,
+    "loading": 16.849626439194076,
+    "reverse": 2195,
+    "violations": 0,
+    "loss_mwh": 3.9844382249070205,
+    "max_residual_mva": 5.957459992014172e-12
+  },
+  "north-E": {
+    "samples": 78840,
+    "failed": 0,
+    "low": 0.9961350265031297,
+    "high": 1.0,
+    "loading": 16.849626439194076,
+    "reverse": 2184,
+    "violations": 0,
+    "loss_mwh": 3.969749362738837,
+    "max_residual_mva": 5.957459992014172e-12
+  }
+}

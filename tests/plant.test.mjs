@@ -112,3 +112,42 @@ test("recompute IITGN annual record and discounted cash identities", () => {
   near(r.C.shared, r.D.shared);
   assert(r.D.npv < r.C.npv);
 });
+test("electrical clusters, hourly terminal replay and no double count", () => {
+  const c = site();
+  c.nodes[0].account = 2;
+  c.nodes[1].account = 2;
+  const x = run(c);
+  for (const { links } of x.trace)
+    for (const l of links)
+      assert.equal(c.nodes[l.from].account, c.nodes[l.to].account);
+  const previous = c.nodes.map((n) => n.capacity * n.reserve);
+  for (const f of x.trace)
+    for (const [i, n] of f.nodes.entries()) {
+      const b = c.nodes[i];
+      previous[i] += n.charge * b.etaIn - n.discharge / b.etaOut;
+      near(n.stored, previous[i]);
+    }
+  c.holidays = ["02-29"];
+  assert.throws(() => run(c));
+});
+test("archived sensitivities retain adverse and infeasible designs", () => {
+  for (const k of ["north", "iitgn"]) {
+    const s = results[k],
+      { A, B, C, D, E, I } = s.central;
+    assert(s.overload.D.violations > 0);
+    near(
+      A.bill - I.bill,
+      A.bill -
+        C.bill +
+        (C.bill - B.bill) +
+        (B.bill - D.bill) +
+        (D.bill - E.bill) +
+        (E.bill - I.bill),
+    );
+    near(D.demand, E.demand);
+    near(E.demand - I.demand, I.saved);
+    assert(D.npv < C.npv);
+  }
+  assert(results.north.central.B.grid < results.north.central.D.grid);
+  near(results.iitgn.noExpansion.D.bill, results.iitgn.noExpansion.B.bill);
+});

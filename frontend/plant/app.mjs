@@ -203,10 +203,58 @@ function render() {
       "Unserved kWh": fmt(x.unserved),
     }),
   );
+  html(
+    "cash",
+    table(
+      [
+        "Year",
+        "Bill reduction ₹",
+        "Upkeep ₹",
+        "Replacement ₹",
+        "Net ₹",
+        "Present value ₹",
+      ],
+      x.cash.map((v, y) => [
+        y,
+        ...[
+          y ? x.saving : 0,
+          y ? x.maintenance : 0,
+          x.replacements[y],
+          v,
+          v / 1.08 ** y,
+        ].map(fmt),
+      ]),
+    ),
+  );
+  const score = (a) =>
+    ({
+      balanced: -a.npv,
+      peak: a.peak,
+      cost: a.bill,
+      renewable: a.spill,
+      preserve: a.throughput,
+    })[c.priority];
+  const best = [B, r.R, D]
+    .filter((a) => !a.violations)
+    .sort((a, b) => score(a) - score(b))[0];
   txt(
     "plan",
     [
       $("title").textContent + " · " + $("date").value + " · " + cases[x.mode],
+      best
+        ? "Matched fleet, " +
+          c.priority +
+          " priority · " +
+          cases[best.mode] +
+          " ranks first among B, R and D under the selected metric."
+        : "No matched fleet controller clears network screening.",
+      "Price assumptions · ₹" +
+        fmt(c.rate) +
+        "/kWh and ₹" +
+        fmt(c.demand) +
+        "/kVA-month. Network allowance ₹" +
+        fmt(c.networkCost) +
+        ".",
       x.violations
         ? "Hold design. Review " +
           x.violations +
@@ -393,10 +441,11 @@ $("apply").onclick = () => {
 $("add").onclick = () => {
   if (c.nodes.length >= 32) return;
   c.nodes.push({
-    ...data.sites.fot.nodes[0],
+    ...(data.sites.fot.nodes.find((b) => b.kind === $("kind").value) ??
+      data.sites.fot.nodes[0]),
     count: 1,
-    name: "Custom load",
-    kind: "Custom",
+    name: $("kind").value + " " + (c.nodes.length + 1),
+    kind: $("kind").value,
     extra: 0,
     capacity: 0,
     power: 0,

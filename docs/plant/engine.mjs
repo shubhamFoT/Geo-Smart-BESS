@@ -18,8 +18,33 @@ const check = (x, msg) => {
 };
 export function validate(c, data) {
   check(
-    data.weather[c.city] && c.nodes.length > 0 && c.nodes.length <= 32,
+    Object.hasOwn(data.weather, c.city) &&
+      Array.isArray(c.nodes) &&
+      c.nodes.length > 0 &&
+      c.nodes.length <= 32,
     "Use 1–32 nodes and a supported weather city",
+  );
+  for (const key of ["holidays", "events", "exams"]) {
+    check(
+      Array.isArray(c[key]) &&
+        c[key].every(
+          (d) =>
+            typeof d === "string" &&
+            /^\d{2}-\d{2}$/.test(d) &&
+            Number.isFinite(Date.parse("2025-" + d)) &&
+            new Date("2025-" + d).toISOString().slice(5, 10) === d,
+        ),
+      "Invalid calendar date",
+    );
+  }
+  check(
+    Array.isArray(c.vacation) &&
+      c.vacation.every((m) => Number.isInteger(m) && m >= 1 && m <= 12),
+    "Invalid vacation month",
+  );
+  check(
+    ["balanced", "peak", "cost", "preserve", "renewable"].includes(c.priority),
+    "Unknown objective",
   );
   const range = (n, lo = 0, hi = 1e8) =>
     check(
@@ -348,7 +373,7 @@ function dispatch(rows, bs, c, k, mode, state, temps, prior) {
   for (const s of state) check(abs(s.e) < 1e-6, "Terminal imbalance");
   return { links: links.map((ls) => ls.filter((l) => l.sent > 1e-8)), net };
 }
-export function simulate(data, c, mode, day = 168, days = 365) {
+export function simulate(data, c, mode, day = 168, days = 365, observe) {
   validate(c, data);
   const k = data.pack,
     w = data.weather[c.city],
@@ -485,6 +510,7 @@ export function simulate(data, c, mode, day = 168, days = 365) {
         peaks[m] = max(peaks[m], grid);
         imports += grid;
         hours[idx] += grid;
+        if (observe) observe(idx, account, xs);
         if (d + 1 === day) {
           const frame = (r.trace[h] ??= { nodes: [], links: [] });
           for (const x of xs) frame.nodes[x.id] = x;

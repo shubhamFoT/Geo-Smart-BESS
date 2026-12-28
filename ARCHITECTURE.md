@@ -42,3 +42,9 @@ for file in docs/js/*.js scripts/*browser.cjs; do node --check "$file"; done
 ```
 
 [API contracts](API.md) · [Step 28 results and rollout](reports/step28/README.md) · [Detailed studies](reports/v4_2/README.md)
+
+## V4.4 browser-local campus model
+
+scripts/plant_data.py freezes public PV yield and temperature from the twin and translates legacy presets into group inventories. scripts/plant_catalogue.py extracts directory names separately. Campus Intelligence links to plant/ on both FastAPI and Pages. app.mjs owns a transient draft, private CSV ingestion, playback, annual views and plain-text plan export. worker.mjs loads only local data and uses engine.mjs to group by account, construct hourly service, route PV, dispatch thermal packs, enforce terminal conditions and price each case. Changing inputs discards the previous run. No job handles or server caches are shared with the existing campus module.
+
+scripts/plant_study.mjs runs the same code under Node. scripts/plant_ac.py consumes the public injection stream through the existing balanced AC solver. Its alternate physical-loss estimate remains outside settlement and indicates a need for reverse-flow control. See [V4.4 methods](reports/v4_4/README.md).

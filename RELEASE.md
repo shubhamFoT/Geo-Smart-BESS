@@ -1,3 +1,13 @@
+# V4.4.0 • Local release candidate
+
+Campus Intelligence adds a worker-based [campus command centre](reports/v4_4/README.md) at /plant/. The earlier campus module remains available. New features include editable account clusters, private building meters, direct and stored PV routing, controller comparisons, annual finance, implementation plans and the public institution directory. No public release has been made.
+
+Promotion gates include code review, hosted tests, the non-root Docker readiness check, API /version, Pages worker MIME and cache checks, and explicit authorization. Keep the private submission out of every deployment. The AC replay flags reverse flow under proxy dispatch. This is planning software only.
+
+For rollback after an authorized release, restore both API and static artifacts built from 6eb342b, invalidate cached dashboard assets and verify /version returns 4.3.1. Recheck the legacy campus job and mirror. Warn operators that in-memory jobs are lost on restart. No schema or database migration. Preserve branch history and the V4.2.1 and V4.3.1 records.
+
+---
+
 # V4.2.1 · Step 28 release review
 
 **Scope** — Stabilize the research prototype following Step 27.19. No Step 28 specification surfaced in the tracked roadmap, reports or Git history. Geo-Rating, Battery Passport, EV Energy Hub and the separate validation workspace remain concepts. The release adds no tariff product, hosting service or live control path.
