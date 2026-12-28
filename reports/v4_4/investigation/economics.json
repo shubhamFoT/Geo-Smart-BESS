@@ -1,0 +1,285 @@
+{
+  "iitgn": {
+    "A-C": {
+      "bill_reduction": 14751692.479758158,
+      "capital": 46800000,
+      "incremental_npv": 55170770.089243636,
+      "ceiling_inr": 98294589.73324016,
+      "break_even_annual_inr": 7023572.812362196,
+      "peak_cut_kw": 276.28238166858364,
+      "imports_avoided": 1940969.5714131314
+    },
+    "C-B": {
+      "bill_reduction": 28108.026800572872,
+      "capital": 5514300,
+      "incremental_npv": -5707301.707394244,
+      "ceiling_inr": 187291.5237600265,
+      "break_even_annual_inr": 827565.9734873687,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 4015.4324000813067
+    },
+    "B-D": {
+      "bill_reduction": 41522.71190786362,
+      "capital": 2000000,
+      "incremental_npv": -1846350.1289485234,
+      "ceiling_inr": 276677.2651474017,
+      "break_even_annual_inr": 300152.68428898277,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 5931.815986838192
+    },
+    "V-P": {
+      "bill_reduction": 41500.018069922924,
+      "capital": 2000000,
+      "incremental_npv": -1846512.139446465,
+      "ceiling_inr": 276526.0498551284,
+      "break_even_annual_inr": 300152.68428898277,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 5928.574009988457
+    },
+    "L-G": {
+      "bill_reduction": 16922.099937275052,
+      "capital": 2000000,
+      "incremental_npv": -2021973.0185383484,
+      "ceiling_inr": 112756.61237120701,
+      "break_even_annual_inr": 300152.68428898277,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 2417.4428481832147
+    },
+    "U-Q": {
+      "bill_reduction": 8276.217417433858,
+      "capital": 2000000,
+      "incremental_npv": -2083695.664828775,
+      "ceiling_inr": 55146.7159924889,
+      "break_even_annual_inr": 300152.68428898277,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 1182.316773917526
+    },
+    "C-Q": {
+      "bill_reduction": 283584.53777863085,
+      "capital": 7514300,
+      "incremental_npv": -6026243.311857619,
+      "ceiling_inr": 1889601.876794143,
+      "break_even_annual_inr": 1127718.6577763516,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": -3092.5913718119264
+    },
+    "C-P": {
+      "bill_reduction": 69624.82027733326,
+      "capital": 7514300,
+      "incremental_npv": -7553694.087810878,
+      "ceiling_inr": 463929.3527710015,
+      "break_even_annual_inr": 1127718.6577763516,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 9946.402896761894
+    },
+    "C-G": {
+      "bill_reduction": 115779.95281375945,
+      "capital": 7514300,
+      "incremental_npv": -7224194.2462971965,
+      "ceiling_inr": 771473.7123742538,
+      "break_even_annual_inr": 1127718.6577763516,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 2963.076314009726
+    },
+    "C-O": {
+      "bill_reduction": 787296.5382917225,
+      "capital": 7514300,
+      "incremental_npv": -2430261.3437283877,
+      "ceiling_inr": 5245973.6627490865,
+      "break_even_annual_inr": 1127718.6577763516,
+      "peak_cut_kw": 182.71458711338346,
+      "imports_avoided": -681.2924040202051
+    },
+    "C-H": {
+      "bill_reduction": 845410.2271839231,
+      "capital": 7514300,
+      "incremental_npv": -2015389.7958102163,
+      "ceiling_inr": 5633201.176838213,
+      "break_even_annual_inr": 1127718.6577763516,
+      "peak_cut_kw": 195.8975516917185,
+      "imports_avoided": -286.01674497127533
+    },
+    "A-existingTasks": {
+      "bill_reduction": 56984.48071889579,
+      "capital": 2000000,
+      "incremental_npv": -1735969.11403679,
+      "ceiling_inr": 379703.28903693525,
+      "break_even_annual_inr": 300152.68428898277,
+      "peak_cut_kw": 13.211475682709533,
+      "imports_avoided": 28.42135034687817
+    },
+    "A-existingIdle": {
+      "bill_reduction": 78741.07939258218,
+      "capital": 2000000,
+      "incremental_npv": -1580649.5337236202,
+      "ceiling_inr": 524673.4979506056,
+      "break_even_annual_inr": 300152.68428898277,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 11248.72562751174
+    },
+    "existingLocal-existingJoint": {
+      "bill_reduction": 0.0,
+      "capital": 2000000,
+      "incremental_npv": -2142779.2851655823,
+      "ceiling_inr": 0.0,
+      "break_even_annual_inr": 300152.68428898277,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 0.0
+    },
+    "localPeak-peakPolicy": {
+      "bill_reduction": -82303.7992400527,
+      "capital": 2000000,
+      "incremental_npv": -2730343.166260898,
+      "ceiling_inr": -548412.8814974166,
+      "break_even_annual_inr": 300152.68428898277,
+      "peak_cut_kw": -69.69318042328268,
+      "imports_avoided": 11.579410441219807
+    }
+  },
+  "north": {
+    "A-C": {
+      "bill_reduction": 8140206.348886244,
+      "capital": 37440000,
+      "incremental_npv": 17999813.961415906,
+      "ceiling_inr": 54240436.78415995,
+      "break_even_annual_inr": 5618858.2498897575,
+      "peak_cut_kw": 94.20389132469518,
+      "imports_avoided": 1062044.8903475385
+    },
+    "C-B": {
+      "bill_reduction": 387269.2012699917,
+      "capital": 4411440,
+      "incremental_npv": -1961670.1386766578,
+      "ceiling_inr": 2580481.3452684926,
+      "break_even_annual_inr": 662052.778789895,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 52553.77014126349
+    },
+    "B-D": {
+      "bill_reduction": 59541.40236572921,
+      "capital": 100000,
+      "incremental_npv": 317924.97911847715,
+      "ceiling_inr": 396740.762167588,
+      "break_even_annual_inr": 15007.634214449137,
+      "peak_cut_kw": 2.256090495145145,
+      "imports_avoided": -45.32465138565749
+    },
+    "V-P": {
+      "bill_reduction": 71703.53823380172,
+      "capital": 100000,
+      "incremental_npv": 404750.03238498117,
+      "ceiling_inr": 477780.42301142024,
+      "break_even_annual_inr": 15007.634214449137,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 9491.489640265703
+    },
+    "L-G": {
+      "bill_reduction": 59754.12595488876,
+      "capital": 100000,
+      "incremental_npv": 319443.60521838,
+      "ceiling_inr": 398158.1980280299,
+      "break_even_annual_inr": 15007.634214449137,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 7039.790088510141
+    },
+    "U-Q": {
+      "bill_reduction": 71236.58478721976,
+      "capital": 100000,
+      "incremental_npv": 401416.4684195523,
+      "ceiling_inr": 474668.98359392444,
+      "break_even_annual_inr": 15007.634214449137,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 6317.610929747112
+    },
+    "C-Q": {
+      "bill_reduction": 351134.9667954594,
+      "capital": 4511440,
+      "incremental_npv": -2326770.1113489,
+      "ceiling_inr": 2339708.989291541,
+      "break_even_annual_inr": 677060.4130043441,
+      "peak_cut_kw": 0.5389828668976406,
+      "imports_avoided": 22481.47854897473
+    },
+    "C-P": {
+      "bill_reduction": 289346.48558579385,
+      "capital": 4511440,
+      "incremental_npv": -2767875.8702780525,
+      "ceiling_inr": 1927995.3219223265,
+      "break_even_annual_inr": 677060.4130043441,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 34973.2617359655
+    },
+    "C-G": {
+      "bill_reduction": 316400.2807775587,
+      "capital": 4511440,
+      "incremental_npv": -2574739.79335324,
+      "ceiling_inr": 2108262.2101285825,
+      "break_even_annual_inr": 677060.4130043441,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 27782.705828165635
+    },
+    "C-O": {
+      "bill_reduction": 679514.0953337848,
+      "capital": 4511440,
+      "incremental_npv": 17516.750451047174,
+      "ceiling_inr": 4527789.561125885,
+      "break_even_annual_inr": 677060.4130043441,
+      "peak_cut_kw": 126.81191300662067,
+      "imports_avoided": 27906.897028895095
+    },
+    "C-H": {
+      "bill_reduction": 901889.1964990646,
+      "capital": 4511440,
+      "incremental_npv": 1605044.6496011817,
+      "ceiling_inr": 6009536.104169826,
+      "break_even_annual_inr": 677060.4130043441,
+      "peak_cut_kw": 163.70494906626345,
+      "imports_avoided": 33818.90596265998
+    },
+    "A-existingTasks": {
+      "bill_reduction": 118895.39010822773,
+      "capital": 100000,
+      "incremental_npv": 741650.9761985105,
+      "ceiling_inr": 792232.7290850208,
+      "break_even_annual_inr": 15007.634214449137,
+      "peak_cut_kw": 46.20152788588257,
+      "imports_avoided": 880.4755020290613
+    },
+    "A-existingIdle": {
+      "bill_reduction": 1593662.3462316915,
+      "capital": 100000,
+      "incremental_npv": 11269959.565254997,
+      "ceiling_inr": 10619011.121002242,
+      "break_even_annual_inr": 15007.634214449137,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 225102.99710710347
+    },
+    "existingLocal-existingJoint": {
+      "bill_reduction": 36478.112105734646,
+      "capital": 100000,
+      "incremental_npv": 153276.97427405915,
+      "ceiling_inr": 243063.70734045503,
+      "break_even_annual_inr": 15007.634214449137,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 4778.656473391689
+    },
+    "localPeak-peakPolicy": {
+      "bill_reduction": 57679.77989581972,
+      "capital": 100000,
+      "incremental_npv": -550290.5619842793,
+      "ceiling_inr": -413623.18629261514,
+      "break_even_annual_inr": 134762.46893521407,
+      "peak_cut_kw": 0.0,
+      "imports_avoided": 4685.018512428738
+    },
+    "P-hypothetical": {
+      "bill_reduction": 2963885.3288985193,
+      "capital": 10000000,
+      "incremental_npv": 10445175.002816448,
+      "ceiling_inr": 19749184.22548527,
+      "break_even_annual_inr": 1500763.4214449136,
+      "peak_cut_kw": -16.58159379187873,
+      "imports_avoided": 385032.7687297957
+    }
+  }
+}

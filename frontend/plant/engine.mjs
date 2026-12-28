@@ -102,7 +102,7 @@ export function validate(c, data) {
       );
   }
 }
-function profile(b, c, date, h, t, pv, index, save) {
+export function profile(b, c, date, h, t, pv, index, save) {
   const md = date.toISOString().slice(5, 10),
     week = date.getUTCDay() % 6 !== 0,
     term =
@@ -156,7 +156,7 @@ export function shave(net, h, energy, power) {
   }
   return min(power, energy, max(0, net[h] - high));
 }
-function thermal(T, ambient, p, b, k) {
+export function thermal(T, ambient, p, b, k) {
   const q =
       ((((p * 5.12) / max(b.capacity, 1e-10)) * 1000) / k.v_nom) ** 2 *
       k.rint_ohm,
@@ -191,7 +191,7 @@ function route(xs, i, offer, room, eff, links, type) {
   }
   return sent;
 }
-function schedule(rows, bs) {
+export function schedule(rows, bs) {
   const net = rows.map((xs) => sum(xs, (x) => x.demand - x.pv));
   bs.forEach((b, i) => {
     const origin = b.end - 1,
