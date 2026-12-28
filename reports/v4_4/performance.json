@@ -1,0 +1,16 @@
+{
+  "fot": {
+    "annualTenCasesMs": 2943.793369,
+    "firstDayMs": 2.0230890000002546
+  },
+  "north": {
+    "annualTenCasesMs": 6863.686586,
+    "firstDayMs": 6.281025000000227
+  },
+  "iitgn": {
+    "annualTenCasesMs": 2404.6424479999987,
+    "firstDayMs": 0.6777399999991758
+  },
+  "peakRSSKiB": 259040,
+  "node": "v24.24.0"
+}
