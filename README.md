@@ -8,7 +8,7 @@ An independent climate-aware energy intelligence and battery storage decision-su
 [![Model](https://img.shields.io/badge/Surrogate-LightGBM%20%2B%20Split%20CQR%20v3-f59e0b?style=flat-square)](artifacts/eval_report.json)
 [![Tests](https://github.com/shubhamFoT/Geo-Smart-BESS/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/shubhamFoT/Geo-Smart-BESS/actions/workflows/tests.yml)
 
-**V4.3.1 development candidate · local development** — Compare solar and storage designs, inspect simulated hourly behavior and test fleet contracts against a synthetic network. Software validation cannot establish hardware performance, investment returns or approval for grid operation.
+**V4.3.1 · Campus Intelligence** — Compare solar and storage designs, inspect simulated hourly behavior and test fleet contracts against a synthetic network. Software validation cannot establish hardware performance, investment returns or approval for grid operation.
 
 [Validation report and benchmarks](reports/step28/README.md) · [Architecture](ARCHITECTURE.md) · [HTTP API](API.md) · [Release notes and rollback](RELEASE.md)
 

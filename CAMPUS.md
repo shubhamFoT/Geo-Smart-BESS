@@ -1,4 +1,4 @@
-# Campus Intelligence · V4.3.1 development
+# Campus Intelligence · V4.3.1
 
 Choose a profile, edit its independent draft and run A–D. Campus comparison keeps the last completed results until the form changes or the module closes. No campus partnership, endorsement, live control or measured savings are implied. The original nine-building Delhi sensitivity study remains available separately.
 

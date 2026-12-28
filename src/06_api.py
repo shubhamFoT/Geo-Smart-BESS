@@ -45,7 +45,7 @@ def unit_pv(city, year, panel):
     return profile
 
 
-app = FastAPI(title="Geo-Smart BESS Pan-India ML Recommender API", version="4.3.0-rc.1")
+app = FastAPI(title="Geo-Smart BESS Pan-India ML Recommender API", version="4.3.1")
 app.add_exception_handler(RequestValidationError, invalid_request)
 app.add_middleware(RequestLimits)
 app.add_middleware(
