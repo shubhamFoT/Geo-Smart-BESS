@@ -47,6 +47,7 @@ jobs:
           python -c 'from src.server import app; assert {"/finance/evaluate", "/jobs", "/jobs/{job_id}/result"} <= app.openapi()["paths"].keys()'
           for file in docs/js/*.js scripts/*browser.cjs; do node --check "$file"; done
           sed -n '/^<script>$/,/^<\/script>$/p' frontend/index.html | sed '1d;$d' | node --check
+          node tests/plant.test.mjs
           diff -qr --exclude EQUATIONS.md --exclude FINANCE.md docs frontend
           if [[ "$BASE" == 0000000000000000000000000000000000000000 ]]; then
             BASE=HEAD^
@@ -76,6 +77,7 @@ jobs:
           curl --retry 60 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8077/health
           for browser in chromium firefox webkit; do
             BROWSER="$browser" node scripts/campus_browser.cjs
+            BROWSER="$browser" node scripts/plant_browser.cjs
           done
 
       - name: Verify the non-root Docker image and dashboard

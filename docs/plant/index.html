@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Campus VPP · Geo-Smart BESS</title
+  ><link rel="stylesheet" href="plant.css" />
+  <header>
+    <a href="../">← Geo-Smart BESS</a><b>Campus Intelligence</b
+    ><small>V4.4.0 / SIMULATION</small>
+  </header>
+  <main>
+    <section class="top">
+      <div>
+        <small>ENERGY COMMAND CENTRE &nbsp; / &nbsp; 2025 IST</small>
+        <h1 id="title">Campus VPP</h1>
+      </div>
+      <label
+        >Study boundary<select id="site">
+          <option value="iitgn">IIT Gandhinagar</option>
+          <option value="north">University of Delhi · North</option>
+          <option value="fot">DU · Faculty of Technology pilot</option>
+        </select></label
+      >
+    </section>
+    <nav>
+      <a href="#flow">Energy network</a><a href="#compare">Dispatch</a
+      ><a href="#impact">Impact & plan</a><a href="#audit">Buildings & fleet</a
+      ><a href="#directory">Catalogue</a><a href="#sources">Evidence</a>
+    </nav>
+    <p id="status" role="status"></p>
+    <div id="output" hidden>
+      <section id="flow">
+        <div class="top">
+          <h2>Power allocation</h2>
+          <label>Controller<select id="mode"></select></label
+          ><label
+            >Date<input
+              type="date"
+              id="date"
+              min="2025-01-01"
+              max="2025-12-31"
+              value="2025-01-11"
+          /></label>
+        </div>
+        <div class="controls">
+          <button id="play">Play</button
+          ><input
+            aria-label="Hour"
+            id="hour"
+            type="range"
+            min="0"
+            max="23"
+            value="12"
+          /><strong id="time"></strong>
+        </div>
+        <div id="stats"></div>
+        <div id="map"></div>
+        <div id="links"></div>
+        <p>
+          Synthetic single-line allocation • Each account is isolated. Arrows
+          show delivered energy per hour. Feeder ratings and voltage drops are
+          screening assumptions.
+        </p>
+        <div class="scroll" id="nodes"></div>
+        <h3>Day profile · kW</h3>
+        <div id="chart"></div>
+      </section>
+      <section id="compare">
+        <small>365 DAYS &nbsp; / &nbsp; SAME WEATHER AND SERVICE</small>
+        <h2>Dispatch comparison</h2>
+        <div id="delta"></div>
+        <div class="scroll" id="table"></div>
+        <p>
+          A includes existing behind-meter sharing. C adds PV. B, R, D and F
+          have identical installed assets. D uses perfect net-load information.
+          F uses yesterday’s net load with retrospective terminal correction. S
+          and K add separate interventions to C. E adds tasks to D. I adds idle
+          recovery to E.
+        </p>
+        <h3>Daily peak imports · kW</h3>
+        <div id="annual"></div>
+      </section>
+      <section id="impact">
+        <h2>Financial & environmental impact</h2>
+        <div id="money"></div>
+        <p>
+          11 years • 8% discount • 1% annual maintenance • no export revenue •
+          fixed annual performance. Grid CO₂ uses 0.727 kg/kWh. All values are
+          screening estimates.
+        </p>
+        <h3>Implementation action plan</h3>
+        <p id="plan"></p>
+        <button id="download">Download action plan</button>
+      </section>
+    </div>
+    <section id="audit">
+      <small>SCENARIO DESIGN</small>
+      <h2>Building audit & battery fleet</h2>
+      <p>
+        Each row represents a group. Match account IDs only for a hypothetical
+        shared bus. Keep separate IDs for independent meters. One transfer
+        budget per account. Changing connections requires an engineering survey
+        and approval.
+      </p>
+      <div class="scroll" id="edit"></div>
+      <button id="add">Add building</button>
+      <button id="isolate">Separate every node</button>
+      <h3>VPP controller & network</h3>
+      <div id="fields"></div>
+      <details>
+        <summary>Advanced inputs · circuits, calendars and weather</summary>
+        <p>
+          Edit JSON for per-block lighting, fans, HVAC, plugs, lab and critical
+          kW, group count, category, operating hours, charge and discharge
+          efficiency, availability fraction and feeder kVA. Hostels and
+          Cafeteria use distinct schedules. Other types use teaching schedules.
+          Exams and events accept MM-DD lists. Use delhi or gandhinagar for
+          weather.
+        </p>
+        <textarea id="json" aria-label="Scenario JSON"></textarea
+        ><button id="apply">Apply JSON to editor</button>
+      </details>
+      <details>
+        <summary>Private building meter · gross hourly kWh</summary>
+        <p>
+          Authorized anonymous data only. Exact timestamp,kwh header and 8,760
+          ordered IST rows starting 2025-01-01T00:00, up to three decimals.
+          Replaces this group’s gross load. All service protected. Stays in this
+          browser session, visible in JSON. Reset by reselecting the site.
+        </p>
+        <label>Group<select id="meterNode"></select></label
+        ><label>CSV<input id="meter" type="file" accept=".csv" /></label>
+      </details>
+      <button id="run">Run annual comparison</button>
+      <p id="error" role="alert"></p>
+    </section>
+    <section id="directory">
+      <small>INSTITUTIONAL CATALOGUE</small>
+      <h2>Start a campus study</h2>
+      <p>
+        Only IIT Gandhinagar and DU have researched scenarios. Every other entry
+        starts an editable synthetic Delhi example. No profile is field
+        validated.
+      </p>
+      <div class="top">
+        <label
+          >Institution or custom name<input
+            list="options"
+            id="name"
+            placeholder="Search by name or family" /></label
+        ><datalist id="options"></datalist
+        ><button id="custom">Create scenario</button>
+      </div>
+      <div id="list"></div>
+    </section>
+    <section id="sources">
+      <h2>Data provenance & validation</h2>
+      <p>
+        Institution-reported •
+        <a
+          href="https://iitgn.ac.in/assets/pdfs/nirf/nirf-2026/SDG_Institution_NIRF_2026.pdf"
+          >IITGN AY 2024–25</a
+        >
+        reports 15,964,751 kWh consumed and 626,501 renewable kWh. Synthetic
+        2025 demand remains independent.
+        <a href="https://csd.iitgn.ac.in/wp/practice3/">500 kWp</a> and
+        <a
+          href="https://dr.du.ac.in/sites/default/files/2026-03/DRC%20AR%2025-26.pdf"
+          >333 kWdc at Daulat Ram</a
+        >
+        are existing nameplates. Hansraj capacity unresolved.
+      </p>
+      <p>
+        Engineering estimate • Weather-driven PV, dynamic LFP temperature and
+        calendar/cycle life. Synthetic assumption • Loads, topology, prices and
+        expansion. Measured • Optional user meter only. Simulated output • All
+        comparisons. Protected loads assume available grid. A flagged hour
+        requires redesign. No electrical work is authorized.
+      </p>
+      <p>
+        Directory checked 28 Dec 2026 •
+        <a
+          href="https://josaa.admissions.nic.in/applicant/seatmatrix/instituteview.aspx"
+          >JoSAA 2026–27</a
+        >
+        admissions families including Diu as a campus •
+        <a href="https://www.iiseradmission.in/iisers">IISERs</a> •
+        <a href="https://www.du.ac.in/index.php?page=north-campus">DU</a> is
+        listed separately.
+      </p>
+    </section>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</html>

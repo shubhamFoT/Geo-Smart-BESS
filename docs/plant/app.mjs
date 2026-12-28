@@ -1,0 +1,486 @@
+import { cases, validate } from "./engine.mjs";
+const $ = (id) => document.getElementById(id),
+  html = (id, s) => ($(id).innerHTML = s),
+  txt = (id, s) => ($(id).textContent = s);
+const esc = (s) =>
+  String(s)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll('"', "&quot;");
+const fmt = (n) =>
+  n == null ? "—" : n.toLocaleString("en-IN", { maximumFractionDigits: 1 });
+const sum = (a, k) => a.reduce((v, x) => v + x[k], 0);
+const cards = (o) =>
+  Object.entries(o)
+    .map(([k, v]) => `<div class="metric">${k}<b>${v}</b></div>`)
+    .join("");
+const table = (heads, rows) =>
+  `<table><thead><tr>${heads.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((t) => `<td>${t}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const [data, directory] = await Promise.all(
+  ["data", "catalogue"].map((p) => fetch(p + ".json").then((x) => x.json())),
+);
+let c, r, worker, timer;
+html(
+  "mode",
+  Object.entries(cases)
+    .map(([k, n]) => `<option value="${k}">${k} · ${n}</option>`)
+    .join(""),
+);
+$("mode").value = "D";
+const chart = (id, series, legend) => {
+  const peak = Math.max(1, ...series.flat()),
+    colors = ["#2167b0", "#bd6610", "#068473"];
+  html(
+    id,
+    `<svg viewBox="0 0 1040 200" role="img" aria-label="${legend.join(", ")}"><rect width="1040" height="200" fill="#f5f9fc"/>${[0, 0.5, 1].map((f) => `<text x="8" y="${170 - f * 118}">${fmt(peak * f)}</text><path d="M80 ${165 - f * 118}H1020" stroke="#d1dee7"/>`).join("")}${series.map((s, i) => `<text x="${90 + i * 305}" y="24" fill="${colors[i]}" font-weight="bold">${esc(legend[i])}</text><polyline fill="none" stroke="${colors[i]}" stroke-width="2.6" points="${s.map((n, h) => [80 + (940 * h) / (s.length - 1), 165 - (n / peak) * 118].join(",")).join(" ")}"/>`).join("")}${Array.from({ length: 12 }, (_, i) => `<text y="190" x="${78 + i * 80}">${id === "annual" ? "D" + (1 + i * 31) : i * 2 + ":00"}</text>`).join("")}</svg>`,
+  );
+};
+function frame() {
+  const h = +$("hour").value,
+    { nodes, links } = r[$("mode").value].trace[h];
+  txt("time", h.toString().padStart(2, "0") + ":00 IST");
+  html(
+    "stats",
+    cards({
+      "End use": fmt(sum(nodes, "demand")) + " kW",
+      Solar: fmt(sum(nodes, "pv")) + " kW",
+      "Delivered across nodes": fmt(sum(links, "received")) + " kW",
+      "Grid in / out":
+        fmt(sum(nodes, "grid")) + " / " + fmt(sum(nodes, "export")) + " kW",
+      "Pack in / out":
+        fmt(sum(nodes, "charge")) +
+        " / " +
+        fmt(sum(nodes, "discharge")) +
+        " kW",
+    }),
+  );
+  const y = (i) => 51 + 52 * i,
+    short = (i) =>
+      esc(
+        c.nodes[i].name
+          .replace("Library and administration", "Library + admin")
+          .replace("Cafeteria and common facilities", "Cafeteria + common")
+          .slice(0, 23),
+      ),
+    height = y(nodes.length);
+  const lines = links
+    .map((l) => {
+      const color =
+        l.type === "PV"
+          ? "#ffc76b"
+          : l.type === "Charge"
+            ? "#5de2be"
+            : "#94beff";
+      return `<path d="M330 ${y(l.from)} C505 ${y(l.from)} 555 ${y(l.to)} 730 ${y(l.to)}" stroke="${color}" stroke-width="${Math.min(10, 1.5 + Math.sqrt(l.received) / 2)}" fill="none" opacity=".9"><title>${short(l.from)} → ${short(l.to)} · ${fmt(l.received)} kW</title></path><path d="M720 ${y(l.to) - 7}l14 7 -14 7Z" fill="${color}"/>`;
+    })
+    .join("");
+  html(
+    "map",
+    `<svg viewBox="0 0 1060 ${height}" role="img" aria-label="Hourly transfers by origin and destination"><g font-size="12" fill="#96bed1" letter-spacing="1.3"><text x="18" y="21">SOURCE · PV OUTPUT</text><text x="745" y="21">RECEIVER · END USE</text><text x="388" y="21" fill="#ffc76b">PV</text><text x="446" y="21" fill="#5de2be">TO PACK</text><text x="555" y="21" fill="#94beff">FROM PACK</text></g>${lines}${nodes.map((n, i) => [0, 1].map((j) => `<g transform="translate(${j ? 735 : 12},${y(i) - 19})"><rect rx="8" width="315" height="40" fill="${(j ? n.received : n.sent) > 0.01 ? "#20556a" : "#16374e"}"/><text x="10" y="25" fill="white" font-size="14">${short(i)}</text><text x="304" y="25" text-anchor="end" font-weight="bold" fill="${j ? "#acf1df" : "#ffd894"}">${fmt(j ? n.demand : n.pv)} kW</text></g>`).join("")).join("")}${links.length ? "" : `<text x="530" y="${height / 2}" fill="white" text-anchor="middle">No eligible transfers this hour</text>`}</svg>`,
+  );
+  html(
+    "links",
+    links
+      .map(
+        (l) =>
+          `<span>${short(l.from)} → ${short(l.to)} · ${l.type} ${fmt(l.received)} kW</span>`,
+      )
+      .join(""),
+  );
+  html(
+    "nodes",
+    table(
+      [
+        "Account / group",
+        "PV local",
+        "Sent",
+        "Received",
+        "Grid in",
+        "Export",
+        "Spill",
+        "SOC / floor kWh",
+        "Cell °C",
+        "Feeder %",
+        "V pu",
+        "Dispatch · kW",
+      ],
+      nodes.map((n, i) => [
+        c.nodes[i].account + " / " + esc(c.nodes[i].name),
+        ...[n.local, n.sent, n.received, n.grid, n.export, n.spill].map(fmt),
+        fmt(n.stored) + " / " + fmt(n.floor),
+        n.floor ? fmt(n.temp) : "—",
+        fmt(n.loading * 100),
+        n.voltage.toFixed(3),
+        n.charge
+          ? "Surplus charge " + fmt(n.charge)
+          : n.discharge
+            ? "Serve deficit " + fmt(n.discharge)
+            : n.spill
+              ? "Export or transfer limited"
+              : n.grid
+                ? "Grid covers residual"
+                : n.sent
+                  ? "Share surplus"
+                  : "Local balance",
+      ]),
+    ),
+  );
+}
+function render() {
+  const { A, B, C, D, E, I } = r,
+    x = r[$("mode").value];
+  frame();
+  const ids = c.nodes.map((_, i) => i).filter((i) => c.nodes[i].count);
+  const groups = [
+    ids.find((i) => c.nodes[i].kind === "Academic") ?? 0,
+    ids.find((i) => c.nodes[i].kind === "Hostels") ?? ids[1] ?? 0,
+  ];
+  chart(
+    "chart",
+    [
+      ...groups.map((i) => x.trace.map((f) => f.nodes[i].demand)),
+      x.trace.map((f) => sum(f.nodes, "pv")),
+    ],
+    [...groups.map((i) => c.nodes[i].name.slice(0, 30)), "Total PV"],
+  );
+  chart(
+    "annual",
+    [A.daily, B.daily, D.daily],
+    ["A · Existing", "B · Independent", "D · Coordinated"],
+  );
+  html(
+    "delta",
+    cards({
+      "B → D · bill reduction": "₹" + fmt(B.bill - D.bill),
+      "Peak reduction": fmt(B.peak - D.peak) + " kW",
+      "D → E · task value": "₹" + fmt(D.bill - E.bill),
+      "E → I · conserved": fmt(E.demand - I.demand) + " kWh",
+    }),
+  );
+  html(
+    "table",
+    table(
+      [
+        "Scenario",
+        "Imports MWh",
+        "PV shared MWh",
+        "Shift MWh",
+        "Peak kW",
+        "Bill ₹",
+        "NPV vs A ₹",
+        "Pack °C",
+        "Flagged h",
+      ],
+      Object.values(r).map((a) => [
+        a.mode + " · " + cases[a.mode],
+        ...[
+          a.grid / 1000,
+          a.shared / 1000,
+          a.shift / 1000,
+          a.peak,
+          a.bill,
+          a.npv,
+          a.hot,
+          a.violations,
+        ].map(fmt),
+      ]),
+    ),
+  );
+  html(
+    "money",
+    cards({
+      "Selected case": x.mode,
+      "Capital ₹": fmt(x.capex),
+      "Annual O&M ₹": fmt(x.maintenance),
+      "Demand fees ₹": fmt(x.demandCost),
+      "Grid CO₂ t": fmt(x.co2),
+      "C → D NPV ₹": fmt(D.npv - C.npv),
+      "B → D NPV ₹": fmt(D.npv - B.npv),
+      "Storage loss MWh": fmt(x.storageLoss / 1000),
+      "Transfer loss MWh": fmt(x.loss / 1000),
+      "PV used MWh": fmt(x.self / 1000),
+      "Essential MWh": fmt(x.essential / 1000),
+      "Unserved kWh": fmt(x.unserved),
+    }),
+  );
+  txt(
+    "plan",
+    [
+      $("title").textContent + " · " + $("date").value + " · " + cases[x.mode],
+      x.violations
+        ? "Hold design. Review " +
+          x.violations +
+          " flagged hours with the utility."
+        : "Verify transformer, voltage, reverse flow and protection against an approved single-line diagram.",
+      D.npv > C.npv
+        ? "Seek pack and inverter quotes before proceeding."
+        : "Defer coordinated battery procurement. Incremental NPV versus PV alone is ₹" +
+          fmt(D.npv - C.npv) +
+          ".",
+      C.npv > 0
+        ? "Survey roofs, shading and metering before pricing PV."
+        : "Reassess PV and network investment before procurement.",
+      "Validate schedules with facilities staff. Meter one teaching block and hostel for a term. Test in shadow mode and retain manual overrides. No cross-meter credits assumed.",
+    ].join("\n"),
+  );
+}
+$("download").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob(
+      [
+        $("plan").textContent +
+          "\n" +
+          $("table").innerText +
+          "\n" +
+          $("money").innerText,
+      ],
+      { type: "text/plain" },
+    ),
+  );
+  a.download = "campus-plan.txt";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+};
+function stop() {
+  clearInterval(timer);
+  timer = null;
+  txt("play", "Play");
+}
+$("play").onclick = () => {
+  if (timer) return stop();
+  txt("play", "Pause");
+  timer = setInterval(() => {
+    $("hour").value = (+$("hour").value + 1) % 24;
+    frame();
+  }, 1200);
+};
+$("hour").oninput = frame;
+$("mode").onchange = render;
+function dirty() {
+  stop();
+  worker?.terminate();
+  $("output").hidden = true;
+  txt("status", "Draft changed · run again to update comparisons.");
+}
+function run() {
+  dirty();
+  try {
+    validate(c, data);
+    const day = 1 + ($("date").valueAsNumber - Date.UTC(2025, 0, 1)) / 86400000;
+    if (!(day >= 1 && day <= 365)) throw Error("Choose a date in 2025");
+    txt("error", "");
+    txt("status", "Comparing ten annual dispatch cases locally…");
+    worker = new Worker("worker.mjs", { type: "module" });
+    worker.onerror = () =>
+      txt(
+        "status",
+        "Worker failed. Serve the app over HTTP with JavaScript modules enabled.",
+      );
+    worker.onmessage = ({ data }) => {
+      if (data.error) return txt("status", data.error);
+      r = data.result;
+      render();
+      $("output").hidden = false;
+      txt(
+        "status",
+        c.city +
+          " weather · " +
+          new Set(c.nodes.map((b) => b.account)).size +
+          " synthetic account(s) · " +
+          fmt(sum(c.nodes, "existing") + sum(c.nodes, "extra")) +
+          " kWp expanded · " +
+          fmt(sum(c.nodes, "capacity")) +
+          " kWh proposed · " +
+          (c.nodes.some((b) => b.meter)
+            ? "user meter included"
+            : "synthetic loads"),
+      );
+    };
+    worker.postMessage({ c, day });
+  } catch (e) {
+    txt("error", e.message);
+    txt("status", e.message);
+  }
+}
+$("date").onchange = run;
+$("run").onclick = () => {
+  run();
+  window.scrollTo(0, 0);
+};
+
+const columns = {
+  name: "Group",
+  account: "Account",
+  count: "Count",
+  occupancy: "Occupied 0–1",
+  start: "Open",
+  end: "Close",
+  critical: "Critical kW",
+  existing: "PV kWp",
+  extra: "Add kWp",
+  capacity: "Pack kWh",
+  power: "Inverter kW",
+  reserve: "Reserve 0–1",
+  feeder: "Feeder kVA",
+};
+const settings = {
+  transfer: "Transfer kW",
+  transformer: "Transformer kVA",
+  loss: "Transfer loss 0–0.25",
+  exportLimit: "Export kW",
+  rate: "Import ₹/kWh",
+  demand: "₹/kVA-month",
+  networkCost: "Network capex ₹",
+  controls: "Controls ₹",
+  daytime: "Hostel day factor",
+  flexible: "Plug share 0–0.2",
+  recovery: "Idle recovery 0–1",
+};
+function editor() {
+  dirty();
+  html(
+    "edit",
+    table(
+      Object.values(columns),
+      c.nodes.map((b, i) =>
+        Object.keys(columns).map(
+          (k) =>
+            `<input aria-label="${i + 1} ${columns[k]}" data-i="${i}" data-k="${k}" type="${k === "name" ? "text" : "number"}" step="any" value="${esc(b[k])}">`,
+        ),
+      ),
+    ),
+  );
+  html(
+    "fields",
+    Object.entries(settings)
+      .map(
+        ([k, n]) =>
+          `<label>${n}<input type="number" step="any" data-k="${k}" value="${esc(c[k])}"></label>`,
+      )
+      .join("") +
+      `<label>Priority<select data-k="priority">${["balanced", "peak", "cost", "renewable", "preserve"].map((p) => `<option ${p === c.priority ? "selected" : ""}>${p}</option>`).join("")}</select></label>`,
+  );
+  html(
+    "meterNode",
+    c.nodes
+      .map((b, i) => `<option value="${i}">${esc(b.name)}</option>`)
+      .join(""),
+  );
+  $("json").value = JSON.stringify(c, null, 2);
+  document.querySelectorAll("[data-k]").forEach(
+    (el) =>
+      (el.oninput = () => {
+        dirty();
+        const { i, k } = el.dataset;
+        (i == null ? c : c.nodes[i])[k] =
+          el.type === "number" ? el.valueAsNumber : el.value;
+        $("json").value = JSON.stringify(c, null, 2);
+      }),
+  );
+}
+$("apply").onclick = () => {
+  try {
+    const draft = JSON.parse($("json").value);
+    validate(draft, data);
+    c = draft;
+    editor();
+    txt("error", "Applied");
+  } catch (e) {
+    txt("error", e.message);
+  }
+};
+$("add").onclick = () => {
+  if (c.nodes.length >= 32) return;
+  c.nodes.push({
+    ...data.sites.fot.nodes[0],
+    count: 1,
+    name: "Custom load",
+    kind: "Custom",
+    extra: 0,
+    capacity: 0,
+    power: 0,
+    account: 1 + Math.max(...c.nodes.map((n) => n.account)),
+  });
+  editor();
+};
+$("isolate").onclick = () => {
+  c.nodes.forEach((b, i) => (b.account = i + 1));
+  editor();
+};
+$("meter").onchange = async (e) => {
+  const file = e.target.files[0],
+    b = c.nodes[$("meterNode").value];
+  if (!file) return;
+  try {
+    if (file.size > 350000) throw Error("File too large");
+    const rows = (await file.text()).trimEnd().split(/\r?\n/);
+    if (rows.shift() !== "timestamp,kwh" || rows.length !== 8760)
+      throw Error("Expected timestamp,kwh and one full year");
+    b.meter = rows.map((s, i) => {
+      const t = new Date(Date.UTC(2025, 0, 1, i)).toISOString().slice(0, 16),
+        [stamp, n, ...extra] = s.split(",");
+      if (
+        extra.length ||
+        t !== stamp ||
+        !/^\d+(\.\d{1,3})?$/.test(n) ||
+        +n > 1e5
+      )
+        throw Error("Check reading at " + t);
+      return +n;
+    });
+    editor();
+    txt("error", "Local meter applied to " + b.name);
+  } catch (err) {
+    txt("error", err.message);
+  }
+  e.target.value = "";
+};
+const names = {
+  "University of Delhi · North": "north",
+  "Faculty of Technology · DU": "fot",
+};
+for (const [id, [family, name]] of Object.entries(directory))
+  names[family + " · " + name] = id === "111" ? "iitgn" : "custom";
+const labels = Object.keys(names);
+html("options", labels.map((n) => `<option value="${esc(n)}">`).join(""));
+function choose(n) {
+  const key = Object.hasOwn(names, n) ? names[n] : "custom";
+  if (key !== "custom") {
+    $("site").value = key;
+    load();
+  } else {
+    $("site").value = "";
+    c = structuredClone(data.sites.fot);
+    txt("title", n + " · synthetic");
+    editor();
+    location.hash = "audit";
+    return;
+  }
+  window.scrollTo(0, 0);
+}
+function list() {
+  const s = $("name").value.toLowerCase();
+  $("list").replaceChildren(
+    ...labels
+      .filter((n) => n.toLowerCase().includes(s))
+      .map((n) => {
+        const b = document.createElement("button");
+        b.textContent = n;
+        b.onclick = () => choose(n);
+        return b;
+      }),
+  );
+}
+$("custom").onclick = () =>
+  choose($("name").value.trim() || "Custom institution");
+$("name").oninput = list;
+list();
+function load() {
+  c = structuredClone(data.sites[$("site").value]);
+  txt("title", $("site").selectedOptions[0].textContent);
+  editor();
+  run();
+}
+$("site").onchange = load;
+load();

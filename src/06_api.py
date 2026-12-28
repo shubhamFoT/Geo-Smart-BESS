@@ -45,7 +45,7 @@ def unit_pv(city, year, panel):
     return profile
 
 
-app = FastAPI(title="Geo-Smart BESS Pan-India ML Recommender API", version="4.3.1")
+app = FastAPI(title="Geo-Smart BESS Pan-India ML Recommender API", version="4.4.0")
 app.add_exception_handler(RequestValidationError, invalid_request)
 app.add_middleware(RequestLimits)
 app.add_middleware(
@@ -619,12 +619,12 @@ def customer_policy(req: _POLICY_MOD.CustomerPolicyRequest):
 
 
 # === V4 FRONTEND STATIC MOUNTS ===
-for _folder in ("css", "js"):
+for _folder in ("css", "js", "plant"):
     _static_dir = ROOT / "frontend" / _folder
     if _static_dir.exists():
         app.mount(
             "/" + _folder,
-            StaticFiles(directory=str(_static_dir)),
+            StaticFiles(directory=str(_static_dir), html=_folder == "plant"),
             name="v4_" + _folder
         )
 

@@ -395,7 +395,7 @@
   async function mount(page) {
     const token = (active = {});
     page.innerHTML =
-      '<div id="campus"><section class="lead"><small>CAMPUS INTELLIGENCE / ANNUAL STUDY</small><h2>Which loads can wait until noon?</h2>Compare demand controls, rooftop solar and storage with the same service requirements.</section><div role="status">Loading campus assumptions…</div></div>';
+      '<div id="campus"><section class="lead"><small>CAMPUS INTELLIGENCE / ANNUAL STUDY</small><h2>Campus virtual power plant</h2><p><a href="./plant/">Open energy command centre →</a></p><h3>Legacy annual study</h3>Compare demand controls, rooftop solar and storage with the same service requirements.</section><div role="status">Loading campus assumptions…</div></div>';
     const root = page.querySelector("#campus"),
       status = root.querySelector("[role=status]");
     try {
