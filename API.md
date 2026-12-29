@@ -1,4 +1,4 @@
-# HTTP API · 4.3.0-rc.1
+# HTTP API · 4.5.0
 
 Start the [local server](README.md#run-locally). Inspect `/docs` or `/openapi.json` on that server for current field names, types and bounds. The public service can lag this branch. Times use IST. Incoming JSON is limited to 65,536 bytes, including streamed requests. Use the documented keys. Legacy endpoints now reject unknown fields. Send finite numbers. Power is in kW unless labeled MW, energy in kWh unless labeled MWh, currency in INR. Use percentages for fields ending in `_pct`. Planner and twin subsidy inputs are fractions.
 
@@ -19,6 +19,10 @@ Start the [local server](README.md#run-locally). Inspect `/docs` or `/openapi.js
 | POST /jobs | Queue a validated study. Returns HTTP 202 and a private handle |
 | GET /jobs/{id}, /jobs/{id}/result | Poll status, then retrieve completed JSON |
 | DELETE /jobs/{id} | Cancel one subscription. Other subscribers retain access |
+
+The five Twin and VPP simulation paths return `X-Simulation: fresh` or `X-Simulation: cached` for replay-eligible responses, also visible to cross-origin clients. Hourly annual exports bypass this cache and have no replay header. Stored results are deterministic server outputs. The static examples are separate files. An absent header from an older backend gives no evidence of cache origin.
+
+A synchronous simulation that cannot acquire capacity within one second returns HTTP 503 with a five-second retry hint. A full job queue returns HTTP 429 with a ten-second hint. A missing handle after restart or expiry returns HTTP 404. Submit a new job only after checking its state. Cancellation is cooperative. Job identifiers are bearer secrets and must stay out of logs.
 
 ```sh
 base=http://127.0.0.1:8000

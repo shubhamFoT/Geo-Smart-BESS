@@ -8,7 +8,11 @@ An independent climate-aware energy intelligence and battery storage decision-su
 [![Model](https://img.shields.io/badge/Surrogate-LightGBM%20%2B%20Split%20CQR%20v3-f59e0b?style=flat-square)](artifacts/eval_report.json)
 [![Tests](https://github.com/shubhamFoT/Geo-Smart-BESS/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/shubhamFoT/Geo-Smart-BESS/actions/workflows/tests.yml)
 
-**V4.4.0 · Campus VPP candidate** — Compare solar and storage designs, inspect simulated hourly behavior and test fleet contracts against a synthetic network. Software validation cannot establish hardware performance, investment returns or approval for grid operation.
+**V4.5 · Local release candidate** — Compare solar and storage designs, inspect simulated hourly behavior and test fleet contracts against a synthetic network. Software validation cannot establish hardware performance, investment returns or approval for grid operation.
+
+[V4.5 engineering and validation report](reports/v4_5/README.md) · [Measurements](reports/v4_5/performance.md) · [Screenshots](reports/v4_5/screenshots/) · [Checksums](reports/v4_5/SHA256SUMS)
+
+For an API-independent demonstration run `python -m http.server 8080 --bind 127.0.0.1 --directory docs` and open [the overview](http://127.0.0.1:8080/). Use the five **Precomputed demonstrations** links. The campus cases include editable browser simulations. Residential playback is fixed. Live studies require the [local API](#run-locally) or the configured Pages and Render deployment. This branch has no confirmed public deployment.
 
 [Peak investigation and AC design lab](reports/v4_4/investigation/README.md) · [Legacy campus validation and benchmarks](reports/v4_4/README.md) · [Step 28 record](reports/step28/README.md) · [Architecture](ARCHITECTURE.md) · [HTTP API](API.md) · [Release notes and rollback](RELEASE.md)
 

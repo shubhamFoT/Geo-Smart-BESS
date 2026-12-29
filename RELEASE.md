@@ -1,3 +1,21 @@
+# V4.5 · Local release candidate
+
+This is a local branch from V4.4 commit `489d2e1`. The running production revision has not been established. See [evidence and limitations](reports/v4_5/README.md). Promotion requires explicit approval.
+
+## Deployment checklist
+
+1. Record the currently deployed Pages commit, Render image and commit, environment, plan, worker count and API responses from /version and /finance/config. Preserve the matched builds for rollback. Announce the loss of in-memory jobs on restart.
+2. On a clean checkout run the GitHub Actions matrix, including the non-root Docker smoke test. Verify both mirrors and `sha256sum -c reports/v4_5/SHA256SUMS`. Review the public file list. The Docker allowlist and Pages source must exclude private submissions, logs, meter files and generated local grids.
+3. After approval, use the existing Render Docker service with one process, the assigned PORT and /health. Check startup and first prediction separately, track service CPU and memory, inspect logs without job URLs, and verify busy/retry, cancellation, fresh and cached responses. No periodic keep-alive.
+4. Publish only docs/ to the existing GitHub Pages site. Verify JS module MIME, static JSON, gzip handling, relative links, asset versions and CORS from Pages. Run the five demos with the Render origin blocked. Restore API access and repeat live checks. Verify scientific and financial smoke outputs against the reviewed local reference.
+5. Stop rollout on mismatched results, privacy failures, sustained memory pressure, expired jobs during normal operation or broken playback. Free instances can sleep. A health response alone does not verify model loading or queue capacity.
+
+## Rollback
+
+Restore the recorded prior Render image and Pages build together, including their environment and asset URLs. Use the recorded production revision even if it differs from the development baseline. Confirm both identities, reload from a clean browser and check the planner, Twin, fleet, finance and available campus flows. Clear obsolete browser assets, verify CORS and invite users to resubmit lost jobs. There is no schema migration. Preserve the historical records and local branch.
+
+---
+
 # V4.4.0 • Local release candidate
 
 Campus Intelligence adds a worker-based [campus command centre](reports/v4_4/README.md) at /plant/. The earlier campus module remains available. New features include editable account clusters, private building meters, direct and stored PV routing, controller comparisons, annual finance, implementation plans and the public institution directory. No public release has been made.

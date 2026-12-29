@@ -19,10 +19,12 @@ dashboard → src.server:app → validation → synchronous calculation or manag
 
 ## Resource ownership
 
-One Uvicorn process owns the job records, caches and simulation lock. A FIFO worker serializes managed studies with synchronous fleet and financial runs. The planner, site twin and lightweight reads do not take that lock. A client disconnect does not guarantee that a synchronous calculation stops. Native solves can outlast a cooperative cancellation request. Do not add workers or replicas without shared job storage, ownership and admission control.
+One Uvicorn process owns the job records, caches and simulation lock. A FIFO worker serializes managed studies with synchronous fleet and financial runs. The planner, site twin and synchronous VPP misses use the same reentrant lock. Lightweight reads and completed replay hits bypass it. A client disconnect does not guarantee that a synchronous calculation stops. Native solves can outlast a cooperative cancellation request. Do not add workers or replicas without shared job storage, ownership and admission control.
 
 | Data | Retention within one process |
 | --- | --- |
+| Planner | One lazy LightGBM bundle. The six native predictors reuse an ordered float64 matrix with one inference thread |
+| Twin and VPP HTTP summaries, days and comparisons | Process-local LRU of immutable JSON bytes, 64 entries and 4 MiB of payload, at most 512,000 bytes each. Full hourly years bypass replay |
 | Validated weather and unit PV | Separate 16-entry LRU caches. PV arrays are read-only |
 | Site scenarios and fleets | Eight sites and one fleet, 600 s |
 | Financial results | 16 entries, 120 s |
@@ -52,3 +54,14 @@ scripts/plant_study.mjs runs the same code under Node. scripts/plant_ac.py consu
 ## Controller investigation
 
 The legacy playback keeps the fixed transfer-loss boundary to preserve earlier results. The design lab uses a separate worker with the same data, profile, thermal and service functions. Its star-network solver iterates branch current, transformer current and squared bus voltages. The independent Python solver rechecks signed injections and reconstructs bills from slack imports. Causal policies only observe current or historical demand, PV and temperature. A prospective dark-hour reserve trajectory replaces charge cancellation for those policies. Future-aware daily scheduling and the SciPy mixed-integer program are separate references. No server optimization queue is required. See [controller comparison](reports/v4_4/investigation/README.md).
+
+
+## V4.5 request lifecycle
+
+The overview loads the dashboard first. A per-script promise map loads each workspace once. Navigation revisions discard late arrivals. The planner requests the saved examples and metrics only after navigation. The explicit Check API button performs one health request. There are no background wake-up timers.
+
+Only five synthetic endpoint functions opt into replay. Their keys combine engine revision, function, weather archive modification time and the entire validated JSON request including defaults, date, seed and controller options. The weather LRU includes the archive revision. A second lookup after acquiring capacity prevents simultaneous duplicate computation. Exceptions are never inserted. Treat the image, model and catalogues as immutable and replace the process to update them. No disk persistence, multi-process sharing or browser caching of replay responses is required.
+
+The campus command centre reads its own same-origin data. A saved run is available only for the named site and original day with matching profile. Failed decoding falls back to an explicitly labeled worker run. Edits discard old results and terminate that worker. Campus CSV readings in the command centre stay in browser memory. The separate annual form submits its meter to FastAPI only on request. These jobs have independent random identities even for identical readings. Sensitive job results remain behind private handles until expiry or process restart.
+
+The residential player reads only fixed JSON. Changing to a live scenario opens a separate form. See [generation and evidence](reports/v4_5/README.md).

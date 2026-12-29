@@ -32,3 +32,9 @@ The resumed full Python suite passed all 192 tests in 133.80 s, including the ex
 ### 30.6, 30.7 and 30.11 · preset correctness follow-up COMPLETE
 
 The legacy planner now restores all default form assumptions before applying a named example. The focused regression changes the objective, EV and financial settings and switches from Jaipur's 17:00 dispatch to the Leh example. The saved result, objective, default 18:00 dispatch and checkbox state were verified with the metrics and recommendation endpoints blocked. The updated release_browser suite passed in Chromium, Firefox and WebKit. The mirrors match.
+
+### 30.12 · COMPLETE for the local release candidate
+
+Packaged the engineering and scientific reports, baseline and final samples, load results, screenshot index, checksums, README, architecture, API contract and deployment/rollback instructions. Verified local report links, both frontend mirrors, fixture checksums, static payload counts and benchmark-table reproduction. All twelve steps have local evidence. The stock Docker image smoke and hosted cold-start, resource, MIME and CORS checks await a container runtime and an authorized rollout. The active Render instance type and public revision remain unverified. Earlier HTML screenshots still represent the final layout because the preset correction changes form state only.
+
+The implementation and recovery milestones are b304854 (baseline profile), 5c57a5e (backend and replay), 43efd18 (five demos), 03f0915 (unified interface and lazy navigation), 0845f48 (inference and CI), 8e309fd (recovery checkpoint) and a759984 (offline planner preset regression). Use git log 489d2e1..HEAD for the final evidence commit. The two pre-existing untracked entries were left untouched. No remote publication was performed.
