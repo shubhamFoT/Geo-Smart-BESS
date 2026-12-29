@@ -841,6 +841,16 @@ function setSector(sec, keepValues = false) {
 }
 
 function applyPreset(key, doScroll = true) {
+  // Each preset starts with the same form defaults as a first visit.
+  const panel = document.getElementById("configPanel");
+  for (const control of panel.querySelectorAll("input")) {
+    if (control.type === "checkbox") control.checked = control.defaultChecked;
+    else control.value = control.defaultValue;
+  }
+  for (const select of panel.querySelectorAll("select")) {
+    const initial = Array.from(select.options).find(option => option.defaultSelected);
+    select.selectedIndex = initial ? initial.index : 0;
+  }
   const prevLive = LIVE_API_READY;
   LIVE_API_READY = false; // prevent double-fire inside selectCity
   if (key === "jaipur_home") {

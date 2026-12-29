@@ -4,6 +4,24 @@ const engine = process.env.BROWSER || "chromium";
 (async () => {
     const browser = await require("playwright")[engine].launch({executablePath:process.env.LAB_EXECUTABLE});
     try {
+        const offline = await browser.newPage();
+        await offline.route("**/metrics", route => route.abort());
+        await offline.route("**/recommend", route => route.abort());
+        await offline.goto("http://127.0.0.1:8077/");
+        await offline.locator('.gs-nav-button[data-gs-route="planner"]').click();
+        await offline.locator("#plannerStatus").filter({hasText:"Saved example"}).waitFor();
+        await offline.selectOption("#objective", "max_life");
+        await offline.check("#has_ev");
+        await offline.check("#include_dispatch_pay");
+        await offline.check("#include_backup_credit");
+        await offline.getByRole("button", {name:/Leh Cold Desert/}).click();
+        assert.equal(await offline.inputValue("#city"), "leh");
+        assert.equal(await offline.inputValue("#objective"), "max_npv");
+        assert.equal(await offline.inputValue("#dispatch_start_hr"), "18");
+        assert.equal(await offline.locator("#configPanel input:checked").count(), 0);
+        assert.match(await offline.innerText("#plannerStatus"), /Saved example/);
+        await offline.close();
+
         const page = await browser.newPage({viewport:{width:360,height:740}, reducedMotion:"reduce"});
         const $ = selector => page.locator(selector);
         const focused = item => item.evaluate(el => el === document.activeElement);

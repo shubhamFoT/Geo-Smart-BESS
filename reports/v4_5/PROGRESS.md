@@ -24,3 +24,11 @@ Earlier full-suite runs exposed a planner timing failure under contention. The r
 ## Recovery checkpoints
 
 Start with this record and Git status. Rebuild the table with python3 scripts/summarize_v45.py and verify the manifest with sha256sum -c reports/v4_5/SHA256SUMS. The local Docker smoke requires a container runtime. Deployment identity, wake-up timing and hosted smoke checks belong to an approved rollout.
+
+### 30.11 · COMPLETE for local scientific validation
+
+The resumed full Python suite passed all 192 tests in 133.80 s, including the existing scoring latency limit. Reconciled the complete raw benchmark streams with the report and verified all demo checksums. Recorded the historical replays, controller limitations and browser evidence in science.md. During review an additional legacy planner preset issue was found. Its fix and focused browser regression are being verified separately.
+
+### 30.6, 30.7 and 30.11 · preset correctness follow-up COMPLETE
+
+The legacy planner now restores all default form assumptions before applying a named example. The focused regression changes the objective, EV and financial settings and switches from Jaipur's 17:00 dispatch to the Leh example. The saved result, objective, default 18:00 dispatch and checkbox state were verified with the metrics and recommendation endpoints blocked. The updated release_browser suite passed in Chromium, Firefox and WebKit. The mirrors match.
