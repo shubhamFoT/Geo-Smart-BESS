@@ -1,0 +1,14 @@
+.ev46 {color:#102d48;line-height:1.55;overflow-wrap:anywhere;min-width:0}
+.ev46 .rail {display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.ev46 button,.ev46 input,.ev-action {padding:.65rem .9rem;background:white;color:#134977;border:1px solid #b6cbdd;border-radius:9px;font:inherit;cursor:pointer;max-width:100%}
+.ev46 button[aria-selected=true],.ev46 button:hover,.ev-action:hover {background:#123858;color:white}
+.ev46 article,.ev46 .sheet {background:white;border:1px solid #d8e4ed;padding:clamp(12px,2vw,24px);border-radius:14px;margin:.8rem 0}
+.ev46 small,.ev46 .kind {color:#126352;font-size:.84rem;font-weight:650}
+.ev46 h2,.ev46 h3,.ev46 p {margin:.45em 0}
+.ev46 a {color:#125993;text-decoration:underline}
+.ev46 .scroll {overflow:auto}
+.ev46 table {border-collapse:collapse;width:100%;white-space:nowrap}
+.ev46 td,.ev46 th {padding:.6rem;text-align:right;border-bottom:1px solid #dae5ed}
+.ev46 :focus-visible,.ev-action:focus-visible {outline:3px solid #aa5600;outline-offset:2px}
+dialog.ev46 {border:0;border-radius:16px;width:min(92vw,570px);max-height:85vh;padding:24px;background:#f4f8fc}
+dialog.ev46::backdrop {background:#102d4880}

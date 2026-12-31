@@ -629,7 +629,7 @@ def customer_policy(req: _POLICY_MOD.CustomerPolicyRequest):
 
 
 # === V4 FRONTEND STATIC MOUNTS ===
-for _folder in ("css", "js", "plant"):
+for _folder in ("css", "js", "plant", "evidence"):
     _static_dir = ROOT / "frontend" / _folder
     if _static_dir.exists():
         app.mount(

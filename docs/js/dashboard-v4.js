@@ -68,6 +68,9 @@
             desc: "Solar-storage optimization for commercial sites and EV charging."
         },
         {
+            id: "evidence", icon: "§", name: "Research & Evidence", ready:true, desc:"Trace assumptions, sources and reproducible results."
+        },
+        {
             id: "validation",
             icon: "✓",
             name: "Model Validation",
@@ -252,6 +255,7 @@
         syncMenu();
 
         const assets = {
+            evidence: ["evidence"],
             climate: ["climate-v4"], twin: ["twin-v4"], campus: ["campus"],
             finance: ["multi-v42", "studies-v41", "finance-v4"],
             vpp: ["multi-v42", "studies-v41", "vpp-v4"]
@@ -260,7 +264,7 @@
         function load(name) {
             if (!scripts.has(name)) scripts.set(name, new Promise((resolve,reject) => {
                 const script = document.createElement("script");
-                script.src = "./js/" + name + ".js?v=450";
+                script.src = "./js/" + name + ".js?v=460";
                 script.onload = resolve;
                 script.onerror = () => { scripts.delete(name); script.remove(); reject(); };
                 document.head.append(script);
@@ -320,7 +324,7 @@
                 }
                 if (current !== revision) return;
             }
-            if (id === "campus") {
+            if (id === "evidence") { window.Evidence.mount(modulePage); } else if (id === "campus") {
                 window.GeoSmartCampus.mount(modulePage);
             } else if (id === "finance" && window.GeoSmartFinance) {
                 window.GeoSmartFinance.mount(modulePage);
