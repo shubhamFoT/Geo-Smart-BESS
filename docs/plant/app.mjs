@@ -1,3 +1,4 @@
+import { pilot } from "./pilot.mjs";
 import { cases, validate } from "./engine.mjs";
 const $ = (id) => document.getElementById(id),
   html = (id, s) => ($(id).innerHTML = s),
@@ -273,7 +274,7 @@ function render() {
       C.npv > 0
         ? "Survey roofs, shading and metering before pricing PV."
         : "Reassess PV and network investment before procurement.",
-      "Validate schedules with facilities staff. Meter one teaching block and hostel for a term. Test in shadow mode and retain manual overrides. No cross-meter credits assumed.",
+      "Validate schedules with facilities staff. Meter eligible circuits within each authorized account for a term. Test in shadow mode and retain manual overrides. No cross-meter credits assumed.",
     ].join("\n"),
   );
 }
@@ -311,6 +312,7 @@ $("play").onclick = () => {
 $("hour").oninput = frame;
 $("mode").onchange = render;
 function dirty() {
+  txt("reportStatus","");
   generation++;
   $("cancelRun").hidden = true;
   resetLab();
@@ -513,7 +515,7 @@ $("meter").onchange = async (e) => {
 };
 const names = {
   "University of Delhi · North": "north",
-  "Faculty of Technology · DU": "fot",
+  "Faculty of Technology · DU": "building",
 };
 for (const [id, [family, name]] of Object.entries(directory))
   names[family + " · " + name] = id === "111" ? "iitgn" : "custom";
@@ -542,6 +544,10 @@ function list() {
       .map((n) => {
         const b = document.createElement("button");
         b.textContent = n;
+        b.append(document.createElement("br"));
+        const scope=document.createElement("small");
+        scope.textContent=({"IIT · Indian Institute of Technology Bombay":"Historical PV record · see Research & Evidence","IISER · Pune":"Reported PV only · see Research & Evidence"})[n] || ({iitgn:"Annual disclosure · no hourly meters",north:"Partial PV data · analytical accounts",building:"Proposed building · synthetic zones"})[names[n]] || "Directory only · no verified energy data";
+        b.append(scope);
         b.onclick = () => choose(n);
         return b;
       }),
@@ -552,15 +558,15 @@ $("custom").onclick = () =>
 $("name").oninput = list;
 list();
 function load(demo) {
-  c = structuredClone(data.sites[$("site").value]);
+  c = $("site").value === "building" ? pilot(data.sites.fot) : structuredClone(data.sites[$("site").value]);
   txt("title", $("site").selectedOptions[0].textContent);
   editor();
   run(demo);
 }
 $("site").onchange = load;
 const demo = new URLSearchParams(location.search).get("demo");
-if (["iitgn", "north", "fot"].includes(demo)) $("site").value = demo;
-load($("site").value === demo ? demo : null);
+if (["iitgn", "north", "fot", "building"].includes(demo)) $("site").value = demo;
+load($("site").value === demo && demo !== "building" ? demo : null);
 
 import { frontier } from "./design.mjs";
 function resetLab() {
@@ -736,4 +742,40 @@ $("explore").onclick = () => {
     placement: $("placement").value,
     mode: $("policy").value,
   });
+};
+
+$("source46").onclick = async () => {
+  await import("../js/evidence.js");
+  const result = r[$("mode").value];
+  window.Evidence.panel(null, [
+    "Calculated result · " + (c.nodes.some(b=>b.meter) ? "user-provided measurement input" : "synthetic simulation"),
+    fmt(result.co2) + " t CO₂ · imported electricity",
+    fmt(result.grid) + " kWh × 0.000727 t/kWh. Calendar 2025 imports at FY 2023–24 national average. No marginal credit. Storage may increase consumption.",
+    "cea"
+  ]);
+};
+
+for(const format of ["csv","json","print"]) $(format+"46").onclick=async()=>{
+  const current=generation;
+  txt("reportStatus","Preparing annual comparison…");
+  try {
+    const {report,csv,printView}=await import("./report.mjs");
+    if(current!==generation) return;
+    const record=await report($("site").value,$("title").textContent,c,r,data.weather[c.city],data.pack);
+    if(current!==generation) return;
+    txt("reportStatus","Study "+record.scenario+" · model "+record.engineCommit);
+    if(format==="print") {
+      const appendix=printView(record,cases);
+      document.body.append(appendix);
+      try {window.print();} finally {appendix.remove();}
+      return;
+    }
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([format==="csv"?csv(record):JSON.stringify(record,null,2)],{type:format==="csv"?"text/csv":"application/json"}));
+    a.download="campus-46-"+record.scenario.slice(0,16)+"."+format;
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  } catch {
+    txt("reportStatus","Cannot prepare study. Check local evidence files and use localhost or HTTPS.");
+  }
 };

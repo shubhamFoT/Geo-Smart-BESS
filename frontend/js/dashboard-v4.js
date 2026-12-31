@@ -68,6 +68,9 @@
             desc: "Solar-storage optimization for commercial sites and EV charging."
         },
         {
+            id: "evidence", icon: "§", name: "Research & Evidence", ready:true, desc:"Trace assumptions, sources and reproducible results."
+        },
+        {
             id: "validation",
             icon: "✓",
             name: "Model Validation",
@@ -98,7 +101,7 @@
                 <div class="gs-brand-sub">
                     Climate-Aware Energy Intelligence
                 </div>
-                <div class="gs-version">V4.5 RC · RESEARCH</div>
+                <div class="gs-version">V4.6 · RESEARCH</div>
 
                 <div class="gs-nav-label">WORKSPACE</div>
 
@@ -134,6 +137,7 @@
                         Research prototype · Bench pending
                     </div>
                 </header>
+                <button hidden type="button" class="ev-action" id="metric-source" aria-haspopup="dialog">Metric evidence</button>
 
                 <section class="gs-page" id="gs-overview">
                     <div class="gs-hero">
@@ -157,7 +161,7 @@
                     <section class="gs-card" style="margin:16px 0">
                         <h2>Precomputed demonstrations</h2>
                         <p>Explore simulated results without a live API connection.</p>
-                        <div class="gs-links"><a href="./plant/?demo=iitgn">IIT Gandhinagar</a><a href="./plant/?demo=north">DU North Campus</a><a href="./plant/?demo=fot">FoT pilot</a><a href="./plant/replay.html">Residential Twin</a><a href="./plant/replay.html?fleet">Residential VPP</a></div>
+                        <div class="gs-links"><a href="./plant/?demo=iitgn">IIT Gandhinagar</a><a href="./plant/?demo=north">DU North Campus</a><a href="./plant/?demo=fot">Legacy Delhi demo</a><a href="./plant/replay.html">Residential Twin</a><a href="./plant/replay.html?fleet">Residential VPP</a></div>
                     </section>
                     <div class="gs-kpi-grid">
                         ${[
@@ -252,6 +256,7 @@
         syncMenu();
 
         const assets = {
+            evidence: ["evidence"],
             climate: ["climate-v4"], twin: ["twin-v4"], campus: ["campus"],
             finance: ["multi-v42", "studies-v41", "finance-v4"],
             vpp: ["multi-v42", "studies-v41", "vpp-v4"]
@@ -260,7 +265,7 @@
         function load(name) {
             if (!scripts.has(name)) scripts.set(name, new Promise((resolve,reject) => {
                 const script = document.createElement("script");
-                script.src = "./js/" + name + ".js?v=450";
+                script.src = "./js/" + name + ".js?v=460";
                 script.onload = resolve;
                 script.onerror = () => { scripts.delete(name); script.remove(); reject(); };
                 document.head.append(script);
@@ -309,6 +314,12 @@
             window.scrollTo(0, 0);
 
             const current = ++revision;
+            const action=document.getElementById("metric-source");
+            action.hidden=!["planner","climate","twin","finance","vpp","campus"].includes(id);
+            action.onclick=async()=>{
+                try {await load("evidence"); if(revision===current) window.Evidence.panel(id);}
+                catch {action.textContent="Retry evidence";}
+            };
             if (assets[id]) {
                 modulePage.innerHTML = '<p role="status">Loading workspace…</p>';
                 try {
@@ -320,7 +331,7 @@
                 }
                 if (current !== revision) return;
             }
-            if (id === "campus") {
+            if (id === "evidence") { window.Evidence.mount(modulePage); } else if (id === "campus") {
                 window.GeoSmartCampus.mount(modulePage);
             } else if (id === "finance" && window.GeoSmartFinance) {
                 window.GeoSmartFinance.mount(modulePage);

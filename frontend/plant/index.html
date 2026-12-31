@@ -7,9 +7,10 @@
   <title>Campus VPP · Geo-Smart BESS</title
   ><link rel="stylesheet" href="plant.css" />
   <link rel="stylesheet" href="../css/workspace.css?v=450" />
+  <link rel="stylesheet" href="../css/evidence.css" />
   <header>
     <a href="../">← Geo-Smart BESS</a><b>Campus Intelligence</b
-    ><small>V4.5 RC / SIMULATION</small>
+    ><small>V4.6 / SIMULATION</small>
   </header>
   <main>
     <section class="top">
@@ -21,7 +22,8 @@
         >Study boundary<select id="site">
           <option value="iitgn">IIT Gandhinagar</option>
           <option value="north">University of Delhi · North</option>
-          <option value="fot">DU · Faculty of Technology pilot</option>
+          <option value="building">FoT · proposed new building (zones only)</option>
+          <option value="fot">Legacy Delhi · nine synthetic buildings</option>
         </select></label
       >
     </section>
@@ -102,6 +104,8 @@
         <h3>Implementation action plan</h3>
         <p id="plan"></p>
         <button id="download">Download action plan</button>
+        <button id="source46" aria-haspopup="dialog">Import emissions evidence</button>
+        <button id="json46">Study JSON</button> <button id="csv46">Study CSV</button> <button id="print46">Print / PDF</button><p role="status" id="reportStatus"></p>
       </section>
     </div>
     <section id="design">
@@ -293,5 +297,5 @@
       </p>
     </section>
   </main>
-  <script type="module" src="app.mjs?v=450"></script>
+  <script type="module" src="app.mjs?v=460"></script>
 </html>

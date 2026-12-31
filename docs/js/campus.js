@@ -109,13 +109,13 @@
     return data;
   }
   const names = {
-    fot: "University of Delhi — FoT pilot",
+    fot: "Legacy Delhi — nine synthetic buildings",
     north: "University of Delhi — North Campus",
     iitgn: "IIT Gandhinagar",
     custom: "Custom university campus",
   };
   const scope = {
-    fot: "Illustrative nine-building starting point. Proposed pilot only. No measured FoT consumption.",
+    fot: "Historical scenario including hypothetical residences. The new FoT building excludes DU hostels and off-campus PGs.",
     north:
       "Selected North Campus core around University Enclave and adjacent colleges. Separate illustrative accounts and equivalent blocks. College loads exclude university shared services. The DU RESCO proposal is excluded.",
     iitgn:
@@ -317,7 +317,7 @@
         `<p>A Existing · B Managed with existing PV · C Managed + PV expansion · D Managed + solar + battery</p>${table(["Annual metric", "A", "B", "C", "D"], annual)}
  <p>Saved energy removes idle demand. Shifted tasks still consume energy. Retained solar includes conversion losses and any increase in stored energy. Grid supply is assumed continuous. No backup performance is inferred.</p>
  <p>Bills use hourly imports and monthly peak kVA at regional power factor, with no export credit. Net savings subtract 1% of capital per year. NPV discounts constant annual net savings at 8% and includes modelled pack replacement if due. Simple payback divides capital by positive net savings before replacements. A dash means no positive savings.</p>
- <p>CO₂ uses 0.727 kg per imported kWh, <a href="https://www.cea.nic.in/api/dashboardReports/view-pdf/en/7c7eaae9-5250-481d-8663-1489e9c4d27e#page=28">CEA Annual Report 2024–25, p. 28</a>, India FY 2023–24 average. Excludes embodied emissions and marginal effects.</p>`,
+ <p>CO₂ uses 0.727 kg per imported kWh, <a href="https://cea.nic.in/api/cdm-report-version/view-pdf/hi/76#page=24">CEA Baseline Database, Annexure I</a>, India FY 2023–24 average. Excludes embodied emissions and marginal effects. Storage losses may increase imports.</p>`,
       ) +
       (groups.length
         ? panel(
@@ -397,7 +397,7 @@
   async function mount(page) {
     const token = (active = {});
     page.innerHTML =
-      '<div id="campus"><section class="lead"><small>CAMPUS INTELLIGENCE / ANNUAL STUDY</small><h2>Campus virtual power plant</h2><p>Precomputed demonstrations · Inspect hourly transfers, battery dispatch and annual costs.</p><div class="gs-links"><a href="./plant/?demo=iitgn">IIT Gandhinagar</a><a href="./plant/?demo=north">DU North Campus</a><a href="./plant/?demo=fot">FoT pilot</a></div><p><a href="./plant/">Open configurable energy command centre →</a></p><h3>Live annual study</h3>Compare demand controls, rooftop solar and storage with the same service requirements.</section><div role="status">Loading campus assumptions…</div></div>';
+      '<div id="campus"><section class="lead"><small>CAMPUS INTELLIGENCE / ANNUAL STUDY</small><h2>Campus virtual power plant</h2><p>Precomputed demonstrations · Inspect hourly transfers, battery dispatch and annual costs.</p><div class="gs-links"><a href="./plant/?demo=iitgn">IIT Gandhinagar</a><a href="./plant/?demo=north">DU North Campus</a><a href="./plant/?demo=fot">Legacy Delhi demo</a></div><p><a href="./plant/">Open configurable energy command centre →</a> · <a href="./plant/?demo=building">Proposed FoT new building</a> (synthetic zones, no residences)</p><h3>Live annual study</h3>Compare demand controls, rooftop solar and storage with the same service requirements.</section><div role="status">Loading campus assumptions…</div></div>';
     const root = page.querySelector("#campus"),
       status = root.querySelector("[role=status]");
     try {

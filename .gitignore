@@ -1,8 +1,9 @@
 .venv/
 __pycache__/
 *.pyc
-artifacts/synthetic_grid.parquet
 .DS_Store
 
 # Keep private submission material outside release trees
 /totalenergies_submission/
+
+/thermax_submission/

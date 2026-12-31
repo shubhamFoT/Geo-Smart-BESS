@@ -305,7 +305,7 @@ function step(c, bs, states, xs, t, h, prediction, monthly, k, mode) {
   });
   return result;
 }
-export function study(data, c, mode = "G", observe, days = 365) {
+export function study(data, c, mode = "G", observe, days = 365, forecastScale = 1) {
   validate(c, data);
   if (!Object.hasOwn(controllers, mode)) throw Error("Unknown design mode");
   const w = data.weather[c.city],
@@ -432,7 +432,7 @@ export function study(data, c, mode = "G", observe, days = 365) {
         if (mode === "H") schedule(rows, bs);
         const prediction = oracle
           ? rows.map((xs) => sum(xs, (x) => x.demand - x.pv))
-          : (history.at(-7) ?? history.at(-1) ?? Array(24).fill(0));
+          : (history.at(-7) ?? history.at(-1) ?? Array(24).fill(0)).map(x => x * forecastScale);
         const actual = [];
         for (let h = 0; h < 24; h++) {
           const idx = d * 24 + h,

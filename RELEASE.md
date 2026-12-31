@@ -50,3 +50,7 @@ For rollback after an authorized release, restore both API and static artifacts 
 ## Rollback
 
 Stop promotion for persistent failures, revision mismatch, missing assets, numerical drift, stale results or resource exhaustion. Restore the recorded working Render deployment and Pages revision. If deployments follow main, use a reviewed revert PR for the release changes and allow both hosts to rebuild. Avoid rewriting history. Preserve matching code, configs, data and model artifacts. Verify health, deployed SHA, smoke comparisons and sequential browser checks again against the restored revision. Clients must resubmit lost jobs. A rollback cannot recover process-local handles, caches or unfinished work.
+
+## V4.6 research branch
+
+Local development only. Follow [V4.6 acceptance and rollback](reports/v4_6/README.md). Keep V4.5.0 available. No archive DOI assigned.
