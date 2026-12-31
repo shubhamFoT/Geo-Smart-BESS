@@ -70,3 +70,7 @@ Use gross hourly energy in IST before behind-the-meter supply, with up to three 
 ## Release gate
 
 The research baseline remains v4.2.1. Hosted CI and the non-root Docker check must pass before promotion. Recheck reference bills, demand intervals, export treatment, safety exclusions and assumptions before any pilot. The WebKit, Firefox and Chromium checks use simulated viewports. No physical-device certification, field validation or deployment is implied.
+
+### V4.6 FoT commissioning study
+
+Use [new building](frontend/plant/?demo=building) for a proposed single FoT building under construction per team input. Three synthetic circuit groups represent teaching, laboratories and administration inside one assumed account. The model borrows one of each legacy rating template, with no installed PV or storage credited. The 50 kWp expansion is a sizing trial only. Verify roof, sanctioned demand, distribution drawings, separate lab panels and occupancy after handover. Meter before shifting. DU residences require separate permissions and off-campus PGs are out of scope. No residential share is inferred. The legacy fot key remains frozen.

@@ -1,0 +1,58 @@
+{
+  "version": "4.6.0-study.1",
+  "source": "nirf",
+  "years": [
+    {
+      "year": "2022–23",
+      "kWh": 12117504,
+      "renewable": 635709,
+      "kWp": 500,
+      "ft2": 1887129,
+      "growthPct": null,
+      "areaGrowthPct": null,
+      "intensityGrowthPct": null,
+      "renewablePct": 5.246204168779313,
+      "kWhPerM2": 69.11648728312782,
+      "kWhPerKWp": 1271.418,
+      "capacityPct365": 14.513904109589042
+    },
+    {
+      "year": "2023–24",
+      "kWh": 14372559,
+      "renewable": 650159,
+      "kWp": 500,
+      "ft2": 2169552,
+      "growthPct": 18.609896889656486,
+      "areaGrowthPct": 14.965749559251119,
+      "intensityGrowthPct": 3.169767817263902,
+      "renewablePct": 4.523613366276667,
+      "kWhPerM2": 71.30731945345171,
+      "kWhPerKWp": 1300.318,
+      "capacityPct365": 14.843812785388128
+    },
+    {
+      "year": "2024–25",
+      "kWh": 15964751,
+      "renewable": 626501,
+      "kWp": 500,
+      "ft2": 2169552,
+      "growthPct": 11.077999401498362,
+      "areaGrowthPct": 0,
+      "intensityGrowthPct": 11.077999401498362,
+      "renewablePct": 3.9242766767862522,
+      "kWhPerM2": 79.20674387572961,
+      "kWhPerKWp": 1253.002,
+      "capacityPct365": 14.303675799086758
+    }
+  ],
+  "baseline": {
+    "iitgn": {
+      "demand": 11708366.165323097,
+      "pv": 812501.8483969567
+    },
+    "north": {
+      "demand": 8127594.637747498,
+      "pv": 506853.1344509432
+    }
+  }
+}

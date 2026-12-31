@@ -1,3 +1,4 @@
+import { pilot } from "./pilot.mjs";
 import { cases, validate } from "./engine.mjs";
 const $ = (id) => document.getElementById(id),
   html = (id, s) => ($(id).innerHTML = s),
@@ -273,7 +274,7 @@ function render() {
       C.npv > 0
         ? "Survey roofs, shading and metering before pricing PV."
         : "Reassess PV and network investment before procurement.",
-      "Validate schedules with facilities staff. Meter one teaching block and hostel for a term. Test in shadow mode and retain manual overrides. No cross-meter credits assumed.",
+      "Validate schedules with facilities staff. Meter eligible circuits within each authorized account for a term. Test in shadow mode and retain manual overrides. No cross-meter credits assumed.",
     ].join("\n"),
   );
 }
@@ -513,7 +514,7 @@ $("meter").onchange = async (e) => {
 };
 const names = {
   "University of Delhi · North": "north",
-  "Faculty of Technology · DU": "fot",
+  "Faculty of Technology · DU": "building",
 };
 for (const [id, [family, name]] of Object.entries(directory))
   names[family + " · " + name] = id === "111" ? "iitgn" : "custom";
@@ -552,15 +553,15 @@ $("custom").onclick = () =>
 $("name").oninput = list;
 list();
 function load(demo) {
-  c = structuredClone(data.sites[$("site").value]);
+  c = $("site").value === "building" ? pilot(data.sites.fot) : structuredClone(data.sites[$("site").value]);
   txt("title", $("site").selectedOptions[0].textContent);
   editor();
   run(demo);
 }
 $("site").onchange = load;
 const demo = new URLSearchParams(location.search).get("demo");
-if (["iitgn", "north", "fot"].includes(demo)) $("site").value = demo;
-load($("site").value === demo ? demo : null);
+if (["iitgn", "north", "fot", "building"].includes(demo)) $("site").value = demo;
+load($("site").value === demo && demo !== "building" ? demo : null);
 
 import { frontier } from "./design.mjs";
 function resetLab() {
