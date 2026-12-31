@@ -137,6 +137,7 @@
                         Research prototype · Bench pending
                     </div>
                 </header>
+                <button hidden type="button" class="ev-action" id="metric-source" aria-haspopup="dialog">Metric evidence</button>
 
                 <section class="gs-page" id="gs-overview">
                     <div class="gs-hero">
@@ -313,6 +314,12 @@
             window.scrollTo(0, 0);
 
             const current = ++revision;
+            const action=document.getElementById("metric-source");
+            action.hidden=!["planner","climate","twin","finance","vpp","campus"].includes(id);
+            action.onclick=async()=>{
+                try {await load("evidence"); if(revision===current) window.Evidence.panel(id);}
+                catch {action.textContent="Retry evidence";}
+            };
             if (assets[id]) {
                 modulePage.innerHTML = '<p role="status">Loading workspace…</p>';
                 try {

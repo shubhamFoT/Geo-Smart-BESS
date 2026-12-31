@@ -738,3 +738,14 @@ $("explore").onclick = () => {
     mode: $("policy").value,
   });
 };
+
+$("source46").onclick = async () => {
+  await import("../js/evidence.js");
+  const result = r[$("mode").value];
+  window.Evidence.panel(null, [
+    "Calculated result · " + (c.nodes.some(b=>b.meter) ? "user-provided measurement input" : "synthetic simulation"),
+    fmt(result.co2) + " t CO₂ · imported electricity",
+    fmt(result.grid) + " kWh × 0.000727 t/kWh. Calendar 2025 imports at FY 2023–24 national average. No marginal credit. Storage may increase consumption.",
+    "cea"
+  ]);
+};

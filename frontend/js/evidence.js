@@ -1,5 +1,5 @@
 (() => {
-  const base = new URL("../evidence/",document.currentScript.src);
+  const base = new URL("../evidence/",document.currentScript?.src || location.href);
   const read = async file => {
     const r = await fetch(new URL(file+".json",base));
     if(!r.ok) throw Error(file);
@@ -81,5 +81,29 @@
       show(0);
     } catch {el.innerHTML='<p role="alert">Evidence snapshot unavailable. Reload from the static site.</p>';}
   }
-  window.Evidence={mount,read,source};
+  const metrics={
+    planner:["Synthetic simulation","Annual savings holdout · residential R² 0.9921","1 − residual sum of squares / total sum of squares. Simulated 2023–25 inputs, 472 test rows. No field accuracy.","local-eval_report","cqr"],
+    climate:["Historical reanalysis","11 anchor locations · 2023–25","Hourly gridded weather. Annual mean = sum of hourly readings / hours. Original model unspecified.","archive"],
+    twin:["Research-based method","Mono PERC coefficient · −0.0038 / °C","Power multiplier = 1 + γ(Tcell − 25). Illustrative catalogue value at 2724050. No manufacturer qualification.","local-hardware_catalog","pvlib"],
+    finance:["Illustrative assumption","Campus comparison discount · 8% per year","NPV = Σ cash flow / 1.08ʸ over years 0–11. The live financial lab uses its own editable terms. Confirm prices before investment.","local-data"],
+    vpp:["Synthetic simulation","Campus design voltage band · 0.95–1.05 pu","Voltage pu = magnitude / nominal. Synthetic star feeder, calendar 2025. Residential feeder settings are separate.","network"],
+    campus:["Official data","IITGN annual consumption · 15,964,751 kWh","AY 2024–25 aggregate. Intensity = use / built area. Meter boundary unresolved. No hourly validation.","nirf","solar"]
+  };
+  async function panel(key,live){
+    const d=document.createElement("dialog");
+    d.className="ev46";
+    d.setAttribute("aria-label","Metric evidence");
+    d.innerHTML='<form method="dialog"><button autofocus>Close</button></form><div role="status">Loading evidence…</div>';
+    document.body.append(d);
+    d.onclose=()=>d.remove();
+    d.showModal();
+    const box=d.querySelector("div");
+    try {
+      const records=await read("sources");
+      const [kind,title,note,...ids]=live||metrics[key];
+      box.innerHTML=`<p class="kind">${kind}</p><h2>${title}</h2><p>${note}</p>`+
+        ids.map(id=>source(records.find(s=>s.id===id))).join("");
+    } catch {box.textContent="Source unavailable in this snapshot.";}
+  }
+  window.Evidence={mount,read,source,panel,metrics};
 })();

@@ -10,8 +10,8 @@ Base verified main = origin/main (local ref) = v4.5.0 = 2724050. No remote write
 |4|Reconcile meter scope before calibration|partial|comparison.md, sensitivity46.mjs, design.mjs|12 AC ledger checks passed|2aa8e3b|
 |5|Retry SAM retrieval|partial|METHODOLOGY, test_evidence46|8760 PV points and registry passed after correcting October in test|008ca5b|
 |6|Verify historical and prospective account tariffs|partial|tariffs46.py, tariffs.json, planner, campus|24 illustrative schedules generated|d66893a|
-|7|Check browser matrix and bibliography|partial|evidence.js, css, dashboard, API mount|Node syntax passed|pending|
-|8|Wire source panels|queued|—|—|—|
+|7|Check browser matrix and bibliography|partial|evidence.js, css, dashboard, API mount|Node syntax passed|cd660b0|
+|8|Expand live metric coverage|partial|dashboard and plant evidence actions|JS syntax passed|pending|
 |9|Export scenario reports|queued|—|—|—|
 |10|Package citations and reproduction instructions|queued|—|—|—|
 |11|Back up and refine private materials|queued|—|—|—|
