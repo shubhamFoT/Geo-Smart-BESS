@@ -87,3 +87,17 @@ for p in files:
 assert len({s['id'] for s in sources}) == len(sources)
 (out/"sources.json").write_text(json.dumps(sources,ensure_ascii=False,indent=2)+"\n")
 Path("reports/v4_6/SHA256SUMS").write_text("".join(f"{v}  {k}\n" for k,v in hashes.items()))
+
+bib, ieee = [], []
+for s in sources:
+    if s["status"] in ("blocked", "local fingerprint"):
+        continue
+    fields = dict(author="{"+s["publisher"]+"}", title="{"+s["title"]+"}",
+                  year=(s["publication"] or "")[:4], url=s["url"], doi=s["doi"],
+                  note=s["section"]+", accessed "+s["accessed"])
+    bib.append("@misc{"+s["id"]+",\n"+",\n".join("  "+k+" = {"+v+"}" for k,v in fields.items() if v)+"\n}\n")
+    ieee.append(f'[{len(ieee)+1}] {s["publisher"]}, “{s["title"]},” {s["publication"] or "n.d."}, {s["section"]}. '
+                + ("doi: "+s["doi"]+". " if s["doi"] else "")+f'[Online]. Available: {s["url"]}. Accessed: {s["accessed"]}.')
+for p in (Path("REFERENCES.bib"),out/"references.bib"):
+    p.write_text("\n".join(bib))
+(out/"ieee.txt").write_text("\n\n".join(ieee)+"\n")

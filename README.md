@@ -1,5 +1,8 @@
 # Geo-Smart BESS — Pan-India 11-Zone Climate-Tuned Solar + Storage Recommender
 
+**V4.6 research branch** · [Evidence audit](reports/v4_6/evidence_audit.md) · [Methods](METHODOLOGY.md) · [Reproduce](REPRODUCIBILITY.md) · [Sources](DATA_SOURCES.md) · [Model](MODEL_CARD.md) · [Validation](VALIDATION.md) · [Assumptions](ASSUMPTIONS.md) · [Fields](DATA_DICTIONARY.md)
+
+
 **Team Strategos** (`Shubham` · `Devansh Parashar`)  
 An independent climate-aware energy intelligence and battery storage decision-support platform.
 

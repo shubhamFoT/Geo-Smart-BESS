@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Cite the software version and exact Git revision alongside the input dataset."
+title: "Geo-Smart BESS"
+type: software
+version: "4.6.0-dev"
+authors:
+  - name: Shubham
+    affiliation: Faculty of Technology, University of Delhi
+  - family-names: Parashar
+    given-names: Devansh
+    affiliation: Faculty of Technology, University of Delhi
+repository-code: https://github.com/shubhamFoT/Geo-Smart-BESS
+license: MIT
+keywords:
+  - solar
+  - battery storage
+  - campus energy
