@@ -35,3 +35,9 @@
 [18] MNRE, “PM Surya Ghar residential CFA examples,” n.d., p. 9 example iii. [Online]. Available: https://mnre.gov.in/static/uploads/2025/07/5307df6a2e5fa7bdf8a5efa80a5ab29c.pdf#page=9. Accessed: 2026-12-31.
 
 [19] TotalEnergies, “TotalEnergies Energy Outlook 2026,” 2026-11-02, Scenario overview. [Online]. Available: https://totalenergies.com/newsroom/totalenergies-energy-outlook-2026-517258/?lang=eng. Accessed: 2026-12-31.
+
+[20] University of Delhi, “Executive Council 1276, 12 July 2025,” 2025-07-12, p. 22, construction projects. [Online]. Available: https://www.du.ac.in/uploads/new-web/03102025-1278-Appendix-1.pdf#page=22. Accessed: 2026-12-31.
+
+[21] H. Ullah, M. Khan, I. Hussain, I. Ullah, P. Uthansakul and N. Khan, “An Optimal Energy Management System for University Campus Using the Hybrid Firefly Lion Algorithm (FLA),” 2021-09-22, Abstract and section 1. doi: 10.3390/en14196028. [Online]. Available: https://doi.org/10.3390/en14196028. Accessed: 2026-12-31.
+
+[22] DiOrio, Dobos, Janzou, Nelson and Lundstrom, “Technoeconomic Modeling of Battery Energy Storage in SAM,” 2015, Sections 2.2–2.3, equations 14–16. doi: 10.2172/1225314. [Online]. Available: https://docs.nlr.gov/docs/fy15osti/64641.pdf. Accessed: 2026-12-31.

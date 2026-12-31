@@ -67,9 +67,21 @@ add("mnre", "PM Surya Ghar residential CFA examples", "MNRE", None,
 add("outlook", "TotalEnergies Energy Outlook 2026", "TotalEnergies", "2026-11-02",
     "https://totalenergies.com/newsroom/totalenergies-energy-outlook-2026-517258/?lang=eng",
     "Scenario overview", "Context for comparing scenarios only", "No model input", "Global through 2060")
+add("fot-building", "Executive Council 1276, 12 July 2025", "University of Delhi", "2025-07-12",
+    "https://www.du.ac.in/uploads/new-web/03102025-1278-Appendix-1.pdf#page=22",
+    "p. 22, construction projects", "New building for Faculty of Technology",
+    "Project listing only. Handover, room inventory, PV and meter boundaries unverified.", "Delhi 2025", status="table excerpt reviewed")
+add("dsm", "An Optimal Energy Management System for University Campus Using the Hybrid Firefly Lion Algorithm (FLA)",
+    "H. Ullah, M. Khan, I. Hussain, I. Ullah, P. Uthansakul and N. Khan", "2021-09-22",
+    "10.3390/en14196028", "Abstract and section 1", "Separate shiftable and protected loads",
+    "Our task windows do not reproduce their pricing signal, waiting-time objective or hybrid algorithm.")
+add("sam", "Technoeconomic Modeling of Battery Energy Storage in SAM", "DiOrio, Dobos, Janzou, Nelson and Lundstrom", "2015",
+    "https://docs.nlr.gov/docs/fy15osti/64641.pdf", "Sections 2.2–2.3, equations 14–16",
+    "Thermal balance and trapezoidal integration comparison in scripts/thermal46.mjs",
+    "Geo-Smart uses fixed-forcing exponential updates and throughput ageing instead of rainflow. No SAM execution.",
+    version="NREL/TP-6A20-64641", doi="10.2172/1225314")
 for key,title,org,url in [
     ("planning","Energy Planning Policy","IITGN","https://csd.iitgn.ac.in/wp/wp-content/uploads/2021/11/Energy_Planning_Policy_IITGN.pdf"),
-    ("sam","Technoeconomic Modeling of Battery Energy Storage in SAM","NREL","https://www.nrel.gov/docs/fy15osti/64641.pdf"),
     ("cea-index","Baseline index","CEA","https://cea.nic.in/cdm-co2-baseline-view?lang=en&mappingId=234"),
     ("gerc-index","Tariff orders","GERC","https://www.gercin.org/orders/tariff_orders")]:
     add(key,title,org,None,url,None,"None","No readable text retrieved from this URL",status="blocked")

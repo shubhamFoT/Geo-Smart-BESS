@@ -38,12 +38,12 @@
           <p>Simulated IITGN demand is 4.256 GWh below AY 2024–25 use. Simulated PV exceeds reported renewable generation by 186 MWh. Unknown cutoffs, gross vs imported energy and equipment coverage prevent calibration.</p>
           <h3>University of Delhi · partial</h3><p>Daulat Ram reports 333 kWdc installed. Nine analytical accounts stay separate. No reconciled North Campus annual meter. Other directory entries have no verified energy profile here.</p>
           <a href="./plant/?demo=building">Inspect the proposed FoT building →</a> · three assumed zones, no DU hostels or private PG loads.
-          ${cite("nirf","allocation","solar","north","hostel","drc")}`,
+          ${cite("nirf","allocation","solar","north","hostel","drc","fot-building")}`,
         ()=>`<h2>From irradiance to the bill</h2><p>PV DC = nameplate × effective irradiance / 1000 × [1 + γ(Tcell − 25)]. SAPM estimates cell temperature from wind, sunlight and ambient temperature.</p>
           <p>Stored kWh change = ηin × charge − discharge / ηout for hourly energy. Reserve, headroom, power and heat constrain each step.</p>
           <p>Imports + PV + discharge = load + exports + spill + losses + charge. The AC study checks 0.95–1.05 pu on a synthetic radial network.</p>
           <p>NPV = sum of annual cash flows divided by (1 + discount rate) raised to each year. Include initial cost at year zero and replacement outlays when due.</p>
-          <p>CO₂ tonnes = imported kWh × 0.000727. National average accounting cannot establish avoided marginal emissions.</p>${cite("pvlib","dispatch","network","cea","trees","cqr")}`,
+          <p>CO₂ tonnes = imported kWh × 0.000727. National average accounting cannot establish avoided marginal emissions.</p>${cite("pvlib","dispatch","dsm","sam","network","cea","trees","cqr")}`,
         ()=>`<h2>Source library</h2><div class="rail"><a download href="${base}references.bib">BibTeX bibliography</a><a download href="${base}ieee.txt">IEEE-style references</a><a download href="${base}sources.json">Full registry</a></div>
           <p>Bibliographies omit blocked and local records. The registry retains them for review.</p>
           <label>Search claims, authors or IDs <input type="search"></label><p role="status"></p><div class="results"></div>`,
