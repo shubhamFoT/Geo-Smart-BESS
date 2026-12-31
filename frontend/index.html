@@ -475,7 +475,7 @@
 
       <!-- Residential Policy & Subsidy Lab (All Original Options Restored) -->
       <div id="resExtras" class="subbox">
-        <div class="subbox-title">Tariff &amp; PM Surya Ghar 2.0 Policy Lab</div>
+        <div class="subbox-title">Tariff &amp; illustrative subsidy scenarios</div>
         <label for="policy_regime" style="margin-top:2px">State Tariff Regime</label>
         <select id="policy_regime">
           <option value="net_billing" selected>Net Billing (Import Retail · Export Feed-in)</option>
@@ -973,23 +973,23 @@ function buildStateDiscomCard(cityKey, pvKwp, sector) {
   }
 
   const subText = sector === "residential"
-    ? `PM Surya Ghar CFA: <b>${fmtINR(centralCfa)}</b>${stateTopUp > 0 ? ` + ${st.state_name} State Top-Up: <b>${fmtINR(stateTopUp)}</b> (Total PV Subsidy: <b>${fmtINR(centralCfa + stateTopUp)}</b>)` : ''} · Closes ${CENTRAL_RULES.pm_surya_ghar.scheme_closing_date}`
-    : `C&I Regulatory Scope (${st.regulator}): Net metering / ToD + kVA demand-charge regime · MoP Nov 2026 Draft proposes ≥20% storage above 10 kW from Apr 2028`;
+    ? `Assumed residential CFA: <b>${fmtINR(centralCfa)}</b>${stateTopUp > 0 ? ` + ${st.state_name} State Top-Up: <b>${fmtINR(stateTopUp)}</b> (Total PV Subsidy: <b>${fmtINR(centralCfa + stateTopUp)}</b>)` : ''} · Closes ${CENTRAL_RULES.pm_surya_ghar.scheme_closing_date}`
+    : `C&I billing scenario · confirm supply terms and demand contract`;
 
   return `
     <div class="discom-box">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-        <b>🏛️ ${st.state_name} DISCOM &amp; Solar Law Check (${st.regulator} · ${st.discoms.join(" / ")})</b>
+        <b>🏛️ ${st.state_name} illustrative utility assumptions (${st.regulator} · ${st.discoms.join(" / ")})</b>
         <span class="pill" style="background:${z.ui_badge.color}22;color:${z.ui_badge.color};border:1px solid ${z.ui_badge.color}">${z.ui_badge.tag}</span>
       </div>
       <div style="margin-top:4px">${subText}</div>
       <div style="margin-top:4px;font-size:0.78rem;color:var(--navy-2)">
         <b>Surplus Export:</b> ₹${st.metering.surplus_export_rate_inr_kwh.toFixed(2)}/kWh &nbsp;|&nbsp;
         <b>1Φ Cap:</b> ${st.metering.single_phase_cap_kw} kW &nbsp;|&nbsp;
-        <b>Feasibility Waived:</b> ≤${st.metering.feasibility_waived_upto_kw} kW &nbsp;|&nbsp;
-        <b>VNM/GNM:</b> ${st.metering.supports_vnm_gnm ? "Active ✓" : "No"}
+        <b>Assumed waiver:</b> ≤${st.metering.feasibility_waived_upto_kw} kW &nbsp;|&nbsp;
+        <b>VNM/GNM assumption:</b> ${st.metering.supports_vnm_gnm ? "Active ✓" : "No"}
       </div>
-      <ul>${st.paperwork_highlights.map(h => `<li>${h}</li>`).join("")}</ul>
+      <p>Unverified planning inputs. Check the effective order, category and eligibility against a bill.</p>
     </div>`;
 }
 

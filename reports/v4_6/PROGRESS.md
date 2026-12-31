@@ -8,8 +8,8 @@ Base verified main = origin/main (local ref) = v4.5.0 = 2724050. No remote write
 |2|Retry blocked originals|partial|scripts/evidence.py, evidence/sources.json, SHA256SUMS|unique IDs and file hashes passed|ef2bec5|
 |3|Obtain building and meter records|partial|institutions.mjs, pilot.mjs, CAMPUS|Annual arithmetic and baselines passed|24bf952|
 |4|Reconcile meter scope before calibration|partial|comparison.md, sensitivity46.mjs, design.mjs|12 AC ledger checks passed|2aa8e3b|
-|5|Retry SAM retrieval|partial|METHODOLOGY, test_evidence46|8760 PV points and registry passed after correcting October in test|pending|
-|6|Separate tariff vintages and carbon accounting|queued|—|—|—|
+|5|Retry SAM retrieval|partial|METHODOLOGY, test_evidence46|8760 PV points and registry passed after correcting October in test|008ca5b|
+|6|Verify historical and prospective account tariffs|partial|tariffs46.py, tariffs.json, planner, campus|24 illustrative schedules generated|pending|
 |7|Build offline evidence tabs|queued|—|—|—|
 |8|Wire source panels|queued|—|—|—|
 |9|Export scenario reports|queued|—|—|—|

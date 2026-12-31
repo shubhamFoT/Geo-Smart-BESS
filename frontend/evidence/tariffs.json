@@ -1,0 +1,794 @@
+{
+  "version": "4.6-study.1",
+  "replay": "Frozen 2724050 screening assumptions, not historical bills",
+  "prospective": "Require user inputs and applicable order",
+  "units": "INR/kWh, demand INR/kVA-month, ToD fractions or prices as labelled",
+  "carbon": {
+    "source": "cea",
+    "kgCO2PerKWh": 0.727,
+    "period": "FY 2023\u201324",
+    "basis": "India average including RE"
+  },
+  "tariffs": [
+    {
+      "region": "jaipur",
+      "candidateUtility": "JVVNL",
+      "category": "residential",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 7.5,
+      "demand": null,
+      "export": 2.8,
+      "tod": {
+        "tod_solar_discount": 0.2,
+        "tod_peak_surcharge": 0.1,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "jaipur",
+      "candidateUtility": "JVVNL",
+      "category": "industry",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 8.6,
+      "demand": 450.0,
+      "export": 2.7,
+      "tod": {
+        "tod_solar_inr_kwh": 7.1,
+        "tod_peak_inr_kwh": 10.4,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "leh",
+      "candidateUtility": "LPDD",
+      "category": "residential",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 5.5,
+      "demand": null,
+      "export": 2.4,
+      "tod": {
+        "tod_solar_discount": 0.2,
+        "tod_peak_surcharge": 0.1,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "leh",
+      "candidateUtility": "LPDD",
+      "category": "industry",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 6.8,
+      "demand": 340.0,
+      "export": 2.4,
+      "tod": {
+        "tod_solar_inr_kwh": 5.6,
+        "tod_peak_inr_kwh": 8.4,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "kochi",
+      "candidateUtility": "KSEB",
+      "category": "residential",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 7.2,
+      "demand": null,
+      "export": 2.6,
+      "tod": {
+        "tod_solar_discount": 0.2,
+        "tod_peak_surcharge": 0.1,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "kochi",
+      "candidateUtility": "KSEB",
+      "category": "industry",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 8.1,
+      "demand": 420.0,
+      "export": 2.5,
+      "tod": {
+        "tod_solar_inr_kwh": 6.8,
+        "tod_peak_inr_kwh": 9.9,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "pune",
+      "candidateUtility": "MSEDCL",
+      "category": "residential",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 8.2,
+      "demand": null,
+      "export": 3.0,
+      "tod": {
+        "tod_solar_discount": 0.2,
+        "tod_peak_surcharge": 0.1,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "pune",
+      "candidateUtility": "MSEDCL",
+      "category": "industry",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 9.4,
+      "demand": 520.0,
+      "export": 3.0,
+      "tod": {
+        "tod_solar_inr_kwh": 7.6,
+        "tod_peak_inr_kwh": 11.3,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "delhi",
+      "candidateUtility": "BSES / TPDDL",
+      "category": "residential",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": "derc",
+      "energy": 8.0,
+      "demand": null,
+      "export": 2.9,
+      "tod": {
+        "tod_solar_discount": 0.2,
+        "tod_peak_surcharge": 0.1,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "delhi",
+      "candidateUtility": "BSES / TPDDL",
+      "category": "industry",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": "derc",
+      "energy": 9.2,
+      "demand": 480.0,
+      "export": 2.9,
+      "tod": {
+        "tod_solar_inr_kwh": 7.4,
+        "tod_peak_inr_kwh": 11.2,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "patna",
+      "candidateUtility": "SBPDCL / NBPDCL",
+      "category": "residential",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 7.4,
+      "demand": null,
+      "export": 1.36,
+      "tod": {
+        "tod_solar_discount": 0.2,
+        "tod_peak_surcharge": 0.1,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "patna",
+      "candidateUtility": "SBPDCL / NBPDCL",
+      "category": "industry",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 8.4,
+      "demand": 410.0,
+      "export": 1.8,
+      "tod": {
+        "tod_solar_inr_kwh": 6.9,
+        "tod_peak_inr_kwh": 10.2,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "bhopal",
+      "candidateUtility": "MPMKVVCL",
+      "category": "residential",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 7.1,
+      "demand": null,
+      "export": 2.65,
+      "tod": {
+        "tod_solar_discount": 0.2,
+        "tod_peak_surcharge": 0.1,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "bhopal",
+      "candidateUtility": "MPMKVVCL",
+      "category": "industry",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 8.2,
+      "demand": 430.0,
+      "export": 2.65,
+      "tod": {
+        "tod_solar_inr_kwh": 6.75,
+        "tod_peak_inr_kwh": 9.95,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "mumbai",
+      "candidateUtility": "MSEDCL / Adani / Tata",
+      "category": "residential",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 9.8,
+      "demand": null,
+      "export": 3.5,
+      "tod": {
+        "tod_solar_discount": 0.2,
+        "tod_peak_surcharge": 0.1,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "mumbai",
+      "candidateUtility": "MSEDCL / Adani / Tata",
+      "category": "industry",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 10.4,
+      "demand": 560.0,
+      "export": 3.5,
+      "tod": {
+        "tod_solar_inr_kwh": 8.3,
+        "tod_peak_inr_kwh": 12.5,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "guwahati",
+      "candidateUtility": "APDCL",
+      "category": "residential",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 7.4,
+      "demand": null,
+      "export": 2.5,
+      "tod": {
+        "tod_solar_discount": 0.2,
+        "tod_peak_surcharge": 0.1,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "guwahati",
+      "candidateUtility": "APDCL",
+      "category": "industry",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 8.3,
+      "demand": 400.0,
+      "export": 2.5,
+      "tod": {
+        "tod_solar_inr_kwh": 6.9,
+        "tod_peak_inr_kwh": 10.1,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "chennai",
+      "candidateUtility": "TANGEDCO",
+      "category": "residential",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 7.8,
+      "demand": null,
+      "export": 2.75,
+      "tod": {
+        "tod_solar_discount": 0.2,
+        "tod_peak_surcharge": 0.1,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "chennai",
+      "candidateUtility": "TANGEDCO",
+      "category": "industry",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 8.9,
+      "demand": 500.0,
+      "export": 2.75,
+      "tod": {
+        "tod_solar_inr_kwh": 7.2,
+        "tod_peak_inr_kwh": 10.9,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "dehradun",
+      "candidateUtility": "UPCL",
+      "category": "residential",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 6.4,
+      "demand": null,
+      "export": 2.0,
+      "tod": {
+        "tod_solar_discount": 0.2,
+        "tod_peak_surcharge": 0.1,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "dehradun",
+      "candidateUtility": "UPCL",
+      "category": "industry",
+      "source": "local-tariffs_2026_11",
+      "orderIndex": null,
+      "energy": 7.5,
+      "demand": 390.0,
+      "export": 2.0,
+      "tod": {
+        "tod_solar_inr_kwh": 6.1,
+        "tod_peak_inr_kwh": 9.1,
+        "peak_hours": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "solar_hours": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "delhi",
+      "candidateUtility": null,
+      "category": "campus VPP \u2022 unassigned",
+      "source": "local-data",
+      "orderIndex": "derc",
+      "energy": 7,
+      "demand": 400,
+      "export": 0,
+      "tod": null,
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    },
+    {
+      "region": "gandhinagar",
+      "candidateUtility": null,
+      "category": "campus VPP \u2022 unassigned",
+      "source": "local-data",
+      "orderIndex": "gerc",
+      "energy": 7,
+      "demand": 400,
+      "export": 0,
+      "tod": null,
+      "effectiveFY": null,
+      "fixed": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "illustrative"
+    }
+  ]
+}
