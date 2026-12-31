@@ -312,6 +312,7 @@ $("play").onclick = () => {
 $("hour").oninput = frame;
 $("mode").onchange = render;
 function dirty() {
+  txt("reportStatus","");
   generation++;
   $("cancelRun").hidden = true;
   resetLab();
@@ -748,4 +749,31 @@ $("source46").onclick = async () => {
     fmt(result.grid) + " kWh × 0.000727 t/kWh. Calendar 2025 imports at FY 2023–24 national average. No marginal credit. Storage may increase consumption.",
     "cea"
   ]);
+};
+
+for(const format of ["csv","json","print"]) $(format+"46").onclick=async()=>{
+  const current=generation;
+  txt("reportStatus","Preparing annual comparison…");
+  try {
+    const {report,csv}=await import("./report.mjs");
+    if(current!==generation) return;
+    const record=await report($("site").value,$("title").textContent,c,r,data.weather[c.city],data.pack);
+    if(current!==generation) return;
+    txt("reportStatus","Study "+record.scenario+" · model "+record.engineCommit);
+    if(format==="print") {
+      const appendix=document.createElement("pre");
+      appendix.id="printStudy";
+      appendix.textContent=JSON.stringify({...record,references:record.references.map(s=>[s.id,s.publisher,s.title,s.url])},null,2);
+      document.body.append(appendix);
+      try {window.print();} finally {appendix.remove();}
+      return;
+    }
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([format==="csv"?csv(record):JSON.stringify(record,null,2)],{type:format==="csv"?"text/csv":"application/json"}));
+    a.download="campus-46-"+record.scenario.slice(0,16)+"."+format;
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  } catch {
+    txt("reportStatus","Cannot prepare study. Check local evidence files and use localhost or HTTPS.");
+  }
 };

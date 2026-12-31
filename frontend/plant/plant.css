@@ -269,3 +269,5 @@ h1,
 #plan {
   overflow-wrap: anywhere;
 }
+#reportStatus, #printStudy { overflow-wrap:anywhere; white-space:pre-wrap }
+@media print {button,nav {display:none} #printStudy {break-before:page;font-size:9pt}}
