@@ -1,0 +1,18 @@
+# V4.6 local execution ledger
+
+Base verified main = origin/main (local ref) = v4.5.0 = 2724050. No remote writes. Leave unrelated untracked files untouched. Preserve historical experiments. Resolve checkpoint commits with git log --oneline development/v4.6-research-evidence. A dash means no output yet.
+
+|31|Scope and next action|State|Files|Tests and results|Commit|
+|---|---|---|---|---|---|
+|1|Review claims and correct sources|queued|—|—|—|
+|2|Verify original sources and build registry|queued|—|—|—|
+|3|Calculate annual indicators and isolate new FoT building|queued|—|—|—|
+|4|Compare periods and run ten sensitivities|queued|—|—|—|
+|5|Trace equations and benchmark|queued|—|—|—|
+|6|Separate tariff vintages and carbon accounting|queued|—|—|—|
+|7|Build offline evidence tabs|queued|—|—|—|
+|8|Wire source panels|queued|—|—|—|
+|9|Export scenario reports|queued|—|—|—|
+|10|Package citations and reproduction instructions|queued|—|—|—|
+|11|Back up and refine private materials|queued|—|—|—|
+|12|Run release checks and document rollback|queued|—|—|—|

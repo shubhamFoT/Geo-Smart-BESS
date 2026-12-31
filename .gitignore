@@ -6,3 +6,5 @@ artifacts/synthetic_grid.parquet
 
 # Keep private submission material outside release trees
 /totalenergies_submission/
+
+/thermax_submission/
