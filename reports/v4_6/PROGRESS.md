@@ -6,8 +6,8 @@ Base verified main = origin/main (local ref) = v4.5.0 = 2724050. No remote write
 |---|---|---|---|---|---|
 |1|Review remaining historical claims|partial|evidence_audit.md, CAMPUS, frontend, src|321 tracked paths inventoried, reviewed assumptions|0935949|
 |2|Retry blocked originals|partial|scripts/evidence.py, evidence/sources.json, SHA256SUMS|unique IDs and file hashes passed|ef2bec5|
-|3|Obtain building and meter records|partial|institutions.mjs, pilot.mjs, CAMPUS|Annual arithmetic and baselines passed|pending|
-|4|Compare periods and run ten sensitivities|queued|—|—|—|
+|3|Obtain building and meter records|partial|institutions.mjs, pilot.mjs, CAMPUS|Annual arithmetic and baselines passed|24bf952|
+|4|Reconcile meter scope before calibration|partial|comparison.md, sensitivity46.mjs, design.mjs|12 AC ledger checks passed|pending|
 |5|Trace equations and benchmark|queued|—|—|—|
 |6|Separate tariff vintages and carbon accounting|queued|—|—|—|
 |7|Build offline evidence tabs|queued|—|—|—|
