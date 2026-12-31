@@ -13,6 +13,6 @@ Base verified main = origin/main (local ref) = v4.5.0 = 2724050. No remote write
 |7|Check browser matrix and bibliography|partial|evidence.js, css, dashboard, API mount|Node syntax passed|cd660b0|
 |8|Expand live metric coverage|partial|dashboard and plant evidence actions|JS syntax passed|905e394|
 |9|Validate downloads and print rendering|partial|report.mjs, plant UI|Node syntax passed|c829657|
-|10|Review citation metadata gaps|partial|CITATION, references, root documentation|Static citations generated|pending|
-|11|Back up and refine private materials|queued|—|—|—|
+|10|Review citation metadata gaps|partial|CITATION, references, root documentation|Static citations generated|2ddacfa|
+|11|Human review of rendering and submission requirements|prepared privately|ignored backup, paper, single slide, new seven slides, synopsis, pilot, checklist, QA, evidence|5 PDF pages with footer clearance, PPTX XML counts 1 and 7. No original seven-slide deck found.|private files excluded|
 |12|Run release checks and document rollback|queued|—|—|—|
