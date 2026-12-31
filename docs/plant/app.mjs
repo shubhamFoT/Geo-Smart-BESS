@@ -759,15 +759,13 @@ for(const format of ["csv","json","print"]) $(format+"46").onclick=async()=>{
   const current=generation;
   txt("reportStatus","Preparing annual comparison…");
   try {
-    const {report,csv}=await import("./report.mjs");
+    const {report,csv,printView}=await import("./report.mjs");
     if(current!==generation) return;
     const record=await report($("site").value,$("title").textContent,c,r,data.weather[c.city],data.pack);
     if(current!==generation) return;
     txt("reportStatus","Study "+record.scenario+" · model "+record.engineCommit);
     if(format==="print") {
-      const appendix=document.createElement("pre");
-      appendix.id="printStudy";
-      appendix.textContent=JSON.stringify({...record,references:record.references.map(s=>[s.id,s.publisher,s.title,s.url])},null,2);
+      const appendix=printView(record,cases);
       document.body.append(appendix);
       try {window.print();} finally {appendix.remove();}
       return;

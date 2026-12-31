@@ -270,4 +270,11 @@ h1,
   overflow-wrap: anywhere;
 }
 #reportStatus, #printStudy { overflow-wrap:anywhere; white-space:pre-wrap }
-@media print {button,nav {display:none} #printStudy {break-before:page;font-size:9pt}}
+#printStudy {display:none}
+@media print {
+  body:has(#printStudy) > :not(#printStudy) {display:none!important}
+  #printStudy {display:block;background:white;font:9pt/1.35 Arial;white-space:normal}
+  #printStudy table {width:100%;min-width:0;font-size:8pt}
+  #printStudy :is(th,td) {padding:3pt;white-space:normal;position:static}
+  #printStudy :is(tr,p) {break-inside:avoid}
+}

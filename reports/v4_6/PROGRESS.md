@@ -15,7 +15,7 @@ Base verified main = origin/main (local ref) = v4.5.0 = 2724050. No remote write
 |9|Validate downloads and print rendering|partial|report.mjs, plant UI|CSV, JSON scenario and NPV checks passed|c829657|
 |10|Review citation metadata gaps|partial|CITATION, references, root documentation|Static citations generated|2ddacfa|
 |11|Human review of rendering and submission requirements|prepared privately|ignored backup, paper, single slide, new seven slides, synopsis, pilot, checklist, QA, evidence|5 PDF pages with footer clearance, PPTX XML counts 1 and 7. Existing team slides remain unchanged. Optional draft archived.|private files excluded|
-|12|Run release checks and document rollback|queued|—|—|—|
+|12|Write acceptance record and rollback|tested|benchmark46, evidence_browser, report46 tests, printable study|194 clean Linux passes. Mounted timing failure. Three static engines passed.|pending|
 
 Follow-up to 31.2, 31.3 and 31.5 • Laboratory archive supplied SAM report 64641. Added DU project appendix and Ullah et al. DSM source. Thermal integration check passed (<0.001 °C difference at one-minute steps). Browser catalogue indicates directory-only coverage. Registry has 54 records including 29 local fingerprints and three blocked originals.
 

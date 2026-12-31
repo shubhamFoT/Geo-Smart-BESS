@@ -34,3 +34,55 @@ export function csv(record){
   }
   return rows.map(row=>row.map(cell=>'"'+cell.replaceAll('"','""')+'"').join(",")).join("\r\n");
 }
+
+// Build the print view from text nodes so edited group names cannot become markup.
+export function printView(record,labels) {
+  const view=document.createElement("div");
+  view.id="printStudy";
+  function add(tag,text,parent=view){
+    const el=document.createElement(tag);
+    el.textContent=text;
+    parent.append(el);
+    return el;
+  }
+  function grid(head,rows){
+    const table=add("table","");
+    for(const row of [head,...rows]){
+      const tr=add("tr","",table);
+      for(const v of row) add(row===head?"th":"td",typeof v==="number"?v.toLocaleString("en-IN",{maximumFractionDigits:2}):v,tr);
+    }
+  }
+  add("small","GEO-SMART BESS   /   CAMPUS STUDY   /   "+record.version);
+  add("h1",record.title);
+  add("p","Scenario "+record.scenario+" • Engine "+record.engineCommit);
+  const {inputs,weather,annual}=record;
+  add("p",weather.city+" • Open-Meteo archive • 2025 IST • weather SHA-256 "+weather.seriesSHA256);
+  add("p",inputs.nodes.some(n=>n.meter)?"Includes user-supplied gross load. Private readings omitted.":"Synthetic schedules. No measured campus savings.");
+  add("p",record.network+" "+record.tariff+" "+record.units);
+  add("p","Assumed ₹"+inputs.rate+"/kWh and ₹"+inputs.demand+"/kVA-month. Transfer limit "+inputs.transfer+" kW. Transformer "+inputs.transformer+" kVA.");
+  add("h2","Annual comparison");
+  const entries=Object.entries(annual);
+  grid(["Case","Use","PV","Grid in","Out","Peak","Flags","Bill","NPV"],
+    entries.map(([id,r])=>[id,r.demand,r.pv,r.grid,r.export,r.peak,r.violations,r.bill,r.npv]));
+  add("p",record.boundary);
+  grid(["Controller","Shared","Saved","Shift","Throughput","Spill","t CO₂"],
+    entries.map(([id,r])=>[id+" "+labels[id],r.shared,r.saved,r.shift,r.throughput,r.spill,r.co2]));
+  add("h2","Input groups").style.breakBefore="page";
+  grid(["Group","Account","Count","Occupancy","PV kWp","Add kWp","Pack kWh","Power kW"],
+    inputs.nodes.map(n=>[n.name,n.account,n.count,n.occupancy,n.existing,n.extra,n.capacity,n.power]));
+  if(Array.isArray(record.institutionalContext)){
+    add("h2","Reported academic years • NIRF 2026");
+    grid(["AY","Electricity kWh","Renewable kWh","kWp","Area ft²"],record.institutionalContext.map(y=>[y.year,y.kWh,y.renewable,y.kWp,y.ft2]));
+    add("p","Unresolved coverage and dates prevent direct calibration.");
+  } else add("p",record.institutionalContext);
+  add("p",record.uncertainty);
+  if(record.stockSensitivity)grid(["Stock G vs A","Import kWh","Peak kW","NPV ₹","Flags"],
+    record.stockSensitivity.map(r=>[r.variant,r.grid,r.peak,r.npv,r.flags]));
+  add("h2","References and data provenance").style.breakBefore="page";
+  add("p","See study JSON for full configuration, fingerprints and limitations.");
+  for(const s of record.references.filter(s=>!s.sha256)){
+    const p=add("p",s.publisher+" ("+(s.publication||"n.d.")+"). "+s.title+". "+s.section+". ");
+    add("a",s.doi||s.url,p).href=s.url;
+  }
+  return view;
+}
