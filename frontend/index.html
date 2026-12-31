@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Geo-Smart BESS · Pan-India 11-Zone Climate-Tuned Recommender</title>
+<title>Geo-Smart BESS · 11-location Climate-Tuned Recommender</title>
 <link rel="stylesheet" href="./css/campus.css?v=450" />
 <meta name="description" content="An independent climate-aware energy intelligence and battery storage decision-support platform." />
 <style>
@@ -322,12 +322,12 @@
 
 <header>
   <div>
-    <h1>Geo-Smart BESS — Pan-India Climate-Tuned Recommender</h1>
+    <h1>Geo-Smart BESS — 11-location Climate-Tuned Recommender</h1>
     <p>11 Indian Climatic Regions · Illustrative 2026 policy inputs · Open-Meteo Archive (2023–2025) · Sector LightGBM + Split CQR Twin</p>
   </div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
     <button type="button" class="tour-btn" onclick="startTour()">▶ 60s Product Tour</button>
-    <div class="badge" id="modelBadge">Loading Pan-India 11-Zone weather twin...</div>
+    <div class="badge" id="modelBadge">Loading 11-location weather twin...</div>
   </div>
 </header>
 
@@ -1248,7 +1248,7 @@ async function runRecommend(scrollOnMobile = false) {
   status.textContent = "Checking designs against three weather years…";
   LAST_DATA = null;
   const btn = document.getElementById("runBtn");
-  btn.disabled = true; btn.textContent = "Scoring Pan-India 11-Zone Twin...";
+  btn.disabled = true; btn.textContent = "Scoring 11-location Twin...";
   const sec = document.getElementById("sector").value;
   const hasEv = document.getElementById("has_ev").checked;
   const activeSubsidy = sec === "residential"
@@ -1303,7 +1303,7 @@ function renderMetricsObj(m, suffix = "") {
   const rm = res.metrics.annual_saving_inr;
   const im = ind.metrics.annual_saving_inr;
   document.getElementById("modelBadge").textContent =
-    `Pan-India (${nZones} Zones) · Home R²=${rm.r2_p50} · C&I R²=${im.r2_p50} · ${res.score_24_designs_ms}\u00A0ms${suffix}`;
+    `Synthetic holdout (${nZones} locations) · Home R²=${rm.r2_p50} · C&I R²=${im.r2_p50} · ${res.score_24_designs_ms}\u00A0ms${suffix}`;
   document.getElementById("metricsContent").innerHTML = `
     <div class="kpis">
       <div class="kpi"><div class="lbl">Residential CQR (${nZones} Zones)</div><div class="val" style="color:var(--green)">R² = ${rm.r2_p50}</div><div class="sub">Twin fidelity · MAE ${fmtINR(rm.mae_p50_inr)}/yr · P10–P90 ${(rm.cqr_p10_p90_coverage*100).toFixed(1)}%</div></div>

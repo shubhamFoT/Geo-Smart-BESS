@@ -157,7 +157,7 @@
                     <section class="gs-card" style="margin:16px 0">
                         <h2>Precomputed demonstrations</h2>
                         <p>Explore simulated results without a live API connection.</p>
-                        <div class="gs-links"><a href="./plant/?demo=iitgn">IIT Gandhinagar</a><a href="./plant/?demo=north">DU North Campus</a><a href="./plant/?demo=fot">FoT pilot</a><a href="./plant/replay.html">Residential Twin</a><a href="./plant/replay.html?fleet">Residential VPP</a></div>
+                        <div class="gs-links"><a href="./plant/?demo=iitgn">IIT Gandhinagar</a><a href="./plant/?demo=north">DU North Campus</a><a href="./plant/?demo=fot">Legacy Delhi demo</a><a href="./plant/replay.html">Residential Twin</a><a href="./plant/replay.html?fleet">Residential VPP</a></div>
                     </section>
                     <div class="gs-kpi-grid">
                         ${[

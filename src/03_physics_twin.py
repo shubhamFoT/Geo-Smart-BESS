@@ -88,7 +88,7 @@ def compute_hourly_pv_kw(weather_df: pd.DataFrame, city_cfg: dict, panel_key: st
 
 
 def pm_surya_ghar_pv_subsidy(pv_kwp: float, sector: str) -> float:
-    """Verified MNRE PM Surya Ghar panel subsidy: Rs 30k/kW up to 2 kW, Rs 18k for 3rd kW, cap Rs 78,000."""
+    """Illustrative PM Surya Ghar schedule, eligibility unverified: Rs 30k/kW up to 2 kW, Rs 18k for 3rd kW, cap Rs 78,000."""
     if sector != "residential" or pv_kwp <= 0:
         return 0.0
     if pv_kwp <= 2.0:

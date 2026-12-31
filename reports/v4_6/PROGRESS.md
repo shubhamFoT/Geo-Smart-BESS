@@ -4,7 +4,7 @@ Base verified main = origin/main (local ref) = v4.5.0 = 2724050. No remote write
 
 |31|Scope and next action|State|Files|Tests and results|Commit|
 |---|---|---|---|---|---|
-|1|Review claims and correct sources|queued|—|—|—|
+|1|Review remaining historical claims|partial|evidence_audit.md, CAMPUS, frontend, src|321 tracked paths inventoried, reviewed assumptions|pending|
 |2|Verify original sources and build registry|queued|—|—|—|
 |3|Calculate annual indicators and isolate new FoT building|queued|—|—|—|
 |4|Compare periods and run ten sensitivities|queued|—|—|—|

@@ -109,13 +109,13 @@
     return data;
   }
   const names = {
-    fot: "University of Delhi — FoT pilot",
+    fot: "Legacy Delhi — nine synthetic buildings",
     north: "University of Delhi — North Campus",
     iitgn: "IIT Gandhinagar",
     custom: "Custom university campus",
   };
   const scope = {
-    fot: "Illustrative nine-building starting point. Proposed pilot only. No measured FoT consumption.",
+    fot: "Historical scenario including hypothetical residences. The new FoT building excludes DU hostels and off-campus PGs.",
     north:
       "Selected North Campus core around University Enclave and adjacent colleges. Separate illustrative accounts and equivalent blocks. College loads exclude university shared services. The DU RESCO proposal is excluded.",
     iitgn:
@@ -397,7 +397,7 @@
   async function mount(page) {
     const token = (active = {});
     page.innerHTML =
-      '<div id="campus"><section class="lead"><small>CAMPUS INTELLIGENCE / ANNUAL STUDY</small><h2>Campus virtual power plant</h2><p>Precomputed demonstrations · Inspect hourly transfers, battery dispatch and annual costs.</p><div class="gs-links"><a href="./plant/?demo=iitgn">IIT Gandhinagar</a><a href="./plant/?demo=north">DU North Campus</a><a href="./plant/?demo=fot">FoT pilot</a></div><p><a href="./plant/">Open configurable energy command centre →</a></p><h3>Live annual study</h3>Compare demand controls, rooftop solar and storage with the same service requirements.</section><div role="status">Loading campus assumptions…</div></div>';
+      '<div id="campus"><section class="lead"><small>CAMPUS INTELLIGENCE / ANNUAL STUDY</small><h2>Campus virtual power plant</h2><p>Precomputed demonstrations · Inspect hourly transfers, battery dispatch and annual costs.</p><div class="gs-links"><a href="./plant/?demo=iitgn">IIT Gandhinagar</a><a href="./plant/?demo=north">DU North Campus</a><a href="./plant/?demo=fot">Legacy Delhi demo</a></div><p><a href="./plant/">Open configurable energy command centre →</a></p><h3>Live annual study</h3>Compare demand controls, rooftop solar and storage with the same service requirements.</section><div role="status">Loading campus assumptions…</div></div>';
     const root = page.querySelector("#campus"),
       status = root.querySelector("[role=status]");
     try {
