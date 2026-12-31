@@ -12,6 +12,7 @@ node scripts/sensitivity46.mjs
 python -m pytest -q tests
 python -m scripts.verify_holdout
 python -m scripts.campus_comparison /tmp/comp46
+tr -d "\r" </tmp/comp46/annual.csv | cmp - reports/v4_6/annual.csv
 python -m scripts.study_v42 > /tmp/study46.json
 python -m scripts.verify_study /tmp/study46.json
 node tests/plant.test.mjs
@@ -39,3 +40,37 @@ done
 ```
 
 Use an activated environment before changing directories. For UI checks serve uvicorn src.server:app on loopback port 8077 and run BROWSER=chromium node scripts/v45_browser.cjs and scripts/evidence_browser.cjs with Playwright 1.56.1. Repeat with firefox and webkit.
+
+## V4.6 checks
+
+Run the following with the pinned Python environment activated. The registry test needs the local training grid. The thermal comparison uses one, then sixty, trapezoidal steps. The browser runner requires Playwright browsers and their OS libraries.
+
+```sh
+node scripts/thermal46.mjs
+node tests/report46.test.mjs
+python -m scripts.test_twin_telemetry
+python -m scripts.test_twin_api
+python -m scripts.test_vpp
+python -m scripts.test_finance_v4
+for browser in chromium firefox webkit
+do
+  BROWSER=$browser node scripts/v45_browser.cjs
+  BROWSER=$browser node scripts/evidence_browser.cjs
+done
+```
+
+For static-only evidence checks, serve docs on a local port and set LAB_URL to the root URL including its trailing slash. For the matched startup sample, keep the same Linux virtual environment and use the script from the current checkout in both trees.
+
+```sh
+root="$PWD"
+for rev in 2724050 3514ed6
+do
+  tree=$(mktemp -d)
+  git archive "$rev" | tar -xf - -C "$tree"
+  (cd "$tree" && PYTHONPATH=. python "$root/scripts/benchmark46.py")
+done
+```
+
+The model, study and weather fingerprints are listed in reports/v4_6/SHA256SUMS. Never regenerate expected hashes as a substitute for checking the retained inputs first.
+
+The independent timing gate can be repeated in each checkout using `python -m pytest -q tests/test_physics.py::test_2_cqr_ordering_fast_latency_and_twin_delta`. This runs the actual recommendation path with the original 150 ms scoring limit.
