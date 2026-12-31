@@ -26,4 +26,15 @@ registry = dict(version="4.6-study.1", replay="Frozen 2724050 screening assumpti
                 prospective="Require user inputs and applicable order", units="INR/kWh, demand INR/kVA-month, ToD fractions or prices as labelled",
                 carbon=dict(source="cea",kgCO2PerKWh=.727,period="FY 2023–24",basis="India average including RE"),
                 tariffs=rows)
+# Partial documentary examples, kept out of the kWh engine.
+registry["historicalExtracts"] = [
+    dict(source="gerc", utility="UGVCL", effectiveFY="2024–25", category="GLP item 3",
+         energy=3.90, energyUnit="INR/unit", fixed=70, fixedUnit="INR/installation-month"),
+    *[dict(source="derc-fy22", utility="TPDDL / BRPL / BYPL / NDMC", effectiveFY="2021–22",
+           category="Non-domestic "+band, energy=rate, energyUnit="INR/kVAh", fixed=250,
+           fixedUnit="INR/kVA-month") for band,rate in [("≤3 kVA",6),(">3 kVA",8.50)]]
+]
+for record in registry["historicalExtracts"]:
+    record.update(tod=None,demand=None,export=None,tax=None,surcharge=None,
+                  status="Partial published schedule. Campus applicability unknown.")
 Path("frontend/evidence/tariffs.json").write_text(json.dumps(registry,indent=2)+"\n")

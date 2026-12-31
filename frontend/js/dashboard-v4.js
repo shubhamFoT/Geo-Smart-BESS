@@ -101,7 +101,7 @@
                 <div class="gs-brand-sub">
                     Climate-Aware Energy Intelligence
                 </div>
-                <div class="gs-version">V4.5 RC · RESEARCH</div>
+                <div class="gs-version">V4.6 · RESEARCH</div>
 
                 <div class="gs-nav-label">WORKSPACE</div>
 

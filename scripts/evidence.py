@@ -54,8 +54,12 @@ add("cea", "CO₂ Baseline Database for the Indian Power Sector", "Central Elect
     "https://cea.nic.in/api/cdm-report-version/view-pdf/hi/76#page=24", "Annexure I, 2023–24 including RE",
     "0.727 weighted average for imported energy", "Not marginal or a forecast", "India FY 2023–24", "tCO₂/MWh", "CEA file 76", "table excerpt reviewed")
 add("gerc", "UGVCL tariff order FY 2024–25", "GERC", "2024-06-01",
-    "https://gercin.org/wp-content/uploads/2024/06/UGVCL-2321-2024-Tariff-Order-for-FY-2024-25-dtd.-01.06.2024.pdf#page=283",
-    "HTP-II applicability", "Check consumer class before billing", "Cannot assign to IITGN", "Gujarat FY 2024–25", "INR/kVA/month", status="excerpt reviewed")
+    "https://gercin.org/wp-content/uploads/2024/06/UGVCL-2321-2024-Tariff-Order-for-FY-2024-25-dtd.-01.06.2024.pdf",
+    "Printed p. 250, GLP item 3 and HTP-II applicability", "GLP base price 390 paise/unit plus INR 70 per installation-month", "Cannot assign to IITGN", "Gujarat FY 2024–25", "paise/unit, INR/installation-month", status="excerpt reviewed")
+add("derc-fy22", "Electricity Tariff for FY 2021–22", "DERC", "2021-09-30",
+    "https://derc.gov.in/sites/default/files/Press%20Release%202022%20Eng%2030.09.2021.pdf#page=5",
+    "Annexure p. 5, entries 2.1 and 2.2", "Non-domestic fixed and energy charges for Delhi licensees including TPDDL",
+    "Historical extract only. Apparent energy billing cannot be substituted for kWh.", "Delhi FY 2021–22", "INR/kVAh, INR/kVA-month", status="table excerpt reviewed")
 add("derc", "Tariff Orders", "DERC", None, "https://www.derc.gov.in/tarriff-orders", "TPDDL entries",
     "Delhi utility order lookup", "True-up is not proof of campus rates", "Delhi")
 add("bee", "Compendium on DSM measures undertaken by DISCOMs", "Bureau of Energy Efficiency", None,
@@ -67,6 +71,14 @@ add("mnre", "PM Surya Ghar residential CFA examples", "MNRE", None,
 add("outlook", "TotalEnergies Energy Outlook 2026", "TotalEnergies", "2026-11-02",
     "https://totalenergies.com/newsroom/totalenergies-energy-outlook-2026-517258/?lang=eng",
     "Scenario overview", "Context for comparing scenarios only", "No model input", "Global through 2060")
+add("iitb-roofs", "Annual Report 2013–14", "IIT Bombay", None,
+    "https://www.iitb.ac.in/sites/www.iitb.ac.in/files/AnnualReport/2016/AnnualReport2013-14.pdf#page=18",
+    "p. 18, 1MW Solar PV Power Plant", "Distributed academic rooftop installation of 1 MWp",
+    "Historical report only. Current status and meter scope unknown.", "Mumbai 2013–14", "MWp", status="excerpt reviewed")
+add("iiser-roofs", "Sustainability Report", "IISER Pune", None,
+    "https://www.iiserpune.ac.in/storage/media-library/05ad0af4-076f-4f68-9cac-dc6b17ac4847.pdf#page=8",
+    "p. 8, Green Infrastructure, Solar Energy", "Academic rooftop solar plant of 787 kWp",
+    "Current status and meter scope unknown.", "Pune, period unresolved", "kWp", status="excerpt reviewed")
 add("fot-building", "Executive Council 1276, 12 July 2025", "University of Delhi", "2025-07-12",
     "https://www.du.ac.in/uploads/new-web/03102025-1278-Appendix-1.pdf#page=22",
     "p. 22, construction projects", "New building for Faculty of Technology",

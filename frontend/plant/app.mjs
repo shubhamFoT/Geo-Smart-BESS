@@ -546,7 +546,7 @@ function list() {
         b.textContent = n;
         b.append(document.createElement("br"));
         const scope=document.createElement("small");
-        scope.textContent=({iitgn:"Annual disclosure · no hourly meters",north:"Partial PV data · analytical accounts",building:"Proposed building · synthetic zones"})[names[n]] || "Directory only · no verified energy data";
+        scope.textContent=({"IIT · Indian Institute of Technology Bombay":"Historical PV record · see Research & Evidence","IISER · Pune":"Reported PV only · see Research & Evidence"})[n] || ({iitgn:"Annual disclosure · no hourly meters",north:"Partial PV data · analytical accounts",building:"Proposed building · synthetic zones"})[names[n]] || "Directory only · no verified energy data";
         b.append(scope);
         b.onclick = () => choose(n);
         return b;

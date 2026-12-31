@@ -790,5 +790,55 @@
       "surcharge": null,
       "status": "illustrative"
     }
+  ],
+  "historicalExtracts": [
+    {
+      "source": "gerc",
+      "utility": "UGVCL",
+      "effectiveFY": "2024\u201325",
+      "category": "GLP item 3",
+      "energy": 3.9,
+      "energyUnit": "INR/unit",
+      "fixed": 70,
+      "fixedUnit": "INR/installation-month",
+      "tod": null,
+      "demand": null,
+      "export": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "Partial published schedule. Campus applicability unknown."
+    },
+    {
+      "source": "derc-fy22",
+      "utility": "TPDDL / BRPL / BYPL / NDMC",
+      "effectiveFY": "2021\u201322",
+      "category": "Non-domestic \u22643 kVA",
+      "energy": 6,
+      "energyUnit": "INR/kVAh",
+      "fixed": 250,
+      "fixedUnit": "INR/kVA-month",
+      "tod": null,
+      "demand": null,
+      "export": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "Partial published schedule. Campus applicability unknown."
+    },
+    {
+      "source": "derc-fy22",
+      "utility": "TPDDL / BRPL / BYPL / NDMC",
+      "effectiveFY": "2021\u201322",
+      "category": "Non-domestic >3 kVA",
+      "energy": 8.5,
+      "energyUnit": "INR/kVAh",
+      "fixed": 250,
+      "fixedUnit": "INR/kVA-month",
+      "tod": null,
+      "demand": null,
+      "export": null,
+      "tax": null,
+      "surcharge": null,
+      "status": "Partial published schedule. Campus applicability unknown."
+    }
   ]
 }

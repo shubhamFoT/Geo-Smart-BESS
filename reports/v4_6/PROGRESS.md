@@ -18,3 +18,5 @@ Base verified main = origin/main (local ref) = v4.5.0 = 2724050. No remote write
 |12|Run release checks and document rollback|queued|—|—|—|
 
 Follow-up to 31.2, 31.3 and 31.5 • Laboratory archive supplied SAM report 64641. Added DU project appendix and Ullah et al. DSM source. Thermal integration check passed (<0.001 °C difference at one-minute steps). Browser catalogue indicates directory-only coverage. Registry has 54 records including 29 local fingerprints and three blocked originals.
+
+31.2/3/5 follow-up committed at 3514ed6. Subsequent review added historical solar evidence for IIT Bombay and IISER Pune and three historical extracts (GERC GLP and DERC non-domestic bands). Never assign these categories to a campus without an account record. The application shows 57 records, of which 29 are local fingerprints. Team has its own slides. The optional draft is outside the active private materials.

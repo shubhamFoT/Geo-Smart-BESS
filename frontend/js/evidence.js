@@ -36,9 +36,9 @@
           <h3>Calendar 2025 · synthetic installed case A</h3>
           ${table(["Scope","Demand kWh","PV kWh"],Object.entries(inst.baseline).map(([k,v])=>[k==="north"?"DU North":"IITGN",v.demand,v.pv]))}
           <p>Simulated IITGN demand is 4.256 GWh below AY 2024–25 use. Simulated PV exceeds reported renewable generation by 186 MWh. Unknown cutoffs, gross vs imported energy and equipment coverage prevent calibration.</p>
-          <h3>University of Delhi · partial</h3><p>Daulat Ram reports 333 kWdc installed. Nine analytical accounts stay separate. No reconciled North Campus annual meter. Other directory entries have no verified energy profile here.</p>
+          <h3>University of Delhi · partial</h3><p>Daulat Ram reports 333 kWdc installed. Nine analytical accounts stay separate. No reconciled North Campus annual meter. Historical solar records for IIT Bombay and IISER Pune appear below. Directory templates do not automatically use those figures.</p>
           <a href="./plant/?demo=building">Inspect the proposed FoT building →</a> · three assumed zones, no DU hostels or private PG loads.
-          ${cite("nirf","allocation","solar","north","hostel","drc","fot-building")}`,
+          ${cite("nirf","allocation","solar","north","hostel","drc","fot-building","iitb-roofs","iiser-roofs")}`,
         ()=>`<h2>From irradiance to the bill</h2><p>PV DC = nameplate × effective irradiance / 1000 × [1 + γ(Tcell − 25)]. SAPM estimates cell temperature from wind, sunlight and ambient temperature.</p>
           <p>Stored kWh change = ηin × charge − discharge / ηout for hourly energy. Reserve, headroom, power and heat constrain each step.</p>
           <p>Imports + PV + discharge = load + exports + spill + losses + charge. The AC study checks 0.95–1.05 pu on a synthetic radial network.</p>
@@ -55,7 +55,10 @@
           <p>Require bills, single-line drawings, commissioning records and comfort constraints before procurement. No SAM equivalence, field trial or novelty established.</p>
           <h3>Illustrative tariff inputs</h3><p>${rates.replay}. Unknown effective years, tax and fixed charges. Confirm before prospective use. Edit campus prices in the VPP configuration.</p>
           ${table(["Region","Category","Import ₹/kWh","Demand ₹/kVA-mo","Export ₹/kWh"],rates.tariffs.map(t=>[t.region,t.category,t.energy,t.demand,t.export]))}
-          <a href="${base}tariffs.json" download>Download schedules with time bands</a>`
+          <a href="${base}tariffs.json" download>Download schedules with time bands</a>
+          <h3>Published historical extracts</h3><p>Partial charges only. No campus assignment or current rate inferred. Apparent energy (kVAh) cannot replace active energy (kWh).</p>
+          ${table(["FY","Utility","Class","Energy","Fixed"],rates.historicalExtracts.map(t=>[t.effectiveFY,t.utility,t.category,t.energy+" "+t.energyUnit,t.fixed+" "+t.fixedUnit]))}
+          ${cite("gerc","derc-fy22")}`
       ];
       function show(i){
         tabs.forEach((t,j)=>{t.tabIndex=i===j?0:-1;t.setAttribute("aria-selected",String(i===j));});
