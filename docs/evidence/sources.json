@@ -563,7 +563,7 @@
     "publisher": "Team Strategos • local snapshot",
     "publication": null,
     "doi": null,
-    "url": "https://github.com/shubhamFoT/Geo-Smart-BESS/tree/2724050/artifacts",
+    "url": "https://github.com/shubhamFoT/Geo-Smart-BESS/blob/main/artifacts/synthetic_grid.parquet",
     "accessed": "2026-12-31",
     "section": "artifacts/synthetic_grid.parquet",
     "version": "2724050",
@@ -571,7 +571,7 @@
     "units": null,
     "reuse": "Link only. Check publisher terms.",
     "claim": "Reproduction input or retained output",
-    "limitations": "Ignored training grid must be supplied locally",
+    "limitations": "Distributed original synthetic training grid; checksum verifies retained bytes",
     "status": "local fingerprint",
     "sha256": "580e919500b0ba0fed9629e7644b185cd1b141659193b9e241ca2c9c18dbdf77"
   },

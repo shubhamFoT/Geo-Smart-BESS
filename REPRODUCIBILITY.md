@@ -1,6 +1,6 @@
 # Reproduce the evidence
 
-Use Linux Python 3.12.3 with requirements-test.txt (includes requirements.txt) and Node 24.24.0. Run at the revision under review. Keep the original ignored artifacts/synthetic_grid.parquet for holdout scoring and verify its digest. A fresh clone lacks this file. Regenerating the grid is a separate experiment.
+Use Linux Python 3.12.3 with requirements-test.txt (includes requirements.txt) and Node 24.24.0. Run at the revision under review. The original artifacts/synthetic_grid.parquet is distributed with the repository for reproducible holdout scoring. Verify its recorded digest before use. Regenerating the grid is a separate experiment.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 PYTHONPATH=.

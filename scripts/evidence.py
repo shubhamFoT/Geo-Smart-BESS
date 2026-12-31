@@ -103,9 +103,9 @@ hashes = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
 for p in files:
     key = "local-" + p.stem
     add(key,p.name,"Team Strategos • local snapshot",None,
-        "https://github.com/shubhamFoT/Geo-Smart-BESS/tree/2724050/" + str(p.parent) if p.name=="synthetic_grid.parquet" else
+        "https://github.com/shubhamFoT/Geo-Smart-BESS/blob/main/" + p.as_posix() if p.name=="synthetic_grid.parquet" else
         "https://github.com/shubhamFoT/Geo-Smart-BESS/blob/2724050/" + str(p),
-        str(p), "Reproduction input or retained output", "Ignored training grid must be supplied locally" if p.name=="synthetic_grid.parquet" else "Checksum verifies bytes only",
+        str(p), "Reproduction input or retained output", "Distributed original synthetic training grid; checksum verifies retained bytes" if p.name=="synthetic_grid.parquet" else "Checksum verifies bytes only",
         "India • baseline", version="2724050",status="local fingerprint")
     sources[-1]["sha256"]=hashes[str(p)]
 assert len({s['id'] for s in sources}) == len(sources)
