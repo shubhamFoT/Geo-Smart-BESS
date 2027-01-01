@@ -150,3 +150,43 @@ export function chemistry(c,k,points) {
     return x+(y-x)*(t-a)/(b-a);
   };
 }
+
+const sum=(xs,f)=>xs.reduce((v,x,i)=>v+f(x,i),0);
+const month=Array.from({length:8760},(_,i)=>new Date(Date.UTC(2025,0,1,i)).getUTCMonth());
+export function ledger(xs,ac) {
+  const value=k=>sum(xs,x=>x[k]);
+  const generated=value("pv"), curtailed=value("spill"), served=value("demand");
+  const charge=value("charge"), discharge=value("discharge");
+  const imported=Math.max(0,ac.grid), exported=Math.max(0,-ac.grid);
+  const residual=generated+imported+discharge-served-charge-exported-curtailed-ac.loss;
+  if(!(Math.abs(residual)<1e-6)) throw Error("Hourly AC mismatch");
+  // Accounting convention only. Assign PV to end uses first, then packs, then losses.
+  const local=sum(xs,x=>Math.min(x.demand,x.pv-x.spill));
+  const pool=generated-curtailed-exported-local;
+  const shared=Math.min(served-local,Math.max(0,pool));
+  const stored=Math.min(charge,Math.max(0,pool-shared));
+  return {generated,local,shared,stored,charge,discharge,imported,exported,curtailed,
+    pvLoss:pool-shared-stored,networkLoss:ac.loss,served,shifted:value("shift"),saved:value("saved")};
+}
+
+export function settlement(c,policy) {
+  const {mode,credit,peakAdder}=policy;
+  if(!["none","billing","net"].includes(mode)) throw Error("Unknown export treatment");
+  range(credit);range(peakAdder);
+  const periods=new Map();
+  return {
+    add(i,account,grid) {
+      const key=account+"/"+month[i];
+      if(!periods.has(key)) periods.set(key,{account,month:month[i]+1,buy:0,sell:0,tod:0});
+      const p=periods.get(key);
+      p.buy+=Math.max(0,grid);
+      p.sell+=Math.max(0,-grid);
+      if(i%24>=18 && i%24<22)p.tod+=Math.max(0,grid)*peakAdder;
+    },
+    close() {
+      const bills=[...periods.values()];
+      return {tod:sum(bills,p=>p.tod),revenue:sum(bills,p=>
+        mode==="none"?0:mode==="billing"?p.sell*credit:Math.min(p.buy,p.sell)*c.rate)};
+    }
+  };
+}

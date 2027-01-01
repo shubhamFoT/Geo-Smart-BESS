@@ -53,3 +53,10 @@ test("chemistry reserve and temperature sensitivity",()=>{
     assert.ok(Math.abs(c.efficiency(15)-.85)<1e-12);
   }
 });
+test("monthly credits cannot cross accounts or periods",()=>{
+  for(const [mode,expected] of [["none",0],["net",14],["billing",50]]){
+    const p=lab.settlement({rate:7},{mode,credit:5,peakAdder:2});
+    p.add(0,1,-10);p.add(18,1,2);p.add(0,2,5);p.add(800,1,4);
+    assert.deepEqual(p.close(),{tod:4,revenue:expected});
+  }
+});
