@@ -116,6 +116,9 @@ function currentRoom(b, x) {
 // Commit the current hour only. Carry inventory forward unchanged across
 // midnight if an emergency has prevented terminal service. Report the miss.
 function step(c, bs, states, xs, t, h, prediction, monthly, k, mode) {
+  if (c.efficiency) bs.forEach((b,i)=>{
+    b.etaIn=b.etaOut=Math.sqrt(c.efficiency(states[i].temp));
+  });
   const guarded = mode === "Q" || mode === "U",
     local = "LUV".includes(mode),
     backed = "LGOHQU".includes(mode);
@@ -353,7 +356,7 @@ export function study(data, c, mode = "G", observe, days = 365, forecastScale = 
     const peaks = Array(12).fill(0),
       account = bs[0].account;
     const states = bs.map(() => ({
-      temp: w.temp[0] + k.start_offset_c,
+      temp: w.temp[0] - (c.pcmOffset ?? 0) + k.start_offset_c,
       e: 0,
       total: 0,
       out: 0,
@@ -447,7 +450,7 @@ export function study(data, c, mode = "G", observe, days = 365, forecastScale = 
             bs,
             states,
             xs,
-            w.temp[idx],
+            w.temp[idx] - (c.pcmOffset ?? 0),
             h,
             prediction,
             peaks[m],
@@ -482,8 +485,10 @@ export function study(data, c, mode = "G", observe, days = 365, forecastScale = 
       r.wear = max(r.wear, fade);
       r.cycles = max(r.cycles, cycles);
       const life = Math.ceil(min(15, 0.2 / fade));
-      for (let y = life; y < 11; y += life)
+      for (let y = life; y < 11; y += life) {
         r.replacementPV += price / 1.08 ** y;
+        c.onReplacement?.(y, price);
+      }
     }
   }
   r.mae /= max(1, r.forecastCount);

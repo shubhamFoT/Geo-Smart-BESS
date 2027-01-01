@@ -128,3 +128,25 @@ export function privateInput(s,rows) {
   validate(c,{weather:{[c.city]:true}});
   return {...s,campus:c,private:true,tasks:s.tasks.filter(t=>!c.nodes[t.node].meter)};
 }
+
+// Optional user-supplied [°C, AC round-trip efficiency] points. Clamp at endpoints.
+export function chemistry(c,k,points) {
+  if(!k) throw Error("Unknown chemistry");
+  c.pcmOffset=k.pcm_offset_c;
+  for(const b of c.nodes) {
+    b.reserve=Math.max(b.reserve,1-k.dod);
+    b.etaIn=b.etaOut=Math.sqrt(k.rte);
+  }
+  if(!points) return;
+  if(!points.length) throw Error("Empty efficiency curve");
+  points.forEach(([t,v],i)=>{
+    range(t,-80,120);range(v,.25,1);
+    if(i && t<=points[i-1][0]) throw Error("Sort temperatures");
+  });
+  c.efficiency=t=>{
+    const i=points.findIndex(([threshold])=>threshold>=t);
+    if(i<=0)return points.at(i)[1];
+    const [a,x]=points[i-1],[b,y]=points[i];
+    return x+(y-x)*(t-a)/(b-a);
+  };
+}

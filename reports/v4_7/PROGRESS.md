@@ -11,3 +11,4 @@ Baseline • green remote CI and Pages. sha256sum -c reports/v4_{5,6}/SHA256SUMS
 32.4 • Check per-group roof occupancy and equal comparison constraints. Node campus47 passed. 
 32.5 • Schedule bounded teaching loads without changing service. Node campus47 passed. 
 32.6 • Reproduce matched idle recovery and isolate private numeric overrides. Node campus47 passed. Original 11.20/225.05, matched low 11.20/11.25 and high 223.95/225.05 MWh.
+32.7 • Adapt catalogue reserve, thermal offset and optional measured efficiency curves. Node campus47 passed. Constant catalogue RTE by default. No field curves.

@@ -44,3 +44,12 @@ test("matched conservation and private override isolation",()=>{
   assert.ok(p.private&&!p.tasks.length&&!s.campus.nodes[0].meter&&!p.campus.nodes[0].notes);
   assert.throws(()=>lab.privateInput(s,[{node:0,meter:[1]}]));
 });
+test("chemistry reserve and temperature sensitivity",()=>{
+  for(const k of Object.values(hw.batteries)){
+    const c=lab.scenario(data,"iitgn").campus;
+    lab.chemistry(c,k,[[0,.8],[30,.9]]);
+    assert.ok(c.nodes.every(b=>b.reserve>=1-k.dod));
+    assert.equal(c.efficiency(60),.9);
+    assert.ok(Math.abs(c.efficiency(15)-.85)<1e-12);
+  }
+});
