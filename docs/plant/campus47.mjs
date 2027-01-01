@@ -1,6 +1,6 @@
 // Only public presets cross the report boundary. Keep private overrides in memory.
 import {pilot} from "./pilot.mjs";
-import {validate} from "./engine.mjs";
+import {validate,profile} from "./engine.mjs";
 import {study, design, price, annuity} from "./design.mjs";
 
 export function scenario(data, id) {
@@ -15,7 +15,7 @@ export function scenario(data, id) {
       gross:null, usable:.7, clearance:0, footprint:null, packing:.8,
       structure:"unknown", shade:0
     })),
-    panel:"mono_perc", azimuth:180, pack:"lfp_tropic_max", tasks:[],
+    panel:"mono_perc", azimuth:180, pack:"lfp_tropic_max", tasks:[{node:0,name:"Eligible teaching plugs",kWh:1,kW:1,earliest:10,deadline:18,blocked:[],critical:false}],
     policy:{mode:"none",credit:0,peakAdder:0},
     finance:{years:11, discount:.08, om:.01, kgPerKWh:.727},
     provenance:{weather:"Open-Meteo archive",demand:"synthetic gross before PV",
@@ -57,4 +57,43 @@ export function equivalent(kwp, base, alternative, basis) {
   if(basis==="budget") return kwp*base.capex_ci_inr_per_kwp/alternative.capex_ci_inr_per_kwp;
   if(basis==="kWp") return kwp;
   throw Error("Unknown comparison");
+}
+
+// One-hour, interruptible only between days. The final open hour already includes
+// this service. Book it once, on teaching weekdays with sufficient plug energy.
+export function prepareTasks(c, tasks) {
+  for (const n of c.nodes) n.moves=[];
+  for(const task of tasks) {
+    const n=c.nodes[task.node];
+    if(!n||!task.name||!Array.isArray(task.blocked)||typeof task.critical!=="boolean")
+      throw Error("Identify service, restrictions and criticality");
+    const {earliest,deadline,kWh,kW,blocked}=task, from=n.end-1;
+    if(![earliest,deadline,...blocked].every(Number.isInteger)||earliest<0||deadline>24||
+       earliest>from||from>=deadline||blocked.includes(from)||range(kWh)>range(kW))
+      throw Error("Service must fit one hour including its original slot");
+    if(task.critical||!kWh) continue;
+    if(n.meter||n.kind!=="Academic") throw Error("Require a synthetic teaching plug circuit");
+    const hours=Array.from({length:deadline-earliest},(_,i)=>earliest+i)
+      .filter(h=>!blocked.includes(h)).sort((a,b)=>Math.abs(a-12)-Math.abs(b-12));
+    n.moves.push({from,to:hours[0],kWh});
+    if(n.moves.reduce((v,x)=>v+x.kWh,0)>n.count*n.plugs*n.occupancy)
+      throw Error("Insufficient noncritical plug energy");
+  }
+}
+
+export function hourly(c,save,shift,array) {
+  return (bs,date,h,i,w)=>bs.map(b=>{
+    const md=date.toISOString().slice(5,10);
+    const pv=w.pv[i]*b.existing+array[i]*b.extra*(1-(b.shade??0));
+    const x=profile(b,c,date,h,w.temp[i],pv,i,save);
+    if(shift && b.count && date.getUTCDay()%6 && !c.vacation.includes(date.getUTCMonth()+1)
+        && ![...c.holidays,...c.exams,...c.events].includes(md)) {
+      for(const m of b.moves) {
+        if(m.from===m.to) continue;
+        if(h===m.from) x.demand-=m.kWh;
+        if(h===m.to) {x.demand+=m.kWh;x.shift+=m.kWh;}
+      }
+    }
+    return x;
+  });
 }

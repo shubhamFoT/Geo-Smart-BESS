@@ -16,3 +16,20 @@ test("roof cap, unknown structure, equal area, price and rating",()=>{
   assert.equal(lab.equivalent(100,a,b,"roof"),107.5);
   assert.equal(lab.equivalent(100,a,b,"budget")*43000,3900000);
 });
+test("weekday tasks preserve service, critical circuits and weekends",()=>{
+  const {campus:c,tasks}=lab.scenario(data,"building"), w=data.weather.delhi;
+  for(const critical of [true,false]){
+    tasks[0].critical=critical;
+    lab.prepareTasks(c,tasks);
+    for(const day of [10,11]){
+      const run=shift=>Array.from({length:24},(_,h)=>lab.hourly(c,false,shift,w.pv)(
+        c.nodes,new Date(Date.UTC(2025,0,day)),h,(day-1)*24+h,w)[0]);
+      const before=run(false),after=run(true);
+      assert.ok(Math.abs(after.reduce((v,x,i)=>v+x.demand-before[i].demand,0))<1e-8);
+      assert.ok(after.every(x=>x.demand>=x.essential));
+      assert.equal(after[12].shift,critical||day===11?0:1);
+    }
+  }
+  tasks[0].kWh=2;
+  assert.throws(()=>lab.prepareTasks(c,tasks));
+});

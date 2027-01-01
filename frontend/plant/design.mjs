@@ -412,7 +412,7 @@ export function study(data, c, mode = "G", observe, days = 365, forecastScale = 
       for (let d = 0; d < days; d++) {
         const date = new Date(Date.UTC(2025, 0, d + 1)),
           m = date.getUTCMonth();
-        const sample = (h) =>
+        const sample = (h) => c.hourly ? c.hourly(bs,date,h,24*d+h,w) :
           bs.map((b) =>
             profile(
               b,
