@@ -6,3 +6,4 @@ Plan in order • schema, geography, solar, roofs, tasks, matched recovery, chem
 
 Baseline • green remote CI and Pages. sha256sum -c reports/v4_{5,6}/SHA256SUMS clean. Node plant/design/report46 passed 7+6+1. Python log /tmp/base47.
 32.1 • Define a versioned campus adapter around the shared node and account schema. Legacy private meters remain in memory. Full regressions running in isolated checkout.
+32.2 • Cache monthly weather and integrity metadata for twelve archive points. Generator passed all 8760-hour checks. City proxies differ from campus coordinates. Isolated API test passed outside sandbox.
