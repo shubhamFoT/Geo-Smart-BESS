@@ -190,3 +190,78 @@ export function settlement(c,policy) {
     }
   };
 }
+
+export const cases47={
+  A:"Installed · conventional", B:"Installed · conserve", C:"Installed · shift",
+  D:"Installed · both", E:"Proposed PV", F:"Proposed PV + both",
+  G:"PV + independent packs", H:"PV + central pack", I:"Central + both",
+  J:"PV + coordinated distributed packs"
+};
+export function run(s,hw,weather,id,observe,days=365) {
+  if(!Object.hasOwn(cases47,id)) throw Error("Unsupported study");
+  const expand=!"ABCD".includes(id), storage="GHIJ".includes(id);
+  const save="BDFI".includes(id), shift="CDFI".includes(id);
+  const panel=hw.panels[s.panel], pack=hw.batteries[s.pack];
+  const array=weather.arrays[s.panel+"-"+s.azimuth], pv=weather.arrays["mono_perc-180"].pv;
+  const data={pack,weather:{[s.climate]:{temp:weather.temp,pv}}};
+  const input=structuredClone(s.campus);
+  if(!expand) input.networkCost=0;
+  if(!save&&!shift&&!"HIJ".includes(id)) input.controls=0;
+  input.nodes.forEach((b,i)=>{
+    b.shade=s.roofs[i].shade;
+    if(!expand)b.extra=0;
+    if(!storage)b.capacity=b.power=0;
+  });
+  const roofs=input.nodes.map((b,i)=>roof(b,s.roofs[i],panel));
+  if(shift)prepareTasks(input,s.tasks);
+  const c=design(input,{central:"HI".includes(id)});
+  chemistry(c,pack,s.efficiency);
+  c.hourly=hourly(c,save,shift,array.pv);
+  const replacements=Array(12).fill(0);
+  c.onReplacement=(y,v)=>replacements[y]+=v;
+  const bill=settlement(c,s.policy);
+  const totals={}, peakState=[], groups=Object.groupBy(c.nodes,b=>b.account);
+  const mode=!storage?"P":id==="G"?"L":"G";
+  let conversion=0;
+  const r=study(data,c,mode,(i,account,xs,p,ac)=>{
+    const flow=ledger(xs,ac), bs=groups[account];
+    if(flow.exported>c.exportLimit+1e-6)throw Error("Export cap exceeded");
+    bill.add(i,account,ac.grid);
+    const state=peakState[i]??={usable:0,power:0,output:0,charging:0,thermal:false,loading:0};
+    state.loading=Math.max(state.loading,ac.loading);
+    xs.forEach((x,j)=>{
+      const b=bs[j];
+      if(!b.capacity)return;
+      const eta=Math.sqrt(c.efficiency?.(x.previousTemp)??pack.rte);
+      conversion+=x.charge*(1-eta)+x.discharge*(1/eta-1);
+      state.usable+=x.stored-b.capacity*b.reserve;
+      state.output+=x.discharge;
+      state.charging+=x.charge;
+      state.power+=Math.min(b.power,b.capacity*pack.max_c_rate)*b.available;
+      state.thermal||=x.previousTemp>=pack.t_derate_start_c;
+    });
+    for(const [key,v] of Object.entries(flow))totals[key]=(totals[key]??0)+v;
+    observe?.(i,account,flow);
+  },days);
+  const batteryResidual=r.charge-r.discharge-r.inventory-conversion;
+  if(!(Math.abs(batteryResidual)<1e-5))throw Error("Storage mismatch");
+  const {tod,revenue}=bill.close(), demandCharge=r.bill-r.grid*c.rate;
+  r.bill+=tod-revenue;
+  const added=sum(c.nodes,b=>b.extra);
+  const pvCost=added*panel.capex_ci_inr_per_kwp;
+  r.capex+=pvCost-39000*added;
+  const storageCost=r.capex-pvCost-c.controls-c.networkCost;
+  return {...r,id,roofs,totals,conversion,batteryResidual,replacements,peakState:peakState[r.hour],
+    demandCharge,tod,revenue,pvCost,storageCost,controls:c.controls,network:c.networkCost,
+    solar:solar(array,panel,added,added?sum(c.nodes,b=>b.extra*b.shade)/added:0)};
+}
+
+export function diagnose(r,reference){
+  if(r.peak<reference.peak-1e-5)return "Peak reduced";
+  const p=r.peakState;
+  return [p.charging>1e-6&&"charging at peak",p.power===0&&"no available inverter",
+    p.usable<1e-6&&"at reserve after dispatch",p.thermal&&"thermal derating",
+    p.power>0&&p.output>=p.power-1e-5&&"inverter or C-rate saturated",
+    p.loading>=.999&&"network loading",r.flags&&"annual AC exceptions"].filter(Boolean).join(", ")
+    ||"Check causal forecast timing and isolated account headroom";
+}

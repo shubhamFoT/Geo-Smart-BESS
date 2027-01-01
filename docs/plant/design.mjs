@@ -296,6 +296,7 @@ function step(c, bs, states, xs, t, h, prediction, monthly, k, mode) {
     const x = xs[i],
       b = bs[i];
     s.e += x.charge * b.etaIn - x.discharge / b.etaOut;
+    if (c.hourly) x.previousTemp = s.temp;
     x.temp = s.temp = thermal(s.temp, t, x.charge + x.discharge, b, k);
     x.stored = s.e + b.capacity * b.reserve;
     if (

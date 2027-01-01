@@ -60,3 +60,16 @@ test("monthly credits cannot cross accounts or periods",()=>{
     assert.deepEqual(p.close(),{tod:4,revenue:expected});
   }
 });
+import weather from "../docs/plant/solar47-gandhinagar.json" with {type:"json"};
+test("matched dispatch, account flows and thermal ledger",()=>{
+  const s=lab.scenario(data,"iitgn");
+  s.efficiency=[[10,.87],[40,.93]];
+  const result=Object.keys(lab.cases47).map(id=>lab.run(s,hw,weather,id,undefined,3));
+  for(const r of result){
+    assert.ok(Math.abs(r.balance)<1e-5 && Math.abs(r.batteryResidual)<1e-5);
+    assert.ok(r.export<1e-6 && !["O","H","J"].includes(r.mode));
+    assert.ok(Math.abs(r.demand+r.totals.saved-result[0].demand)<1e-5);
+  }
+  assert.ok(result[2].shift>0 && result[2].totals.saved===0);
+  assert.equal(result[6].storageCost,result[9].storageCost);
+});
