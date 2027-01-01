@@ -107,3 +107,29 @@ test("report provenance, CSV parity and private rejection",()=>{
   d.inputs=null;
   assert.throws(()=>document47(d,"private",[],hw));
 });
+test("hourly AC and allocation identities with capped reverse power",()=>{
+  const s=lab.scenario(data,"iitgn");
+  s.campus.exportLimit=35;
+  s.campus.nodes[0].extra=3500;
+  let peak=0,spill=0;
+  const r=lab.run(s,hw,weather,"E",(i,a,x)=>{
+    assert.ok(x.exported<=35+1e-6);
+    assert.ok(Math.abs(x.generated-x.local-x.shared-x.stored-x.exported-x.curtailed-x.pvLoss)<1e-6);
+    assert.ok(x.pvLoss>=-1e-6&&x.pvLoss<=x.networkLoss+1e-6);
+    peak=Math.max(peak,x.imported);
+    spill+=x.curtailed;
+  },12);
+  assert.ok(r.export>0&&spill>0);
+  assert.equal(r.peak,peak);
+  assert.equal(r.accounts[0].peaks[0],peak);
+  assert.equal(r.revenue,0);
+});
+test("unit profiles total by month and use matching weather fingerprints",()=>{
+  for(const key of Object.keys(weather.arrays)){
+    const {monthly,pv}=weather.arrays[key];
+    assert.equal(pv.length,8760);
+    assert.ok(pv.every(x=>x>=0&&x<=1));
+    assert.ok(Math.abs(pv.reduce((a,b)=>a+b)-monthly.reduce((a,b)=>a+b))<1e-6);
+  }
+  assert.throws(()=>lab.report47(lab.scenario(data,"iitgn"),hw,weather,{sha256:"changed"}));
+});

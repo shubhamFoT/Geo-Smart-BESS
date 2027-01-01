@@ -35,3 +35,4 @@ Recovery index through phase 12
 - 4796b8d 32.12 Guide eight campus decisions and keep annual studies in a local worker
 32.13 • Publish local weekday, seasonal and climate-only research fixtures. Node campus47 passed. Regenerate using node scripts/study47.mjs then python -m scripts.verify47. E to H −5.189m and −2.320m INR, both zero peak reduction. No pack in pilot.
 32.14 • Export scoped research reports and document the private pilot boundary. Node campus47 passed. Private plan reports/v4_7/private/PILOT.md is ignored. No submitted material touched.
+32.15 • Gate browser-local planning, redaction, financial and AC identities in CI. Guide passed Chromium, Firefox, WebKit × 1366/820/375. Integration 193/194, 162.2ms vs 150 scoring under load, unchanged isolated test passed. Standalone telemetry, Twin API, VPP 52, finance 36 and all four Node suites passed. Docker Desktop missing. Remaining browser and AC replays in flight. See README.
