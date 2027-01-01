@@ -1,15 +1,15 @@
-#campus {
+:is(#campus,#guide47) {
   text-align: left;
   color: #102d47;
   font-size: 14px;
   line-height: 1.55;
   min-width: 0;
 }
-#campus * {
+:is(#campus,#guide47) * {
   box-sizing: border-box;
 }
-#campus section,
-#campus form {
+:is(#campus,#guide47) section,
+:is(#campus,#guide47) form {
   border: 1px solid #dae3ef;
   background: white;
   border-radius: 16px;
@@ -17,43 +17,43 @@
   margin: 0 0 16px;
   min-width: 0;
 }
-#campus .lead {
+:is(#campus,#guide47) .lead {
   background: #102d47;
   color: white;
   border: 0;
   border-left: 6px solid #edaa34;
 }
-#campus .lead h2 {
+:is(#campus,#guide47) .lead h2 {
   color: white;
   margin: 6px 0;
   font-size: clamp(22px, 3vw, 34px);
   line-height: 1.2;
 }
-#campus .lead small {
+:is(#campus,#guide47) .lead small {
   color: #ffcb69;
   font-weight: 750;
   letter-spacing: 2px;
 }
-#campus h3 {
+:is(#campus,#guide47) h3 {
   margin: 0 0 10px;
   font-size: 18px;
 }
-#campus p {
+:is(#campus,#guide47) p {
   margin: 8px 0;
   color: #415970;
   line-height: 1.55;
 }
-#campus .fields,
-#campus .pair,
-#campus .stats {
+:is(#campus,#guide47) .fields,
+:is(#campus,#guide47) .pair,
+:is(#campus,#guide47) .stats {
   display: grid;
   gap: 14px;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
 }
-#campus .pair {
+:is(#campus,#guide47) .pair {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr));
 }
-#campus label {
+:is(#campus,#guide47) label {
   display: grid;
   gap: 5px;
   align-content: end;
@@ -61,7 +61,7 @@
   font-weight: 650;
   min-width: 0;
 }
-#campus :is(input, select, button) {
+:is(#campus,#guide47) :is(input, select, button) {
   border: 1px solid #b3c6d8;
   border-radius: 8px;
   font: inherit;
@@ -73,98 +73,98 @@
   color: #10314f;
   padding: 9px;
 }
-#campus button {
+:is(#campus,#guide47) button {
   width: auto;
   padding: 10px 16px;
   cursor: pointer;
   font-weight: 700;
 }
-#campus button[type="submit"] {
+:is(#campus,#guide47) button[type="submit"] {
   background: #06675e;
   color: white;
   border: 0;
 }
-#campus button:disabled {
+:is(#campus,#guide47) button:disabled {
   opacity: 0.6;
 }
-#campus fieldset {
+:is(#campus,#guide47) fieldset {
   min-width: 0;
   border: 1px solid #ccd8e5;
   margin: 12px 0;
   padding: 14px;
   border-radius: 10px;
 }
-#campus summary {
+:is(#campus,#guide47) summary {
   cursor: pointer;
   padding: 12px 0;
   font-weight: 700;
 }
-#campus details {
+:is(#campus,#guide47) details {
   border-top: 1px solid #dae3ef;
   margin-top: 14px;
 }
-#campus .actions {
+:is(#campus,#guide47) .actions {
   display: flex;
   gap: 10px;
   align-items: center;
   flex-wrap: wrap;
   margin-top: 12px;
 }
-#campus :focus-visible {
+:is(#campus,#guide47) :focus-visible {
   outline: 3px solid #bd6200;
   outline-offset: 2px;
 }
-#campus .scroll {
+:is(#campus,#guide47) .scroll {
   overflow: auto;
 }
-#campus table {
+:is(#campus,#guide47) table {
   width: 100%;
   font-size: 13px;
   border-collapse: collapse;
   color: #102d47;
 }
-#campus :is(td, th) {
+:is(#campus,#guide47) :is(td, th) {
   text-align: right;
   padding: 9px 8px;
   border-bottom: 1px solid #dae3ef;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-#campus th:first-child {
+:is(#campus,#guide47) th:first-child {
   text-align: left;
   white-space: normal;
   min-width: 140px;
 }
-#campus thead,
-#campus .stats div {
+:is(#campus,#guide47) thead,
+:is(#campus,#guide47) .stats div {
   background: #edf5f9;
 }
-#campus .stats div {
+:is(#campus,#guide47) .stats div {
   padding: 14px;
   border-radius: 10px;
 }
-#campus strong {
+:is(#campus,#guide47) strong {
   display: block;
   font-size: 23px;
   color: #06675e;
 }
-#campus svg {
+:is(#campus,#guide47) svg {
   width: 100%;
   height: auto;
   display: block;
 }
-#campus pre {
+:is(#campus,#guide47) pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font-size: 12px;
 }
 @media print {
-  body:has(#gs-module-page:not([hidden]) #campus)
-    :is(.gs-sidebar, .gs-topbar, #campus form, #campus button, #campus .lead) {
+  body:has(#gs-module-page:not([hidden]) :is(#campus,#guide47))
+    :is(.gs-sidebar, .gs-topbar, :is(#campus,#guide47) form, :is(#campus,#guide47) button, :is(#campus,#guide47) .lead) {
     display: none !important;
   }
-  body:has(#gs-module-page:not([hidden]) #campus)
-    :is(.gs-workspace, #gs-module-page, #gs-v4-root, #campus .scroll) {
+  body:has(#gs-module-page:not([hidden]) :is(#campus,#guide47))
+    :is(.gs-workspace, #gs-module-page, #gs-v4-root, :is(#campus,#guide47) .scroll) {
     display: block !important;
     overflow: visible !important;
     margin: 0 !important;
@@ -172,66 +172,75 @@
     width: 100% !important;
     height: auto !important;
   }
-  body:has(#gs-module-page:not([hidden]) #campus) [hidden] {
+  body:has(#gs-module-page:not([hidden]) :is(#campus,#guide47)) [hidden] {
     display: none !important;
   }
-  #campus section {
+  :is(#campus,#guide47) section {
     padding: 8px;
     break-inside: avoid;
   }
-  #campus :is(td, th) {
+  :is(#campus,#guide47) :is(td, th) {
     padding: 4px;
     font-size: 10px;
   }
-  #campus .pair {
+  :is(#campus,#guide47) .pair {
     display: block;
   }
-  #campus svg {
+  :is(#campus,#guide47) svg {
     max-height: 170px;
   }
 }
-#campus .account {
+:is(#campus,#guide47) .account {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   align-items: center;
   border-top: 1px solid #91aab855;
   padding: 6px 0;
 }
-#campus .account:has(details[open]) {
+:is(#campus,#guide47) .account:has(details[open]) {
   display: block;
 }
-#campus .account label:has(input[type="checkbox"]) {
+:is(#campus,#guide47) .account label:has(input[type="checkbox"]) {
   display: flex;
   align-items: center;
   cursor: pointer;
   gap: 12px;
 }
-#campus input[type="checkbox"] {
+:is(#campus,#guide47) input[type="checkbox"] {
   width: 20px;
   accent-color: #087769;
 }
-#campus .account details {
+:is(#campus,#guide47) .account details {
   border: 0;
   margin: 0;
 }
-#campus dt {
+:is(#campus,#guide47) dt {
   font-weight: bold;
   margin-top: 10px;
 }
-#campus dd {
+:is(#campus,#guide47) dd {
   margin: 0;
 }
-#campus h4 {
+:is(#campus,#guide47) h4 {
   margin: 16px 0 6px;
   font-size: 16px;
 }
-#campus #ca-compare {
+:is(#campus,#guide47) #ca-compare {
   margin-top: 12px;
 }
-#campus a {
+:is(#campus,#guide47) a {
   color: #06675e;
   text-decoration: underline;
 }
-#campus [tabindex="-1"] {
+:is(#campus,#guide47) [tabindex="-1"] {
   scroll-margin-top: 90px;
 }
+#guide47 {overflow-wrap:anywhere}
+#guide47 nav {display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+#guide47 nav button {font-size:13px;padding:7px 11px;min-height:38px}
+#guide47 [aria-current=step], #guide47 .primary47 {background:#102d47;color:white;border-bottom:4px solid #edaa34}
+#guide47 .scale47 {height:12px;background:#11766b;display:inline-block}
+#guide47 .note47 {padding:12px 15px;background:#fff6df;border-left:4px solid #edaa34}
+#guide47 h2 {margin:0 0 12px;color:#102d47;font-size:clamp(21px,3vw,29px)}
+#guide47 a {color:#075e71;text-decoration:underline}
+#guide47 button:hover {border-color:#bd6200}

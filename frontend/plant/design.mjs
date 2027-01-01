@@ -116,6 +116,9 @@ function currentRoom(b, x) {
 // Commit the current hour only. Carry inventory forward unchanged across
 // midnight if an emergency has prevented terminal service. Report the miss.
 function step(c, bs, states, xs, t, h, prediction, monthly, k, mode) {
+  if (c.efficiency) bs.forEach((b,i)=>{
+    b.etaIn=b.etaOut=Math.sqrt(c.efficiency(states[i].temp));
+  });
   const guarded = mode === "Q" || mode === "U",
     local = "LUV".includes(mode),
     backed = "LGOHQU".includes(mode);
@@ -293,6 +296,7 @@ function step(c, bs, states, xs, t, h, prediction, monthly, k, mode) {
     const x = xs[i],
       b = bs[i];
     s.e += x.charge * b.etaIn - x.discharge / b.etaOut;
+    if (c.hourly) x.previousTemp = s.temp;
     x.temp = s.temp = thermal(s.temp, t, x.charge + x.discharge, b, k);
     x.stored = s.e + b.capacity * b.reserve;
     if (
@@ -353,7 +357,7 @@ export function study(data, c, mode = "G", observe, days = 365, forecastScale = 
     const peaks = Array(12).fill(0),
       account = bs[0].account;
     const states = bs.map(() => ({
-      temp: w.temp[0] + k.start_offset_c,
+      temp: w.temp[0] - (c.pcmOffset ?? 0) + k.start_offset_c,
       e: 0,
       total: 0,
       out: 0,
@@ -412,7 +416,7 @@ export function study(data, c, mode = "G", observe, days = 365, forecastScale = 
       for (let d = 0; d < days; d++) {
         const date = new Date(Date.UTC(2025, 0, d + 1)),
           m = date.getUTCMonth();
-        const sample = (h) =>
+        const sample = (h) => c.hourly ? c.hourly(bs,date,h,24*d+h,w) :
           bs.map((b) =>
             profile(
               b,
@@ -447,7 +451,7 @@ export function study(data, c, mode = "G", observe, days = 365, forecastScale = 
             bs,
             states,
             xs,
-            w.temp[idx],
+            w.temp[idx] - (c.pcmOffset ?? 0),
             h,
             prediction,
             peaks[m],
@@ -482,8 +486,10 @@ export function study(data, c, mode = "G", observe, days = 365, forecastScale = 
       r.wear = max(r.wear, fade);
       r.cycles = max(r.cycles, cycles);
       const life = Math.ceil(min(15, 0.2 / fade));
-      for (let y = life; y < 11; y += life)
+      for (let y = life; y < 11; y += life) {
         r.replacementPV += price / 1.08 ** y;
+        c.onReplacement?.(y, price);
+      }
     }
   }
   r.mae /= max(1, r.forecastCount);

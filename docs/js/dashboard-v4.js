@@ -101,12 +101,13 @@
                 <div class="gs-brand-sub">
                     Climate-Aware Energy Intelligence
                 </div>
-                <div class="gs-version">V4.6 · RESEARCH</div>
+                <div class="gs-version">V4.7 · RESEARCH</div>
 
                 <div class="gs-nav-label">WORKSPACE</div>
 
                 <nav aria-label="Dashboard navigation">
-                    ${modules.map(m => `
+                    ${[...modules.filter(m=>m.ready),...modules.filter(m=>!m.ready)].map(m => `
+                        ${m.id==="rating"?'<div class="gs-nav-label">ROADMAP</div>':""}
                         <button type="button"
                             class="gs-nav-button"
                             data-gs-route="${m.id}">
@@ -153,8 +154,8 @@
                         </p>
                         <button type="button"
                             class="gs-primary"
-                            data-gs-route="planner">
-                            Configure your energy system →
+                            data-gs-route="campus">
+                            Explore Campus Intelligence →
                         </button>
                     </div>
 
@@ -187,7 +188,7 @@
                     </div>
 
                     <div class="gs-module-grid">
-                        ${modules.filter(m => m.id !== "overview").map(m => `
+                        ${modules.filter(m => m.ready && m.id !== "overview").map(m => `
                             <button type="button"
                                 class="gs-card gs-module-card"
                                 data-gs-route="${m.id}">
@@ -265,15 +266,18 @@
         function load(name) {
             if (!scripts.has(name)) scripts.set(name, new Promise((resolve,reject) => {
                 const script = document.createElement("script");
-                script.src = "./js/" + name + ".js?v=460";
+                script.src = "./js/" + name + ".js?v=470";
                 script.onload = resolve;
                 script.onerror = () => { scripts.delete(name); script.remove(); reject(); };
                 document.head.append(script);
             }));
             return scripts.get(name);
         }
-        let revision = 0;
-        async function navigate(id, focus = true) {
+        let revision = 0, internalRoute;
+        async function navigate(id, focus = true, historyMode = "push") {
+            if (!modules.some(m=>m.id===id)) id="overview";
+            if(historyMode==="push" && location.hash!=="#"+id)
+                { internalRoute="#"+id; location.hash=id; }
             const module = modules.find(m => m.id === id);
             if (!module) return;
 
@@ -357,8 +361,8 @@
                         </p>
                         <button type="button"
                             class="gs-primary"
-                            data-gs-route="planner">
-                            Open existing Geo-Planner
+                            data-gs-route="evidence">
+                            Open Research &amp; Evidence
                         </button>
                     </div>
                 `;
@@ -397,8 +401,22 @@
 
         window.GeoSmartV4 = { navigate, modules };
 
-        const target = new URLSearchParams(location.search).get("workspace");
-        navigate(["twin","vpp"].includes(target) ? target : "overview", false);
+        function restore(focus) {
+            const path=location.hash.slice(1)||new URLSearchParams(location.search).get("workspace")||"overview";
+            const [id, ...parts]=path.split("/");
+            const valid=modules.some(m=>m.id===id) && (!parts.length ||
+              (id==="campus" && /^(iitgn|north|building|pune|mumbai|kochi|jaipur)(\/[1-8])?$/.test(parts.join("/"))) ||
+              (id==="finance" && /^[0-5]$/.test(parts.join("/"))) ||
+              (id==="evidence" && /^[0-4]$/.test(parts.join("/"))));
+            if(!valid || !location.hash) history.replaceState(null,"","#"+(valid?path:"overview"));
+            navigate(valid?id:"overview",focus,"restore");
+        }
+        window.addEventListener("hashchange",()=>{
+            const handled=location.hash===internalRoute;
+            internalRoute=null;
+            if(!handled) restore(true);
+        });
+        restore(false);
     }
 
     if (document.readyState === "loading") {

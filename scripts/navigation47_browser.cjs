@@ -1,0 +1,45 @@
+const assert=require("node:assert/strict");
+const root=process.env.LAB_URL||"http://127.0.0.1:8077/";
+const name=process.env.BROWSER||"chromium";
+(async()=>{
+ const b=await require("playwright")[name].launch();
+ try{
+  const p=await b.newPage();
+  p.on("framenavigated",frame=>{if(process.env.DEBUG_ROUTES)console.log(frame.url())});
+  p.setDefaultTimeout(18000);p.setDefaultNavigationTimeout(20000);
+  await p.route("**/finance/config",route=>route.abort());
+  const $=s=>p.locator(s);
+  const title=t=>$("#gs-page-title").filter({hasText:t}).waitFor();
+  const go=id=>$('.gs-nav-button[data-gs-route="'+id+'"]').press("Enter");
+  await p.goto(root+"?preset=leh_home#campus/north/5");
+  await $("#guide47 table").first().waitFor();
+  assert.equal(await $("#site47").inputValue(),"north");
+  await $("#guide47 select[data-field]").last().selectOption("90");
+  await p.reload();
+  await $("#status47").filter({hasText:"Restored"}).waitFor();
+  assert.equal(await $("#guide47 select[data-field]").last().inputValue(),"90");
+  assert.equal(await $("#guide47 table").count(),0);
+  await $("#reset47").click();
+  await $("#guide47 table").first().waitFor();
+  await go("finance");await title("Financial Lab");
+  await go("climate");await title("Climate Intelligence");
+  await p.goBack();await title("Financial Lab");
+  await p.goBack();await title("Campus Intelligence");
+  assert.equal(await $("#site47").inputValue(),"north");
+  await p.goForward();await title("Financial Lab");
+  await $(".fl-status [role=alert]").waitFor();await p.waitForLoadState("networkidle");await p.reload();await title("Financial Lab");await $(".fl-status [role=alert]").waitFor();
+  assert.ok(p.url().includes("?preset=leh_home"));
+  await p.goto(root+"#bad-route",{waitUntil:"commit"});await title("Overview");
+  await p.waitForURL("**/#overview",{waitUntil:"commit"});
+  await p.goto(root+"?workspace=twin",{waitUntil:"commit"});await title("Digital Twin");
+  await p.goto(root+"plant/?demo=iitgn&keep=1");
+  await $("#stats b").first().waitFor();
+  await $("#mode").selectOption("A");
+  await p.reload();
+  await $("#stats b").first().waitFor();
+  assert.equal(await $("#mode").inputValue(),"A");
+  assert.equal(await $("#site").inputValue(),"iitgn");
+  assert.ok(p.url().includes("keep=1"));
+  console.log(name,"navigation passed");
+ }finally{await b.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

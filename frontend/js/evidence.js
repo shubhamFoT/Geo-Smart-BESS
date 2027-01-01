@@ -22,6 +22,7 @@
     el.innerHTML='<p role="status">Loading the local evidence snapshot…</p>';
     try {
       const [sources,inst,stress,rates]=await Promise.all(["sources","institutions","sensitivity","tariffs"].map(read));
+      sources.push(...await read("campus47"));
       const cite = (...ids)=>ids.map(id=>source(sources.find(s=>s.id===id))).join("");
       const labels=["Institutional Data","Scientific Methods","Data Sources","Validation & Reproducibility","Limitations & Open Research"];
       el.innerHTML=`<small>STATIC SNAPSHOT · ${inst.version} · 31 DEC 2026</small>
@@ -29,7 +30,7 @@
         <div class="sheet" role="tabpanel" id="ev-body" tabindex="0"></div>`;
       const tabs=[...el.querySelectorAll('[role=tab]')], body=el.querySelector("#ev-body");
       const views=[
-        ()=>`<h2>IIT Gandhinagar</h2><small>Official data · 4/4 annual fields · hourly meters unavailable</small>
+        ()=>`<h2>IIT Gandhinagar</h2><p>Solar already supplies the campus grid. Existing research includes a 2 MW grid twin and a 20 kW hardware prototype. Our contribution is a matched, reproducible planning comparison.</p><details><summary>Prior work</summary>${cite("spel","solar","allocation")}</details><small>Official data · 4/4 annual fields · hourly meters unavailable</small>
           <p>Academic years from NIRF. Existing solar already feeds the campus grid. Approximate allocation is 190 kWp academic, 120 hostel and 190 carport.</p>
           ${table(["AY","Use kWh","RE kWh","kWp","Area ft²","Use Δ %","Area Δ %","Intensity Δ %","RE/use %","kWh/m²","kWh/kWp","CF %*"],inst.years.map(y=>Object.values(y)))}
           <p>*Calculated assuming 8,760 hours, constant nameplate and PV-only renewable output. Blank growth means no preceding year.</p>
@@ -61,6 +62,8 @@
           ${cite("gerc","derc-fy22")}`
       ];
       function show(i){
+        if(el.isConnected && location.hash.startsWith("#evidence"))
+          history.replaceState(null,"","#evidence/"+i);
         tabs.forEach((t,j)=>{t.tabIndex=i===j?0:-1;t.setAttribute("aria-selected",String(i===j));});
         body.setAttribute("aria-labelledby",tabs[i].id);
         body.innerHTML=views[i]();
@@ -81,7 +84,7 @@
           if(next!=null){e.preventDefault();show(next);tabs[next].focus();}
         };
       });
-      show(0);
+      show(Number(location.hash.split("/")[1]||0));
     } catch {el.innerHTML='<p role="alert">Evidence snapshot unavailable. Reload from the static site.</p>';}
   }
   const metrics={
@@ -99,6 +102,7 @@
     d.innerHTML='<form method="dialog"><button autofocus>Close</button></form><div role="status">Loading evidence…</div>';
     document.body.append(d);
     d.onclose=()=>d.remove();
+    d.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();d.close();d.remove();}};
     d.showModal();
     const box=d.querySelector("div");
     try {

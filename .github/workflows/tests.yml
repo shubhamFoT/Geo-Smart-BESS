@@ -50,6 +50,9 @@ jobs:
           sed -n '/^<script>$/,/^<\/script>$/p' frontend/index.html | sed '1d;$d' | node --check
           node tests/plant.test.mjs
           node tests/design.test.mjs
+          node tests/report46.test.mjs
+          node tests/campus47.test.mjs
+          python -m scripts.verify47
           diff -qr --exclude EQUATIONS.md --exclude FINANCE.md docs frontend
           if [[ "$BASE" == 0000000000000000000000000000000000000000 ]]; then
             BASE=HEAD^
@@ -81,6 +84,9 @@ jobs:
             BROWSER="$browser" node scripts/campus_browser.cjs
             BROWSER="$browser" node scripts/plant_browser.cjs
             BROWSER="$browser" node scripts/v45_browser.cjs
+            BROWSER="$browser" node scripts/evidence_browser.cjs
+            BROWSER="$browser" node scripts/guide47_browser.cjs
+            BROWSER="$browser" node scripts/navigation47_browser.cjs
           done
 
       - name: Verify the non-root Docker image and dashboard

@@ -310,7 +310,18 @@ $("play").onclick = () => {
   }, 1200);
 };
 $("hour").oninput = frame;
-$("mode").onchange = render;
+function saveDemo(){
+  if(!["iitgn","north","fot","building"].includes($("site").value))return;
+  const url=new URL(location.href);
+  url.searchParams.set("demo",$("site").value);
+  url.searchParams.set("mode",$("mode").value);
+  url.searchParams.set("hour",$("hour").value);
+  if($("date").validity.valid)url.searchParams.set("day",$("date").value);
+  history.replaceState(null,"",url);
+}
+$("hour").addEventListener("change",saveDemo);
+$("date").addEventListener("change",saveDemo);
+$("mode").onchange = ()=>{saveDemo();render()};
 function dirty() {
   txt("reportStatus","");
   generation++;
@@ -525,7 +536,7 @@ function choose(n) {
   const key = Object.hasOwn(names, n) ? names[n] : "custom";
   if (key !== "custom") {
     $("site").value = key;
-    load();
+    saveDemo();load();
   } else {
     $("site").value = "";
     c = structuredClone(data.sites.fot);
@@ -563,7 +574,15 @@ function load(demo) {
   editor();
   run(demo);
 }
-$("site").onchange = load;
+$("site").onchange = ()=>{saveDemo();load()};
+const params=new URLSearchParams(location.search);
+if(Object.hasOwn(cases,params.get("mode")))$("mode").value=params.get("mode");
+if(/^([01]?\d|2[0-3])$/.test(params.get("hour")))$("hour").value=params.get("hour");
+if(/^2025-\d\d-\d\d$/.test(params.get("day"))){
+  const prior=$("date").value;
+  $("date").value=params.get("day");
+  if(!$("date").value)$("date").value=prior;
+}
 const demo = new URLSearchParams(location.search).get("demo");
 if (["iitgn", "north", "fot", "building"].includes(demo)) $("site").value = demo;
 load($("site").value === demo && demo !== "building" ? demo : null);

@@ -1,0 +1,1250 @@
+{
+  "jaipur": {
+    "lat": 26.9124,
+    "lon": 75.7873,
+    "zone": "hot_arid",
+    "source": "Open-Meteo 2023\u201325 city proxy",
+    "sha256": "c984550203a4cb94349bbe87f3e97f67909a49aa6e13e3b652750970b2957b37",
+    "tilt": 26,
+    "soiling": {
+      "summer": 0.08,
+      "monsoon": 0.02,
+      "winter": 0.05
+    },
+    "missing": [
+      "humidity",
+      "precipitation"
+    ],
+    "year": 2025,
+    "months": [
+      {
+        "ghiKWhM2": 124.193,
+        "minC": 6.5,
+        "maxC": 26.6,
+        "meanWindMS": 1.5984946236559143,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 133.582,
+        "minC": 9.3,
+        "maxC": 30.7,
+        "meanWindMS": 1.9371279761904763,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 188.203,
+        "minC": 12.9,
+        "maxC": 36.3,
+        "meanWindMS": 2.3223521505376343,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 199.338,
+        "minC": 19.6,
+        "maxC": 42.3,
+        "meanWindMS": 2.4234166666666668,
+        "hotHours": 29
+      },
+      {
+        "ghiKWhM2": 186.379,
+        "minC": 21.9,
+        "maxC": 43.4,
+        "meanWindMS": 2.4311155913978495,
+        "hotHours": 72
+      },
+      {
+        "ghiKWhM2": 164.677,
+        "minC": 22.4,
+        "maxC": 44.2,
+        "meanWindMS": 2.268194444444444,
+        "hotHours": 55
+      },
+      {
+        "ghiKWhM2": 140.218,
+        "minC": 23.1,
+        "maxC": 34.2,
+        "meanWindMS": 1.9916532258064517,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 160.138,
+        "minC": 23.1,
+        "maxC": 33.4,
+        "meanWindMS": 2.0823252688172045,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 159.363,
+        "minC": 22.4,
+        "maxC": 35.7,
+        "meanWindMS": 2.463888888888889,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 137.845,
+        "minC": 18.0,
+        "maxC": 31.6,
+        "meanWindMS": 1.6950403225806454,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 128.663,
+        "minC": 11.4,
+        "maxC": 29.6,
+        "meanWindMS": 1.4046944444444442,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 118.885,
+        "minC": 8.3,
+        "maxC": 27.3,
+        "meanWindMS": 1.4186962365591398,
+        "hotHours": 0
+      }
+    ]
+  },
+  "leh": {
+    "lat": 34.1526,
+    "lon": 77.5771,
+    "zone": "cold_desert",
+    "source": "Open-Meteo 2023\u201325 city proxy",
+    "sha256": "64f125cdc6b7a3c95e749bcd37bdbcf4c785bc1461653c3b89d17a05ca5b2338",
+    "tilt": 34,
+    "soiling": {
+      "summer": 0.04,
+      "monsoon": 0.03,
+      "winter": 0.06
+    },
+    "missing": [
+      "humidity",
+      "precipitation"
+    ],
+    "year": 2025,
+    "months": [
+      {
+        "ghiKWhM2": 124.084,
+        "minC": -19.8,
+        "maxC": 1.9,
+        "meanWindMS": 2.6265860215053762,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 139.535,
+        "minC": -21.7,
+        "maxC": 3.4,
+        "meanWindMS": 2.2064434523809524,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 203.501,
+        "minC": -17.3,
+        "maxC": 5.5,
+        "meanWindMS": 1.9864650537634412,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 225.443,
+        "minC": -10.0,
+        "maxC": 14.4,
+        "meanWindMS": 1.2761250000000002,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 230.575,
+        "minC": 0.3,
+        "maxC": 21.7,
+        "meanWindMS": 1.0985215053763442,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 235.59,
+        "minC": 0.2,
+        "maxC": 29.0,
+        "meanWindMS": 1.1985277777777779,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 209.838,
+        "minC": 8.8,
+        "maxC": 30.8,
+        "meanWindMS": 1.2293817204301074,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 182.232,
+        "minC": 5.9,
+        "maxC": 30.6,
+        "meanWindMS": 1.1129166666666666,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 181.292,
+        "minC": 5.1,
+        "maxC": 23.1,
+        "meanWindMS": 0.9341249999999999,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 162.696,
+        "minC": -5.3,
+        "maxC": 17.8,
+        "meanWindMS": 0.999247311827957,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 133.363,
+        "minC": -8.7,
+        "maxC": 12.6,
+        "meanWindMS": 1.262388888888889,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 99.416,
+        "minC": -10.2,
+        "maxC": 8.6,
+        "meanWindMS": 1.1092473118279569,
+        "hotHours": 0
+      }
+    ]
+  },
+  "kochi": {
+    "lat": 9.9312,
+    "lon": 76.2673,
+    "zone": "humid_monsoon",
+    "source": "Open-Meteo 2023\u201325 city proxy",
+    "sha256": "b63247057c6e609d9f7e478e43eeb44518cf4eab08030f2f3a80c9093c052087",
+    "tilt": 12,
+    "soiling": {
+      "summer": 0.03,
+      "monsoon": 0.01,
+      "winter": 0.02
+    },
+    "missing": [
+      "humidity",
+      "precipitation"
+    ],
+    "year": 2025,
+    "months": [
+      {
+        "ghiKWhM2": 171.119,
+        "minC": 22.5,
+        "maxC": 34.2,
+        "meanWindMS": 1.9330913978494624,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 175.57,
+        "minC": 23.5,
+        "maxC": 34.9,
+        "meanWindMS": 2.2205505952380955,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 186.994,
+        "minC": 23.7,
+        "maxC": 34.9,
+        "meanWindMS": 1.9045564516129032,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 177.306,
+        "minC": 23.1,
+        "maxC": 33.8,
+        "meanWindMS": 1.727861111111111,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 146.95,
+        "minC": 23.6,
+        "maxC": 33.4,
+        "meanWindMS": 2.6343145161290322,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 134.628,
+        "minC": 23.2,
+        "maxC": 30.2,
+        "meanWindMS": 2.4419444444444447,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 131.41,
+        "minC": 23.1,
+        "maxC": 29.3,
+        "meanWindMS": 2.915766129032258,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 148.618,
+        "minC": 23.2,
+        "maxC": 29.1,
+        "meanWindMS": 2.7007930107526885,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 161.245,
+        "minC": 23.1,
+        "maxC": 30.0,
+        "meanWindMS": 2.4029583333333333,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 148.409,
+        "minC": 23.1,
+        "maxC": 31.5,
+        "meanWindMS": 1.9352419354838712,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 146.716,
+        "minC": 23.0,
+        "maxC": 31.1,
+        "meanWindMS": 1.7719999999999998,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 170.972,
+        "minC": 20.4,
+        "maxC": 32.5,
+        "meanWindMS": 1.7026209677419355,
+        "hotHours": 0
+      }
+    ]
+  },
+  "pune": {
+    "lat": 18.5204,
+    "lon": 73.8567,
+    "zone": "moderate_industrial",
+    "source": "Open-Meteo 2023\u201325 city proxy",
+    "sha256": "f216dca9631653146b65a3755f8a681da962f4bee984d11210a2bff83fb442fa",
+    "tilt": 19,
+    "soiling": {
+      "summer": 0.05,
+      "monsoon": 0.015,
+      "winter": 0.04
+    },
+    "missing": [
+      "humidity",
+      "precipitation"
+    ],
+    "year": 2025,
+    "months": [
+      {
+        "ghiKWhM2": 159.4,
+        "minC": 14.2,
+        "maxC": 34.1,
+        "meanWindMS": 1.475725806451613,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 167.37,
+        "minC": 17.1,
+        "maxC": 35.3,
+        "meanWindMS": 1.3644494047619047,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 205.34,
+        "minC": 18.5,
+        "maxC": 38.6,
+        "meanWindMS": 1.761505376344086,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 201.579,
+        "minC": 20.5,
+        "maxC": 40.8,
+        "meanWindMS": 2.5779583333333336,
+        "hotHours": 15
+      },
+      {
+        "ghiKWhM2": 164.902,
+        "minC": 21.6,
+        "maxC": 40.3,
+        "meanWindMS": 2.5857123655913976,
+        "hotHours": 2
+      },
+      {
+        "ghiKWhM2": 159.648,
+        "minC": 21.0,
+        "maxC": 31.9,
+        "meanWindMS": 4.0540416666666665,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 141.221,
+        "minC": 21.7,
+        "maxC": 28.7,
+        "meanWindMS": 4.520766129032258,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 145.463,
+        "minC": 21.1,
+        "maxC": 29.6,
+        "meanWindMS": 3.6701881720430105,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 138.357,
+        "minC": 19.5,
+        "maxC": 29.1,
+        "meanWindMS": 2.998944444444444,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 157.525,
+        "minC": 19.8,
+        "maxC": 32.4,
+        "meanWindMS": 2.0656048387096773,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 155.985,
+        "minC": 13.7,
+        "maxC": 32.7,
+        "meanWindMS": 1.6428333333333336,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 155.478,
+        "minC": 13.0,
+        "maxC": 30.6,
+        "meanWindMS": 1.8109543010752687,
+        "hotHours": 0
+      }
+    ]
+  },
+  "delhi": {
+    "lat": 28.6139,
+    "lon": 77.209,
+    "zone": "composite_plains",
+    "source": "Open-Meteo 2023\u201325 city proxy",
+    "sha256": "3581e12f3370dcd9b4c2787f04d930dd87d597b3ad72cc7bcb1e6894cdd2c1f4",
+    "tilt": 28,
+    "soiling": {
+      "summer": 0.09,
+      "monsoon": 0.02,
+      "winter": 0.07
+    },
+    "missing": [
+      "humidity",
+      "precipitation"
+    ],
+    "year": 2025,
+    "months": [
+      {
+        "ghiKWhM2": 110.913,
+        "minC": 7.7,
+        "maxC": 26.3,
+        "meanWindMS": 1.6506317204301075,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 122.622,
+        "minC": 10.6,
+        "maxC": 30.1,
+        "meanWindMS": 1.9601339285714285,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 179.992,
+        "minC": 12.5,
+        "maxC": 37.9,
+        "meanWindMS": 2.1715591397849465,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 193.162,
+        "minC": 18.6,
+        "maxC": 41.6,
+        "meanWindMS": 2.0421388888888887,
+        "hotHours": 33
+      },
+      {
+        "ghiKWhM2": 178.093,
+        "minC": 21.7,
+        "maxC": 43.0,
+        "meanWindMS": 2.181075268817204,
+        "hotHours": 52
+      },
+      {
+        "ghiKWhM2": 163.349,
+        "minC": 24.0,
+        "maxC": 43.7,
+        "meanWindMS": 1.8550277777777777,
+        "hotHours": 56
+      },
+      {
+        "ghiKWhM2": 157.684,
+        "minC": 25.0,
+        "maxC": 36.6,
+        "meanWindMS": 1.7124193548387097,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 140.118,
+        "minC": 24.4,
+        "maxC": 34.2,
+        "meanWindMS": 1.869784946236559,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 154.585,
+        "minC": 23.8,
+        "maxC": 38.7,
+        "meanWindMS": 2.1925833333333333,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 132.568,
+        "minC": 18.9,
+        "maxC": 34.6,
+        "meanWindMS": 1.2961827956989247,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 116.854,
+        "minC": 11.2,
+        "maxC": 30.9,
+        "meanWindMS": 1.599847222222222,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 102.907,
+        "minC": 8.6,
+        "maxC": 25.2,
+        "meanWindMS": 1.6245026881720428,
+        "hotHours": 0
+      }
+    ]
+  },
+  "patna": {
+    "lat": 25.5941,
+    "lon": 85.1376,
+    "zone": "lower_gangetic_humid",
+    "source": "Open-Meteo 2023\u201325 city proxy",
+    "sha256": "5ea1b5f230afa3c31c4a46c363bf6d0df76298db7c470ac0ae870a5882b25318",
+    "tilt": 25,
+    "soiling": {
+      "summer": 0.06,
+      "monsoon": 0.015,
+      "winter": 0.05
+    },
+    "missing": [
+      "humidity",
+      "precipitation"
+    ],
+    "year": 2025,
+    "months": [
+      {
+        "ghiKWhM2": 105.236,
+        "minC": 8.5,
+        "maxC": 25.8,
+        "meanWindMS": 1.854502688172043,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 129.14,
+        "minC": 12.0,
+        "maxC": 29.8,
+        "meanWindMS": 2.172574404761905,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 174.769,
+        "minC": 14.9,
+        "maxC": 38.6,
+        "meanWindMS": 2.843252688172043,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 177.257,
+        "minC": 21.6,
+        "maxC": 42.2,
+        "meanWindMS": 2.7598333333333334,
+        "hotHours": 20
+      },
+      {
+        "ghiKWhM2": 183.874,
+        "minC": 22.3,
+        "maxC": 40.8,
+        "meanWindMS": 2.6761290322580646,
+        "hotHours": 12
+      },
+      {
+        "ghiKWhM2": 170.486,
+        "minC": 24.8,
+        "maxC": 40.3,
+        "meanWindMS": 2.59125,
+        "hotHours": 8
+      },
+      {
+        "ghiKWhM2": 163.675,
+        "minC": 25.1,
+        "maxC": 35.9,
+        "meanWindMS": 2.8789247311827957,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 153.016,
+        "minC": 25.1,
+        "maxC": 34.1,
+        "meanWindMS": 2.4652956989247308,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 149.154,
+        "minC": 24.6,
+        "maxC": 36.1,
+        "meanWindMS": 1.7500277777777777,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 126.411,
+        "minC": 21.3,
+        "maxC": 34.5,
+        "meanWindMS": 2.0354166666666664,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 115.054,
+        "minC": 14.4,
+        "maxC": 30.1,
+        "meanWindMS": 2.0098055555555554,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 97.462,
+        "minC": 8.7,
+        "maxC": 25.7,
+        "meanWindMS": 1.709233870967742,
+        "hotHours": 0
+      }
+    ]
+  },
+  "bhopal": {
+    "lat": 23.2599,
+    "lon": 77.4126,
+    "zone": "central_plateau",
+    "source": "Open-Meteo 2023\u201325 city proxy",
+    "sha256": "ca0afd09ec2281e9b0c17da2a9d4b11e96e76fbc7915a41afb35e229daece212",
+    "tilt": 23,
+    "soiling": {
+      "summer": 0.06,
+      "monsoon": 0.015,
+      "winter": 0.04
+    },
+    "missing": [
+      "humidity",
+      "precipitation"
+    ],
+    "year": 2025,
+    "months": [
+      {
+        "ghiKWhM2": 140.637,
+        "minC": 7.7,
+        "maxC": 29.1,
+        "meanWindMS": 1.8407795698924732,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 153.329,
+        "minC": 12.9,
+        "maxC": 33.4,
+        "meanWindMS": 2.1807440476190476,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 200.26,
+        "minC": 14.7,
+        "maxC": 38.4,
+        "meanWindMS": 2.598481182795699,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 203.636,
+        "minC": 22.5,
+        "maxC": 42.1,
+        "meanWindMS": 2.6081666666666665,
+        "hotHours": 53
+      },
+      {
+        "ghiKWhM2": 186.584,
+        "minC": 21.7,
+        "maxC": 41.6,
+        "meanWindMS": 2.488118279569892,
+        "hotHours": 11
+      },
+      {
+        "ghiKWhM2": 159.943,
+        "minC": 21.7,
+        "maxC": 43.1,
+        "meanWindMS": 3.1846666666666668,
+        "hotHours": 22
+      },
+      {
+        "ghiKWhM2": 116.368,
+        "minC": 22.8,
+        "maxC": 31.4,
+        "meanWindMS": 3.3963978494623657,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 149.102,
+        "minC": 22.3,
+        "maxC": 31.2,
+        "meanWindMS": 2.561680107526882,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 145.137,
+        "minC": 22.4,
+        "maxC": 32.3,
+        "meanWindMS": 2.3723055555555557,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 148.542,
+        "minC": 18.8,
+        "maxC": 31.6,
+        "meanWindMS": 2.1541801075268814,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 141.205,
+        "minC": 12.1,
+        "maxC": 29.3,
+        "meanWindMS": 1.9388888888888889,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 135.753,
+        "minC": 9.4,
+        "maxC": 27.5,
+        "meanWindMS": 1.5185215053763443,
+        "hotHours": 0
+      }
+    ]
+  },
+  "mumbai": {
+    "lat": 19.076,
+    "lon": 72.8777,
+    "zone": "west_coast_monsoon",
+    "source": "Open-Meteo 2023\u201325 city proxy",
+    "sha256": "23ab8f4bdf0c70dc1232e244c17cad392d30a91e1c0b79d5bf9029e474c20b56",
+    "tilt": 19,
+    "soiling": {
+      "summer": 0.04,
+      "monsoon": 0.01,
+      "winter": 0.03
+    },
+    "missing": [
+      "humidity",
+      "precipitation"
+    ],
+    "year": 2025,
+    "months": [
+      {
+        "ghiKWhM2": 153.721,
+        "minC": 18.5,
+        "maxC": 34.0,
+        "meanWindMS": 2.293561827956989,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 163.286,
+        "minC": 19.3,
+        "maxC": 37.5,
+        "meanWindMS": 2.6324553571428573,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 202.991,
+        "minC": 22.5,
+        "maxC": 39.0,
+        "meanWindMS": 2.5291532258064517,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 204.954,
+        "minC": 24.6,
+        "maxC": 38.9,
+        "meanWindMS": 2.2479999999999998,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 172.038,
+        "minC": 22.7,
+        "maxC": 34.5,
+        "meanWindMS": 2.2267473118279573,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 139.694,
+        "minC": 24.3,
+        "maxC": 31.8,
+        "meanWindMS": 3.9668194444444445,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 119.773,
+        "minC": 24.5,
+        "maxC": 29.5,
+        "meanWindMS": 4.155900537634408,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 125.42,
+        "minC": 24.6,
+        "maxC": 29.3,
+        "meanWindMS": 3.278427419354838,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 126.842,
+        "minC": 24.0,
+        "maxC": 29.5,
+        "meanWindMS": 2.6185972222222222,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 154.326,
+        "minC": 23.7,
+        "maxC": 36.1,
+        "meanWindMS": 2.39866935483871,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 149.131,
+        "minC": 18.7,
+        "maxC": 33.8,
+        "meanWindMS": 2.0362916666666666,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 147.805,
+        "minC": 18.1,
+        "maxC": 34.1,
+        "meanWindMS": 2.1538844086021505,
+        "hotHours": 0
+      }
+    ]
+  },
+  "guwahati": {
+    "lat": 26.1445,
+    "lon": 91.7362,
+    "zone": "northeast_humid",
+    "source": "Open-Meteo 2023\u201325 city proxy",
+    "sha256": "9826a06ac6928f1d79a8d1596bc3cb99b74af9945950d024156f055575416ab3",
+    "tilt": 25,
+    "soiling": {
+      "summer": 0.03,
+      "monsoon": 0.01,
+      "winter": 0.03
+    },
+    "missing": [
+      "humidity",
+      "precipitation"
+    ],
+    "year": 2025,
+    "months": [
+      {
+        "ghiKWhM2": 102.75,
+        "minC": 10.6,
+        "maxC": 24.9,
+        "meanWindMS": 1.2681048387096774,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 108.722,
+        "minC": 11.9,
+        "maxC": 27.8,
+        "meanWindMS": 1.4339880952380952,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 114.209,
+        "minC": 13.0,
+        "maxC": 33.8,
+        "meanWindMS": 1.7938037634408601,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 139.857,
+        "minC": 19.4,
+        "maxC": 34.7,
+        "meanWindMS": 1.6241666666666668,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 146.716,
+        "minC": 19.1,
+        "maxC": 34.4,
+        "meanWindMS": 1.791989247311828,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 156.949,
+        "minC": 22.4,
+        "maxC": 38.1,
+        "meanWindMS": 1.3766666666666665,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 163.558,
+        "minC": 24.4,
+        "maxC": 36.7,
+        "meanWindMS": 1.5266801075268817,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 145.18,
+        "minC": 23.7,
+        "maxC": 34.6,
+        "meanWindMS": 1.2053763440860217,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 147.722,
+        "minC": 23.2,
+        "maxC": 35.3,
+        "meanWindMS": 1.2809027777777777,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 133.587,
+        "minC": 20.7,
+        "maxC": 34.3,
+        "meanWindMS": 1.3423118279569892,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 115.632,
+        "minC": 13.8,
+        "maxC": 30.4,
+        "meanWindMS": 1.3242361111111112,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 104.144,
+        "minC": 11.0,
+        "maxC": 25.8,
+        "meanWindMS": 1.1970967741935483,
+        "hotHours": 0
+      }
+    ]
+  },
+  "chennai": {
+    "lat": 13.0827,
+    "lon": 80.2707,
+    "zone": "warm_humid_coastal",
+    "source": "Open-Meteo 2023\u201325 city proxy",
+    "sha256": "0a1d39b1cdeb8ba2d145bf76d4de0cd150a44b968cdd06b65b51c2c51c3dd0b5",
+    "tilt": 13,
+    "soiling": {
+      "summer": 0.04,
+      "monsoon": 0.015,
+      "winter": 0.02
+    },
+    "missing": [
+      "humidity",
+      "precipitation"
+    ],
+    "year": 2025,
+    "months": [
+      {
+        "ghiKWhM2": 153.768,
+        "minC": 19.9,
+        "maxC": 30.8,
+        "meanWindMS": 3.0463709677419355,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 174.657,
+        "minC": 20.4,
+        "maxC": 32.4,
+        "meanWindMS": 2.223779761904762,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 207.009,
+        "minC": 22.8,
+        "maxC": 37.1,
+        "meanWindMS": 2.7831317204301076,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 197.472,
+        "minC": 24.8,
+        "maxC": 38.8,
+        "meanWindMS": 3.005152777777778,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 176.769,
+        "minC": 24.9,
+        "maxC": 39.0,
+        "meanWindMS": 3.0013440860215055,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 168.562,
+        "minC": 25.6,
+        "maxC": 39.7,
+        "meanWindMS": 3.315319444444445,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 162.129,
+        "minC": 24.9,
+        "maxC": 40.0,
+        "meanWindMS": 3.188427419354839,
+        "hotHours": 1
+      },
+      {
+        "ghiKWhM2": 159.612,
+        "minC": 24.1,
+        "maxC": 36.8,
+        "meanWindMS": 2.707956989247312,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 166.122,
+        "minC": 23.8,
+        "maxC": 36.8,
+        "meanWindMS": 2.5786805555555556,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 138.32,
+        "minC": 22.7,
+        "maxC": 33.2,
+        "meanWindMS": 2.335013440860215,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 137.252,
+        "minC": 23.2,
+        "maxC": 32.5,
+        "meanWindMS": 3.543819444444445,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 136.041,
+        "minC": 20.8,
+        "maxC": 29.1,
+        "meanWindMS": 3.8073790322580647,
+        "hotHours": 0
+      }
+    ]
+  },
+  "dehradun": {
+    "lat": 30.3165,
+    "lon": 78.0322,
+    "zone": "sub_himalayan_cold",
+    "source": "Open-Meteo 2023\u201325 city proxy",
+    "sha256": "e1b0087a95e1e741e42d34bf4a73defbb105c2cb24766509bbe084e9c65884d9",
+    "tilt": 30,
+    "soiling": {
+      "summer": 0.04,
+      "monsoon": 0.015,
+      "winter": 0.03
+    },
+    "missing": [
+      "humidity",
+      "precipitation"
+    ],
+    "year": 2025,
+    "months": [
+      {
+        "ghiKWhM2": 106.786,
+        "minC": 4.3,
+        "maxC": 23.7,
+        "meanWindMS": 0.9457123655913978,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 111.419,
+        "minC": 4.2,
+        "maxC": 25.7,
+        "meanWindMS": 1.2781696428571427,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 173.824,
+        "minC": 6.9,
+        "maxC": 31.1,
+        "meanWindMS": 1.3125940860215053,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 185.638,
+        "minC": 11.8,
+        "maxC": 34.3,
+        "meanWindMS": 1.3570416666666665,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 180.002,
+        "minC": 17.3,
+        "maxC": 36.2,
+        "meanWindMS": 1.3528091397849462,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 166.709,
+        "minC": 16.0,
+        "maxC": 35.0,
+        "meanWindMS": 1.2248333333333332,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 150.745,
+        "minC": 22.0,
+        "maxC": 33.0,
+        "meanWindMS": 1.0777150537634408,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 133.779,
+        "minC": 21.6,
+        "maxC": 31.0,
+        "meanWindMS": 1.0344220430107525,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 135.076,
+        "minC": 20.2,
+        "maxC": 32.2,
+        "meanWindMS": 1.1199027777777777,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 137.219,
+        "minC": 13.7,
+        "maxC": 30.1,
+        "meanWindMS": 1.034744623655914,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 114.631,
+        "minC": 8.2,
+        "maxC": 26.0,
+        "meanWindMS": 0.9055694444444444,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 97.309,
+        "minC": 7.6,
+        "maxC": 22.7,
+        "meanWindMS": 0.7638172043010752,
+        "hotHours": 0
+      }
+    ]
+  },
+  "gandhinagar": {
+    "lat": 23.21,
+    "lon": 72.685,
+    "zone": "hot_semi_arid",
+    "source": "Open-Meteo ERA5 2025",
+    "sha256": "08838fd3494eb206b43fe56b5c7f1c15f610c98ef401e00fff8f85773863c8f1",
+    "tilt": 23,
+    "soiling": {
+      "summer": 0.06,
+      "winter": 0.04,
+      "monsoon": 0.02
+    },
+    "missing": [
+      "humidity",
+      "precipitation"
+    ],
+    "year": 2025,
+    "months": [
+      {
+        "ghiKWhM2": 151.706,
+        "minC": 11.0,
+        "maxC": 30.4,
+        "meanWindMS": 2.637647849462366,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 158.081,
+        "minC": 12.2,
+        "maxC": 34.8,
+        "meanWindMS": 2.3658928571428572,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 210.286,
+        "minC": 14.8,
+        "maxC": 39.1,
+        "meanWindMS": 2.46122311827957,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 224.048,
+        "minC": 21.0,
+        "maxC": 42.1,
+        "meanWindMS": 2.9119583333333336,
+        "hotHours": 62
+      },
+      {
+        "ghiKWhM2": 213.08,
+        "minC": 20.2,
+        "maxC": 41.5,
+        "meanWindMS": 2.624247311827957,
+        "hotHours": 21
+      },
+      {
+        "ghiKWhM2": 145.018,
+        "minC": 26.0,
+        "maxC": 40.6,
+        "meanWindMS": 3.307763888888889,
+        "hotHours": 6
+      },
+      {
+        "ghiKWhM2": 102.159,
+        "minC": 25.4,
+        "maxC": 33.7,
+        "meanWindMS": 2.8655913978494625,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 116.653,
+        "minC": 25.2,
+        "maxC": 33.8,
+        "meanWindMS": 2.6896505376344084,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 129.436,
+        "minC": 24.4,
+        "maxC": 35.8,
+        "meanWindMS": 2.782347222222222,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 143.374,
+        "minC": 21.0,
+        "maxC": 35.9,
+        "meanWindMS": 2.6354704301075267,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 141.99,
+        "minC": 14.1,
+        "maxC": 31.4,
+        "meanWindMS": 2.2892777777777775,
+        "hotHours": 0
+      },
+      {
+        "ghiKWhM2": 142.111,
+        "minC": 12.9,
+        "maxC": 30.2,
+        "meanWindMS": 2.4175940860215053,
+        "hotHours": 0
+      }
+    ]
+  }
+}

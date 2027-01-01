@@ -1,0 +1,18 @@
+[
+  {
+    "id":"spel", "title":"Smart energy management research", "publisher":"IIT Gandhinagar SPEL",
+    "url":"https://labs.iitgn.ac.in/spel/research.html", "accessed":"2027-01-01",
+    "publication":null, "section":"SEMS project, digital twin and prototype",
+    "coverage":"IITGN research", "units":"MW, kW", "status":"reviewed", "version":"V4.7 review",
+    "claim":"2 MW simulated grid and 20 kW hardware microgrid prototype",
+    "limitations":"No transfer of savings or ownership assumptions into campus scenarios", "reuse":"Link only"
+  },
+  {
+    "id":"du-reference", "title":"Capacity building Centre", "publisher":"University of Delhi",
+    "url":"https://dr.du.ac.in/sites/default/files/2025-02/2024%20Capacity%20building%20Centre.pdf#page=4",
+    "accessed":"2027-01-01", "publication":null, "section":"p. 4, geotagged photo",
+    "coverage":"North Campus, 24 September 2024", "units":"degrees", "status":"indexed excerpt", "version":"V4.7 review",
+    "claim":"Area reference 28.688614 N, 77.206042 E",
+    "limitations":"Neither the FoT roof nor a meteorological station", "reuse":"Link only"
+  }
+]
