@@ -5,3 +5,4 @@ Base e22a1825604f179dcc2e0d432e46064c3e9080b0. Recover with git switch developme
 Plan in order • schema, geography, solar, roofs, tasks, matched recovery, chemistry, settlement, A–I, finance, provenance, UI, cases, exports, validation, report, routes, connection, nonblocking work, regression.
 
 Baseline • green remote CI and Pages. sha256sum -c reports/v4_{5,6}/SHA256SUMS clean. Node plant/design/report46 passed 7+6+1. Python log /tmp/base47.
+32.1 • Define a versioned campus adapter around the shared node and account schema. Legacy private meters remain in memory. Full regressions running in isolated checkout.
