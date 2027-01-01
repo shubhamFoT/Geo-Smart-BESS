@@ -97,3 +97,13 @@ test("public weekday, weekend and seasonal studies preserve independent meters",
     if(site==="building") assert.ok(!H.storageCost&&!H.controls);
   }
 });
+import {document47,csv47} from "../docs/plant/export47.mjs";
+test("report provenance, CSV parity and private rejection",()=>{
+  const d=JSON.parse(readFileSync("docs/plant/demo47-iitgn.json"));
+  const doc=document47(d,"precomputed",[],hw);
+  assert.ok(csv47(doc).includes('"rows.H.incrementalNPV","'+d.rows.H.incrementalNPV+'"'));
+  d.inputs.private=true;
+  assert.throws(()=>document47(d,"private",[],hw));
+  d.inputs=null;
+  assert.throws(()=>document47(d,"private",[],hw));
+});

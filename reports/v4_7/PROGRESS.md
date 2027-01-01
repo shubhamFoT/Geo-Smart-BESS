@@ -34,3 +34,4 @@ Recovery index through phase 12
 - 57df517 32.11 Document prior work, weather provenance and limits of institutional evidence
 - 4796b8d 32.12 Guide eight campus decisions and keep annual studies in a local worker
 32.13 • Publish local weekday, seasonal and climate-only research fixtures. Node campus47 passed. Regenerate using node scripts/study47.mjs then python -m scripts.verify47. E to H −5.189m and −2.320m INR, both zero peak reduction. No pack in pilot.
+32.14 • Export scoped research reports and document the private pilot boundary. Node campus47 passed. Private plan reports/v4_7/private/PILOT.md is ignored. No submitted material touched.

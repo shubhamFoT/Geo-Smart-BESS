@@ -1,3 +1,4 @@
+import {attach,document47} from "./export47.mjs";
 import {scenario,privateInput,cases47,roof} from "./campus47.mjs";
 const read=async name=>{
   const r=await fetch(new URL(name+".json",import.meta.url));
@@ -13,7 +14,8 @@ const table=(headers,rows)=>`<div class="scroll" tabindex="0"><table><thead><tr>
 const options=(items,key)=>Object.entries(items).map(([k,v])=>`<option value="${k}" ${k==key?"selected":""}>${v.label??v}</option>`).join("");
 export async function mount(root){
   root.innerHTML='<section>Opening campus library…</section>';
-  const [data,geo,hw]=await Promise.all(["data","geography47","hardware47"].map(read));
+  const [data,geo,hw,sources,prior]=await Promise.all(["data","geography47","hardware47","../evidence/sources","../evidence/campus47"].map(read));
+  const refs=[...sources,...prior].filter(x=>["nirf","solar","allocation","spel","cea","archive","era5","pvlib","fot-building","drc","du-reference","north","local-hardware_catalog"].includes(x.id));
   let step=0,s,result,worker,version=0,message,origin;
   const $=selector=>root.querySelector(selector);
   function invalidate(){
@@ -109,6 +111,27 @@ export async function mount(root){
       <div class="actions"><button class="primary47" id="run47">${worker?"Cancel study":"Run locally"}</button>
       <button id="reset47">Reset configuration</button>${step<7?`<button data-step="${step+1}">Next · ${steps[step+1]} →</button>`:""}</div></section>`;
     $("#status47").textContent=message||origin;
+    if(r&&step===7&&!s.private)attach($("#exports47"),document47(result,origin,refs,hw));
+    if(r&&step===1){
+      const detail=document.createElement("details");
+      detail.innerHTML='<summary>Hourly ledger · 2025 IST</summary><label>Scenario<select id="case47">'+options({A:cases47.A,E:cases47.E,I:cases47.I},"A")+'</select></label><label>Day<select id="day47">'+options({9:"10 Jan · weekday",10:"11 Jan · Saturday",134:"15 May · summer",217:"6 Aug · monsoon",305:"2 Nov · weekend"},9)+'</select></label><div></div>';
+      $(".actions").before(detail);
+      detail.onchange=()=>{
+        const rows=result.samples[$("#case47").value], day=Number($("#day47").value);
+        detail.lastElementChild.innerHTML=table(["Hour",...Object.keys(rows[day*24])],Array.from({length:24},(_,h)=>[h,...Object.values(rows[day*24+h])]));
+      };
+      detail.onchange();
+    }
+    if(r&&step===4){
+      const valid=result.panels.filter(x=>x.ok);
+      for(const basis of ["kWp","roof","budget"]){
+        const group=valid.filter(x=>x.basis===basis);
+        if(group.length<2)continue;
+        const best=key=>group.slice().sort((a,b)=>b[key]-a[key])[0].key;
+        $(".actions").insertAdjacentHTML("beforebegin",`<p>Equal ${basis} · generation leader ${best("generation")} · NPV leader ${best("npv")}</p>`);
+      }
+      $(".actions").insertAdjacentHTML("beforebegin","<p>Specific yield responds to cell temperature and mounting. A smaller layout can fit more kWp, while higher installed cost can lower NPV. Monthly profiles and technical assumptions are in the report.</p>");
+    }
     $("#site47").onchange=e=>{step=0;select(e.target.value)};
     $("#reset47").onclick=()=>select(s.id);
     $("#run47").onclick=()=>{if(worker){invalidate();message="Cancelled. Run locally to retry.";render();}else simulate()};
