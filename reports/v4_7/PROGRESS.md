@@ -10,3 +10,4 @@ Baseline • green remote CI and Pages. sha256sum -c reports/v4_{5,6}/SHA256SUMS
 32.3 • Generate six climate PV curves per location with shared SAPM and PVWatts. Six south PERC profiles exactly match prior twin. No rear gain. V4.4 plant replay matched byte for byte.
 32.4 • Check per-group roof occupancy and equal comparison constraints. Node campus47 passed. 
 32.5 • Schedule bounded teaching loads without changing service. Node campus47 passed. 
+32.6 • Reproduce matched idle recovery and isolate private numeric overrides. Node campus47 passed. Original 11.20/225.05, matched low 11.20/11.25 and high 223.95/225.05 MWh.

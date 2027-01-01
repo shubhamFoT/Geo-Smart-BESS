@@ -33,3 +33,14 @@ test("weekday tasks preserve service, critical circuits and weekends",()=>{
   tasks[0].kWh=2;
   assert.throws(()=>lab.prepareTasks(c,tasks));
 });
+test("matched conservation and private override isolation",()=>{
+  for(const [id,expected] of [["iitgn",[11.20,223.95,11.20]],["north",[11.25,225.05,225.05]]]){
+    const c=data.sites[id], values=lab.sensitivity(c,data.weather[c.city]);
+    assert.deepEqual([1,3,4].map(i=>+(values[i].kWh/1000).toFixed(2)),expected);
+    assert.equal(values[0].kWh,0);
+  }
+  const s=lab.scenario(data,"building");
+  const p=lab.privateInput(s,[{node:0,meter:Array(8760).fill(4),notes:"secret"}]);
+  assert.ok(p.private&&!p.tasks.length&&!s.campus.nodes[0].meter&&!p.campus.nodes[0].notes);
+  assert.throws(()=>lab.privateInput(s,[{node:0,meter:[1]}]));
+});

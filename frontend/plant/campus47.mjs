@@ -97,3 +97,34 @@ export function hourly(c,save,shift,array) {
     return x;
   });
 }
+
+export function sensitivity(c,w) {
+  // Sum the recoverable circuit once. The profile's idle term is linear
+  // in both parameters and excludes gross meters.
+  let total=0;
+  const full={...c,idle:1,recovery:1};
+  for(let d=0;d<365;d++){
+    const date=new Date(Date.UTC(2025,0,d+1));
+    for(let h=0;h<24;h++)
+      for(const n of c.nodes) total+=profile(n,full,date,h,w.temp[d*24+h],0,d*24+h,true).saved;
+  }
+  return [["zero",0,0],["conservative",.02,.15],["central",.05,.3],
+    ["optimistic",.10,.60],["configured",c.idle,c.recovery]].map(([label,idle,recovery])=>
+      ({label,idle,recovery,kWh:total*idle*recovery}));
+}
+
+// Strict numeric allowlist. Do not copy arbitrary metadata or serialize this scenario.
+export function privateInput(s,rows) {
+  if(!Array.isArray(rows)||!rows.length) throw Error("Expected an array of zones");
+  const c=structuredClone(s.campus);
+  for(const {node,equipment={},occupancy,start,end,meter} of rows) {
+    const b=c.nodes[node];
+    if(!Number.isInteger(node)||!b) throw Error("Invalid zone");
+    for(const key of ["lighting","hvac","fans","lab","plugs","critical"])
+      if(key in equipment) b[key]=range(equipment[key]);
+    for(const [k,v] of Object.entries({occupancy,start,end})) if(v!=null)b[k]=range(v);
+    if(meter!=null)b.meter=meter;
+  }
+  validate(c,{weather:{[c.city]:true}});
+  return {...s,campus:c,private:true,tasks:s.tasks.filter(t=>!c.nodes[t.node].meter)};
+}
