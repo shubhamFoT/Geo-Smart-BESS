@@ -22,3 +22,13 @@ export function scenario(data, id) {
       topology:"assumed radial per account",prices:"illustrative INR",assets:"proposals except reported PV"}
   };
 }
+
+export function solar(array, panel, kwp, shade=0) {
+  const scale = kwp*(1-shade);
+  const monthly = array.monthly.map(n=>n*scale);
+  const generation = monthly.reduce((a,b)=>a+b,0);
+  return {kwp, generation, monthly, thermalKWh:array.thermalKWh*scale,
+    specific:kwp ? generation/kwp : 0,
+    perLayoutM2:kwp ? generation/kwp/panel.area_m2_per_kwp : 0,
+    installedINR:panel.capex_ci_inr_per_kwp*kwp};
+}

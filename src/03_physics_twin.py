@@ -40,7 +40,7 @@ class DesignSpec:
     reserve_pct: float = 0.0  # additional minimum SOC outside outages, percent of nameplate
 
 
-def compute_hourly_pv_kw(weather_df: pd.DataFrame, city_cfg: dict, panel_key: str, pv_kwp: float) -> np.ndarray:
+def compute_hourly_pv_kw(weather_df: pd.DataFrame, city_cfg: dict, panel_key: str, pv_kwp: float, *, azimuth=180., rear_gain=None, reference_temperature=False) -> np.ndarray:
     """Compute hourly AC PV output (kW) using pvlib POA transposition + SAPM cell temp + seasonal soiling."""
     if pv_kwp <= 0:
         return np.zeros(len(weather_df), dtype=float)
@@ -52,7 +52,7 @@ def compute_hourly_pv_kw(weather_df: pd.DataFrame, city_cfg: dict, panel_key: st
 
     poa = pvlib.irradiance.get_total_irradiance(
         surface_tilt=city_cfg["default_tilt"],
-        surface_azimuth=180.0,
+        surface_azimuth=azimuth,
         solar_zenith=solpos["apparent_zenith"],
         solar_azimuth=solpos["azimuth"],
         dni=weather_df["dni"].to_numpy(),
@@ -61,8 +61,11 @@ def compute_hourly_pv_kw(weather_df: pd.DataFrame, city_cfg: dict, panel_key: st
         model="isotropic",
     )
     poa_global = np.clip(poa["poa_global"].to_numpy(dtype=float), 0.0, None)
-    # Apply bifacial rear-side gain if TOPCon
-    poa_eff = poa_global * (1.0 + panel["bifacial_gain"])
+    # Retain catalogue defaults for historic calls. Rear irradiance depends on layout.
+    gain = panel["bifacial_gain"] if rear_gain is None else rear_gain
+    if not (0 <= gain <= 1 and 0 <= azimuth <= 360):
+        raise ValueError("Invalid array geometry")
+    poa_eff = poa_global * (1.0 + gain)
 
     # Seasonal dust/soiling factor
     months = weather_df["month"].to_numpy()
@@ -79,7 +82,7 @@ def compute_hourly_pv_kw(weather_df: pd.DataFrame, city_cfg: dict, panel_key: st
 
     p_dc_w = pvlib.pvsystem.pvwatts_dc(
         effective_irradiance=poa_eff,
-        temp_cell=t_cell,
+        temp_cell=25. if reference_temperature else t_cell,
         pdc0=pv_kwp * 1000.0,
         gamma_pdc=panel["gamma_pdc_per_c"],
     )
