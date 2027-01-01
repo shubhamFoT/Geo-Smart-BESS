@@ -101,12 +101,13 @@
                 <div class="gs-brand-sub">
                     Climate-Aware Energy Intelligence
                 </div>
-                <div class="gs-version">V4.6 · RESEARCH</div>
+                <div class="gs-version">V4.7 · RESEARCH</div>
 
                 <div class="gs-nav-label">WORKSPACE</div>
 
                 <nav aria-label="Dashboard navigation">
-                    ${modules.map(m => `
+                    ${[...modules.filter(m=>m.ready),...modules.filter(m=>!m.ready)].map(m => `
+                        ${m.id==="rating"?'<div class="gs-nav-label">ROADMAP</div>':""}
                         <button type="button"
                             class="gs-nav-button"
                             data-gs-route="${m.id}">
@@ -153,8 +154,8 @@
                         </p>
                         <button type="button"
                             class="gs-primary"
-                            data-gs-route="planner">
-                            Configure your energy system →
+                            data-gs-route="campus">
+                            Explore Campus Intelligence →
                         </button>
                     </div>
 
@@ -187,7 +188,7 @@
                     </div>
 
                     <div class="gs-module-grid">
-                        ${modules.filter(m => m.id !== "overview").map(m => `
+                        ${modules.filter(m => m.ready && m.id !== "overview").map(m => `
                             <button type="button"
                                 class="gs-card gs-module-card"
                                 data-gs-route="${m.id}">
@@ -265,7 +266,7 @@
         function load(name) {
             if (!scripts.has(name)) scripts.set(name, new Promise((resolve,reject) => {
                 const script = document.createElement("script");
-                script.src = "./js/" + name + ".js?v=460";
+                script.src = "./js/" + name + ".js?v=470";
                 script.onload = resolve;
                 script.onerror = () => { scripts.delete(name); script.remove(); reject(); };
                 document.head.append(script);
@@ -357,8 +358,8 @@
                         </p>
                         <button type="button"
                             class="gs-primary"
-                            data-gs-route="planner">
-                            Open existing Geo-Planner
+                            data-gs-route="evidence">
+                            Open Research &amp; Evidence
                         </button>
                     </div>
                 `;

@@ -323,3 +323,22 @@ export function panels(s,hw,w,baseline,bases=["kWp","roof","budget"]) {
   }
   return rows;
 }
+
+export function report47(s,hw,w,geo,all=false) {
+  if(w.sha256!==geo.sha256)throw Error("Weather fingerprint mismatch");
+  const samples={}, dates=[9,10,134,217,305];
+  const result=compare47(s,hw,w,(id,i,a,f)=>{
+    if(!dates.includes(Math.floor(i/24))||!"AEI".includes(id))return;
+    const row=(samples[id]??={})[i]??={};
+    for(const [key,v] of Object.entries(f))row[key]=(row[key]??0)+v;
+  });
+  result.panels=panels(s,hw,w,result.rows.A);
+  if(all) {
+    result.chemistry=Object.keys(hw.batteries).map(pack=>{
+      const r=pack===s.pack?result.rows.H:economics(run({...s,pack},hw,w,"H"),result.rows.A,s);
+      return {pack,discharge:r.discharge,hot:r.hot,wear:r.wear,replacementPV:r.replacementPV,
+        incrementalNPV:r.npv-result.rows.E.npv,ok:r.ok};
+    });
+  }
+  return {...result,samples,geo,inputs:s.private?null:s};
+}

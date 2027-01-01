@@ -16,3 +16,4 @@ Baseline • green remote CI and Pages. sha256sum -c reports/v4_{5,6}/SHA256SUMS
 32.9 • Match A–I AC studies and isolate controller effect with distributed J. Node campus47 passed. 194 baseline pytest passed in /tmp/ref47 outside sandbox. 36 CSV rows matched after LF normalization.
 32.10 • Reconcile incremental discounted economics and average import emissions. Node campus47 passed. Run python -m scripts.verify47 after phase 13 generates demos.
 32.11 • Document prior work, weather provenance and limits of institutional evidence. Checked registry syntax and four IITGN primary sources.
+32.12 • Guide eight campus decisions and keep annual studies in a local worker. Node campus47 passed. Syntax checked. Demo assets next. Browser review pending.
