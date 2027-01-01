@@ -81,3 +81,19 @@ test("incremental NPV, losses and discounted payback retain negative outcomes",(
   assert.ok(Math.abs(r.E.npv-r.E.noCreditNPV)<1e-6);
   assert.equal(r.A.cashflows.length,12);
 });
+import {readFileSync} from "node:fs";
+test("public weekday, weekend and seasonal studies preserve independent meters",()=>{
+  for(const site of ["iitgn","north","building"]){
+    const d=JSON.parse(readFileSync("docs/plant/demo47-"+site+".json"));
+    const {A,E,H}=d.rows;
+    assert.equal(Object.keys(d.samples.A).length,120);
+    assert.ok(d.samples.A[9*24+12].served>d.samples.A[10*24+12].served);
+    assert.equal(A.accounts.length,site==="north"?9:1);
+    assert.equal(H.peakReduction,0);
+    assert.ok(H.incrementalNPV<=0);
+    assert.ok(!d.inputs.private && !d.inputs.campus.nodes.some(b=>b.meter));
+    assert.equal(d.exportTrial.credit,2);
+    assert.ok(Math.abs(E.grid+E.pv-E.spill-E.loss-E.demand)<1e-4);
+    if(site==="building") assert.ok(!H.storageCost&&!H.controls);
+  }
+});

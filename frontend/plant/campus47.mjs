@@ -206,7 +206,7 @@ export function run(s,hw,weather,id,observe,days=365) {
   const data={pack,weather:{[s.climate]:{temp:weather.temp,pv}}};
   const input=structuredClone(s.campus);
   if(!expand) input.networkCost=0;
-  if(!save&&!shift&&!"HIJ".includes(id)) input.controls=0;
+  if(!save&&!shift&&(!"HIJ".includes(id)||!input.nodes.some(n=>n.capacity))) input.controls=0;
   input.nodes.forEach((b,i)=>{
     b.shade=s.roofs[i].shade;
     if(!expand)b.extra=0;
@@ -260,7 +260,7 @@ export function diagnose(r,reference){
   if(r.peak<reference.peak-1e-5)return "Peak reduced";
   const p=r.peakState;
   return [p.charging>1e-6&&"charging at peak",p.power===0&&"no available inverter",
-    p.usable<1e-6&&"at reserve after dispatch",p.thermal&&"thermal derating",
+    p.power>0&&p.usable<1e-4&&"at reserve after dispatch",p.thermal&&"thermal derating",
     p.power>0&&p.output>=p.power-1e-5&&"inverter or C-rate saturated",
     p.loading>=.999&&"network loading",r.flags&&"annual AC exceptions"].filter(Boolean).join(", ")
     ||"Check causal forecast timing and isolated account headroom";

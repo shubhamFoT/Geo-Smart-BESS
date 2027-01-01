@@ -17,3 +17,20 @@ Baseline • green remote CI and Pages. sha256sum -c reports/v4_{5,6}/SHA256SUMS
 32.10 • Reconcile incremental discounted economics and average import emissions. Node campus47 passed. Run python -m scripts.verify47 after phase 13 generates demos.
 32.11 • Document prior work, weather provenance and limits of institutional evidence. Checked registry syntax and four IITGN primary sources.
 32.12 • Guide eight campus decisions and keep annual studies in a local worker. Node campus47 passed. Syntax checked. Demo assets next. Browser review pending.
+
+Recovery index through phase 12
+
+- 6d5b9d1 Record V4.7 recovery baseline and trace historical calculation boundaries
+- 9b7d72d 32.1 Define a versioned campus adapter around the shared node and account schema
+- 2041c3b 32.2 Cache monthly weather and integrity metadata for twelve archive points
+- c8f0f6f 32.3 Generate six climate PV curves per location with shared SAPM and PVWatts
+- a2eccb7 32.4 Check per-group roof occupancy and equal comparison constraints
+- 2730a37 32.5 Schedule bounded teaching loads without changing service
+- 2174fb1 32.6 Reproduce matched idle recovery and isolate private numeric overrides
+- 3c95a6e 32.7 Adapt catalogue reserve, thermal offset and optional measured efficiency curves
+- 7473de1 32.8 Separate hourly PV accounting from monthly account credit sensitivities
+- f0e84d7 32.9 Match A–I AC studies and isolate controller effect with distributed J
+- e455f20 32.10 Reconcile incremental discounted economics and average import emissions
+- 57df517 32.11 Document prior work, weather provenance and limits of institutional evidence
+- 4796b8d 32.12 Guide eight campus decisions and keep annual studies in a local worker
+32.13 • Publish local weekday, seasonal and climate-only research fixtures. Node campus47 passed. Regenerate using node scripts/study47.mjs then python -m scripts.verify47. E to H −5.189m and −2.320m INR, both zero peak reduction. No pack in pilot.
