@@ -265,3 +265,61 @@ export function diagnose(r,reference){
     p.loading>=.999&&"network loading",r.flags&&"annual AC exceptions"].filter(Boolean).join(", ")
     ||"Check causal forecast timing and isolated account headroom";
 }
+
+// Repeated first-year operations, matching the design lab's real-rupee convention.
+export function economics(r,a,s) {
+  const {discount,om,years,kgPerKWh}=s.finance;
+  if(discount!==.08||om!==.01||years!==11) throw Error("Use the matched design horizon");
+  price(r,a);
+  r.opex=om*r.capex;
+  r.cashflows=[-r.capex,...r.replacements.slice(1).map(cost=>r.savings-r.opex-cost)];
+  r.discounted=r.cashflows.map((v,i)=>v/(1+discount)**i);
+  if(!(Math.abs(sum(r.discounted,x=>x)-r.npv)<1e-4)) throw Error("DCF mismatch");
+  r.noCreditNPV=r.npv-(r.revenue-a.revenue)*annuity;
+  r.avoidedImports=a.grid-r.grid;
+  r.kgCO2=r.grid*kgPerKWh;
+  r.avoidedKg=r.avoidedImports*kgPerKWh;
+  r.breakEvenControls=r.controls+r.npv/(1+om*annuity);
+  let cumulative=0;
+  const balances=r.discounted.map(x=>cumulative+=x);
+  const year=balances.findIndex((_,i)=>i>0&&balances.slice(i).every(v=>v>=0));
+  r.discountedPayback=r.capex>0&&year>0?year:null;
+  return r;
+}
+
+export function compare47(s,hw,w,observe,days=365) {
+  const rows={};
+  for(const id of Object.keys(cases47)){
+    const r=run(s,hw,w,id,observe && ((i,a,f)=>observe(id,i,a,f)),days);
+    rows[id]=economics(r,rows.A??r,s);
+    const against=({G:"E",H:"E",I:"F",J:"E",F:"D"})[id]??"A";
+    const ref=rows[against];
+    r.against=against;
+    r.incrementalNPV=r.npv-ref.npv;
+    r.peakReduction=ref.peak-r.peak;
+    if("GHIJ".includes(id))r.diagnosis=diagnose(r,ref);
+  }
+  return {rows,controllerNPV:rows.J.npv-rows.G.npv,
+    sensitivity:sensitivity(s.campus,w), version:s.version};
+}
+
+export function panels(s,hw,w,baseline,bases=["kWp","roof","budget"]) {
+  const rows=[],cache=new Map(), base=hw.panels[s.panel];
+  for(const basis of bases) for(const [key,panel] of Object.entries(hw.panels)){
+    const copy=structuredClone(s);
+    copy.panel=key;
+    for(const n of copy.campus.nodes)n.extra=equivalent(n.extra,base,panel,basis);
+    const id=key+":"+copy.campus.nodes.map(b=>b.extra);
+    try {
+      if(!cache.has(id))cache.set(id,economics(run(copy,hw,w,"E"),baseline,s));
+      const r=cache.get(id);
+      rows.push({basis,key,...r.solar,self:r.totals.local+r.totals.shared,
+        exported:r.export,spill:r.spill,avoided:r.avoidedImports,npv:r.npv,
+        lifecycleCost:r.capex+r.opex*annuity,ok:r.ok});
+    } catch(e){
+      if(!e.message.includes("gross m²"))throw e;
+      rows.push({basis,key,excluded:e.message});
+    }
+  }
+  return rows;
+}

@@ -14,3 +14,4 @@ Baseline • green remote CI and Pages. sha256sum -c reports/v4_{5,6}/SHA256SUMS
 32.7 • Adapt catalogue reserve, thermal offset and optional measured efficiency curves. Node campus47 passed. Constant catalogue RTE by default. No field curves.
 32.8 • Separate hourly PV accounting from monthly account credit sensitivities. Node campus47 passed. V4.2 scientific sections and weather matched. No policy eligibility inferred.
 32.9 • Match A–I AC studies and isolate controller effect with distributed J. Node campus47 passed. 194 baseline pytest passed in /tmp/ref47 outside sandbox. 36 CSV rows matched after LF normalization.
+32.10 • Reconcile incremental discounted economics and average import emissions. Node campus47 passed. Run python -m scripts.verify47 after phase 13 generates demos.

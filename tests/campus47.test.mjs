@@ -73,3 +73,11 @@ test("matched dispatch, account flows and thermal ledger",()=>{
   assert.ok(result[2].shift>0 && result[2].totals.saved===0);
   assert.equal(result[6].storageCost,result[9].storageCost);
 });
+test("incremental NPV, losses and discounted payback retain negative outcomes",()=>{
+  const s=lab.scenario(data,"iitgn");
+  const {rows:r}=lab.compare47(s,hw,weather,null,2);
+  assert.equal(r.I.incrementalNPV,r.I.npv-r.F.npv);
+  assert.ok(r.H.incrementalNPV<0&&r.H.discountedPayback===null);
+  assert.ok(Math.abs(r.E.npv-r.E.noCreditNPV)<1e-6);
+  assert.equal(r.A.cashflows.length,12);
+});
