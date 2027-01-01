@@ -1,0 +1,7 @@
+# V4.7 subsequent research • local only
+
+Base e22a1825604f179dcc2e0d432e46064c3e9080b0. Recover with git switch development/v4.7-campus-energy-intelligence, git status -sb and git log -5 --oneline. Resume at first missing phase. Never stage submissions or unrelated files. No remote actions.
+
+Plan in order • schema, geography, solar, roofs, tasks, matched recovery, chemistry, settlement, A–I, finance, provenance, UI, cases, exports, validation, report, routes, connection, nonblocking work, regression.
+
+Baseline • green remote CI and Pages. sha256sum -c reports/v4_{5,6}/SHA256SUMS clean. Node plant/design/report46 passed 7+6+1. Python log /tmp/base47.
