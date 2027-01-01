@@ -23,10 +23,32 @@ export async function mount(root){
     worker?.terminate();worker=null;result=null;
     message="Inputs changed. Run the study to update all results.";
   }
-  async function select(id){
+  const [,requested,section]=location.hash.split("/");
+  const storageKey=id=>"gs47.public."+id;
+  function remember(){
+    if(!s.private)try{
+      sessionStorage.setItem(storageKey(s.id),JSON.stringify([s.panel,s.azimuth,s.pack]));
+    }catch{}
+  }
+  function route(){
+    if(root.isConnected && location.hash.split("/")[0]==="#campus" && location.hash!=="#campus/"+s.id+"/"+(step+1))
+      history.replaceState(null,"","#campus/"+s.id+"/"+(step+1));
+  }
+  async function select(id,reset=false){
     invalidate();
     const request=version;
     s=scenario(data,id);
+    route();
+    try{
+      if(reset)sessionStorage.removeItem(storageKey(id));
+      const [panel,azimuth,pack]=JSON.parse(sessionStorage.getItem(storageKey(id))||"[]");
+      if(Object.hasOwn(hw.panels,panel)&&[90,180,270].includes(azimuth)&&Object.hasOwn(hw.batteries,pack)
+         && (panel!==s.panel||azimuth!==s.azimuth||pack!==s.pack)){
+        Object.assign(s,{panel,azimuth,pack});
+        message="Restored public hardware preferences. Run locally to calculate. Other inputs reset.";
+        render();return;
+      }
+    }catch{}
     const demo=["building","north","iitgn"].includes(id);
     message=demo?"Loading precomputed study…":"Identical building template · run locally to compare climates.";
     render();
@@ -133,10 +155,10 @@ export async function mount(root){
       $(".actions").insertAdjacentHTML("beforebegin","<p>Specific yield responds to cell temperature and mounting. A smaller layout can fit more kWp, while higher installed cost can lower NPV. Monthly profiles and technical assumptions are in the report.</p>");
     }
     $("#site47").onchange=e=>{step=0;select(e.target.value)};
-    $("#reset47").onclick=()=>select(s.id);
+    $("#reset47").onclick=()=>select(s.id,true);
     $("#run47").onclick=()=>{if(worker){invalidate();message="Cancelled. Run locally to retry.";render();}else simulate()};
     root.querySelectorAll("[data-step]").forEach(el=>el.onclick=()=>{
-      step=Number(el.dataset.step);render();$("h3").focus();
+      step=Number(el.dataset.step);route();render();$("h3").focus();
     });
     function edited(){
       invalidate();$("#status47").textContent=message;
@@ -150,7 +172,7 @@ export async function mount(root){
     root.querySelectorAll("[data-field]").forEach(el=>el.oninput=()=>{
       const [obj,key]=fields[el.dataset.field];
       obj[key]=key==="critical"?el.value==="true":el.type==="number"||key==="azimuth"?el.value===""?null:Number(el.value):el.value;
-      edited();
+      remember();edited();
     });
     root.querySelectorAll("[data-calendar]").forEach(el=>el.oninput=()=>{
       const key=el.dataset.calendar;
@@ -169,6 +191,7 @@ export async function mount(root){
       render();
     };
   }
-  await select("iitgn");
+  step=Number(section||1)-1;
+  await select(Object.hasOwn(sites,requested)?requested:"iitgn");
   return invalidate;
 }

@@ -62,6 +62,8 @@
           ${cite("gerc","derc-fy22")}`
       ];
       function show(i){
+        if(el.isConnected && location.hash.startsWith("#evidence"))
+          history.replaceState(null,"","#evidence/"+i);
         tabs.forEach((t,j)=>{t.tabIndex=i===j?0:-1;t.setAttribute("aria-selected",String(i===j));});
         body.setAttribute("aria-labelledby",tabs[i].id);
         body.innerHTML=views[i]();
@@ -82,7 +84,7 @@
           if(next!=null){e.preventDefault();show(next);tabs[next].focus();}
         };
       });
-      show(0);
+      show(Number(location.hash.split("/")[1]||0));
     } catch {el.innerHTML='<p role="alert">Evidence snapshot unavailable. Reload from the static site.</p>';}
   }
   const metrics={
@@ -100,6 +102,7 @@
     d.innerHTML='<form method="dialog"><button autofocus>Close</button></form><div role="status">Loading evidence…</div>';
     document.body.append(d);
     d.onclose=()=>d.remove();
+    d.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();d.close();d.remove();}};
     d.showModal();
     const box=d.querySelector("div");
     try {

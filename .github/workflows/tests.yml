@@ -86,6 +86,7 @@ jobs:
             BROWSER="$browser" node scripts/v45_browser.cjs
             BROWSER="$browser" node scripts/evidence_browser.cjs
             BROWSER="$browser" node scripts/guide47_browser.cjs
+            BROWSER="$browser" node scripts/navigation47_browser.cjs
           done
 
       - name: Verify the non-root Docker image and dashboard

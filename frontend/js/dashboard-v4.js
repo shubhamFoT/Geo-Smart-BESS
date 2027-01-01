@@ -273,8 +273,11 @@
             }));
             return scripts.get(name);
         }
-        let revision = 0;
-        async function navigate(id, focus = true) {
+        let revision = 0, internalRoute;
+        async function navigate(id, focus = true, historyMode = "push") {
+            if (!modules.some(m=>m.id===id)) id="overview";
+            if(historyMode==="push" && location.hash!=="#"+id)
+                { internalRoute="#"+id; location.hash=id; }
             const module = modules.find(m => m.id === id);
             if (!module) return;
 
@@ -398,8 +401,22 @@
 
         window.GeoSmartV4 = { navigate, modules };
 
-        const target = new URLSearchParams(location.search).get("workspace");
-        navigate(["twin","vpp"].includes(target) ? target : "overview", false);
+        function restore(focus) {
+            const path=location.hash.slice(1)||new URLSearchParams(location.search).get("workspace")||"overview";
+            const [id, ...parts]=path.split("/");
+            const valid=modules.some(m=>m.id===id) && (!parts.length ||
+              (id==="campus" && /^(iitgn|north|building|pune|mumbai|kochi|jaipur)(\/[1-8])?$/.test(parts.join("/"))) ||
+              (id==="finance" && /^[0-5]$/.test(parts.join("/"))) ||
+              (id==="evidence" && /^[0-4]$/.test(parts.join("/"))));
+            if(!valid || !location.hash) history.replaceState(null,"","#"+(valid?path:"overview"));
+            navigate(valid?id:"overview",focus,"restore");
+        }
+        window.addEventListener("hashchange",()=>{
+            const handled=location.hash===internalRoute;
+            internalRoute=null;
+            if(!handled) restore(true);
+        });
+        restore(false);
     }
 
     if (document.readyState === "loading") {

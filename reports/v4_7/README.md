@@ -60,4 +60,4 @@ See [workflow](../../.github/workflows/tests.yml) for API, Node, browser, mirror
 
 [Mobile](guide-375-0.jpg) · [Solar](guide-1366-4.jpg) · [Economics](guide-820-6.jpg) from phase 15, before navigation and cloud work.
 
-No push, merge, tag or deployment. Review diffs from e22a182, verify full CI, Docker and production revision pairing before separate release authorization. For local comparison use git worktree add --detach /tmp/geosmart-original e22a182 in a fresh path. Rollback after any future approved rollout requires restoring the previous known Pages commit and recorded Render image together and rechecking health and live endpoints. The Render commit remains unknown.
+The phase 16 review preceded the subsequent deployment request. Review diffs from e22a182, verify full CI, Docker and production revision pairing before separate release authorization. For local comparison use git worktree add --detach /tmp/geosmart-original e22a182 in a fresh path. Rollback after any future approved rollout requires restoring the previous known Pages commit and recorded Render image together and rechecking health and live endpoints. The Render commit remains unknown.

@@ -221,7 +221,7 @@
         unmount();
         page.innerHTML='<div class="fl"><div class="fl-status" role="status"></div></div>';
         const root=page.firstElementChild, $=q=>root.querySelector(q);
-        let config, site, fleet, valuation, analysis, settlement, tab=0, mode=3, year=1, project=1;
+        let config, site, fleet, valuation, analysis, settlement, tab=Number(location.hash.match(/^#finance\/([0-5])$/)?.[1]||0), mode=3, year=1, project=1;
         let axis="pack_mult", kind="A", request, revision=0, retry, disposed=false;
         let stopStudy;
         function cancel(){
@@ -373,6 +373,7 @@
             if("tab" in d){
                 cancel();
                 tab=Number(d.tab);
+                history.replaceState(null,"","#finance/"+tab);
                 render();
                 if(tab!==4 && !valuation) calculate();
                 else if(tab===2 && !analysis) loadAnalysis();
