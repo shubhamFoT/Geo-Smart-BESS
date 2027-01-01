@@ -32,3 +32,29 @@ export function solar(array, panel, kwp, shade=0) {
     perLayoutM2:kwp ? generation/kwp/panel.area_m2_per_kwp : 0,
     installedINR:panel.capex_ci_inr_per_kwp*kwp};
 }
+
+function range(value, lo=0, hi=1e8) {
+  if(!Number.isFinite(value)||value<lo||value>hi) throw Error("Check input range "+lo+" to "+hi);
+  return value;
+}
+
+// Catalogue area is a layout allowance. Packing represents additional obstructions only.
+export function roof(b, r, panel) {
+  const occupied=range(r.footprint ?? b.existing*8.6);
+  const density=range(r.packing,.01,1)/range(panel.area_m2_per_kwp,.01);
+  const usable=range(r.usable,.01,1), clearance=range(r.clearance);
+  range(r.shade,0,1);
+  const minimum=(occupied+range(b.extra)/density+clearance)/usable;
+  const limit=r.gross==null ? null : Math.max(0,(range(r.gross)*usable-clearance-occupied)*density);
+  if(b.extra && (r.structure==="blocked" || (limit!=null && b.extra>limit+1e-8)))
+    throw Error(b.name+" needs "+Math.ceil(minimum)+" gross m² and structural clearance");
+  return {name:b.name,minimum,limit,occupied,extra:b.extra,
+    status:!b.extra?"no addition":limit==null||r.structure!=="approved"?"unknown":"within supplied limits"};
+}
+
+export function equivalent(kwp, base, alternative, basis) {
+  if(basis==="roof") return kwp*base.area_m2_per_kwp/alternative.area_m2_per_kwp;
+  if(basis==="budget") return kwp*base.capex_ci_inr_per_kwp/alternative.capex_ci_inr_per_kwp;
+  if(basis==="kWp") return kwp;
+  throw Error("Unknown comparison");
+}

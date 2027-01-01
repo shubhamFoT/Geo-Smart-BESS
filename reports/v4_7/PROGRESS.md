@@ -8,3 +8,4 @@ Baseline • green remote CI and Pages. sha256sum -c reports/v4_{5,6}/SHA256SUMS
 32.1 • Define a versioned campus adapter around the shared node and account schema. Legacy private meters remain in memory. Full regressions running in isolated checkout.
 32.2 • Cache monthly weather and integrity metadata for twelve archive points. Generator passed all 8760-hour checks. City proxies differ from campus coordinates. Isolated API test passed outside sandbox.
 32.3 • Generate six climate PV curves per location with shared SAPM and PVWatts. Six south PERC profiles exactly match prior twin. No rear gain. V4.4 plant replay matched byte for byte.
+32.4 • Check per-group roof occupancy and equal comparison constraints. Node campus47 passed. 
