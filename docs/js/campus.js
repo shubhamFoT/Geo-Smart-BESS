@@ -396,6 +396,14 @@
   }
   async function mount(page) {
     const token = (active = {});
+    if(!/\/[1-8]$/.test(location.hash)){
+      page.innerHTML='<p role="status">Opening campus planner…</p>';
+      try{
+        const module=await import("../plant/simple471.mjs");
+        if(active===token)token.close=module.mount(page);
+      }catch{if(active===token)page.innerHTML='<p role="alert">Planner unavailable. Reload to retry.</p>';}
+      return;
+    }
     page.innerHTML =
       '<div id="campus"><section class="lead"><small>CAMPUS INTELLIGENCE / ANNUAL STUDY</small><h2>Historical campus studies</h2><p>Saturday 11 January · Precomputed demonstrations · Inspect hourly transfers, battery dispatch and annual costs.</p><div class="gs-links"><a href="./plant/?demo=iitgn">IIT Gandhinagar</a><a href="./plant/?demo=north">DU North Campus</a><a href="./plant/?demo=fot">Legacy Delhi demo</a></div><p><a href="./plant/">Open configurable energy command centre →</a> · <a href="./plant/?demo=building">Proposed FoT new building</a> (synthetic zones, no residences)</p><h3>Live annual study</h3>Compare demand controls, rooftop solar and storage with the same service requirements.</section><div role="status">Loading campus assumptions…</div></div>';
     const root = page.querySelector("#campus"),

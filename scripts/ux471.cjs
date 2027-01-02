@@ -14,7 +14,7 @@ const phase=process.argv[2], before=phase==="before",out="reports/v4_7_1/";
     const m=await p.evaluate(()=>({
       controls:[...document.querySelectorAll('input,button,select,textarea,a[href],summary')].filter(el=>{
        const r=el.getBoundingClientRect();
-       return r.width&&r.height&&r.right>0&&r.left<innerWidth&&r.bottom>0&&r.top<innerHeight&&getComputedStyle(el).visibility==="visible";
+       return el.checkVisibility()&&r.width&&r.height&&r.right>0&&r.left<innerWidth&&r.bottom>0&&r.top<innerHeight&&getComputedStyle(el).visibility==="visible";
       }).length,
       pageWidth:document.documentElement.scrollWidth,
       bytes:[...performance.getEntriesByType("navigation"),...performance.getEntriesByType("resource")].reduce((s,r)=>s+r.decodedBodySize,0)

@@ -1,0 +1,58 @@
+[
+  {
+    "width": 1440,
+    "view": "overview",
+    "controls": 25,
+    "pageWidth": 1440,
+    "bytes": 166625
+  },
+  {
+    "width": 1440,
+    "view": "campus",
+    "controls": 28,
+    "pageWidth": 1440,
+    "bytes": 646836
+  },
+  {
+    "width": 1440,
+    "view": "flow",
+    "controls": 18,
+    "pageWidth": 1440,
+    "bytes": 983632
+  },
+  {
+    "width": 1440,
+    "view": "strategy",
+    "controls": 19,
+    "pageWidth": 1440,
+    "bytes": 1320428
+  },
+  {
+    "width": 375,
+    "view": "overview",
+    "controls": 7,
+    "pageWidth": 375,
+    "bytes": 166625
+  },
+  {
+    "width": 375,
+    "view": "campus",
+    "controls": 11,
+    "pageWidth": 375,
+    "bytes": 646836
+  },
+  {
+    "width": 375,
+    "view": "flow",
+    "controls": 6,
+    "pageWidth": 375,
+    "bytes": 983632
+  },
+  {
+    "width": 375,
+    "view": "strategy",
+    "controls": 3,
+    "pageWidth": 375,
+    "bytes": 1320428
+  }
+]
