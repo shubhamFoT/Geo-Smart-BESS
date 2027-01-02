@@ -237,7 +237,7 @@
             const version=revision, controller=request=new AbortController();
             const status=$(".fl-status");
             status.innerHTML=`<div class="fl-wait">${message}…</div>`;
-            const timer=setTimeout(()=>controller.abort(),300000);
+            const timer=setTimeout(()=>controller.abort(),config?300000:30000);
             async function call(path,body){
                 const res=await Cloud471.request(base+path,{signal:controller.signal,...(body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{})});
                 if(!res.ok){
@@ -369,7 +369,7 @@
             if(!btn) return;
             const d=btn.dataset;
             if("edit" in d) btn.setAttribute("aria-expanded", String(btn.getAttribute("aria-expanded")!=="true"));
-            if("retry" in d) retry();
+            if("retry" in d && !request) retry();
             if("tab" in d){
                 cancel();
                 tab=Number(d.tab);

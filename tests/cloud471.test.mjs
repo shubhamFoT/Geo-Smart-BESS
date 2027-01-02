@@ -78,3 +78,65 @@ test("cancel pending startup without posting; deadline stops an unresponsive hos
  assert.deepEqual(calls,["/health","/health"]);
  assert.equal(c.state,"unavailable");
 });
+
+for(const [status,headers,pattern,seconds] of [
+ [429,{"cf-mitigated":"challenge","Content-Type":"text/html"},/challenge/,10],
+ [200,{"Content-Type":"text/html"},/HTML/,10],
+ [429,{"Retry-After":"42"},/42 seconds/,42],
+ [503,{"Retry-After":new Date(65000).toUTCString()},/65 seconds/,65],
+])test("blocked readiness · "+pattern,async t=>{
+ clock(t);
+ const calls=[],states=[];
+ const cloud=create("",async url=>{
+   calls.push(url);
+   return calls.length===1?new Response("<html>",{status,headers}):success(url);
+ },x=>states.push(x));
+ await Promise.all([cloud.ready(),cloud.request("/finance/config")].map(p=>assert.rejects(p,pattern)));
+ assert.match(states.at(-1).detail,pattern);
+ assert.ok(!states.some(x=>x.state==="starting"));
+ t.mock.timers.tick(seconds*1000-1);
+ await assert.rejects(cloud.ready(null,true),/Retry/);
+ t.mock.timers.tick(1);
+ assert.deepEqual(calls,["/health"]);
+ await cloud.ready(null,true);
+ assert.equal(cloud.state,"connected");
+});
+test("network or CORS failure stops immediately without replay",async t=>{
+ clock(t);
+ let calls=0;
+ const cloud=create("",async()=>{calls++;throw TypeError("Failed to fetch")},()=>{});
+ await assert.rejects(cloud.request("/submit"),/network/);
+ t.mock.timers.tick(200000);
+ assert.equal(calls,1);
+ assert.equal(cloud.state,"unavailable");
+});
+
+import {readFileSync} from "node:fs";
+import vm from "node:vm";
+test("Financial Lab exits challenge and stalled body with manual retry",async t=>{
+ clock(t);
+ const status={},handlers={},calls=[],window={};
+ const root={querySelector:()=>status,addEventListener:(k,h)=>handlers[k]=h,remove(){}};
+ const cloud=create("",async(url,{signal})=>{
+   calls.push(url);
+   if(url!=="/finance/config")return success(url);
+   if(calls.length===3)return new Response("blocked",{status:429,headers:{"cf-mitigated":"challenge"}});
+   return {ok:true,headers:new Headers(),json:()=>new Promise((_,reject)=>{
+     signal.addEventListener("abort",()=>reject(signal.reason),{once:true});
+   })};
+ },()=>{});
+ vm.runInNewContext(readFileSync(new URL("../docs/js/finance-v4.js",import.meta.url),"utf8"),
+   {window,location:{hostname:"localhost",hash:"#finance"},Cloud471:cloud,AbortController,setTimeout,clearTimeout});
+ window.GeoSmartFinance.mount({firstElementChild:root});
+ await flush();
+ assert.match(status.innerHTML,/challenge.*data-retry/);
+ t.mock.timers.tick(10000);
+ const click=()=>handlers.click({target:{closest:()=>({dataset:{retry:""}})}});
+ click();click();
+ await flush();
+ assert.deepEqual(calls,["/health","/version","/finance/config","/health","/version","/finance/config"]);
+ t.mock.timers.tick(30000);
+ await flush();
+ assert.match(status.innerHTML,/timed out.*data-retry/);
+ window.GeoSmartFinance.unmount();
+});
