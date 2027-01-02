@@ -25,6 +25,20 @@ function createCloud471(base, transport, publish) {
     opts.signal.throwIfAborted();
     const challenge=r.headers.get("cf-mitigated")==="challenge" ||
       /text\/html|application\/xhtml/i.test(r.headers.get("Content-Type")||"");
+    // Preserve application-level simulation queue errors.
+    // These must not activate the shared infrastructure cooldown.
+    if(!challenge && r.status===429 &&
+       /application\/json/i.test(r.headers.get("Content-Type")||"")){
+      let detail;
+      try{
+        detail=(await r.clone().json())?.detail;
+      }catch{}
+      opts.signal.throwIfAborted();
+      if(typeof detail==="string" &&
+         /^(?:Simulation )?queue full(?:[.!]|$)/i.test(detail.trim())){
+        return r;
+      }
+    }
     const after=r.headers.get("Retry-After")?.trim();
     if(challenge || r.status===429 || (!r.ok && after)){
       const message=challenge?"Cloud access blocked by a browser challenge or HTML page.":
