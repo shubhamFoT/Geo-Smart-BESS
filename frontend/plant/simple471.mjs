@@ -10,6 +10,11 @@ const options=(items,v)=>Object.entries(items).map(([id,n])=>`<option value="${i
 const total=(list,key)=>list.reduce((a,b)=>a+b[key],0);
 const demo=id=>["iitgn","north","building"].includes(id);
 let draft;
+// Copy only the current public form. Private audit uploads never flow back.
+export function auditDraft(id){
+ if(draft?.s.id!==id || draft.source==="Saved demonstration · 2025")return null;
+ return structuredClone(draft.s);
+}
 function chart(rows,h){
   const groups=[["served","Demand","#173d68"],["generated","Solar","#b06900"],["imported","Grid purchases","#007566"]];
   const top=Math.ceil(Math.max(1,...rows.flatMap(x=>groups.map(([k])=>x[k]))));
@@ -164,7 +169,7 @@ export function mount(root){
     <div id="body471"></div>
     <small>Planning estimate · synthetic demand, assumed wiring and illustrative tariffs. No device control.</small>
    </div>
-   <div class="archive471"><a href="#campus/${s.id}/1">Advanced Engineering &amp; Evidence →</a></div>`;
+   <div class="archive471"><a id="advanced471" href="#campus/${s.id}/1">Advanced Engineering &amp; Evidence →</a></div>`;
    $("#status471").textContent=source;
    if(stage==="describe"){form();return}
    const body=$("#body471");

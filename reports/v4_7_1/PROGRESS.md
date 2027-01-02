@@ -15,3 +15,7 @@ docs/plant/simple471.mjs docs/plant/strategy471.mjs docs/plant/worker471.mjs doc
 ### 3 • Share climate and catalogue context across campus and site planning
 
 docs/plant/climate471.mjs docs/plant/simple471.mjs docs/index.html docs/js/climate-v4.js docs/js/dashboard-v4.js docs/css/workspace.css and corresponding runtime mirrors. From a5c0175. Chromium selected Delhi, followed the Climate link and verified identical annual horizontal irradiation of 1,753 kWh/m² in the planner and DU profile. Only Gandhinagar is explicitly ERA5. Other sites use city proxies. Next engineering isolation.
+
+### 4 • Open advanced engineering and historical live studies on demand
+
+docs/js/campus.js docs/js/dashboard-v4.js docs/plant/simple471.mjs docs/plant/guide47.mjs scripts/guide47_browser.cjs scripts/campus_browser.cjs scripts/v45_browser.cjs and corresponding runtime mirrors. From e0208ac. Existing numeric links open the eight-step audit, /live opens the historical API tool. Existing tests follow the new entry points and keep their assertions. Chromium guide and navigation passed including isolated private uploads and finance fault. Next shared readiness, mobile and route tests.

@@ -12,6 +12,7 @@ const root=process.env.LAB_URL||"http://127.0.0.1:8077/";
       await page.route("**/*",route=>/\/(campus|jobs|health|version|metrics)(\/|$)/.test(new URL(route.request().url()).pathname)?route.abort():route.continue());
       await page.goto(root);
       await page.evaluate(()=>GeoSmartV4.navigate("campus"));
+      await page.locator("#advanced471").press("Enter");
       const $=selector=>page.locator("#guide47 "+selector);
       const step=async n=>$("nav button").nth(n).press("Enter");
       await $(".stats").first().waitFor();

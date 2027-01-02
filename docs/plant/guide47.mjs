@@ -1,4 +1,5 @@
 import {attach,document47} from "./export47.mjs";
+import {layout} from "./strategy471.mjs";
 import {scenario,privateInput,cases47,roof} from "./campus47.mjs";
 const read=async name=>{
   const r=await fetch(new URL(name+".json",import.meta.url));
@@ -12,7 +13,7 @@ const steps=["Institution","Climate & load","Assets","Consumption","Solar","Stor
 const fmt=n=>typeof n==="number"?n.toLocaleString("en-IN",{maximumFractionDigits:2}):n??"—";
 const table=(headers,rows)=>`<div class="scroll" tabindex="0"><table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((x,i)=>i?`<td>${fmt(x)}</td>`:`<th scope="row">${fmt(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const options=(items,key)=>Object.entries(items).map(([k,v])=>`<option value="${k}" ${k==key?"selected":""}>${v.label??v}</option>`).join("");
-export async function mount(root){
+export async function mount(root,initial){
   root.innerHTML='<section>Opening campus library…</section>';
   const [data,geo,hw,sources,prior]=await Promise.all(["data","geography47","hardware47","../evidence/sources","../evidence/campus47"].map(read));
   const refs=[...sources,...prior].filter(x=>["nirf","solar","allocation","spel","cea","archive","era5","pvlib","fot-building","drc","du-reference","north","local-hardware_catalog"].includes(x.id));
@@ -31,6 +32,11 @@ export async function mount(root){
     }catch{}
   }
   function route(){
+    const header=root.previousElementSibling;
+    if(header?.querySelector("#live471")){
+      header.querySelector("#live471").href="#campus/"+s.id+"/live";
+      header.querySelector("#simpleLink471").href="#campus/"+s.id+"/describe";
+    }
     if(root.isConnected && location.hash.split("/")[0]==="#campus" && location.hash!=="#campus/"+s.id+"/"+(step+1))
       history.replaceState(null,"","#campus/"+s.id+"/"+(step+1));
   }
@@ -39,6 +45,13 @@ export async function mount(root){
     const request=version;
     s=scenario(data,id);
     route();
+    if(initial?.id===id&&!reset){
+      try{
+        s=layout(initial,hw,initial.panel);
+        message="Planner inputs copied. Run locally for audit results. Audit changes stay in this workspace.";
+      }catch{message="Roof inputs need review. Showing the default draft without results.";}
+      initial=null;render();return;
+    }
     try{
       if(reset)sessionStorage.removeItem(storageKey(id));
       const [panel,azimuth,pack]=JSON.parse(sessionStorage.getItem(storageKey(id))||"[]");

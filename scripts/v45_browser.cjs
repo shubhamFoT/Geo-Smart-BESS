@@ -30,6 +30,11 @@ const pages = {
           await page.locator('.gs-nav-button[data-gs-route="'+id+'"]').press("Enter");
           assert(await page.evaluate(()=>document.activeElement.id==="gs-page-title"));
         }
+        if(id==="campus"){
+          await page.locator("#analyse471").waitFor();
+          await page.locator("#advanced471").press("Enter");
+          await page.locator("#live471").press("Enter");
+        }
         await page.locator(selector).first().waitFor();
         if (id==="finance") await page.locator(".fl-hero, .fl-status [role=alert]").first().waitFor({timeout:90000});
         if (id==="campus") assert.equal(await page.locator("#campus .lead").evaluate(e=>getComputedStyle(e).color),"rgb(15, 39, 64)");

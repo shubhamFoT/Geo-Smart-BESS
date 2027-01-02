@@ -396,7 +396,8 @@
   }
   async function mount(page) {
     const token = (active = {});
-    if(!/\/[1-8]$/.test(location.hash)){
+    const [,profile="iitgn",section]=location.hash.split("/");
+    if(section!=="live"&&!/^[1-8]$/.test(section)){
       page.innerHTML='<p role="status">Opening campus planner…</p>';
       try{
         const module=await import("../plant/simple471.mjs");
@@ -404,16 +405,26 @@
       }catch{if(active===token)page.innerHTML='<p role="alert">Planner unavailable. Reload to retry.</p>';}
       return;
     }
-    page.innerHTML =
-      '<div id="campus"><section class="lead"><small>CAMPUS INTELLIGENCE / ANNUAL STUDY</small><h2>Historical campus studies</h2><p>Saturday 11 January · Precomputed demonstrations · Inspect hourly transfers, battery dispatch and annual costs.</p><div class="gs-links"><a href="./plant/?demo=iitgn">IIT Gandhinagar</a><a href="./plant/?demo=north">DU North Campus</a><a href="./plant/?demo=fot">Legacy Delhi demo</a></div><p><a href="./plant/">Open configurable energy command centre →</a> · <a href="./plant/?demo=building">Proposed FoT new building</a> (synthetic zones, no residences)</p><h3>Live annual study</h3>Compare demand controls, rooftop solar and storage with the same service requirements.</section><div role="status">Loading campus assumptions…</div></div>';
-    const root = page.querySelector("#campus"),
-      status = root.querySelector("[role=status]");
-    const guide=document.createElement("div");
-    guide.id="guide47";
-    root.before(guide);
-    import("../plant/guide47.mjs").then(async m=>{
-      if(active===token) token.close=await m.mount(guide);
-    }).catch(()=>guide.textContent="Planning guide unavailable. Reload to retry.");
+    if(section!=="live"){
+      page.innerHTML=`<div class="audit471"><h2>Advanced Engineering &amp; Evidence</h2>
+      <div class="gs-links"><a id="simpleLink471" href="#campus/${profile}/describe">Campus planner</a>
+      <a id="live471" href="#campus/${profile}/live">Live annual study</a>
+      <a href="./plant/">Network design lab</a>
+      <a href="https://github.com/shubhamFoT/Geo-Smart-BESS/tree/main/reports/v4_4/investigation">AC and MILP benchmarks</a>
+      <a href="#finance/2">Financial sensitivity</a><a href="#evidence">Research &amp; Evidence</a></div></div>
+      <div id="guide47" role="region" aria-label="Eight-step campus audit"></div>`;
+      const guide=page.querySelector("#guide47");
+      try{
+        const [audit,planner]=await Promise.all([import("../plant/guide47.mjs"),import("../plant/simple471.mjs")]);
+        if(active===token)token.close=await audit.mount(guide,planner.auditDraft(profile));
+      }catch{guide.textContent="Audit unavailable. Reload to retry.";}
+      return;
+    }
+    page.innerHTML=`<div id="campus"><section class="lead">
+      <h2>Live annual study</h2><p>Historical model · compare separately from the revised AC study. Inputs submitted here go to the simulation server.</p>
+      <div class="gs-links"><a href="#campus/${profile}/1">Return to audit</a><a href="./plant/">Network design lab</a></div>
+      </section><div role="status">Loading campus assumptions…</div></div>`;
+    const root=page.querySelector("#campus"),status=root.querySelector("[role=status]");
     try {
       const { profiles, cities, tariffs } = await request("/campus/config");
       if (token !== active) return;

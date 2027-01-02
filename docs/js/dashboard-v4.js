@@ -351,7 +351,7 @@
             const path=location.hash.slice(1)||new URLSearchParams(location.search).get("workspace")||"overview";
             const [id, ...parts]=path.split("/");
             const valid=modules.some(m=>m.id===id) && (!parts.length ||
-              (id==="campus" && /^(iitgn|north|building|pune|mumbai|kochi|jaipur)(\/([1-8]|flow|strategy|describe))?$/.test(parts.join("/"))) ||
+              (id==="campus" && /^(iitgn|north|building|pune|mumbai|kochi|jaipur)(\/([1-8]|flow|strategy|describe|live))?$/.test(parts.join("/"))) ||
               (id==="climate" && parts.length===1 && Object.hasOwn(ZONES_BY_CITY,parts[0])) ||
               (id==="finance" && /^[0-5]$/.test(parts.join("/"))) ||
               (id==="evidence" && /^[0-4]$/.test(parts.join("/"))));

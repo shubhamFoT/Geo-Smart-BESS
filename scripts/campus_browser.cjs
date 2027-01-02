@@ -19,6 +19,8 @@ const dest = process.env.LAB_SHOTS;
       const $ = (s) => page.locator(s);
       if (width === 375) await $("#gs-mobile-toggle").press("Enter");
       await $('.gs-nav-button[data-gs-route="campus"]').press("Enter");
+      await $("#advanced471").press("Enter");
+      await $("#live471").press("Enter");
       const button = $("#campus button[type=submit]");
       const status = $("#campus [role=status]");
       await button.waitFor();
