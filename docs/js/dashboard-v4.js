@@ -200,7 +200,7 @@
         function load(name) {
             if (!scripts.has(name)) scripts.set(name, new Promise((resolve,reject) => {
                 const script = document.createElement("script");
-                script.src = "./js/" + name + ".js?v=471";
+                script.src = "./js/" + name + ".js?v=" + (name==="finance-v4" ? "472" : "471");
                 script.onload = resolve;
                 script.onerror = () => { scripts.delete(name); script.remove(); reject(); };
                 document.head.append(script);

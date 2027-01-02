@@ -37,13 +37,27 @@ const engine = process.env.BROWSER || "chromium";
         await toggle.press("Space");
         await menu.locator('[data-gs-route="vpp"]').press("Enter");
         assert(await focused($("#gs-page-title")) && await menu.evaluate(el => el.inert));
-        await page.route("**/vpp/day", route => route.fulfill({status:503, headers:{"Retry-After":"7"}}));
+        let busyRequests = 0;
+        await page.route("**/vpp/day", route => {
+            busyRequests++;
+            return route.fulfill({status:503, headers:{"Retry-After":"7"}});
+        });
         await $("#vpp-day").click();
         await $("#vpp-status").filter({hasText:"Retry in 7 seconds"}).waitFor();
         assert(await $("#vpp-day").isEnabled());
+
+        // An early manual retry must not replay the request.
+        await $("#vpp-day").click();
+        await page.waitForTimeout(300);
+        assert.equal(busyRequests, 1, "Retry-After must prevent premature requests");
+        console.log("Retry-After cooldown prevents premature requests");
+
+        // Allow the advertised cooldown to expire before recovery.
         await page.unroute("**/vpp/day");
+        await page.waitForTimeout(7100);
         await $("#vpp-day").click();
         await $("#vpp-results").waitFor({timeout:120000});
+        console.log("VPP recovers after the Retry-After cooldown");
         await $('#vpp-form [name="monthly_kwh"]').fill("550");
         assert(await $("#vpp-results").isHidden() && await $("#vpp-csv").isDisabled());
         await page.setViewportSize({width:1280,height:768});
