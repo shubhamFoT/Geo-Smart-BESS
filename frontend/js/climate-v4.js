@@ -304,6 +304,7 @@
         page.querySelector("#gs-climate-city")
             .addEventListener("change", e => {
                 selectedCity = e.target.value;
+                history.replaceState(null,"","#climate/"+selectedCity);
                 render(page,data);
             });
 
@@ -316,6 +317,7 @@
         page.querySelectorAll("[data-climate-city]")
             .forEach(b => b.addEventListener("click", () => {
                 selectedCity = b.dataset.climateCity;
+                history.replaceState(null,"","#climate/"+selectedCity);
                 render(page,data);
                 window.scrollTo(0,0);
             }));
@@ -339,7 +341,10 @@
 
             try {
                 const data = await loadData();
-                if (page._climateToken === token) render(page,data);
+                if(page._climateToken!==token)return;
+                const city=location.hash.split("/")[1];
+                if(Object.hasOwn(data.cities,city))selectedCity=city;
+                render(page,data);
             } catch (e) {
                 if (page._climateToken !== token) return;
                 page.innerHTML = `<div class="gs-card" role="alert">

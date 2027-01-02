@@ -11,3 +11,7 @@ docs/js/dashboard-v4.js docs/css/workspace.css docs/index.html scripts/ux471.cjs
 ### 2 • Compare matched campus strategies in three stages
 
 docs/plant/simple471.mjs docs/plant/strategy471.mjs docs/plant/worker471.mjs docs/plant/plan471-iitgn.json docs/plant/plan471-north.json docs/plant/plan471-building.json docs/js/campus.js docs/js/dashboard-v4.js docs/css/workspace.css scripts/strategy471.mjs scripts/ux471.cjs tests/product471.test.mjs and corresponding runtime mirrors. From 71f26da. Four product checks and 11 campus checks passed, Chromium desktop and mobile journey completed. Annual plans add six TOPCon comparisons per site using the existing model. No full rerun of archived scenarios. Next shared climate.
+
+### 3 • Share climate and catalogue context across campus and site planning
+
+docs/plant/climate471.mjs docs/plant/simple471.mjs docs/index.html docs/js/climate-v4.js docs/js/dashboard-v4.js docs/css/workspace.css and corresponding runtime mirrors. From a5c0175. Chromium selected Delhi, followed the Climate link and verified identical annual horizontal irradiation of 1,753 kWh/m² in the planner and DU profile. Only Gandhinagar is explicitly ERA5. Other sites use city proxies. Next engineering isolation.

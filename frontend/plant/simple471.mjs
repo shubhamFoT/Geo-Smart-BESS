@@ -3,13 +3,7 @@ import {layout,technologies} from "./strategy471.mjs";
 
 const sites={iitgn:"IIT Gandhinagar",north:"University of Delhi · North Campus",building:"Faculty of Technology · University of Delhi",
   jaipur:"Jaipur · example building",kochi:"Kochi · example building",pune:"Pune · example building",mumbai:"Mumbai · example building"};
-const cache=new Map();
-const read=async name=>{
-  if(cache.has(name))return cache.get(name);
-  const response=await fetch(new URL(name+".json",import.meta.url));
-  if(!response.ok)throw Error("Study file unavailable");
-  const value=await response.json();cache.set(name,value);return value;
-};
+import {library as read,climateSummary} from "./climate471.mjs";
 const fmt=(n,digits=1)=>n.toLocaleString("en-IN",{maximumFractionDigits:digits});
 const money=n=>Math.abs(n)>=1e7?"₹"+fmt(n/1e7,2)+" crore":Math.abs(n)>=1e5?"₹"+fmt(n/1e5,2)+" lakh":"₹"+fmt(n,0);
 const options=(items,v)=>Object.entries(items).map(([id,n])=>`<option value="${id}" ${id==v?"selected":""}>${n.label??n}</option>`).join("");
@@ -97,7 +91,7 @@ export function mount(root){
    const details=groups.length>2;
    $("#body471").innerHTML=`<h2>Describe your campus</h2><form id="draft471">
     <div class="form471"><label>Institution or city<select id="site471">${options(sites,s.id)}</select></label></div>
-    <div id="climate471"></div>
+    ${climateSummary(s.climate,geo,hw,true)}
     <div class="form471">${details?"":groups.map(area).join("")+groups.map(solar).join("")}${schedule}</div>
     ${details?`<details><summary>Enter rooftop area and existing solar by meter</summary><div class="form471">${groups.map(x=>area(x)+solar(x)).join("")}</div></details>`:""}
     <p class="note471">${s.id==="iitgn"?"The documented 500 kWp includes 190 kWp of carports. Blank roofs retain hypothetical additions of 900 kWp at hostels and 300 kWp on academic buildings.":s.id==="north"?"Separate accounts. Blank roofs retain four illustrative 240 kWp academic additions.":"Illustrative single building with a 50 kWp proposal and no residences."} Enter an area to size that roof, or 0 for no available space on an empty roof. We assume 70% usable area and 80% packing.</p>

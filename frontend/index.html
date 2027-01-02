@@ -323,8 +323,8 @@
 
 <header>
   <div>
-    <h1>Geo-Smart BESS — 11-location Climate-Tuned Recommender</h1>
-    <p>11 Indian Climatic Regions · Illustrative 2026 policy inputs · Open-Meteo Archive (2023–2025) · Sector LightGBM + Split CQR Twin</p>
+    <h1>Plan a site energy system</h1>
+    <p>Choose a location and demand profile to compare solar, storage and lifetime costs.</p>
   </div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
     <button type="button" class="tour-btn" onclick="startTour()">▶ 60s Product Tour</button>
@@ -404,6 +404,7 @@
     </button>
   </div>
 
+  <div id="planner-climate"></div>
   <div class="grid">
     <!-- Left Control Panel (Original Clean Options Preserved + Subsidy in BOTH Customer & Industry) -->
     <section class="panel" id="configPanel">
@@ -798,7 +799,15 @@ function clearPlanner() {
 }
 document.getElementById("configPanel").addEventListener("input", clearPlanner);
 
+function showClimate471(c){
+  const el=document.getElementById("planner-climate");
+  el.dataset.city=c;
+  import("./plant/climate471.mjs").then(m=>{
+    if(el.dataset.city===c)m.plannerClimate(el,c);
+  }).catch(()=>{el.textContent="Climate summary unavailable."});
+}
 function selectCity(c) {
+  showClimate471(c);
   clearPlanner();
   document.getElementById("city").value = c;
   document.querySelectorAll(".rbtn").forEach(b => b.classList.toggle("active", b.dataset.city === c));
@@ -1349,7 +1358,7 @@ async function bootApp() {
 
 
 let plannerReady;
-function openPlanner() { plannerReady ??= bootApp(); }
+function openPlanner() { plannerReady ??= bootApp(); showClimate471(document.getElementById("city").value); }
 </script>
 
 <script defer src="./js/dashboard-v4.js?v=471"></script>
