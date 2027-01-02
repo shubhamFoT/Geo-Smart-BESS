@@ -78,6 +78,7 @@
         }
     ];
 
+    modules.push({id:"documentation",name:"Documentation",icon:"≡",ready:true});
     function initDashboard() {
         if (document.getElementById("gs-v4-root")) return;
 
@@ -98,25 +99,18 @@
         root.innerHTML = `
             <aside class="gs-sidebar" id="gs-sidebar">
                 <div class="gs-brand">GEO-SMART <span>BESS</span></div>
-                <div class="gs-brand-sub">
-                    Climate-Aware Energy Intelligence
-                </div>
-                <div class="gs-version">V4.7 · RESEARCH</div>
-
-                <div class="gs-nav-label">WORKSPACE</div>
-
                 <nav aria-label="Dashboard navigation">
-                    ${[...modules.filter(m=>m.ready),...modules.filter(m=>!m.ready)].map(m => `
-                        ${m.id==="rating"?'<div class="gs-nav-label">ROADMAP</div>':""}
-                        <button type="button"
-                            class="gs-nav-button"
-                            data-gs-route="${m.id}">
-                            <span class="gs-nav-icon">${m.icon}</span>
-                            ${m.name}
-                        </button>
-                    `).join("")}
+                  ${Object.entries({
+                    Workspace:["overview","planner","campus"],
+                    "Engineering tools":["climate","twin","vpp","finance"],
+                    Research:["evidence","documentation","validation"],
+                    "Additional tools · roadmap":["rating","passport","bpcl"]
+                  }).map(([group,ids])=>`<div class="gs-nav-label">${group}</div>
+                    ${ids.map(id=>modules.find(m=>m.id===id)).map(m=>`
+                      <button class="gs-nav-button" data-gs-route="${m.id}">
+                        <span aria-hidden="true" class="gs-nav-icon">${m.icon}</span>${m.name}
+                      </button>`).join("")}`).join("")}
                 </nav>
-
                 <div class="gs-sidebar-footer">
                     Developed by Team Strategos<br>Shubham · Devansh Parashar
                 </div>
@@ -134,82 +128,30 @@
                         id="gs-page-title" tabindex="-1" role="heading" aria-level="1">Overview</div>
 
                     <button type="button" class="gs-api" aria-live="polite" title="Check live API availability">Check API</button>
-                    <div class="gs-model-label">
-                        Research prototype · Bench pending
-                    </div>
+                    <button hidden type="button" id="metric-source" aria-haspopup="dialog">Sources</button>
                 </header>
-                <button hidden type="button" class="ev-action" id="metric-source" aria-haspopup="dialog">Metric evidence</button>
-
                 <section class="gs-page" id="gs-overview">
-                    <div class="gs-hero">
-                        <div class="gs-eyebrow">
-                            Climate-aware energy storage
-                        </div>
-                        <h1>
-                            Rooftops power the noon.<br>
-                            Who powers the evening?
-                        </h1>
-                        <p>
-                            An independent climate-aware energy intelligence and battery storage decision-support platform.
-                        </p>
-                        <button type="button"
-                            class="gs-primary"
-                            data-gs-route="campus">
-                            Explore Campus Intelligence →
-                        </button>
+                  <div class="welcome471">
+                    <h1>Find the right energy solution for your location.</h1>
+                    <p>Compare local climate, electricity demand and solar technologies to see when battery storage pays off over the system’s lifetime.</p>
+                    <div class="actions471">
+                      <button class="primary471" data-gs-route="planner">Plan a solar and battery system</button>
+                      <button data-gs-route="campus">Optimise campus energy consumption</button>
                     </div>
-
-                    <section class="gs-card" style="margin:16px 0">
-                        <h2>Precomputed demonstrations</h2>
-                        <p>Explore simulated results without a live API connection.</p>
-                        <div class="gs-links"><a href="./plant/?demo=iitgn">IIT Gandhinagar</a><a href="./plant/?demo=north">DU North Campus</a><a href="./plant/?demo=fot">Legacy Delhi demo</a><a href="./plant/replay.html">Residential Twin</a><a href="./plant/replay.html?fleet">Residential VPP</a></div>
-                    </section>
-                    <div class="gs-kpi-grid">
-                        ${[
-                            ["Climate anchor cities", "11",
-                             "Indian regional configurations"],
-                            ["Dataset scenarios", "5,600",
-                             "Simulated physics-twin scenarios"],
-                            ["Historical weather", "3 years",
-                             "Open-Meteo archive, 2023–2025"],
-                            ["Load archetypes", "8",
-                             "Residential and commercial profiles"]
-                        ].map(k => `
-                            <div class="gs-card">
-                                <div class="gs-kpi-label">${k[0]}</div>
-                                <div class="gs-kpi-value">${k[1]}</div>
-                                <div class="gs-kpi-note">${k[2]}</div>
-                            </div>
-                        `).join("")}
-                    </div>
-
-                    <div class="gs-section-heading">
-                        Energy intelligence modules
-                    </div>
-
-                    <div class="gs-module-grid">
-                        ${modules.filter(m => m.ready && m.id !== "overview").map(m => `
-                            <button type="button"
-                                class="gs-card gs-module-card"
-                                data-gs-route="${m.id}">
-                                <div class="gs-module-icon">${m.icon}</div>
-                                <h3>${m.name}</h3>
-                                <p>${m.desc}</p>
-                                <div class="gs-module-status">
-                                    ${m.ready ? "Available" : "Future concept"}
-                                </div>
-                            </button>
-                        `).join("")}
-                    </div>
-
-                    <div class="gs-disclaimer">
-                        Research prototype. Model predictions are not
-                        experimentally certified battery performance.
-                        Proposed incentives and dispatch compensation
-                        are scenario assumptions, not guaranteed benefits.
-                    </div>
+                  </div>
+                  <h2>Explore a demonstration</h2>
+                  <p>Saved simulations · Each chart shows a day of grid purchases on its own scale.</p>
+                  <div class="demos471"><a class="demo471" href="#campus/iitgn/2"><strong>IIT Gandhinagar</strong><span>Shared campus grid</span>
+   <svg viewBox="0 0 230 60" role="img" aria-label="Simulated grid imports on 10 January 2025. Daily maximum 2,439 kilowatts"><polygon points="0,60 0,40.8 10,40.7 20,40.7 30,40.4 40,40.4 50,40.6 60,36.9 70,37.0 80,29.5 90,26.0 100,26.6 110,25.9 120,24.8 130,16.2 140,14.9 150,15.7 160,13.9 170,5.0 180,14.2 190,32.2 200,33.9 210,35.8 220,40.8 230,39.5 230,60" fill="#e4f3f0"/><polyline points="0,40.8 10,40.7 20,40.7 30,40.4 40,40.4 50,40.6 60,36.9 70,37.0 80,29.5 90,26.0 100,26.6 110,25.9 120,24.8 130,16.2 140,14.9 150,15.7 160,13.9 170,5.0 180,14.2 190,32.2 200,33.9 210,35.8 220,40.8 230,39.5" stroke="#067568" stroke-width="2" fill="none"/></svg>
+   <span>View energy flow →</span></a><a class="demo471" href="#campus/north/2"><strong>DU North Campus</strong><span>Nine separate accounts</span>
+   <svg viewBox="0 0 230 60" role="img" aria-label="Simulated grid imports on 10 January 2025. Daily maximum 1,315 kilowatts"><polygon points="0,60 0,38.3 10,38.2 20,38.1 30,38.0 40,38.0 50,38.0 60,31.6 70,31.5 80,9.6 90,6.3 100,10.7 110,16.5 120,18.7 130,18.7 140,18.0 150,16.5 160,14.4 170,5.0 180,17.0 190,28.4 200,27.6 210,31.0 220,38.4 230,37.1 230,60" fill="#e4f3f0"/><polyline points="0,38.3 10,38.2 20,38.1 30,38.0 40,38.0 50,38.0 60,31.6 70,31.5 80,9.6 90,6.3 100,10.7 110,16.5 120,18.7 130,18.7 140,18.0 150,16.5 160,14.4 170,5.0 180,17.0 190,28.4 200,27.6 210,31.0 220,38.4 230,37.1" stroke="#067568" stroke-width="2" fill="none"/></svg>
+   <span>View energy flow →</span></a><a class="demo471" href="#campus/building/2"><strong>Faculty of Technology, DU</strong><span>Single-building pilot</span>
+   <svg viewBox="0 0 230 60" role="img" aria-label="Simulated grid imports on 10 January 2025. Daily maximum 109 kilowatts"><polygon points="0,60 0,45.8 10,45.8 20,45.8 30,45.8 40,45.7 50,45.7 60,45.7 70,45.7 80,20.5 90,5.0 100,7.4 110,10.7 120,11.9 130,11.9 140,11.9 150,11.9 160,11.9 170,9.5 180,18.6 190,35.8 200,34.3 210,45.8 220,45.8 230,45.8 230,60" fill="#e4f3f0"/><polyline points="0,45.8 10,45.8 20,45.8 30,45.8 40,45.7 50,45.7 60,45.7 70,45.7 80,20.5 90,5.0 100,7.4 110,10.7 120,11.9 130,11.9 140,11.9 150,11.9 160,11.9 170,9.5 180,18.6 190,35.8 200,34.3 210,45.8 220,45.8 230,45.8" stroke="#067568" stroke-width="2" fill="none"/></svg>
+   <span>View energy flow →</span></a></div>
+                  <details class="archive471"><summary>Demonstration archive</summary>
+                    <div class="gs-links"><a href="./plant/?demo=iitgn">IITGN</a><a href="./plant/?demo=north">DU North</a><a href="./plant/?demo=fot">Legacy Delhi</a><a href="./plant/replay.html">Residential Twin</a><a href="./plant/replay.html?fleet">Residential VPP</a></div>
+                  </details>
                 </section>
-
                 <section class="gs-page gs-placeholder"
                     id="gs-module-page" hidden></section>
 
@@ -266,7 +208,7 @@
         function load(name) {
             if (!scripts.has(name)) scripts.set(name, new Promise((resolve,reject) => {
                 const script = document.createElement("script");
-                script.src = "./js/" + name + ".js?v=470";
+                script.src = "./js/" + name + ".js?v=471";
                 script.onload = resolve;
                 script.onerror = () => { scripts.delete(name); script.remove(); reject(); };
                 document.head.append(script);
@@ -335,7 +277,11 @@
                 }
                 if (current !== revision) return;
             }
-            if (id === "evidence") { window.Evidence.mount(modulePage); } else if (id === "campus") {
+            if(id==="documentation"){
+              modulePage.innerHTML=`<section class="sheet471"><h2>Documentation</h2>
+              <p>Methods, model boundaries and reproducible studies.</p>
+              <div class="gs-links">${Object.entries({"METHODOLOGY.md":"Methods","docs/EQUATIONS.md":"Twin equations","docs/FINANCE.md":"Financial assumptions","reports/v4_7/README.md":"Campus study","VALIDATION.md":"Validation","REPRODUCIBILITY.md":"Reproduction"}).map(([path,name])=>`<a href="https://github.com/shubhamFoT/Geo-Smart-BESS/blob/main/${path}">${name}</a>`).join("")}</div></section>`;
+            } else if (id === "evidence") { window.Evidence.mount(modulePage); } else if (id === "campus") {
                 window.GeoSmartCampus.mount(modulePage);
             } else if (id === "finance" && window.GeoSmartFinance) {
                 window.GeoSmartFinance.mount(modulePage);
@@ -405,7 +351,7 @@
             const path=location.hash.slice(1)||new URLSearchParams(location.search).get("workspace")||"overview";
             const [id, ...parts]=path.split("/");
             const valid=modules.some(m=>m.id===id) && (!parts.length ||
-              (id==="campus" && /^(iitgn|north|building|pune|mumbai|kochi|jaipur)(\/[1-8])?$/.test(parts.join("/"))) ||
+              (id==="campus" && /^(iitgn|north|building|pune|mumbai|kochi|jaipur)(\/([1-8]|flow|strategy|describe))?$/.test(parts.join("/"))) ||
               (id==="finance" && /^[0-5]$/.test(parts.join("/"))) ||
               (id==="evidence" && /^[0-4]$/.test(parts.join("/"))));
             if(!valid || !location.hash) history.replaceState(null,"","#"+(valid?path:"overview"));

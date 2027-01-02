@@ -100,3 +100,50 @@ body :focus-visible, #campus :focus-visible, .fl :focus-visible {
   .gs-model-label { display: none; }
   .gs-api { flex: 0 0 96px; }
 }
+
+/* Shared surfaces and actions, using the Twin palette. */
+.gs-sidebar {padding:20px 14px}
+.gs-brand {padding-left:10px}
+.gs-nav-label {margin:18px 10px 5px;color:#abc3d8;letter-spacing:1px}
+.gs-nav-button {margin:1px 0;min-height:42px;padding:9px 10px;font-size:14px}
+.gs-nav-icon {font:18px system-ui}
+.gs-sidebar-footer {margin-top:18px}
+.gs-workspace {min-width:0;line-height:1.55}
+.gs-page {box-sizing:border-box;max-width:1240px;padding:clamp(14px,2.4vw,32px)}
+.gs-workspace :is(.gs-card,.tw-panel,.vpp-panel,.fl-panel,.gs-climate-card,.sheet471,.demo471,#campus section,#guide47 section) {
+ background:#fff;border:1px solid var(--gs-border);border-radius:14px;box-shadow:none;min-width:0
+}
+.gs-workspace :is(.tw-hero,.vpp-hero,.gs-climate-heading,.fl-heading) {padding:16px 20px;border-radius:14px}
+.gs-workspace :is(.tw-hero,.vpp-hero) p {margin:4px 0}
+.gs-workspace :is(.tw-eyebrow,.vpp-eyebrow){display:none}
+.gs-workspace :is(input,select,button,summary){font-family:inherit}
+.gs-workspace :is(select,input:not([type=checkbox],[type=radio],[type=range],[type=hidden])){max-width:100%;box-sizing:border-box}
+.gs-workspace summary {cursor:pointer}
+.gs-workspace h2 {letter-spacing:-.025em}
+#metric-source {font:inherit;font-size:13px;padding:9px;color:white;background:none;border:none;cursor:pointer;text-decoration:underline}
+#gs-overview {max-width:1160px}
+#gs-overview h1 {font-size:clamp(29px,3.6vw,46px);line-height:1.12;letter-spacing:-.045em;max-width:23ch;margin:0;color:var(--gs-navy)}
+#gs-overview h2 {font-size:23px;margin:32px 0 0}
+#gs-overview p,.sheet471 p {font-size:15px;color:var(--gs-muted);margin:6px 0 16px}
+#gs-overview .welcome471 p {max-width:68ch;font-size:clamp(16px,1.3vw,18px);margin:16px 0 22px}
+.welcome471 {border-left:5px solid var(--gs-gold);padding:clamp(16px,3vw,34px);background:white;border-radius:0 14px 14px 0}
+.actions471 {display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.actions471 button,.actions471 a,.sheet471 button {
+ display:inline-flex;justify-content:center;align-items:center;cursor:pointer;
+ font:650 14px/1.4 system-ui;min-height:44px;padding:10px 16px;
+ border:1px solid #afc1d1;border-radius:9px;background:white;color:var(--gs-navy);text-decoration:none
+}
+.actions471 .primary471,.sheet471 .primary471 {background:#ffb331;border-color:#ffb331;color:#10253b}
+.gs-workspace :is(.actions471,.sheet471) button:hover:not(:disabled) {border-color:#775000;box-shadow:0 0 0 1px #775000}
+.sheet471 button:disabled {cursor:wait;opacity:.65}
+.demos471 {display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.demo471,.sheet471 {padding:var(--gs-pad);color:var(--gs-navy);text-align:left;overflow-wrap:anywhere}
+.demo471 {display:flex;flex-direction:column;text-decoration:none}
+.gs-workspace .demo471:hover {border-color:#547590}
+.demo471 strong {font-size:18px;line-height:1.3}
+.demo471 span {color:var(--gs-muted);font-size:14px}
+.demo471 svg {width:100%;height:70px;margin:16px 0}
+.demo471 span:last-child {margin-top:auto;color:var(--gs-teal);font-weight:700}
+.archive471 summary {padding:16px 0;color:#35546d;font-weight:600;min-height:44px}
+@media(max-width:1050px){.demos471{grid-template-columns:1fr}.demo471{display:grid;grid-template-columns:1fr 30%;gap:3px}.demo471 svg{grid-column:2;grid-row:1/4;height:60px;margin:0;align-self:center}}
+@media(max-width:760px){.gs-topbar{gap:6px;padding:8px 12px}.gs-topbar-title{font-size:15px}.gs-nav-button{min-height:44px}.gs-api{font-size:12px;padding:6px;min-height:44px}.actions471>*{flex:auto}.demo471{padding:16px}.demo471 strong{font-size:16px}}

@@ -1,0 +1,30 @@
+[
+  {
+    "width": 1440,
+    "view": "overview",
+    "controls": 22,
+    "pageWidth": 1440,
+    "bytes": 160091
+  },
+  {
+    "width": 1440,
+    "view": "campus",
+    "controls": 26,
+    "pageWidth": 1440,
+    "bytes": 774012
+  },
+  {
+    "width": 375,
+    "view": "overview",
+    "controls": 8,
+    "pageWidth": 375,
+    "bytes": 160091
+  },
+  {
+    "width": 375,
+    "view": "campus",
+    "controls": 12,
+    "pageWidth": 375,
+    "bytes": 774012
+  }
+]
