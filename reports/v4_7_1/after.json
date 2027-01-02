@@ -11,21 +11,21 @@
     "view": "campus",
     "controls": 25,
     "pageWidth": 1440,
-    "bytes": 659863
+    "bytes": 659888
   },
   {
     "width": 1440,
     "view": "flow",
     "controls": 19,
     "pageWidth": 1440,
-    "bytes": 659863
+    "bytes": 659888
   },
   {
     "width": 1440,
     "view": "strategy",
     "controls": 19,
     "pageWidth": 1440,
-    "bytes": 659863
+    "bytes": 659888
   },
   {
     "width": 375,
@@ -39,20 +39,20 @@
     "view": "campus",
     "controls": 12,
     "pageWidth": 375,
-    "bytes": 659863
+    "bytes": 659888
   },
   {
     "width": 375,
     "view": "flow",
     "controls": 5,
     "pageWidth": 375,
-    "bytes": 659863
+    "bytes": 659888
   },
   {
     "width": 375,
     "view": "strategy",
     "controls": 3,
     "pageWidth": 375,
-    "bytes": 659863
+    "bytes": 659888
   }
 ]

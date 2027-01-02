@@ -11,7 +11,7 @@ const pages = {
 (async()=>{
   const browser = await require("playwright")[engine].launch({executablePath:process.env.LAB_EXECUTABLE});
   try {
-    for (const width of [1366,820,375]) {
+    for (const width of [1366,1440,1024,820,768,390,375]) {
       const page = await browser.newPage({viewport:{width,height:900},colorScheme:"dark",reducedMotion:"reduce"});
       const errors = [];
       page.on("pageerror",e=>errors.push(e.message));

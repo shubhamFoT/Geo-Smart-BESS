@@ -23,3 +23,19 @@ docs/js/campus.js docs/js/dashboard-v4.js docs/plant/simple471.mjs docs/plant/gu
 ### 5 • Share bounded cloud readiness and protect mobile and restored sessions
 
 docs/js/cloud471.js docs/js/dashboard-v4.js docs/index.html docs/css/workspace.css docs/js/campus.js docs/js/finance-v4.js docs/js/twin-v4.js docs/js/studies-v41.js docs/js/vpp-v4.js docs/plant/simple471.mjs docs/plant/strategy471.mjs scripts/product471_browser.cjs scripts/ux471.cjs tests/cloud471.test.mjs .github/workflows/tests.yml and corresponding runtime mirrors. From 90a57c3. Seven controlled readiness tests cover 0/30/60/120 s, shared checks, abort, bounded outages and disconnect/recovery. Product journey passed Chromium, Firefox and WebKit at 375/390/768/1024/1440, simulated outage and recovery with unchanged strategy, 390 px worker replay and reset on refresh. Python full suite 194 passed. Next finish integration and documentation, no remote actions.
+
+### 6 • Restore live submission after configuration and document browser and scientific checks
+
+docs/js/campus.js scripts/v45_browser.cjs reports/v4_7_1/README.md and corresponding runtime mirrors. From 753c3a2. Regenerated after.json and the final screenshots using the fixed live form. The settings cancellation handler blocked submission and is now cleared on success. Live study tests passed in all engines after using a fresh test process for the retained jobs limit. No limits changed. All six milestones locally complete. Python 194 passed with two dependency warnings, JavaScript 36 passed, Twin, VPP, finance, historical checks, API contract and runtime sync passed. All ten browser suites passed across Chromium, Firefox and WebKit plus 27 Chromium finance checks. Product journey passed all 15 combinations, workspace layout passed seven widths per engine.
+
+Recovery from a fresh shell in the repository
+
+```bash
+git switch development/v4.7.1-product-simplification
+git status -sb
+git log --oneline 5279eb1..HEAD
+git diff --check 5279eb1 HEAD
+diff -qr --exclude EQUATIONS.md --exclude FINANCE.md docs frontend
+```
+
+Milestones 1–5 are 71f26da, a5c0175, e0208ac, 90a57c3 and 753c3a2. Resolve milestone 6 with `git log -1 --oneline --grep='4.7.1/6'`. See [local review](README.md) for measured UX, 12 screenshots, model limitations, commands and browser setup. No temporary directory is required for recovery. Docker unavailable locally. Remaining release checks include the CI container test, human accessibility review and facilities verification before investment. Production latency unmeasured. Stop at local candidate pending approval. No push, merge, deployment or release tag.

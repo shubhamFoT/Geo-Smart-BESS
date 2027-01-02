@@ -428,6 +428,7 @@
       const connection=new AbortController();
       token.cancel=()=>connection.abort();
       const { profiles, cities, tariffs } = await request("/campus/config",null,connection.signal);
+      token.cancel=null;
       if (token !== active) return;
       const runs = {},
         drafts = {},
