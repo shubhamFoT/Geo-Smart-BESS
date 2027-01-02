@@ -191,3 +191,26 @@ div.archive471 {margin-top:18px;text-align:left}
 #gs-legacy-workspace header {box-shadow:none;padding:12px 20px}
 #gs-legacy-workspace header h1 {font-size:21px}
 #gs-legacy-workspace .panel {box-shadow:none;border:1px solid var(--gs-border)}
+#cloud471:not([hidden]) {display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff8e9;border-bottom:1px solid #e5d4aa;padding:10px var(--gs-pad);color:#19364d;font-size:14px}
+#cloud471>div{flex:1 1 270px}
+#cloud471 time{font-weight:700;font-variant-numeric:tabular-nums}
+#cloud471 small{display:block}
+#cloud471 progress{display:block;height:7px;max-width:100%;margin-top:5px;accent-color:var(--gs-teal)}
+#cloud471 [hidden]{display:none}
+#cloud471 button{min-height:44px;border-radius:8px;background:#fff;border:1px solid #aec0d0;color:#15324c;padding:6px 12px;cursor:pointer}
+.gs-api {display:inline-flex;gap:7px;align-items:center;min-height:44px}
+.gs-api:before {content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#d0deee}
+.gs-api[data-state=connected]:before {background:#6ae6bd}
+.gs-api:is([data-state=starting],[data-state=checking],[data-state=reconnecting]):before {background:#ffc257}
+.gs-api:is([data-state=interrupted],[data-state=unavailable]):before{background:#ff9982}
+.gs-topbar {min-height:60px;height:auto}
+@media(max-width:1000px){.gs-api{flex-basis:126px;justify-content:center;line-height:1.25}.gs-topbar-title{line-height:1.25}}
+@media(max-width:500px){.gs-api{flex:0 0 106px}#metric-source{padding:5px;font-size:12px;min-height:44px}.gs-topbar-title{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#cloud471 progress{animation:none}}
+@media(min-width:360px) and (max-width:760px) {
+ #draft471>.form471 {grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+ #draft471>.form471 label {font-size:13px}
+ .sheet471 .note471 {font-size:13px}
+ .sheet471 .stages471 {margin-bottom:8px}
+ .sheet471 .climate471 {font-size:13px;padding:10px 12px}
+}

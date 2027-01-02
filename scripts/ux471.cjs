@@ -28,7 +28,7 @@ const phase=process.argv[2], before=phase==="before",out="reports/v4_7_1/";
   if(!before){
     await p.click("#analyse471");await p.locator("#hour471").waitFor();
     await capture("flow");
-    await p.click("#results471");await capture("strategy");
+    await p.click("#results471");await p.locator(".cards471").waitFor();await capture("strategy");
   }
   await p.close();
  }

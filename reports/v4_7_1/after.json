@@ -2,57 +2,57 @@
   {
     "width": 1440,
     "view": "overview",
-    "controls": 25,
+    "controls": 20,
     "pageWidth": 1440,
-    "bytes": 166625
+    "bytes": 175397
   },
   {
     "width": 1440,
     "view": "campus",
-    "controls": 28,
+    "controls": 25,
     "pageWidth": 1440,
-    "bytes": 646836
+    "bytes": 659863
   },
   {
     "width": 1440,
     "view": "flow",
-    "controls": 18,
+    "controls": 19,
     "pageWidth": 1440,
-    "bytes": 983632
+    "bytes": 659863
   },
   {
     "width": 1440,
     "view": "strategy",
     "controls": 19,
     "pageWidth": 1440,
-    "bytes": 1320428
+    "bytes": 659863
   },
   {
     "width": 375,
     "view": "overview",
     "controls": 7,
     "pageWidth": 375,
-    "bytes": 166625
+    "bytes": 175397
   },
   {
     "width": 375,
     "view": "campus",
-    "controls": 11,
+    "controls": 12,
     "pageWidth": 375,
-    "bytes": 646836
+    "bytes": 659863
   },
   {
     "width": 375,
     "view": "flow",
-    "controls": 6,
+    "controls": 5,
     "pageWidth": 375,
-    "bytes": 983632
+    "bytes": 659863
   },
   {
     "width": 375,
     "view": "strategy",
     "controls": 3,
     "pageWidth": 375,
-    "bytes": 1320428
+    "bytes": 659863
   }
 ]

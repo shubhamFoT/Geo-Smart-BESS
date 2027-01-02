@@ -237,7 +237,7 @@
             if (controller) controller.abort();
             const request = new AbortController();
             controller = request;
-            const timeout = setTimeout(()=>request.abort(),180000);
+            const timeout = setTimeout(()=>request.abort(),330000);
             data = null;
             $("tw-results").hidden = true;
             $("tw-csv").disabled = true;
@@ -246,7 +246,7 @@
             $("tw-status").textContent = "Running physics engine. Backend may need to wake up...";
 
             try {
-                const response = await fetch(API+"/simulate/day",{
+                const response = await Cloud471.request(API+"/simulate/day",{
                     method:"POST",
                     headers:{"Content-Type":"application/json"},
                     body:JSON.stringify(payload()),
@@ -793,7 +793,7 @@
             const request=new AbortController();
             analysisController=request;
 
-            const timeout=setTimeout(()=>request.abort(),240000);
+            const timeout=setTimeout(()=>request.abort(),390000);
 
             $("tw-run").disabled=true;
             $("tw-compare").disabled=true;
@@ -815,7 +815,7 @@
             }
 
             try {
-                const response=await fetch(API+"/simulate/"+mode,{
+                const response=await Cloud471.request(API+"/simulate/"+mode,{
                     method:"POST",
                     headers:{"Content-Type":"application/json"},
                     body:JSON.stringify(body),

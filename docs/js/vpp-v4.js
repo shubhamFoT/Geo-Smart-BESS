@@ -832,10 +832,10 @@
 
                 timeout = setTimeout(
                     () => request.abort(),
-                    180000
+                    330000
                 );
 
-                const response = await fetch(
+                const response = await Cloud471.request(
                     API + (
                         mode === "day"
                             ? "/vpp/day"

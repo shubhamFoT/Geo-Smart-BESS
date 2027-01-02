@@ -69,7 +69,7 @@ export function strategy(s,hw,w,saved){
   }
   const valid=candidates.filter(x=>x.ok);
   const best=valid.slice().sort((a,b)=>b.npv-a.npv)[0];
-  const storage=valid.filter(x=>"GHIJ".includes(x.id)&&x.storageCost>0);
+  const storage=valid.filter(x=>"GHIJ".includes(x.id)&&x.storageCost>0.01);
   const marginal=storage.map(x=>{
     const ref=valid.find(v=>v.key===x.key&&v.id===(x.id==="I"?"F":"E"));
     return ref?x.npv-ref.npv:null;

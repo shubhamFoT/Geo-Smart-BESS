@@ -127,9 +127,15 @@
                     <div class="gs-topbar-title"
                         id="gs-page-title" tabindex="-1" role="heading" aria-level="1">Overview</div>
 
-                    <button type="button" class="gs-api" aria-live="polite" title="Check live API availability">Check API</button>
+                    <button type="button" class="gs-api" aria-controls="cloud471">Not checked</button>
                     <button hidden type="button" id="metric-source" aria-haspopup="dialog">Sources</button>
                 </header>
+                <div id="cloud471" hidden>
+                    <div><span role="status" aria-live="polite"></span> <time></time><small></small>
+                    <progress aria-label="Checking cloud readiness" hidden></progress></div>
+                    <button type="button" data-cancel hidden>Cancel connection</button>
+                    <button type="button" data-cloud-retry hidden>Retry</button>
+                </div>
                 <section class="gs-page" id="gs-overview">
                   <div class="welcome471">
                     <h1>Find the right energy solution for your location.</h1>
@@ -164,21 +170,7 @@
         document.getElementById("gs-planner-container")
             .appendChild(legacy);
 
-        const check = root.querySelector(".gs-api");
-        check.onclick = async () => {
-            check.disabled = true;
-            check.textContent = "Checking…";
-            try {
-                const response = await apiFetch("/health", {}, 1);
-                if (!response.ok || (await response.json()).status !== "ok") throw Error();
-                check.textContent = "API online";
-            } catch {
-                check.textContent = "Retry API";
-            } finally {
-                check.disabled = false;
-                check.title = "Last check " + new Date().toLocaleTimeString() + " · Check again";
-            }
-        };
+        window.Cloud471=mountCloud471(root,API_BASE);
 
         const sidebar = document.getElementById("gs-sidebar");
         const overview = document.getElementById("gs-overview");
@@ -223,6 +215,7 @@
             const module = modules.find(m => m.id === id);
             if (!module) return;
 
+            if(id!=="planner") plannerAbort?.abort();
             overview.hidden = id !== "overview";
             legacy.hidden = id !== "planner";
             modulePage.hidden = ["overview", "planner"].includes(id);
@@ -351,7 +344,7 @@
             const path=location.hash.slice(1)||new URLSearchParams(location.search).get("workspace")||"overview";
             const [id, ...parts]=path.split("/");
             const valid=modules.some(m=>m.id===id) && (!parts.length ||
-              (id==="campus" && /^(iitgn|north|building|pune|mumbai|kochi|jaipur)(\/([1-8]|flow|strategy|describe|live))?$/.test(parts.join("/"))) ||
+              (id==="campus" && /^(iitgn|north|building|pune|mumbai|kochi|jaipur)(\/([1-8]|flow|strategy|describe|live|local-flow|local-strategy))?$/.test(parts.join("/"))) ||
               (id==="climate" && parts.length===1 && Object.hasOwn(ZONES_BY_CITY,parts[0])) ||
               (id==="finance" && /^[0-5]$/.test(parts.join("/"))) ||
               (id==="evidence" && /^[0-4]$/.test(parts.join("/"))));

@@ -5,7 +5,7 @@ const sites={iitgn:"IIT Gandhinagar",north:"University of Delhi · North Campus"
   jaipur:"Jaipur · example building",kochi:"Kochi · example building",pune:"Pune · example building",mumbai:"Mumbai · example building"};
 import {library as read,climateSummary} from "./climate471.mjs";
 const fmt=(n,digits=1)=>n.toLocaleString("en-IN",{maximumFractionDigits:digits});
-const money=n=>Math.abs(n)>=1e7?"₹"+fmt(n/1e7,2)+" crore":Math.abs(n)>=1e5?"₹"+fmt(n/1e5,2)+" lakh":"₹"+fmt(n,0);
+const money=n=>n<0?"−"+money(-n):Math.abs(n)>=1e7?"₹"+fmt(n/1e7,2)+" crore":Math.abs(n)>=1e5?"₹"+fmt(n/1e5,2)+" lakh":"₹"+fmt(n,0);
 const options=(items,v)=>Object.entries(items).map(([id,n])=>`<option value="${id}" ${id==v?"selected":""}>${n.label??n}</option>`).join("");
 const total=(list,key)=>list.reduce((a,b)=>a+b[key],0);
 const demo=id=>["iitgn","north","building"].includes(id);
@@ -45,8 +45,9 @@ const metric=(label,value,note)=>`<div class="measure471"><span>${label}</span><
 function strategyView(plan,hw){
  const {best:r,inputs:s,panels,storageDelta}=plan;
  if(!r)return "<h2>Review the network assumptions</h2><p>No proposal cleared all electrical and storage checks.</p>";
- const battery=r.storageCost>0;
- const utilization=r.roofs.filter(z=>z.extra).map(z=>z.limit==null?"unknown":fmt(100*z.extra/z.limit)+"%");
+ const battery=r.storageCost>0.01;
+ const roofs=r.roofs.filter(z=>z.extra);
+ const utilization=roofs.map(z=>z.name+" "+(z.limit==null?"needs ≥"+fmt(Math.ceil(z.minimum),0)+" m²":fmt(100*z.extra/z.limit)+"% of available capacity"));
  const ratio=r.pv?100*(r.totals.local+r.totals.shared)/r.pv:0;
  const net=r.savings-r.opex;
  const demand={B:"recover idle demand",C:"shift the eligible task",D:"combine idle recovery and scheduling",F:"combine idle recovery and scheduling",I:"combine idle recovery and scheduling"}[r.id];
@@ -55,8 +56,8 @@ function strategyView(plan,hw){
  return `<h2>${r.solar.kwp?"Survey space for "+fmt(r.solar.kwp)+" kWp of additional "+technologies[r.key]:"Keep the existing solar configuration"}${battery?" with storage":""}.</h2>
  <p>${demand?"Also "+demand+". ":""}${battery?"The model favours a battery for these inputs.":"No new battery is recommended."} This is the highest 11-year net present value among the options that passed the electrical checks.</p>
  <div class="cards471">
- ${metric("Solar · annual generation",fmt(r.pv/1000)+" MWh",`Including existing PV. Proposed use of remaining roof capacity · ${utilization.join(", ")||"none"}. Confirm structure, clearances and shade.`)}
- ${metric("Storage strategy",battery?fmt(total(s.campus.nodes,"capacity"))+" kWh":"No new storage",battery?hw.batteries[s.pack].label+" · "+cases47[r.id]:storageDelta==null?"No battery capacity proposed.":`Best matched storage addition changes lifetime value by ${money(storageDelta)}. Existing storage is unknown.`)}
+ ${metric("Solar · annual generation",fmt(r.pv/1000)+" MWh",`Includes existing PV. ${utilization.length?utilization.join(" · ")+". Confirm structure, access and shade.":"No additional roof area needed."}`)}
+ ${metric("Storage strategy",battery?fmt(total(s.campus.nodes,"capacity"))+" kWh":"No new storage",battery?hw.batteries[s.pack].label+" · "+cases47[r.id]:storageDelta==null?"No battery capacity proposed.":`${storageDelta<=0?"Even the best storage option reduces lifetime value by "+money(-storageDelta):"Some storage additions pay back, but another design has higher total value"}. Existing storage is unknown.`)}
  ${metric("Financial impact · net present value",money(r.npv),`Invest ${money(r.capex)} for estimated annual bill savings of ${money(r.savings)}. Simple payback ${net>0&&r.capex>0?fmt(r.capex/net)+" years before replacements":"unavailable"}.`)}
  ${metric("Annual grid purchases avoided",fmt(r.avoidedImports/1000)+" MWh",`${fmt(r.avoidedKg/1000)} t CO₂ avoided on average import accounting. ${fmt(ratio)}% of solar directly used, including ${fmt(r.totals.shared/1000)} MWh shared.`)}
  </div>
@@ -75,7 +76,8 @@ export function mount(root){
  const id=Object.hasOwn(sites,routeId)?routeId:"iitgn";
  function stop(){revision++;worker?.terminate();worker=null}
  function open(stage){
-   const to="#campus/"+s.id+"/"+stage;
+   const local=source?.startsWith("Browser-local")&&stage!=="describe";
+   const to="#campus/"+s.id+"/"+(local?"local-":"")+stage;
    if(location.hash===to)render(stage);else location.hash=to;
  }
  function setDraft(){
@@ -92,7 +94,7 @@ export function mount(root){
    const first=groups[0].b;
    const area=({b,i})=>field(s.roofs[i],"gross",b.name+" roof · m²",'placeholder="Unknown"');
    const solar=({b})=>field(b,"existing",b.name+" PV · kWp","required");
-   const schedule=field(first,"start","Academic opening · hour","required max=23")+field(first,"end","Closing · hour","required max=24");
+   const schedule=field(first,"start",groups.length>2?"First academic opening · hour":"Academic opens · h","required max=23")+field(first,"end","Closes · h","required max=24");
    const details=groups.length>2;
    $("#body471").innerHTML=`<h2>Describe your campus</h2><form id="draft471">
     <div class="form471"><label>Institution or city<select id="site471">${options(sites,s.id)}</select></label></div>
@@ -119,6 +121,7 @@ export function mount(root){
     <div class="actions471"><button id="analyse471" class="primary471">Analyse Campus</button><button id="reset471" type="button">Reset</button></div>
    </form>`;
    const form=$("#draft471");
+   form.addEventListener("invalid",e=>{const details=e.target.closest("details");if(details)details.open=true},true);
    form.oninput=e=>{
      const el=e.target;
      if(el.hasAttribute("data-bind")){
@@ -138,6 +141,7 @@ export function mount(root){
      if(plan)return open("flow");
      try{
        if(first.end<=first.start)throw Error("Closing must follow opening.");
+       s.tasks[0].critical=first.occupancy===0||first.count*first.plugs*first.occupancy<s.tasks[0].kWh;
        s.tasks[0].deadline=first.end;
        s.tasks[0].earliest=Math.min(first.end-1,Math.max(first.start,10));
        layout(s,hw,s.panel);
@@ -200,7 +204,7 @@ export function mount(root){
    try{
      [data,geo,hw]=await Promise.all(["data","geography47","hardware47"].map(read));
      if(closed)return;
-     if(draft?.s.id===key){({s,plan,source}=draft)}
+     if(draft?.s.id===key && !(stage==="flow"||stage==="strategy") ){({s,plan,source}=draft)}
      else{
        s=scenario(data,key);
        plan=demo(key)?await read("plan471-"+key):null;
@@ -208,6 +212,12 @@ export function mount(root){
        if(plan&&(plan.weather!==geo[s.climate].sha256||JSON.stringify(plan.inputs)!==JSON.stringify(s)))throw Error("Inconsistent study");
        source=plan?"Saved demonstration · 2025":"Illustrative climate profile · run locally";
        setDraft();
+     }
+     if(stage.startsWith("local-")){
+       if(!source.startsWith("Browser-local")){
+         plan=null;source="Local inputs were cleared on refresh. Review the defaults before analysing.";
+         stage="describe";
+       }else stage=stage.slice(6);
      }
      render(stage);
    }catch{

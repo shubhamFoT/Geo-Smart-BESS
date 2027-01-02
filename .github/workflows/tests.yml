@@ -52,6 +52,8 @@ jobs:
           node tests/design.test.mjs
           node tests/report46.test.mjs
           node tests/campus47.test.mjs
+          node tests/product471.test.mjs
+          node tests/cloud471.test.mjs
           python -m scripts.verify47
           diff -qr --exclude EQUATIONS.md --exclude FINANCE.md docs frontend
           if [[ "$BASE" == 0000000000000000000000000000000000000000 ]]; then
@@ -87,6 +89,7 @@ jobs:
             BROWSER="$browser" node scripts/evidence_browser.cjs
             BROWSER="$browser" node scripts/guide47_browser.cjs
             BROWSER="$browser" node scripts/navigation47_browser.cjs
+            BROWSER="$browser" node scripts/product471_browser.cjs
           done
 
       - name: Verify the non-root Docker image and dashboard

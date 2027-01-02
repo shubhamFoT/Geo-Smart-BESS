@@ -236,10 +236,10 @@
             cancel();
             const version=revision, controller=request=new AbortController();
             const status=$(".fl-status");
-            status.innerHTML=`<div class="fl-wait">${message} · The server may need a minute to wake up.</div>`;
-            const timer=setTimeout(()=>controller.abort(),150000);
+            status.innerHTML=`<div class="fl-wait">${message}…</div>`;
+            const timer=setTimeout(()=>controller.abort(),300000);
             async function call(path,body){
-                const res=await fetch(base+path,{signal:controller.signal,...(body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{})});
+                const res=await Cloud471.request(base+path,{signal:controller.signal,...(body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{})});
                 if(!res.ok){
                     const problem=await res.json().catch(()=>({}));
                     throw Error(problem.detail || "API returned HTTP "+res.status);
@@ -255,7 +255,7 @@
                 }
             }catch(e){
                 if(disposed || version!==revision) return;
-                retry=()=>run(work,message);
+                request=null;retry=()=>run(work,message);
                 status.innerHTML=`<div role="alert">${esc(controller.signal.aborted?"Request timed out":e.message)} <button data-retry>Retry</button></div>`;
             }finally{clearTimeout(timer);}
         }
@@ -432,6 +432,7 @@
         root.addEventListener("submit",event=>{
             if(event.target.id!=="fl-input") return;
             event.preventDefault();
+            if(request)return;
             if(tab===4) settlement=null;
             else valuation=analysis=null;
             $("#fl-output").innerHTML="";

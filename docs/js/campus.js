@@ -90,17 +90,16 @@
     });
     return btoa(String.fromCharCode(...bytes));
   }
-  async function request(path, body) {
+  async function request(path, body, signal) {
     const res = await apiFetch(
       path,
       body
         ? {
-            method: "POST",
+            signal, method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body),
           }
-        : {},
-      1,
+        : {signal},
     );
     if (res.status === 404) throw Error("Job expired or server restarted. Submit again.");
     if (res.status === 429) throw Error("Queue full. Retry in " + (res.headers.get("Retry-After") || 10) + " seconds.");
@@ -426,7 +425,9 @@
       </section><div role="status">Loading campus assumptions…</div></div>`;
     const root=page.querySelector("#campus"),status=root.querySelector("[role=status]");
     try {
-      const { profiles, cities, tariffs } = await request("/campus/config");
+      const connection=new AbortController();
+      token.cancel=()=>connection.abort();
+      const { profiles, cities, tariffs } = await request("/campus/config",null,connection.signal);
       if (token !== active) return;
       const runs = {},
         drafts = {},
@@ -618,9 +619,11 @@
           cancel.type = "button";
           status.after(cancel);
           let cancelled = false, path;
+          const pending=new AbortController();
           const unsubscribe = () => fetch(API_BASE + path, {method:"DELETE"}).catch(() => {});
           token.cancel = cancel.onclick = () => {
             cancelled = true;
+            pending.abort();
             if (path) unsubscribe();
             cancel.disabled = true;
             status.textContent = "Cancellation requested…";
@@ -632,14 +635,14 @@
             const job = await request("/jobs", {
               operation: "campus",
               inputs: c,
-            });
+            },pending.signal);
             path = "/jobs/" + job.job_id;
             if (cancelled) return unsubscribe();
             while (!cancelled && active === token) {
-              const state = await request(path);
+              const state = await request(path,null,pending.signal);
               if (cancelled) return;
               if (state.status === "completed") {
-                const data = await request(path + "/result");
+                const data = await request(path + "/result",null,pending.signal);
                 if (cancelled || active !== token) return;
                 report(out, data, c);
                 runs[key] = {
@@ -677,6 +680,9 @@
       render();
     } catch (err) {
       status.textContent = "Unable to load campus settings. " + err.message;
+      const retry=document.createElement("button");
+      retry.textContent="Retry live study";retry.onclick=()=>mount(page);
+      status.after(retry);
     }
   }
   window.GeoSmartCampus = {

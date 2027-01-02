@@ -19,3 +19,7 @@ docs/plant/climate471.mjs docs/plant/simple471.mjs docs/index.html docs/js/clima
 ### 4 • Open advanced engineering and historical live studies on demand
 
 docs/js/campus.js docs/js/dashboard-v4.js docs/plant/simple471.mjs docs/plant/guide47.mjs scripts/guide47_browser.cjs scripts/campus_browser.cjs scripts/v45_browser.cjs and corresponding runtime mirrors. From e0208ac. Existing numeric links open the eight-step audit, /live opens the historical API tool. Existing tests follow the new entry points and keep their assertions. Chromium guide and navigation passed including isolated private uploads and finance fault. Next shared readiness, mobile and route tests.
+
+### 5 • Share bounded cloud readiness and protect mobile and restored sessions
+
+docs/js/cloud471.js docs/js/dashboard-v4.js docs/index.html docs/css/workspace.css docs/js/campus.js docs/js/finance-v4.js docs/js/twin-v4.js docs/js/studies-v41.js docs/js/vpp-v4.js docs/plant/simple471.mjs docs/plant/strategy471.mjs scripts/product471_browser.cjs scripts/ux471.cjs tests/cloud471.test.mjs .github/workflows/tests.yml and corresponding runtime mirrors. From 90a57c3. Seven controlled readiness tests cover 0/30/60/120 s, shared checks, abort, bounded outages and disconnect/recovery. Product journey passed Chromium, Firefox and WebKit at 375/390/768/1024/1440, simulated outage and recovery with unchanged strategy, 390 px worker replay and reset on refresh. Python full suite 194 passed. Next finish integration and documentation, no remote actions.
